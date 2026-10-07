@@ -1,0 +1,25 @@
+{
+  "generationTimestampUtc": "2026-10-06T12:18:13.1215865Z",
+  "tool": "Codex built-in image_gen.imagegen",
+  "nativeSourcePath": "C:\\Users\\warcr\\.codex\\generated_images\\01a11122-1ca7-7e13-9651-d9c7c3ed82e4\\exec-378bf78c-709c-4cd8-8a9a-4b511fea943a.png",
+  "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+  "referenceImagePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-siphonophore-depth-study\\01-sunlight.png",
+  "exactPrompt": "Use case: game asset.\nAsset type: one transparent, isolated, full-body 2D game sprite.\nInput image: Reference image 1 is the supplied Sunlight siphonophore. Use it only to understand the connected colony anatomy: one continuous stolon, repeated attached swimming bells, a small leading float, and attached lower filaments. Redraw the image from scratch in the style below. Do not copy its painterly surface, glow, rendering, or framing.\nPrimary request: one clearly connected siphonophore colony, not a jellyfish.\nStyle/medium: a small SNES-era 2D GAME SPRITE, designed as if the original artwork were drawn on a 64 by 64 pixel grid. Use big, clean, square pixel clusters on one visibly uniform coarse grid. Visible pixel stairs must dominate. Use about 16-24 solid colours total, one dark outline, and at most 2-3 flat stepped shading tones per body unit. Keep details at extremely simplified icon level. Opaque coloured sprite pixels; only the background is transparent. The sprite must remain easy to read when reduced to 64 by 64 pixels.\nComposition/framing: square canvas, centered full-body colony. Keep every part within the frame and leave at least 12 percent empty margin on all four sides. No filament touches an edge. Leave clear negative space around the attached bells so their connections remain readable at 64 pixels.\nSubject: a clear, continuous, roughly 2-coarse-pixel-thick S-curved central stem/stolon links 10-12 small, repeated, simple bell-shaped swimming units. Place the small bells alternately on either side of the stem; every bell visibly attaches to the stem. Add one tiny leading float no larger than a bell, and only a few very simple lower feeding filaments visibly attached to the colony. No giant umbrella or head, separate jellyfish, shrimp, face, eyes, or mouth.\nColor palette: sea-green and turquoise body, warm cream outline highlights, tiny ochre/gold accents, and dark teal stepped shadows. Clear body visibility and almost no bioluminescent effect.\nConstraints: coarse low-resolution pixel art, not a photograph with pixel grain. No smooth gradients, antialiasing, fuzzy edges, watercolor, fine surface shading, semi-transparent painted membranes, soft glow, engravings, microscopic texture, glossy 3D reflections, scattered decorative pixels, or realistic translucent rendering. No scenery, text, labels, UI, or contact sheet.",
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "alpha": {
+    "channelPresent": true,
+    "pixelFormat": "Format32bppArgb",
+    "cornerAlpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "transparentCornerConfirmed": true
+  },
+  "sha256": "01f886ca048d959be6601c32b161610d637cc172f2676415e15f3340457ae6cb",
+  "copiedByteForByte": true
+}

@@ -1,0 +1,18 @@
+{
+  "reservations": {
+    "legend-bec": 60000,
+    "legend-card-fraud": 60000,
+    "legend-espionage": 60000,
+    "legend-social": 60000,
+    "legend-vulnerability": 60000,
+    "legend-wiper": 60000
+  },
+  "actual_charges": {
+    "legend-bec": 60000,
+    "legend-card-fraud": 60000,
+    "legend-espionage": 60000,
+    "legend-social": 60000,
+    "legend-vulnerability": 60000,
+    "legend-wiper": 60000
+  }
+}

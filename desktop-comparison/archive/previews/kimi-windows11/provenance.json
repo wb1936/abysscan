@@ -1,0 +1,45 @@
+{
+  "site": "https://windows11.kimi.page/",
+  "fetchDate": "2026-10-07T09:41:22.770Z",
+  "license": "No license verified. No LICENSE, README or source repository found for this Kimi-published page. Treat all code and artwork as all-rights-reserved; private local evaluation only, no redistribution.",
+  "omitted": [
+    "https://www.kimi.com/sdk-seed.js (Kimi analytics/watermark seed script, intentionally not downloaded)"
+  ],
+  "externalRequestsObservedOnLoad": [
+    "https://www.kimi.com/sdk-seed.js"
+  ],
+  "adaptations": "Mirrored files are original bytes. Only local.html is derived (see adapterFiles).",
+  "files": [
+    {
+      "file": "original.html",
+      "url": "https://windows11.kimi.page/",
+      "bytes": 8632,
+      "sha256": "30fb77a8f201102137d73200e6da3724a059e4929c358878c16f07c28562631b"
+    },
+    {
+      "file": "style.css",
+      "url": "https://windows11.kimi.page/style.css",
+      "bytes": 40834,
+      "sha256": "135640d52a5a68dfc81df7a967b4846b11ceef53a6200a1ced126f71d7fc0d17"
+    },
+    {
+      "file": "script.js",
+      "url": "https://windows11.kimi.page/script.js",
+      "bytes": 49117,
+      "sha256": "a4d34b8405567bc8997178379c83ec4b8244fb0b3964164642d101fefd88ad34"
+    }
+  ],
+  "adapterFiles": [
+    {
+      "file": "local.html",
+      "derivedFrom": "original.html",
+      "bytes": 9072,
+      "sha256": "ccbf270d5d2b47d33474aaf501b0f74ea4ccb06fd22d941982402991e0d0b124",
+      "changes": [
+        "removed https://www.kimi.com/sdk-seed.js",
+        "added restrictive CSP meta (frame-src none, connect-src none)",
+        "added memory-only localStorage/sessionStorage shim"
+      ]
+    }
+  ]
+}

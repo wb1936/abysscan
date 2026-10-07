@@ -1,0 +1,218 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-iloveyou-2000",
+  "scenario": "iloveyou-2000",
+  "attackKind": "mass-mail-worm",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: mass-mail-worm, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "contacts-harvested",
+      "label": "20 fictional contacts read from the address book",
+      "count": 20,
+      "total": 20
+    },
+    {
+      "seq": 2,
+      "kind": "mail-sent",
+      "label": "Fake mail 1 written to the local maildir for ravi okafor",
+      "count": 1,
+      "total": 20
+    },
+    {
+      "seq": 3,
+      "kind": "mail-sent",
+      "label": "Fake mail 2 written to the local maildir for mei reyes",
+      "count": 2,
+      "total": 20
+    },
+    {
+      "seq": 4,
+      "kind": "mail-sent",
+      "label": "Fake mail 3 written to the local maildir for tomas novak",
+      "count": 3,
+      "total": 20
+    },
+    {
+      "seq": 5,
+      "kind": "mail-sent",
+      "label": "Fake mail 4 written to the local maildir for aisha lind",
+      "count": 4,
+      "total": 20
+    },
+    {
+      "seq": 6,
+      "kind": "mail-sent",
+      "label": "Fake mail 5 written to the local maildir for luca berg",
+      "count": 5,
+      "total": 20
+    },
+    {
+      "seq": 7,
+      "kind": "mail-sent",
+      "label": "Fake mail 6 written to the local maildir for noor haddad",
+      "count": 6,
+      "total": 20
+    },
+    {
+      "seq": 8,
+      "kind": "mail-sent",
+      "label": "Fake mail 7 written to the local maildir for kofi park",
+      "count": 7,
+      "total": 20
+    },
+    {
+      "seq": 9,
+      "kind": "mail-sent",
+      "label": "Fake mail 8 written to the local maildir for ines ito",
+      "count": 8,
+      "total": 20
+    },
+    {
+      "seq": 10,
+      "kind": "mail-sent",
+      "label": "Fake mail 9 written to the local maildir for sven mori",
+      "count": 9,
+      "total": 20
+    },
+    {
+      "seq": 11,
+      "kind": "mail-sent",
+      "label": "Fake mail 10 written to the local maildir for dana silva",
+      "count": 10,
+      "total": 20
+    },
+    {
+      "seq": 12,
+      "kind": "mail-sent",
+      "label": "Fake mail 11 written to the local maildir for ravi okafor",
+      "count": 11,
+      "total": 20
+    },
+    {
+      "seq": 13,
+      "kind": "mail-sent",
+      "label": "Fake mail 12 written to the local maildir for mei reyes",
+      "count": 12,
+      "total": 20
+    },
+    {
+      "seq": 14,
+      "kind": "mail-sent",
+      "label": "Fake mail 13 written to the local maildir for tomas novak",
+      "count": 13,
+      "total": 20
+    },
+    {
+      "seq": 15,
+      "kind": "mail-sent",
+      "label": "Fake mail 14 written to the local maildir for aisha lind",
+      "count": 14,
+      "total": 20
+    },
+    {
+      "seq": 16,
+      "kind": "mail-sent",
+      "label": "Fake mail 15 written to the local maildir for luca berg",
+      "count": 15,
+      "total": 20
+    },
+    {
+      "seq": 17,
+      "kind": "mail-sent",
+      "label": "Fake mail 16 written to the local maildir for noor haddad",
+      "count": 16,
+      "total": 20
+    },
+    {
+      "seq": 18,
+      "kind": "mail-sent",
+      "label": "Fake mail 17 written to the local maildir for kofi park",
+      "count": 17,
+      "total": 20
+    },
+    {
+      "seq": 19,
+      "kind": "mail-sent",
+      "label": "Fake mail 18 written to the local maildir for ines ito",
+      "count": 18,
+      "total": 20
+    },
+    {
+      "seq": 20,
+      "kind": "mail-sent",
+      "label": "Fake mail 19 written to the local maildir for sven mori",
+      "count": 19,
+      "total": 20
+    },
+    {
+      "seq": 21,
+      "kind": "mail-sent",
+      "label": "Fake mail 20 written to the local maildir for dana silva",
+      "count": 20,
+      "total": 20
+    },
+    {
+      "seq": 22,
+      "kind": "summary",
+      "label": "mass-mail-worm finished: 20 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 20,
+      "total": 20
+    },
+    {
+      "seq": 23,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-iloveyou-2000/0a68068cd15a",
+    "startedAt": "2026-10-07T15:06:12.077Z",
+    "destroyedAt": "2026-10-07T15:06:13.654Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 20,
+    "bytes": 2687,
+    "layoutSha256": "271b636556387aa77fa4ba7d4324c5a261049c1a0e76d03f046717689fe525ab",
+    "kind": "mass-mail-worm",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "0a68068cd15a53a957986eeb55c27a409477f7535e336a7f56fce6dba972f798",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 26,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:06:13.659Z"
+}

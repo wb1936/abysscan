@@ -1,0 +1,44 @@
+{
+  "status": "completed",
+  "target": "squid-trench-v5",
+  "request_count": 1,
+  "request_file": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-05/requests/squid-trench-v5.txt",
+  "request_sha256": "0c548bee9ba1de8b43bc6c6ffab30580d4370f0bfe37f5be7282d099cd004912",
+  "references_verified_against_manifest": [
+    {"image": 1, "path": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-depth-evolution/revisions/squid-kraken-v1/app-preview/squid-midnight-abyss-256.png", "sha256": "628f125266d6176485d1ac9f8ad2830bfa5007163dd8e4492af157c9665ec290"},
+    {"image": 2, "path": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-depth-evolution/revisions/squid-kraken-v1/app-preview/squid-base-rich-256.png", "sha256": "ce9c4fc74f9f3e7be7a03f17ccbe27979bb53de0703d50a7b4b2c1a88b7ef723"},
+    {"image": 3, "path": "C:/Users/warcr/.codex/generated_images/01a11681-00e2-7a43-92a6-c02cf2d26328/exec-c2fd1c80-34a4-4b70-8b00-860c765af70b.png", "sha256": "4b4d446e362e535928250c51f3e0d8626638b9872f551b71bdf1d4e88e2cf1b7"}
+  ],
+  "target_absent_before_call": true,
+  "thread_id": "01a11699-5dd2-7c93-9363-bbe52b49e2bd",
+  "logs": {
+    "jsonl": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-05/logs/squid-trench-v5.jsonl",
+    "stderr": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-05/logs/squid-trench-v5.stderr.log"
+  },
+  "model_reported": "Final agent message was 'Image generation returned no image.' (no path returned); exit code 0. stderr contains only MCP AuthRequired transport errors (higgsfield, github), unrelated to image_gen.",
+  "recovery": "One-time inspection of exact thread folder generated_images/01a11699-5dd2-7c93-9363-bbe52b49e2bd found exactly one PNG; copied byte-for-byte with cp -n (no overwrite). No pixel modification or keying.",
+  "staging_path": "C:/Users/warcr/.codex/generated_images/01a11699-5dd2-7c93-9363-bbe52b49e2bd/exec-c192d816-4802-4303-bfd2-217a8306b236.png",
+  "staging_sha256": "a5feab4a08fe0e646bcf9d4ecc17c54dc915eed4596d3e3eec152e6646312557",
+  "candidate_path": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-05/squid-trench-v5-native.png",
+  "candidate_sha256": "a5feab4a08fe0e646bcf9d4ecc17c54dc915eed4596d3e3eec152e6646312557",
+  "png_mode": "RGB",
+  "width": 1254,
+  "height": 1254,
+  "alpha_channel": false,
+  "key_checks": {
+    "passed": false,
+    "corner_rgb": {"top_left": [237,13,239], "top_right": [244,21,243], "bottom_left": [236,38,238], "bottom_right": [240,30,239]},
+    "key_field_mean_rgb": [249.1, 3.6, 249.6],
+    "key_field_std": [1.3, 1.0, 1.4],
+    "no_nonkey_pixels_on_any_edge": true,
+    "nonkey_bbox_xyxy": [79, 305, 1187, 935],
+    "margins_pct": {"left": 6.30, "top": 24.32, "right": 5.26, "bottom": 25.36}
+  },
+  "discrepancies": [
+    "Background is near-magenta (~RGB 249,4,250, corners drift to ~237,13,239 / 236,38,238), not exact #FF00FF; offline keying needs tolerance.",
+    "Right margin 5.26% is below the requested 6% minimum (left 6.30%).",
+    "Creature occupies a wide, short bbox (1109x631 px); footprint not compared against Images 1/2.",
+    "Model reported no image yet one PNG exists in the exact thread folder; provenance relies on thread-id match.",
+    "Visual QA of morphology (pose, bundle, palette) not performed here."
+  ]
+}

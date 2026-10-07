@@ -1,0 +1,2069 @@
+{
+  "total": 30,
+  "approved": 30,
+  "native_codex_cells": 30,
+  "retained_original_cells": 0,
+  "native_prices": "Not reported by native Codex image generation; existing ChatGPT account usage applies. No new purchases or RetroDiffusion API requests.",
+  "generation_report_errors": [
+    {
+      "target": "viperfish-twilight",
+      "category": "report_write_recovery",
+      "error": "CreateProcessAsUserW failed: 206 (The filename or extension is too long.) while rewriting the report after copy.",
+      "recovered": true,
+      "native_copy_retained": true,
+      "recovery": "Rewrote the complete report through bounded base64 chunks; provenance entry and hashes verified.",
+      "timeUtc": "2026-10-06T13:12:27.856Z"
+    },
+    {
+      "target": "viperfish-trench",
+      "category": "report_write_recovery",
+      "error": "ReferenceError: b64utf8 is not defined in the report helper after native generation and copy.",
+      "recovered": true,
+      "native_copy_retained": true,
+      "recovery": "Verified local source and copy metadata, then added the exact prompt, references, dimensions, alpha checks, and matching hashes.",
+      "timeUtc": "2026-10-06T13:12:27.856Z"
+    }
+  ],
+  "selections": [
+    {
+      "id": "anglerfish-sunlight",
+      "family": "anglerfish",
+      "creature": "Anglerfish",
+      "group": "Deception & impersonation",
+      "depth": "sunlight",
+      "provider": "Codex",
+      "native_file": "remaining/anglerfish-sunlight.png",
+      "before_file": "before/anglerfish-sunlight.png",
+      "before_sha256": "3a2bcacb3fd94f7e8746774d0b68d9ee3cfdf4105f6542d019213dd109bc75fb",
+      "display_file": "exports/anglerfish-sunlight-256.png",
+      "logical_file": "exports/anglerfish-sunlight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "4b74747f7af418c90b6d808cef26bbf5caf9127d9ab71396073ef75f12b4adba",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-17035846-2275-42b8-8692-2ff00cb20a0c.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and pose reference only): anglerfish reference. Preserve its recognizable squat, compact anglerfish body and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n\nDraw one anglerfish for the Sunlight depth. It must have a broad, squat head; one clearly forehead-mounted curved lure rising from the top-front of the head and ending in a distinct round bulb; one large eye on the head; a plainly visible open mouth with several small triangular teeth; simple small fins; and one fan-shaped tail. Keep the lure separate from the mouth and clearly attached to the forehead. This is unmistakably an anglerfish, not a beaked fish.\n\nStyle: small SNES-era / PC98 sprite intended to read at 64-128 logical pixels. Big square colour blocks snapped to a visibly uniform coarse grid, simple shapes, 16-24 solid colours, clear dark outline, only 2-3 stepped flat shading tones per part. No smooth blending, painterly or finely shaded surfaces, microscopic texture, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: sea-green and turquoise body, warm cream underside/rim, a few small gold/ochre lure highlights. Body fully readable with little glow.\n\nComposition: square transparent canvas, centered full body, same general three-quarter side view as Image 1. Keep the whole lure, fins, mouth, and tail inside the frame with at least 12 percent empty margin on every side. One creature only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-sunlight.png",
+        "source_sha256": "4b74747f7af418c90b6d808cef26bbf5caf9127d9ab71396073ef75f12b4adba",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-sunlight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-sunlight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 130,
+          "native_export_mean_before": 126.08,
+          "game_mean_after": 129.68,
+          "brightness_gain": 1.0311
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          4626
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          17,
+          112,
+          110
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.7,
+        "anatomy": 8.7,
+        "pixel_style": 9.0,
+        "reason": "Clear head-mounted bulb lure, squat toothed fish and warm palette; clean full-body game export."
+      },
+      "accepted": true
+    },
+    {
+      "id": "anglerfish-twilight",
+      "family": "anglerfish",
+      "creature": "Anglerfish",
+      "group": "Deception & impersonation",
+      "depth": "twilight",
+      "provider": "Codex",
+      "native_file": "matched/anglerfish-twilight.png",
+      "before_file": "before/anglerfish-twilight.png",
+      "before_sha256": "8f20c70b52cff9ed80c4c4b20d2e129edfb314414cb53ff5e362df671766afcc",
+      "display_file": "exports/anglerfish-twilight-256.png",
+      "logical_file": "exports/anglerfish-twilight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "207ac65d888cab9360b751f7e3b334710c1a0b2a11ff4805616a15ae56d0c85f",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-ca69edc1-5c45-418f-8e38-24d2e384e5b9.png",
+      "prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is ANATOMY/SILHOUETTE ONLY: match its broad squat anglerfish head, single clear forehead-mounted curved bulb lure, toothy open mouth, eye, small fins, and fan tail. Preserve the same row geometry. Image 2 is STYLE ONLY: copy the large square pixel blocks, dark outline, simple 16-24 color palette, and flat 2-3-step shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one side-facing anglerfish specimen with the same silhouette and anatomy as Image 1.\nComposition/framing: centered in a square with generous margin; show the whole fish and lure with no clipping.\nStyle/medium: crisp chunky pixel art, clear pixel clusters, flat stepped shading, dark clean outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: twilight, subdued light with a few small luminous accents.\nColor palette: cobalt and muted teal body, lavender shadows, a few cyan highlights; avoid a light cream body.\nConstraints: genuine transparent alpha background; exactly one fish; preserve the curved forehead lure, open toothy mouth, one eye, small fins, and fan tail. No extra fins, beak, added eyes, extra animal, text, scenery, or props.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\matched\\anglerfish-twilight.png",
+        "source_sha256": "207ac65d888cab9360b751f7e3b334710c1a0b2a11ff4805616a15ae56d0c85f",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-twilight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-twilight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 95,
+          "native_export_mean_before": 94.28,
+          "game_mean_after": 94.98,
+          "brightness_gain": 1.0076
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          4640
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          17,
+          112,
+          110
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.6,
+        "anatomy": 8.7,
+        "pixel_style": 9.0,
+        "reason": "New matched candidate retains the row's head/lure/fin shape with blue/cyan twilight treatment."
+      },
+      "accepted": true
+    },
+    {
+      "id": "anglerfish-midnight",
+      "family": "anglerfish",
+      "creature": "Anglerfish",
+      "group": "Deception & impersonation",
+      "depth": "midnight",
+      "provider": "Codex",
+      "native_file": "remaining/anglerfish-midnight.png",
+      "before_file": "before/anglerfish-midnight.png",
+      "before_sha256": "aa608f0ea662cd65b634de05f64843720de6a4c50094d50b2ee2477ad15b921e",
+      "display_file": "exports/anglerfish-midnight-256.png",
+      "logical_file": "exports/anglerfish-midnight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "2a32efcb23c40991319f4a080bd166ca6e56838eaac325799149443dee72f760",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-d6949257-ad6c-4afe-b5c7-18ec8ea08430.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original anglerfish. It shows the intended family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): newly generated Anglerfish/Sunlight candidate. Keep its compact head, forehead lure, eye, toothed mouth, simple fins, fan tail, body proportions, and overall pose. Change only depth colour and local light.\n\nDraw one Anglerfish/Midnight sprite. Keep one broad squat head, one large head eye, one clearly forehead-mounted curved lure with a distinct bulb, one open mouth with visible small triangular teeth, simple small fins, and one fan-shaped tail. The lure rises from the forehead and stays separate from the mouth. Do not add parts or change species.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks snapped to the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, painterly or fine surface shading, microscopic texture, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: dark indigo and violet body, selective bright cyan dotted or striped accents. Keep most of the body dark; do not fill it with neon.\n\nComposition: square transparent canvas, centered full body with the whole lure, fins, mouth, and tail inside and at least 12 percent empty margin on every side. Preserve Image 3 framing. One creature only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-midnight.png",
+        "source_sha256": "2a32efcb23c40991319f4a080bd166ca6e56838eaac325799149443dee72f760",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-midnight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-midnight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 75,
+          "native_export_mean_before": 72.98,
+          "game_mean_after": 75.01,
+          "brightness_gain": 1.0277
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          4717
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          16,
+          112,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.7,
+        "anatomy": 8.7,
+        "pixel_style": 9.0,
+        "reason": "Recognizable lure and mouth, coherent silhouette, indigo/violet with localized cyan accents."
+      },
+      "accepted": true
+    },
+    {
+      "id": "anglerfish-abyss",
+      "family": "anglerfish",
+      "creature": "Anglerfish",
+      "group": "Deception & impersonation",
+      "depth": "abyss",
+      "provider": "Codex",
+      "native_file": "remaining/anglerfish-abyss.png",
+      "before_file": "before/anglerfish-abyss.png",
+      "before_sha256": "c3a2bf7e2f9743188a60668c454f1b46307d6a8eb383540a5c65e3df37790084",
+      "display_file": "exports/anglerfish-abyss-256.png",
+      "logical_file": "exports/anglerfish-abyss-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "9269c68154a6aeedbfb1c744958df7adbe61873a2f45dcda7aac23d993f7616c",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-7d2b9425-382e-47bf-bb01-4ba1b3b1134b.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original anglerfish. It shows the intended family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): newly generated Anglerfish/Sunlight candidate. Keep its compact head, forehead lure, eye, toothed mouth, simple fins, fan tail, body proportions, and overall pose. Change only depth colour and local light.\n\nDraw one Anglerfish/Abyss sprite. Keep one broad squat head, one large head eye, one clearly forehead-mounted curved lure with a distinct bulb, one open mouth with visible small triangular teeth, simple small fins, and one fan-shaped tail. The lure rises from the forehead and stays separate from the mouth. Do not add parts or change species.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks snapped to the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, painterly or fine surface shading, microscopic texture, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: deep navy and cold teal, a pale-blue rim, and sparse lights. Use fewer bright areas than Midnight; keep the complete outline legible.\n\nComposition: square transparent canvas, centered full body with the whole lure, fins, mouth, and tail inside and at least 12 percent empty margin on every side. Preserve Image 3 framing. One creature only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-abyss.png",
+        "source_sha256": "9269c68154a6aeedbfb1c744958df7adbe61873a2f45dcda7aac23d993f7616c",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-abyss-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-abyss-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 55,
+          "native_export_mean_before": 88.31,
+          "game_mean_after": 55.05,
+          "brightness_gain": 0.6228
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          4606
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          16,
+          112,
+          111
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.4,
+        "anatomy": 8.6,
+        "pixel_style": 9.0,
+        "reason": "Cold navy/teal export is darker than Midnight while the complete lure and body remain readable."
+      },
+      "accepted": true
+    },
+    {
+      "id": "anglerfish-trench",
+      "family": "anglerfish",
+      "creature": "Anglerfish",
+      "group": "Deception & impersonation",
+      "depth": "trench",
+      "provider": "Codex",
+      "native_file": "remaining/anglerfish-trench.png",
+      "before_file": "before/anglerfish-trench.png",
+      "before_sha256": "310ea91f14d2810d09a1fd86e5e7eb4627d26b5772a150d7c3abd237aa8ca202",
+      "display_file": "exports/anglerfish-trench-256.png",
+      "logical_file": "exports/anglerfish-trench-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "30d9fd0e094ac121f6681ebfb6162ef9a298d9c7f451ad5cea3e4604d4485b18",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-95949781-4da8-44bd-9315-e57634fdf6d0.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original anglerfish, for family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): newly generated Anglerfish/Sunlight candidate. Keep its compact head, forehead lure, eye, toothed mouth, simple fins, fan tail, body proportions, and pose. Change only depth colour and local light.\n\nDraw one Anglerfish/Trench sprite with one broad squat head, one large head eye, one clearly forehead-mounted curved lure ending in a distinct bulb, one open mouth with visible small triangular teeth, simple small fins, and one fan-shaped tail. Keep the lure attached to the forehead and separate from the mouth. Do not add parts or change species.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine surface shading, microscopic texture, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: near-black navy with a few icy-white lights and restrained violet contour. Make it the darkest palette while keeping the complete silhouette readable.\n\nComposition: square transparent canvas, centered full body, whole lure, fins, mouth, and tail inside with at least 12 percent empty margin on every side. Preserve Image 3 framing. One creature only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-trench.png",
+        "source_sha256": "30d9fd0e094ac121f6681ebfb6162ef9a298d9c7f451ad5cea3e4604d4485b18",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-trench-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-trench-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 38,
+          "native_export_mean_before": 65.44,
+          "game_mean_after": 38.0,
+          "brightness_gain": 0.5807
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          4686
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          16,
+          112,
+          111
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.3,
+        "anatomy": 8.6,
+        "pixel_style": 9.0,
+        "reason": "Darkest matched treatment, complete contour and defining lure retained. Illustrative, not biology-validated."
+      },
+      "accepted": true
+    },
+    {
+      "id": "viperfish-sunlight",
+      "family": "viperfish",
+      "creature": "Viperfish",
+      "group": "Intrusion & weaknesses",
+      "depth": "sunlight",
+      "provider": "Codex",
+      "native_file": "remaining/viperfish-sunlight.png",
+      "before_file": "before/viperfish-sunlight.png",
+      "before_sha256": "81b069d14fdac027d11b62be4781440f5a4c2b189171e487acdbf9d8c5f989a0",
+      "display_file": "exports/viperfish-sunlight-256.png",
+      "logical_file": "exports/viperfish-sunlight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "1b76afb2b8580a13379276c0b2e86a26f32cf6575b39dab5872a8e7f9f9d380f",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-764514ea-e094-4253-8624-c12b8f608253.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and pose reference only): viperfish anatomy. Keep it recognizably a slim viperfish.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n\nDraw one Viperfish/Sunlight. Required anatomy: a slim elongated fish body with a clear eye; a large open mouth at the front with long, prominent needle-like fangs that remain readable at thumbnail size; small normal pectoral and dorsal fins; and a small simple tail. The mouth is a jaw with visible teeth, not a long bill or sword. Keep the body slender, not squat; use ordinary small fins, no sail or alien spikes.\n\nStyle: small SNES-era / PC98 2D sprite intended to read at 64-128 logical pixels. Big square colour blocks snapped to one visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine surface texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: sea-green and turquoise body, warm cream underside and rim, a few small gold or ochre highlights. Fully readable body, little glow.\n\nComposition: square transparent canvas, centered full-body side/three-quarter view. Keep the entire head, fangs, fins, and tail inside with at least 12 percent empty margin on all sides. One fish only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-sunlight.png",
+        "source_sha256": "1b76afb2b8580a13379276c0b2e86a26f32cf6575b39dab5872a8e7f9f9d380f",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-sunlight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-sunlight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 22,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 130,
+          "native_export_mean_before": 109.33,
+          "game_mean_after": 127.36,
+          "brightness_gain": 1.1891
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1498
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          48,
+          112,
+          79
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.7,
+        "anatomy": 8.6,
+        "pixel_style": 9.0,
+        "reason": "Slim body and large visibly toothed jaw distinguish this family from anglerfish and ordinary fish."
+      },
+      "accepted": true
+    },
+    {
+      "id": "viperfish-twilight",
+      "family": "viperfish",
+      "creature": "Viperfish",
+      "group": "Intrusion & weaknesses",
+      "depth": "twilight",
+      "provider": "Codex",
+      "native_file": "remaining/viperfish-twilight.png",
+      "before_file": "before/viperfish-twilight.png",
+      "before_sha256": "86084ae76b5415d83f3c4db2e6cfd5c9b9b6bbf4ff5269328554f8fbd56c2fd8",
+      "display_file": "exports/viperfish-twilight-256.png",
+      "logical_file": "exports/viperfish-twilight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "f072dc5171c3b28a56e699c48dfc9a6aeeec65aa6ec47657750e74f084d51489",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-1900c31e-0d53-4a52-8528-8968c1709fc6.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and pose reference only): viperfish anatomy. Keep it recognizably a slim viperfish.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): newly generated Viperfish/Sunlight. Preserve its elongated body, clear eye, large open toothed jaw, prominent needle-like fangs, small fins, and tail. Change only depth colour and local light.\n\nDraw one Viperfish/Twilight with the same slim elongated body, clear eye, large open jaw and long needle-like fangs that remain readable at thumbnail size, small normal fins, and simple tail. Keep the mouth as a jaw, not a long bill. Keep the body slim; no sail or alien spikes.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: cobalt, muted teal, lavender shadows, and a few cyan luminous clusters. Darker ambient treatment than Sunlight.\n\nComposition: square transparent canvas, centered full-body side/three-quarter view. Keep the entire head, fangs, fins, and tail inside with at least 12 percent empty margin on all sides. Preserve Image 3 pose. One fish only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-twilight.png",
+        "source_sha256": "f072dc5171c3b28a56e699c48dfc9a6aeeec65aa6ec47657750e74f084d51489",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-twilight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-twilight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 95,
+          "native_export_mean_before": 74.13,
+          "game_mean_after": 94.47,
+          "brightness_gain": 1.2815
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1477
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          48,
+          112,
+          79
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.6,
+        "anatomy": 8.6,
+        "pixel_style": 9.0,
+        "reason": "Prominent teeth, small fins and stable long silhouette; twilight blue palette is readable."
+      },
+      "accepted": true
+    },
+    {
+      "id": "viperfish-midnight",
+      "family": "viperfish",
+      "creature": "Viperfish",
+      "group": "Intrusion & weaknesses",
+      "depth": "midnight",
+      "provider": "Codex",
+      "native_file": "matched/viperfish-midnight.png",
+      "before_file": "before/viperfish-midnight.png",
+      "before_sha256": "b79daedeebf17b45def844719f6127472f3e1a5d517fa1818838eb9a274465f8",
+      "display_file": "exports/viperfish-midnight-256.png",
+      "logical_file": "exports/viperfish-midnight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "85d342fee42996d1f5158ee154271952b25a36ed92d9568bb61476da785410c2",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-2f0e7cae-ed56-4dae-a616-a3eca50e9142.png",
+      "prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is ANATOMY/SILHOUETTE ONLY: match its slim elongated viperfish body, clearly large open mouth with prominent needle teeth, small normal fins, and tail. Preserve the same row geometry. Image 2 is STYLE ONLY: copy the large square pixel blocks, dark outline, simple 16-24 color palette, and flat 2-3-step shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one side-facing viperfish specimen with the same elongated silhouette and anatomy as Image 1.\nComposition/framing: centered horizontally in a square with generous margin; show the entire fish from jaws to tail without clipping.\nStyle/medium: crisp chunky pixel art, clear pixel clusters, flat stepped shading, dark clean outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: midnight deep-water darkness with a few small cyan accents.\nColor palette: dark indigo and violet body with selective bright cyan accents; keep the eye, outline, and needle fangs readable.\nConstraints: genuine transparent alpha background; exactly one fish; preserve the large open mouth and prominent needle teeth, slim elongated body, small normal fins, and tail. No giant sail, no swordfish bill, no extra fins, no extra animals, text, scenery, or props.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\matched\\viperfish-midnight.png",
+        "source_sha256": "85d342fee42996d1f5158ee154271952b25a36ed92d9568bb61476da785410c2",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-midnight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-midnight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 75,
+          "native_export_mean_before": 69.84,
+          "game_mean_after": 74.76,
+          "brightness_gain": 1.0739
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1517
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          48,
+          112,
+          79
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.6,
+        "anatomy": 8.6,
+        "pixel_style": 9.0,
+        "reason": "Matched regeneration fixes the old fuzzy/spiky keeper mismatch; mouth and fins now follow the same row geometry."
+      },
+      "accepted": true
+    },
+    {
+      "id": "viperfish-abyss",
+      "family": "viperfish",
+      "creature": "Viperfish",
+      "group": "Intrusion & weaknesses",
+      "depth": "abyss",
+      "provider": "Codex",
+      "native_file": "remaining/viperfish-abyss.png",
+      "before_file": "before/viperfish-abyss.png",
+      "before_sha256": "c5528408520456049bd2e236f95de32aede4ef0531dc43f335b4de4c4c185171",
+      "display_file": "exports/viperfish-abyss-256.png",
+      "logical_file": "exports/viperfish-abyss-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "ce26397aca0cb99b3b7521efc4ac2232d6bac1b7f079ac6a273590efad12a03a",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-2bb9fe47-f73e-4d0f-9a0f-3de23010b7cd.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original viperfish, for its family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): Viperfish/Sunlight candidate. Preserve the elongated body, clear eye, large open jaw, long needle-like fangs, small fins, and tail. Change only depth palette and local light.\n\nDraw one Viperfish/Abyss with the same slim elongated body, clear eye, large open jaw and long prominent needle-like fangs readable at thumbnail size, small normal fins, and simple tail. Keep the jaw distinct from a long bill. No squat body, oversized sail, or alien spikes.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: deep navy and cold teal, pale-blue rim, sparse lights, and fewer bright areas than Midnight. Keep the complete outline legible.\n\nComposition: square transparent canvas, centered full-body side/three-quarter view. Keep the entire head, fangs, fins, and tail inside with at least 12 percent empty margin on all sides. Preserve Image 3 pose. One fish only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-abyss.png",
+        "source_sha256": "ce26397aca0cb99b3b7521efc4ac2232d6bac1b7f079ac6a273590efad12a03a",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-abyss-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-abyss-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 55,
+          "native_export_mean_before": 68.12,
+          "game_mean_after": 54.99,
+          "brightness_gain": 0.8073
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1508
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          48,
+          112,
+          79
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.4,
+        "anatomy": 8.5,
+        "pixel_style": 9.0,
+        "reason": "Deep cold treatment with readable jaw and slim silhouette; no oversized sail or swordfish bill."
+      },
+      "accepted": true
+    },
+    {
+      "id": "viperfish-trench",
+      "family": "viperfish",
+      "creature": "Viperfish",
+      "group": "Intrusion & weaknesses",
+      "depth": "trench",
+      "provider": "Codex",
+      "native_file": "remaining/viperfish-trench.png",
+      "before_file": "before/viperfish-trench.png",
+      "before_sha256": "c85018026f4049dac7edb52eb46f98d35ad9b11ca078218059724889b1ad1fb6",
+      "display_file": "exports/viperfish-trench-256.png",
+      "logical_file": "exports/viperfish-trench-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "3dab7d9864822dcb87473bc472a902642642b71c6e91940546ea6f82653c3677",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-72d9bfef-c717-4cc7-959e-e77c1530172a.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original viperfish, for its family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): Viperfish/Sunlight candidate. Preserve the elongated body, clear eye, large open jaw, long needle-like fangs, small fins, and tail. Change only depth palette and local light.\n\nDraw one Viperfish/Trench with the same slim elongated body, clear eye, large open jaw and long prominent needle-like fangs readable at thumbnail size, small normal fins, and simple tail. Keep the jaw distinct from a long bill. No squat body, oversized sail, or alien spikes.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: near-black navy with a few icy-white lights and restrained violet contour. Make this the darkest treatment while keeping the complete silhouette legible.\n\nComposition: square transparent canvas, centered full-body side/three-quarter view. Keep the entire head, fangs, fins, and tail inside with at least 12 percent empty margin on all sides. Preserve Image 3 pose. One fish only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-trench.png",
+        "source_sha256": "3dab7d9864822dcb87473bc472a902642642b71c6e91940546ea6f82653c3677",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-trench-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-trench-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 38,
+          "native_export_mean_before": 61.45,
+          "game_mean_after": 37.99,
+          "brightness_gain": 0.6184
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1579
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          48,
+          112,
+          80
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.3,
+        "anatomy": 8.5,
+        "pixel_style": 9.0,
+        "reason": "Dark compact rendering still exposes the large jaw, teeth and complete body; no monster mutation."
+      },
+      "accepted": true
+    },
+    {
+      "id": "siphonophore-sunlight",
+      "family": "siphonophore",
+      "creature": "Siphonophore",
+      "group": "Coordinated & automated abuse",
+      "depth": "sunlight",
+      "provider": "Codex",
+      "native_file": "pilot/siphonophore-sunlight-candidate.png",
+      "before_file": "before/siphonophore-sunlight.png",
+      "before_sha256": "d5648c1d6fbf5d177b7b1439e7273a21c2d8a0324662ab3cf0f2841664fa3a64",
+      "display_file": "exports/siphonophore-sunlight-256.png",
+      "logical_file": "exports/siphonophore-sunlight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "01f886ca048d959be6601c32b161610d637cc172f2676415e15f3340457ae6cb",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11122-1ca7-7e13-9651-d9c7c3ed82e4\\exec-378bf78c-709c-4cd8-8a9a-4b511fea943a.png",
+      "prompt": "Use case: game asset.\nAsset type: one transparent, isolated, full-body 2D game sprite.\nInput image: Reference image 1 is the supplied Sunlight siphonophore. Use it only to understand the connected colony anatomy: one continuous stolon, repeated attached swimming bells, a small leading float, and attached lower filaments. Redraw the image from scratch in the style below. Do not copy its painterly surface, glow, rendering, or framing.\nPrimary request: one clearly connected siphonophore colony, not a jellyfish.\nStyle/medium: a small SNES-era 2D GAME SPRITE, designed as if the original artwork were drawn on a 64 by 64 pixel grid. Use big, clean, square pixel clusters on one visibly uniform coarse grid. Visible pixel stairs must dominate. Use about 16-24 solid colours total, one dark outline, and at most 2-3 flat stepped shading tones per body unit. Keep details at extremely simplified icon level. Opaque coloured sprite pixels; only the background is transparent. The sprite must remain easy to read when reduced to 64 by 64 pixels.\nComposition/framing: square canvas, centered full-body colony. Keep every part within the frame and leave at least 12 percent empty margin on all four sides. No filament touches an edge. Leave clear negative space around the attached bells so their connections remain readable at 64 pixels.\nSubject: a clear, continuous, roughly 2-coarse-pixel-thick S-curved central stem/stolon links 10-12 small, repeated, simple bell-shaped swimming units. Place the small bells alternately on either side of the stem; every bell visibly attaches to the stem. Add one tiny leading float no larger than a bell, and only a few very simple lower feeding filaments visibly attached to the colony. No giant umbrella or head, separate jellyfish, shrimp, face, eyes, or mouth.\nColor palette: sea-green and turquoise body, warm cream outline highlights, tiny ochre/gold accents, and dark teal stepped shadows. Clear body visibility and almost no bioluminescent effect.\nConstraints: coarse low-resolution pixel art, not a photograph with pixel grain. No smooth gradients, antialiasing, fuzzy edges, watercolor, fine surface shading, semi-transparent painted membranes, soft glow, engravings, microscopic texture, glossy 3D reflections, scattered decorative pixels, or realistic translucent rendering. No scenery, text, labels, UI, or contact sheet.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "source_sha256": "01f886ca048d959be6601c32b161610d637cc172f2676415e15f3340457ae6cb",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-sunlight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-sunlight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 130,
+          "native_export_mean_before": 121.48,
+          "game_mean_after": 129.74,
+          "brightness_gain": 1.0701
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1510
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          29,
+          16,
+          99,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.4,
+        "anatomy": 8.5,
+        "pixel_style": 9.0,
+        "reason": "One visibly connected stem with repeated attached swimming units, not an umbrella jellyfish. Fewer units than the approximate prompt target, but defining colony architecture is clear."
+      },
+      "accepted": true
+    },
+    {
+      "id": "siphonophore-twilight",
+      "family": "siphonophore",
+      "creature": "Siphonophore",
+      "group": "Coordinated & automated abuse",
+      "depth": "twilight",
+      "provider": "Codex",
+      "native_file": "remaining/siphonophore-twilight.png",
+      "before_file": "before/siphonophore-twilight.png",
+      "before_sha256": "69e1a892a29d7f366986ab49eb126721d9971b7e53e3f1800861ec2225c3fb8b",
+      "display_file": "exports/siphonophore-twilight-256.png",
+      "logical_file": "exports/siphonophore-twilight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "1e0878ff0f12fa41fb1be50022fa1011afddc28be46a01b818adf8c3b4f247bd",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-90c3427a-a63b-43b7-8421-b1788d53a058.png",
+      "prompt": "Use case: one isolated full-body siphonophore colony sprite, transparent PNG.\n\nInput reference:\n- Image 1 (anatomy and pixel style reference): the approved coarse Siphonophore/Sunlight candidate. Preserve its one connected colony, continuous stem, attached serial swimming units, small float, and simple attached feeding filaments. Match its big square colour clusters and coarse uniform pixel grid. Do not redesign the animal.\n\nDraw one Siphonophore/Twilight sprite. Keep one continuous curved stem or stolon clearly connecting a sequence of small swimming units attached along it, a small float, and a few simple feeding filaments attached to the colony. The stem must stay visible between the units and remain connected at small size. One colony only: not a single jellyfish umbrella, not separated jellyfish. No face, eyes, mouth, exoskeleton, or extra bodies.\n\nStyle: small SNES-era / PC98 2D game sprite for 64-128 logical pixels. Big square colour blocks snapped to a visibly uniform coarse grid like Image 1; very simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, painterly or microscopic texture, translucent membranes, glossy reflection, wispy glow, detached particles, extra faces or limbs.\n\nPalette: cobalt, muted teal, lavender shadows, and a few cyan luminous clusters. Darker ambient treatment than Sunlight.\n\nComposition: square transparent canvas, centered full-body colony; keep the entire float, stem, units, and filaments inside with at least 12 percent empty margin on every side. Preserve the connected-colony framing from Image 1. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-twilight.png",
+        "source_sha256": "1e0878ff0f12fa41fb1be50022fa1011afddc28be46a01b818adf8c3b4f247bd",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-twilight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-twilight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 21,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 95,
+          "native_export_mean_before": 88.02,
+          "game_mean_after": 94.98,
+          "brightness_gain": 1.0793
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1623
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          29,
+          16,
+          99,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.5,
+        "anatomy": 8.5,
+        "pixel_style": 9.0,
+        "reason": "Same connected colony and feeding filaments; coarse blue/lavender treatment and clear stem."
+      },
+      "accepted": true
+    },
+    {
+      "id": "siphonophore-midnight",
+      "family": "siphonophore",
+      "creature": "Siphonophore",
+      "group": "Coordinated & automated abuse",
+      "depth": "midnight",
+      "provider": "Codex",
+      "native_file": "remaining/siphonophore-midnight.png",
+      "before_file": "before/siphonophore-midnight.png",
+      "before_sha256": "00310baaa8bad88cb71efd20e6e9567dd48b59753d413a44592676c588976921",
+      "display_file": "exports/siphonophore-midnight-256.png",
+      "logical_file": "exports/siphonophore-midnight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "524c33313af468e129eb46ed1d47a3b584344693648116064da855b1a5312c2f",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-9875b895-bd52-4db9-aff3-84a7dbd2bec4.png",
+      "prompt": "Use case: one isolated full-body siphonophore colony sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and coarse pixel style reference): approved Siphonophore/Sunlight. Preserve one connected colony, a continuous stem, attached serial swimming units, a small float, simple feeding filaments, and its large square pixel clusters.\n- Image 2 (same-family pose and layout reference): new Siphonophore/Twilight. Preserve the exact colony silhouette, unit count and attachment pattern, stem path, float, and filament layout. Change only depth palette and local light.\n\nDraw one Siphonophore/Midnight. Keep its continuous curved stem clearly connecting every swimming unit, plus the same small float and attached feeding filaments. Keep the stem visible between units and recognizable at small size. One connected colony only, not a single jellyfish umbrella or separate jellyfish. No face, eyes, mouth, exoskeleton, or extra bodies.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks snapped to the same visibly uniform coarse grid as the references; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, painterly or microscopic texture, translucent membranes, glossy reflection, wispy glow, detached particles, extra faces or limbs.\n\nPalette: dark indigo and violet body with selective bright cyan dotted or striped accents. Keep most of the colony dark, not a full neon fill.\n\nComposition: square transparent canvas, centered full-body colony; keep the entire float, stem, units, and filaments inside with at least 12 percent empty margin on every side. Preserve Image 2 framing. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-midnight.png",
+        "source_sha256": "524c33313af468e129eb46ed1d47a3b584344693648116064da855b1a5312c2f",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-midnight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-midnight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 75,
+          "native_export_mean_before": 52.85,
+          "game_mean_after": 73.28,
+          "brightness_gain": 1.4191
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1593
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          29,
+          16,
+          99,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.6,
+        "anatomy": 8.5,
+        "pixel_style": 9.0,
+        "reason": "Indigo/violet colony with cyan chain, stable repeated-unit arrangement and no detached animals."
+      },
+      "accepted": true
+    },
+    {
+      "id": "siphonophore-abyss",
+      "family": "siphonophore",
+      "creature": "Siphonophore",
+      "group": "Coordinated & automated abuse",
+      "depth": "abyss",
+      "provider": "Codex",
+      "native_file": "remaining/siphonophore-abyss.png",
+      "before_file": "before/siphonophore-abyss.png",
+      "before_sha256": "01691d85e406e1ab40e4e4a02c7f1723e16683c7e7e26f22378e837e510f7d5b",
+      "display_file": "exports/siphonophore-abyss-256.png",
+      "logical_file": "exports/siphonophore-abyss-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "9e371f50df4028ace58b14229d3916f2a3a2bc3fd93bc8657b86f01e2255951e",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-33ffc78e-8c03-4fd7-8d76-d8210827f496.png",
+      "prompt": "Use case: one isolated full-body siphonophore colony sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and coarse pixel style reference): approved Siphonophore/Sunlight. Preserve one connected colony, continuous stem, attached serial swimming units, small float, simple feeding filaments, and its large square pixel clusters.\n- Image 2 (same-family pose and layout reference): new Siphonophore/Twilight. Preserve the exact colony silhouette, unit count and attachment pattern, stem path, float, and filament layout. Change only depth palette and local light.\n\nDraw one Siphonophore/Abyss. Keep the continuous curved stem clearly connecting every swimming unit, plus the same small float and attached feeding filaments. Keep the stem visible between the units and readable at small size. One connected colony only, not a single jellyfish umbrella or separate jellyfish. No face, eyes, mouth, exoskeleton, or extra bodies.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as the references; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine texture, translucency, glossy reflection, wispy glow, detached particles, extra faces or limbs.\n\nPalette: deep navy and cold teal, pale-blue rim, sparse lights, and fewer bright areas than Midnight. Keep the whole colony outline legible.\n\nComposition: square transparent canvas, centered full-body colony; keep the entire float, stem, units, and filaments inside with at least 12 percent empty margin on every side. Preserve Image 2 framing. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-abyss.png",
+        "source_sha256": "9e371f50df4028ace58b14229d3916f2a3a2bc3fd93bc8657b86f01e2255951e",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-abyss-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-abyss-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 55,
+          "native_export_mean_before": 74.32,
+          "game_mean_after": 54.91,
+          "brightness_gain": 0.7401
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1642
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          29,
+          16,
+          99,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.3,
+        "anatomy": 8.5,
+        "pixel_style": 9.0,
+        "reason": "Cold dim export keeps connected stem/units visible and is darker than Midnight."
+      },
+      "accepted": true
+    },
+    {
+      "id": "siphonophore-trench",
+      "family": "siphonophore",
+      "creature": "Siphonophore",
+      "group": "Coordinated & automated abuse",
+      "depth": "trench",
+      "provider": "Codex",
+      "native_file": "remaining/siphonophore-trench.png",
+      "before_file": "before/siphonophore-trench.png",
+      "before_sha256": "6eba641f00148e53b9bff30d031d3b6dde8bf0e9f3c60f4dc9d98bb271744728",
+      "display_file": "exports/siphonophore-trench-256.png",
+      "logical_file": "exports/siphonophore-trench-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "8aa3352a26ceec8cff1e820c930ef64f9a9b2a5572f48ed2fd357270fea19f28",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-bc057d96-151a-4eea-8ea1-d849173178c4.png",
+      "prompt": "Use case: one isolated full-body siphonophore colony sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and coarse pixel style reference): approved Siphonophore/Sunlight. Preserve one connected colony, continuous stem, attached serial swimming units, small float, simple feeding filaments, and its large square pixel clusters.\n- Image 2 (same-family pose and layout reference): new Siphonophore/Twilight. Preserve the exact colony silhouette, unit count and attachment pattern, stem path, float, and filament layout. Change only depth palette and local light.\n\nDraw one Siphonophore/Trench. Keep the continuous curved stem clearly connecting every swimming unit, plus the same small float and attached feeding filaments. Keep the stem visible between the units and readable at small size. One connected colony only, not a single jellyfish umbrella or separate jellyfish. No face, eyes, mouth, exoskeleton, or extra bodies.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as the references; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine texture, translucency, glossy reflection, wispy glow, detached particles, extra faces or limbs.\n\nPalette: near-black navy with a few icy-white lights and restrained violet contour. Make this the darkest palette while keeping the complete colony outline readable.\n\nComposition: square transparent canvas, centered full-body colony; keep the entire float, stem, units, and filaments inside with at least 12 percent empty margin on every side. Preserve Image 2 framing. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-trench.png",
+        "source_sha256": "8aa3352a26ceec8cff1e820c930ef64f9a9b2a5572f48ed2fd357270fea19f28",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-trench-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-trench-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 38,
+          "native_export_mean_before": 77.9,
+          "game_mean_after": 37.97,
+          "brightness_gain": 0.4878
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          1605
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          29,
+          16,
+          99,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.2,
+        "anatomy": 8.5,
+        "pixel_style": 9.0,
+        "reason": "Darkest sparse treatment retains the whole connected colony. Thin anatomy is intentionally subtle; no umbrella/group-of-jellyfish failure."
+      },
+      "accepted": true
+    },
+    {
+      "id": "isopod-host-sunlight",
+      "family": "isopod-host",
+      "creature": "Isopod host fish",
+      "group": "Trusted-source compromise",
+      "depth": "sunlight",
+      "provider": "Codex",
+      "native_file": "matched/isopod-host-sunlight.png",
+      "before_file": "before/isopod-host-sunlight.png",
+      "before_sha256": "44e995206d3154b6f83e2ee3f51bace811c629198daf31586655b12a16f9504b",
+      "display_file": "exports/isopod-host-sunlight-256.png",
+      "logical_file": "exports/isopod-host-sunlight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "fe4daf0fb47eb8dd5dbb1abc4ea3e24f5fbf3acfa34132793956631728d0632b",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-d2f72694-acf7-414f-831a-c00b8d1393da.png",
+      "prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is ANATOMY/RELATIONSHIP ONLY: preserve its whole side-facing host-fish body, body proportions, fins, tail, and parasite-in-mouth idea. The parasite in the new image must be placed farther inside the jaw cavity than in Image 1. Image 2 is STYLE ONLY: copy the large square pixel blocks, dark outline, simple 16-24 color palette, and flat 2-3-step shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one complete host fish with one distinct oval segmented isopod living inside its mouth.\nComposition/framing: side-facing host fish centered in a square, head pointing left, whole tail visible. Open the mouth wide enough to show a clear interior cavity. Put the oval isopod deeper inside that cavity, to the right of the front lips and under the snout, between upper and lower jaws. The entire oval body must fit within the mouth opening, behind the outer lip line; do not let any part protrude past the fish's front lips.\nStyle/medium: crisp chunky pixel art with sharp clear clusters, flat 2-3-step shading, dark clean outline, simple 16-24 colors; no diffuse painting, gradients, blur, or texture.\nLighting/mood: shallow-water daylight with restrained highlights.\nColor palette: turquoise and sea-green host body with warm cream highlights; gold and brown parasite armor plates in clearly separated segments, with one small dark eye.\nConstraints: genuine transparent alpha background; exactly one whole host fish and one clearly oval armored isopod, visibly contained in the mouth cavity. Keep the parasite off the cheek and gill. No ambiguous blob, extra animal, extra fins, text, scenery, or props. Match the reference row body silhouette and sharpen the pixel clusters.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\matched\\isopod-host-sunlight.png",
+        "source_sha256": "fe4daf0fb47eb8dd5dbb1abc4ea3e24f5fbf3acfa34132793956631728d0632b",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-sunlight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-sunlight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 130,
+          "native_export_mean_before": 156.57,
+          "game_mean_after": 129.99,
+          "brightness_gain": 0.8303
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3778
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          35,
+          112,
+          93
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.5,
+        "anatomy": 8.5,
+        "pixel_style": 8.7,
+        "reason": "Matched warm host fish with a small visibly segmented parasite occupying the mouth; no gill attachment or loose second animal."
+      },
+      "accepted": true
+    },
+    {
+      "id": "isopod-host-twilight",
+      "family": "isopod-host",
+      "creature": "Isopod host fish",
+      "group": "Trusted-source compromise",
+      "depth": "twilight",
+      "provider": "Codex",
+      "native_file": "remaining/isopod-host-twilight.png",
+      "before_file": "before/isopod-host-twilight.png",
+      "before_sha256": "02dc0fce5714e196221f5c9e9a95e275a83fe3c16afb4331679f9778ea313958",
+      "display_file": "exports/isopod-host-twilight-256.png",
+      "logical_file": "exports/isopod-host-twilight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "680b7328f21534cb30b58a98b291f26041eb725b326a29236de033ecfa458a69",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-b7295400-397d-4ffb-8614-bfac72563af4.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (host and parasite anatomy/pose reference only): existing Isopod-host/Sunlight. Keep one small host fish in its same recognizable pose, with an open mouth occupied by one distinct isopod.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n\nDraw one Isopod-host/Twilight: exactly one whole small host fish with a clearly open mouth, and exactly one distinct gold/cream oval isopod inside and protruding from that mouth. Make the isopod read as a separate armored parasite, not as teeth or a blue blob: show several large simple segment plates across its oval back and a few tiny simple legs along its edge. The host and parasite must remain recognizable together in one connected composition. The parasite sits in the mouth cavity, not on the cheek or gill. No second fish or parasite.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks snapped to a visibly uniform coarse grid like Image 2; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic legs, translucency, glossy reflection, glow haze, detached particles, extra faces or limbs.\n\nPalette: cobalt, muted teal, lavender shadows, and a few cyan luminous clusters. Darker ambient treatment than Sunlight. Keep the host and warm gold/cream parasite strongly distinct.\n\nComposition: square transparent canvas, centered full body. Keep the entire host, tail, fins, open mouth, and parasite inside with at least 12 percent empty margin on every side. Preserve Image 1 pose and framing. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-twilight.png",
+        "source_sha256": "680b7328f21534cb30b58a98b291f26041eb725b326a29236de033ecfa458a69",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-twilight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-twilight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 95,
+          "native_export_mean_before": 103.17,
+          "game_mean_after": 95.05,
+          "brightness_gain": 0.9208
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3327
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          37,
+          112,
+          90
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.5,
+        "anatomy": 8.5,
+        "pixel_style": 8.7,
+        "reason": "Distinct pale segmented isopod in the open mouth; stable host shape and blue/purple treatment."
+      },
+      "accepted": true
+    },
+    {
+      "id": "isopod-host-midnight",
+      "family": "isopod-host",
+      "creature": "Isopod host fish",
+      "group": "Trusted-source compromise",
+      "depth": "midnight",
+      "provider": "Codex",
+      "native_file": "remaining/isopod-host-midnight.png",
+      "before_file": "before/isopod-host-midnight.png",
+      "before_sha256": "3564b29c89024a83b0a5cf5bb9edf13442b6425e990e4f3121aef28879545ec5",
+      "display_file": "exports/isopod-host-midnight-256.png",
+      "logical_file": "exports/isopod-host-midnight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "4288a3f7ad135a73aeae6295a22adf74d578019eb4011ad2677a8d417e506460",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-e0ab078d-cf4b-44ac-b9e9-0336ebd6623f.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): existing Isopod-host/Sunlight. Preserve its whole host-fish anatomy and parasite placement.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 3 (same-family pose reference): new Isopod-host/Twilight. Preserve the exact host silhouette, open mouth, isopod position, and one-composition framing. Change only depth colours and local light.\n\nDraw one Isopod-host/Midnight: one whole small host fish with a clearly open mouth occupied by one distinct gold/cream oval isopod. The isopod remains inside and protrudes from the mouth, with several large simple armored segment plates and a few tiny visible legs along its edge. Keep host and parasite recognizable together, not a second fish or separate parasite. Do not put the parasite on the cheek or gill, or turn it into teeth or a blue blob.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic legs, translucency, glossy reflection, glow haze, detached particles, extra faces or limbs.\n\nPalette: dark indigo and violet host body with selective bright cyan dotted or striped accents. Keep most of the host dark, not full neon. Keep the parasite warm gold/cream for strong contrast.\n\nComposition: square transparent canvas, centered whole fish, tail, fins, open mouth, and parasite inside with at least 12 percent empty margin on every side. Preserve Image 3 framing. One host and one parasite only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-midnight.png",
+        "source_sha256": "4288a3f7ad135a73aeae6295a22adf74d578019eb4011ad2677a8d417e506460",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-midnight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-midnight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 75,
+          "native_export_mean_before": 65.6,
+          "game_mean_after": 74.89,
+          "brightness_gain": 1.1434
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3325
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          37,
+          112,
+          90
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.6,
+        "anatomy": 8.5,
+        "pixel_style": 8.7,
+        "reason": "Contrasting gold parasite remains readable within the dark host mouth; neither teeth nor an ambiguous blob."
+      },
+      "accepted": true
+    },
+    {
+      "id": "isopod-host-abyss",
+      "family": "isopod-host",
+      "creature": "Isopod host fish",
+      "group": "Trusted-source compromise",
+      "depth": "abyss",
+      "provider": "Codex",
+      "native_file": "remaining/isopod-host-abyss.png",
+      "before_file": "before/isopod-host-abyss.png",
+      "before_sha256": "b2135ef76f6beafc38d52033a3c1e04fc746ca1127807f78344061c9aa44b2b0",
+      "display_file": "exports/isopod-host-abyss-256.png",
+      "logical_file": "exports/isopod-host-abyss-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "d88be1ad4dd736c789532ba79c5bd73a0fcc571547e47212f883806e9b80a5d4",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-1082c903-4db2-4224-8bba-23c75f4eb84f.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): existing Isopod-host/Sunlight. Preserve its whole host-fish anatomy and parasite placement.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 3 (same-family pose reference): new Isopod-host/Twilight. Preserve the exact host silhouette, open mouth, isopod position, and one-composition framing. Change only depth colours and local light.\n\nDraw one Isopod-host/Abyss: one whole small host fish with a clearly open mouth occupied by one distinct gold/cream oval isopod. The isopod remains inside and protrudes from the mouth, with several large simple armored segment plates and a few tiny visible legs along its edge. Keep host and parasite recognizable together, not a second fish or separate parasite. Do not put the parasite on the cheek or gill, or turn it into teeth or a blue blob.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic legs, translucency, glossy reflection, glow haze, detached particles, extra faces or limbs.\n\nPalette: deep navy and cold teal host body, pale-blue rim, sparse lights, and fewer bright areas than Midnight. Keep the whole outline legible. Keep the parasite warm gold/cream for strong contrast.\n\nComposition: square transparent canvas, centered whole fish, tail, fins, open mouth, and parasite inside with at least 12 percent empty margin on every side. Preserve Image 3 framing. One host and one parasite only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-abyss.png",
+        "source_sha256": "d88be1ad4dd736c789532ba79c5bd73a0fcc571547e47212f883806e9b80a5d4",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-abyss-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-abyss-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 22,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 55,
+          "native_export_mean_before": 86.86,
+          "game_mean_after": 54.9,
+          "brightness_gain": 0.6332
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3204
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          38,
+          112,
+          89
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.3,
+        "anatomy": 8.4,
+        "pixel_style": 8.7,
+        "reason": "Cold dim fish still presents a distinct mouth parasite and coherent whole-body silhouette."
+      },
+      "accepted": true
+    },
+    {
+      "id": "isopod-host-trench",
+      "family": "isopod-host",
+      "creature": "Isopod host fish",
+      "group": "Trusted-source compromise",
+      "depth": "trench",
+      "provider": "Codex",
+      "native_file": "remaining/isopod-host-trench.png",
+      "before_file": "before/isopod-host-trench.png",
+      "before_sha256": "268e9af19abd80430a094d47027142448b39518b2f17d3e361ab64a4b52bd30e",
+      "display_file": "exports/isopod-host-trench-256.png",
+      "logical_file": "exports/isopod-host-trench-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "101349d79f0f6a4fcb455f4bdc1e7de70f2ed1ee34dd235337c792e5e35acb29",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-dfd49468-add0-496c-991f-0cb312c5e430.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): existing Isopod-host/Sunlight. Preserve its whole host-fish anatomy and parasite placement.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 3 (same-family pose reference): new Isopod-host/Twilight. Preserve the exact host silhouette, open mouth, isopod position, and one-composition framing. Change only depth colours and local light.\n\nDraw one Isopod-host/Trench: one whole small host fish with a clearly open mouth occupied by one distinct gold/cream oval isopod. The isopod remains inside and protrudes from the mouth, with several large simple armored segment plates and a few tiny visible legs along its edge. Keep the host and parasite recognizable together in one connected composition. Do not put the parasite on the cheek or gill, or turn it into teeth or a blue blob. No second fish or parasite.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic legs, translucency, glossy reflection, glow haze, detached particles, extra faces or limbs.\n\nPalette: near-black navy host body with a few icy-white lights and restrained violet contour. Make the host darkest while keeping its complete outline readable. Keep the parasite warm gold/cream with clear segment contrast against the dark mouth.\n\nComposition: square transparent canvas, centered whole fish, tail, fins, open mouth, and parasite inside with at least 12 percent empty margin on every side. Preserve Image 3 framing. One host and one parasite only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-trench.png",
+        "source_sha256": "101349d79f0f6a4fcb455f4bdc1e7de70f2ed1ee34dd235337c792e5e35acb29",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-trench-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\isopod-host-trench-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 21,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 38,
+          "native_export_mean_before": 69.66,
+          "game_mean_after": 37.97,
+          "brightness_gain": 0.5455
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3336
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          37,
+          112,
+          90
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.2,
+        "anatomy": 8.4,
+        "pixel_style": 8.7,
+        "reason": "Dark host retains enough parasite contrast and segmentation for the illustrative browsing family."
+      },
+      "accepted": true
+    },
+    {
+      "id": "cookiecutter-sunlight",
+      "family": "cookiecutter",
+      "creature": "Cookiecutter shark",
+      "group": "Theft & surveillance",
+      "depth": "sunlight",
+      "provider": "Codex",
+      "native_file": "remaining/cookiecutter-sunlight.png",
+      "before_file": "before/cookiecutter-sunlight.png",
+      "before_sha256": "ac6220ca0b641ccfbd9b33744da88519a00810b7515efc5fd6a5c70fc5932601",
+      "display_file": "exports/cookiecutter-sunlight-256.png",
+      "logical_file": "exports/cookiecutter-sunlight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "5fba0005fc510afa3fe168e063c3c9ac75a0a32ba6565e19351a0868147ab2a7",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-108b3672-1498-47b6-bd59-45121ecf6eb2.png",
+      "prompt": "Use case: one isolated full-body shark sprite, transparent PNG.\n\nInput reference:\n- Image 1 (pixel style only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid. Do not copy its animal or anatomy.\n\nDraw one Cookiecutter shark for the Sunlight depth. Required silhouette and anatomy: compact elongated cigar-shaped shark, blunt rounded snout, one large dark eye, a dark collar immediately behind the head, small pectoral fins, exactly two small dorsal fins near the rear, and a small forked/asymmetric shark tail. Show a slight three-quarter side and underside view so the mouth on the underside of the head is clearly visible as a round suction disc. The circular disc mouth must be distinct from the snout and edged by a simple ring of small triangular teeth. Keep its shape circular and suction-like, not a horizontal jaw. This must read as a small shark, not an eel or lamprey.\n\nStyle: small SNES-era / PC98 2D game sprite intended for 64-128 logical pixels. Big square colour blocks snapped to one visibly uniform coarse grid like Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, painterly or finely shaded texture, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: sea-green and turquoise body, warm cream underside/rim, a few small gold or ochre highlights. Body fully readable, little glow.\n\nComposition: square transparent canvas, centered whole shark from snout through tail, with all fins and the underside disc mouth visible and at least 12 percent empty margin on every side. One fish only. No great-white triangular dorsal, no broad gaping Jaws mouth, no wound, prey, scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-sunlight.png",
+        "source_sha256": "5fba0005fc510afa3fe168e063c3c9ac75a0a32ba6565e19351a0868147ab2a7",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-sunlight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-sunlight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 21,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 130,
+          "native_export_mean_before": 118.32,
+          "game_mean_after": 129.44,
+          "brightness_gain": 1.0987
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          2083
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          38,
+          112,
+          89
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.8,
+        "anatomy": 8.7,
+        "pixel_style": 9.0,
+        "reason": "Cigar-shaped shark, dark collar, small rear fins and visible circular underside mouth replace the generic Jaws silhouette."
+      },
+      "accepted": true
+    },
+    {
+      "id": "cookiecutter-twilight",
+      "family": "cookiecutter",
+      "creature": "Cookiecutter shark",
+      "group": "Theft & surveillance",
+      "depth": "twilight",
+      "provider": "Codex",
+      "native_file": "remaining/cookiecutter-twilight.png",
+      "before_file": "before/cookiecutter-twilight.png",
+      "before_sha256": "70adf406f210954329c26c7b786aa15d65d2e9b084bd03abd80d16dcd18d8ca0",
+      "display_file": "exports/cookiecutter-twilight-256.png",
+      "logical_file": "exports/cookiecutter-twilight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "2dda67e38ee342092aaa90ca3c8ad86f3046ef47d35904180765571b01cbe5fd",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-13bfc434-1bdb-4035-986b-8ddfe5866693.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 2 (same-family shape and pose reference): new Cookiecutter/Sunlight. Preserve the exact cigar-shaped shark, blunt snout, dark collar, large dark eye, circular toothed underside disc mouth, small pectoral fins, two small rear dorsal fins, forked tail, and three-quarter side/underside angle. Change only depth palette and local light.\n\nDraw one Cookiecutter/Twilight. The round suction-disc mouth remains clearly visible on the underside of the head, distinct from the snout and ringed with small triangular teeth. Keep the collar immediately behind the head. Do not change it into a normal horizontal jaw, eel, lamprey, great white, or broad-gape shark.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: cobalt, muted teal, lavender shadows, and a few cyan luminous clusters. Darker ambient treatment than Sunlight.\n\nComposition: square transparent canvas, same centered full body and framing as Image 2. Keep the whole snout, disc mouth, all fins, and forked tail inside with at least 12 percent empty margin on all sides. One fish only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-twilight.png",
+        "source_sha256": "2dda67e38ee342092aaa90ca3c8ad86f3046ef47d35904180765571b01cbe5fd",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-twilight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-twilight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 95,
+          "native_export_mean_before": 82.44,
+          "game_mean_after": 94.86,
+          "brightness_gain": 1.1524
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          2092
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          38,
+          112,
+          90
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.7,
+        "anatomy": 8.7,
+        "pixel_style": 9.0,
+        "reason": "Same compact shark and unmistakable round mouth; coherent twilight blue treatment."
+      },
+      "accepted": true
+    },
+    {
+      "id": "cookiecutter-midnight",
+      "family": "cookiecutter",
+      "creature": "Cookiecutter shark",
+      "group": "Theft & surveillance",
+      "depth": "midnight",
+      "provider": "Codex",
+      "native_file": "remaining/cookiecutter-midnight.png",
+      "before_file": "before/cookiecutter-midnight.png",
+      "before_sha256": "3d8293e68c7becec8bdcc0786c00429d8fea6ed6c8fdca0e44127f572d5e9622",
+      "display_file": "exports/cookiecutter-midnight-256.png",
+      "logical_file": "exports/cookiecutter-midnight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "ca989885551febb1a883d5604c82dbf6708e2be2652b41c78442e062667bb0ed",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-d4d9b72d-57ea-4dcb-a759-bd9b75e11fc4.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 2 (same-family shape and pose reference): new Cookiecutter/Sunlight. Preserve the exact cigar-shaped shark, blunt snout, dark collar, large dark eye, circular toothed underside disc mouth, small pectoral fins, two small rear dorsal fins, forked tail, and three-quarter side/underside angle. Change only depth palette and local light.\n\nDraw one Cookiecutter/Midnight. Keep the round suction-disc mouth clearly visible on the underside of the head, distinct from the snout and ringed with small triangular teeth. Keep the collar immediately behind the head. Do not change it into a normal horizontal jaw, eel, lamprey, great white, or broad-gape shark.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: dark indigo and violet body with selective bright cyan dotted or striped accents. Keep most of the shark dark, not full neon.\n\nComposition: square transparent canvas, same centered full body and framing as Image 2. Keep the whole snout, disc mouth, all fins, and forked tail inside with at least 12 percent empty margin on all sides. One fish only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-midnight.png",
+        "source_sha256": "ca989885551febb1a883d5604c82dbf6708e2be2652b41c78442e062667bb0ed",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-midnight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-midnight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 75,
+          "native_export_mean_before": 70.0,
+          "game_mean_after": 74.94,
+          "brightness_gain": 1.0714
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          2103
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          38,
+          112,
+          89
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.7,
+        "anatomy": 8.7,
+        "pixel_style": 9.0,
+        "reason": "Purple/indigo matched profile with collar and disc mouth clearly preserved."
+      },
+      "accepted": true
+    },
+    {
+      "id": "cookiecutter-abyss",
+      "family": "cookiecutter",
+      "creature": "Cookiecutter shark",
+      "group": "Theft & surveillance",
+      "depth": "abyss",
+      "provider": "Codex",
+      "native_file": "remaining/cookiecutter-abyss.png",
+      "before_file": "before/cookiecutter-abyss.png",
+      "before_sha256": "4c39b910ef8044d5ec980f1f907e8454db9a0b1a4d361eda4524893597f5518a",
+      "display_file": "exports/cookiecutter-abyss-256.png",
+      "logical_file": "exports/cookiecutter-abyss-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "35d42115e0ecb1c97588239a6d4d22ef61d239a4beabf2e29266b2b95d387ec2",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-dde9ff89-6c31-42ba-a850-7482e6698c55.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 2 (same-family shape and pose reference): new Cookiecutter/Sunlight. Preserve the exact cigar-shaped shark, blunt snout, dark collar, large dark eye, circular toothed underside disc mouth, small pectoral fins, two small rear dorsal fins, forked tail, and three-quarter side/underside angle. Change only depth palette and local light.\n\nDraw one Cookiecutter/Abyss. Keep the round suction-disc mouth clearly visible on the underside of the head, distinct from the snout and ringed with small triangular teeth. Keep the collar immediately behind the head. Do not change it into a normal horizontal jaw, eel, lamprey, great white, or broad-gape shark.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: deep navy and cold teal, pale-blue rim, sparse lights, and fewer bright areas than Midnight. Keep the complete shark outline legible.\n\nComposition: square transparent canvas, same centered full body and framing as Image 2. Keep the whole snout, disc mouth, all fins, and forked tail inside with at least 12 percent empty margin on all sides. One fish only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-abyss.png",
+        "source_sha256": "35d42115e0ecb1c97588239a6d4d22ef61d239a4beabf2e29266b2b95d387ec2",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-abyss-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-abyss-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 55,
+          "native_export_mean_before": 84.93,
+          "game_mean_after": 54.98,
+          "brightness_gain": 0.6476
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          2097
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          38,
+          112,
+          89
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.4,
+        "anatomy": 8.6,
+        "pixel_style": 9.0,
+        "reason": "Darker cold palette preserves circular mouth and small-fin silhouette rather than a broad gaping jaw."
+      },
+      "accepted": true
+    },
+    {
+      "id": "cookiecutter-trench",
+      "family": "cookiecutter",
+      "creature": "Cookiecutter shark",
+      "group": "Theft & surveillance",
+      "depth": "trench",
+      "provider": "Codex",
+      "native_file": "remaining/cookiecutter-trench.png",
+      "before_file": "before/cookiecutter-trench.png",
+      "before_sha256": "213b39aeca386371a8d3a0268d7711732390a2daf993dcddd30b650d3b8c03d2",
+      "display_file": "exports/cookiecutter-trench-256.png",
+      "logical_file": "exports/cookiecutter-trench-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "e180f711dce5ee9c7b6e072400f5e6f78f643f9a684077c1233d19bdc2fa6f20",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-cc3e3812-5992-4244-bc11-398669383694.png",
+      "prompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 2 (same-family shape and pose reference): new Cookiecutter/Sunlight. Preserve the exact cigar-shaped shark, blunt snout, dark collar, large dark eye, circular toothed underside disc mouth, small pectoral fins, two small rear dorsal fins, forked tail, and three-quarter side/underside angle. Change only depth palette and local light.\n\nDraw one Cookiecutter/Trench. Keep the round suction-disc mouth clearly visible on the underside of the head, distinct from the snout and ringed with small triangular teeth. Keep the collar immediately behind the head. Do not change it into a normal horizontal jaw, eel, lamprey, great white, or broad-gape shark.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: near-black navy with a few icy-white lights and restrained violet contour. Make it the darkest palette while keeping the complete shark outline legible.\n\nComposition: square transparent canvas, same centered full body and framing as Image 2. Keep the whole snout, disc mouth, all fins, and forked tail inside with at least 12 percent empty margin on all sides. One fish only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-trench.png",
+        "source_sha256": "e180f711dce5ee9c7b6e072400f5e6f78f643f9a684077c1233d19bdc2fa6f20",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-trench-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\cookiecutter-trench-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 38,
+          "native_export_mean_before": 82.35,
+          "game_mean_after": 37.96,
+          "brightness_gain": 0.4614
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          2076
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          16,
+          38,
+          112,
+          89
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.3,
+        "anatomy": 8.6,
+        "pixel_style": 9.0,
+        "reason": "Darkest matched shark; disc mouth and collar remain visible at game-export size."
+      },
+      "accepted": true
+    },
+    {
+      "id": "octopus-sunlight",
+      "family": "octopus",
+      "creature": "Octopus / kraken",
+      "group": "Extortion & destruction",
+      "depth": "sunlight",
+      "provider": "Codex",
+      "native_file": "matched/octopus-sunlight.png",
+      "before_file": "before/octopus-sunlight.png",
+      "before_sha256": "8a0f71f153f8309a44b0a00bddbf45530228961fb1c9bb88f8278eece59d0203",
+      "display_file": "exports/octopus-sunlight-256.png",
+      "logical_file": "exports/octopus-sunlight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "db27829e06a9a5e11d44d2243e2f8de323d7f9642cfe46ddae30c7d1ae19fef5",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-db7cd2ee-f52b-43ca-bcc1-fd4a63d49dbc.png",
+      "prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is STYLE ONLY: copy the large square pixel blocks, dark outline, simple 16-24 color palette, and flat 2-3-step shading. Do not copy its siphonophore anatomy. Image 2 is STRUCTURE GUIDE ONLY: use its eight radial directions and center connection, but do not copy the guide graphics, colors, marker circles, lines, labels, or heading.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus with a small rounded mantle, two small readable eyes, and exactly eight fleshy flexible arms with simple sucker dots.\nComposition/framing: centered overhead radial pose with generous margin. Exactly one arm occupies each guide direction: N, NE, E, SE, S, SW, W, NW. Each of the eight arms must remain separately visible and visibly connected to the central body. Give every arm its own clear curling rounded tip. Keep all eight arms separated, with no crossings, overlaps, hidden arms, merged branches, detached parts, or clipping at the canvas edge. Arrange the body and arms so all eight end tips can be counted individually.\nStyle/medium: crisp chunky pixel art, large square pixel clusters, flat 2-3-step shading, dark clean outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: bright shallow-water daylight, minimal glow.\nColor palette: sea-green and turquoise body, cream underside accents, small gold highlights.\nConstraints: genuine transparent alpha background; whole animal only; one octopus; soft-bodied anatomy; exactly eight connected arms and eight countable curling tips. No text, scenery, props, bubbles, extra fins, crab legs, fish parts, or any extra appendages. No parts from the reference images except the style treatment and eight-slot radial layout.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\matched\\octopus-sunlight.png",
+        "source_sha256": "db27829e06a9a5e11d44d2243e2f8de323d7f9642cfe46ddae30c7d1ae19fef5",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-sunlight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-sunlight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 130,
+          "native_export_mean_before": 123.1,
+          "game_mean_after": 129.74,
+          "brightness_gain": 1.0561
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3830
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          17,
+          16,
+          111,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.8,
+        "anatomy": 9.0,
+        "pixel_style": 9.0,
+        "reason": "Corrected radial layout has eight visibly connected arms and eight separate curled tips, counted around N/NE/E/SE/S/SW/W/NW. Mantle, eyes and suckers read as a stylized octopus."
+      },
+      "accepted": true
+    },
+    {
+      "id": "octopus-twilight",
+      "family": "octopus",
+      "creature": "Octopus / kraken",
+      "group": "Extortion & destruction",
+      "depth": "twilight",
+      "provider": "Codex",
+      "native_file": "matched/octopus-twilight.png",
+      "before_file": "before/octopus-twilight.png",
+      "before_sha256": "29ac542eb110909bb4efc495d0b3087a2ae4adfdab053393e78fe3237b8222c0",
+      "display_file": "exports/octopus-twilight-256.png",
+      "logical_file": "exports/octopus-twilight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "577785581dde143cbdcaea65c0ea735f1467cf2d2aa61e49620401a47c15a5dc",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-31d05a17-f3bc-4177-b95f-3f8b607759b8.png",
+      "prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is the approved sunlight octopus and is STRUCTURE/POSE ONLY: preserve its same central rounded mantle, eyes, eight-arm arrangement, connections, curls, and sucker placement. Change only the color palette and lighting for twilight. Image 2 is STYLE ONLY: use its large square pixel blocks, dark outline, simple limited palette, and flat stepped shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus matching Image 1 with exactly eight fleshy flexible arms.\nComposition/framing: centered overhead radial pose, same layout as Image 1. Keep exactly eight separately visible connected arms with eight distinct curled end tips occupying N, NE, E, SE, S, SW, W, NW. No crossing, overlapping, hidden arms, merged branches, detached parts, or clipping.\nStyle/medium: crisp chunky pixel art with large square pixel clusters, flat 2-3-step shading, clean dark outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: twilight, reduced ambient light, only a few restrained cyan luminous spots.\nColor palette: cobalt and muted teal body, lavender shadows, a few cyan accents.\nConstraints: genuine transparent alpha background; keep the exact eight-arm octopus structure from Image 1; whole animal centered with generous margin; no text, scenery, props, bubbles, extra fins, crab legs, fish parts, or additional appendages. Do not make full-body neon fill.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\matched\\octopus-twilight.png",
+        "source_sha256": "577785581dde143cbdcaea65c0ea735f1467cf2d2aa61e49620401a47c15a5dc",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-twilight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-twilight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 95,
+          "native_export_mean_before": 73.78,
+          "game_mean_after": 94.73,
+          "brightness_gain": 1.2876
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3845
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          17,
+          16,
+          111,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.8,
+        "anatomy": 9.0,
+        "pixel_style": 9.0,
+        "reason": "Eight tips independently counted on the exported image; no seven-arm projection or hidden/merged branch. Blue/cyan treatment follows the same pose."
+      },
+      "accepted": true
+    },
+    {
+      "id": "octopus-midnight",
+      "family": "octopus",
+      "creature": "Octopus / kraken",
+      "group": "Extortion & destruction",
+      "depth": "midnight",
+      "provider": "Codex",
+      "native_file": "matched/octopus-midnight.png",
+      "before_file": "before/octopus-midnight.png",
+      "before_sha256": "6b2befafb7232af0822612d1d6719c5e337aa8588b9374bc0588453ecc43b9f1",
+      "display_file": "exports/octopus-midnight-256.png",
+      "logical_file": "exports/octopus-midnight-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "606e8d8c2ac3f680e02c22cf0386a77df2b9fc4727d45ccd985ebb3edf54cb40",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-e2afc76a-d40e-4161-9f0c-813dd6111614.png",
+      "prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is the approved sunlight octopus and is STRUCTURE/POSE ONLY: preserve its same central rounded mantle, eyes, eight-arm arrangement, connections, curls, and sucker placement. Change only the color palette and lighting for midnight. Image 2 is STYLE ONLY: use its large square pixel blocks, dark outline, simple limited palette, and flat stepped shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus matching Image 1 with exactly eight fleshy flexible arms.\nComposition/framing: centered overhead radial pose, same layout as Image 1. Keep exactly eight separately visible connected arms with eight distinct curled end tips occupying N, NE, E, SE, S, SW, W, NW. No crossing, overlapping, hidden arms, merged branches, detached parts, or clipping.\nStyle/medium: crisp chunky pixel art with large square pixel clusters, flat 2-3-step shading, clean dark outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: midnight darkness with selective low-intensity cyan accents only.\nColor palette: dark indigo and violet body, selective cyan highlights.\nConstraints: genuine transparent alpha background; keep the exact eight-arm octopus structure from Image 1; whole animal centered with generous margin; no text, scenery, props, bubbles, extra fins, crab legs, fish parts, or additional appendages. Do not fill the whole body with neon.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\matched\\octopus-midnight.png",
+        "source_sha256": "606e8d8c2ac3f680e02c22cf0386a77df2b9fc4727d45ccd985ebb3edf54cb40",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-midnight-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-midnight-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 75,
+          "native_export_mean_before": 69.08,
+          "game_mean_after": 74.99,
+          "brightness_gain": 1.0858
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3810
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          17,
+          16,
+          111,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.8,
+        "anatomy": 9.0,
+        "pixel_style": 9.0,
+        "reason": "All eight connected curled tips visible; matched indigo/violet pose with clear gaps and no stray fragments."
+      },
+      "accepted": true
+    },
+    {
+      "id": "octopus-abyss",
+      "family": "octopus",
+      "creature": "Octopus / kraken",
+      "group": "Extortion & destruction",
+      "depth": "abyss",
+      "provider": "Codex",
+      "native_file": "matched/octopus-abyss.png",
+      "before_file": "before/octopus-abyss.png",
+      "before_sha256": "53e068cc1f7af3dd9fcccb188f5cdd7a331d4cac592d99c003a0863e3e7401a0",
+      "display_file": "exports/octopus-abyss-256.png",
+      "logical_file": "exports/octopus-abyss-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "fb06b0625f279ecb2140d55e7d214d9186232f36a36a2a0dcffc4b8e6f3f1fe3",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-5f1731da-a435-464e-8fe4-0f4757868375.png",
+      "prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is the approved sunlight octopus and is STRUCTURE/POSE ONLY: preserve its same central rounded mantle, eyes, eight-arm arrangement, connections, curls, and sucker placement. Change only the color palette and lighting for abyss. Image 2 is STYLE ONLY: use its large square pixel blocks, dark outline, simple limited palette, and flat stepped shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus matching Image 1 with exactly eight fleshy flexible arms.\nComposition/framing: centered overhead radial pose, same layout as Image 1. Keep exactly eight separately visible connected arms with eight distinct curled end tips occupying N, NE, E, SE, S, SW, W, NW. No crossing, overlapping, hidden arms, merged branches, detached parts, or clipping.\nStyle/medium: crisp chunky pixel art with large square pixel clusters, flat 2-3-step shading, clean dark outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: very deep water, dimmer than midnight, with sparse pale-blue rim light and small bioluminescent points; maintain a readable dark outline.\nColor palette: deep navy and cold teal, restrained pale-blue highlights.\nConstraints: genuine transparent alpha background; keep the exact eight-arm octopus structure from Image 1; whole animal centered with generous margin; no text, scenery, props, bubbles, extra fins, crab legs, fish parts, or additional appendages. Do not brighten the whole sprite.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\matched\\octopus-abyss.png",
+        "source_sha256": "fb06b0625f279ecb2140d55e7d214d9186232f36a36a2a0dcffc4b8e6f3f1fe3",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-abyss-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-abyss-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 24,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 55,
+          "native_export_mean_before": 59.07,
+          "game_mean_after": 55.03,
+          "brightness_gain": 0.9311
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3890
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          17,
+          16,
+          111,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.5,
+        "anatomy": 8.9,
+        "pixel_style": 9.0,
+        "reason": "Eight tips remain countable in the dim cold treatment; no clipping, detached particles or silhouette redesign."
+      },
+      "accepted": true
+    },
+    {
+      "id": "octopus-trench",
+      "family": "octopus",
+      "creature": "Octopus / kraken",
+      "group": "Extortion & destruction",
+      "depth": "trench",
+      "provider": "Codex",
+      "native_file": "matched/octopus-trench.png",
+      "before_file": "before/octopus-trench.png",
+      "before_sha256": "bb69b70125246e1c245c08cf540970b875656199c88b013c114a6923cbec7fd9",
+      "display_file": "exports/octopus-trench-256.png",
+      "logical_file": "exports/octopus-trench-128.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "21e8c2c6513a3060f5955bd07425704fb5faae769d39ca55be4bc6e48bd1b899",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-42043d62-2673-44cd-9842-551a1c699bc2.png",
+      "prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is the approved sunlight octopus and is STRUCTURE/POSE ONLY: preserve its same central rounded mantle, eyes, eight-arm arrangement, connections, curls, and sucker placement. Change only the color palette and lighting for trench. Image 2 is STYLE ONLY: use its large square pixel blocks, dark outline, simple limited palette, and flat stepped shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus matching Image 1 with exactly eight fleshy flexible arms.\nComposition/framing: centered overhead radial pose, same layout as Image 1. Keep exactly eight separately visible connected arms with eight distinct curled end tips occupying N, NE, E, SE, S, SW, W, NW. No crossing, overlapping, hidden arms, merged branches, detached parts, or clipping.\nStyle/medium: crisp chunky pixel art with large square pixel clusters, flat 2-3-step shading, clean dark outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: deepest trench darkness. Use only a few tiny icy light points and a restrained violet contour, keeping the silhouette readable.\nColor palette: near-black navy body with sparse muted violet and a few small icy-blue details.\nConstraints: genuine transparent alpha background; keep the exact eight-arm octopus structure from Image 1; whole animal centered with generous margin; keep most pixels dark; no white belly and no full bright white arm outline. No text, scenery, props, bubbles, extra fins, crab legs, fish parts, or additional appendages.",
+      "export": {
+        "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\matched\\octopus-trench.png",
+        "source_sha256": "21e8c2c6513a3060f5955bd07425704fb5faae769d39ca55be4bc6e48bd1b899",
+        "native_dimensions": [
+          1254,
+          1254
+        ],
+        "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-trench-128.png",
+        "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-trench-256.png",
+        "logical_dimensions": [
+          128,
+          128
+        ],
+        "display_dimensions": [
+          256,
+          256
+        ],
+        "visible_colours": 23,
+        "depth_exposure": {
+          "target_mean_srgb_luma": 38,
+          "native_export_mean_before": 44.17,
+          "game_mean_after": 37.98,
+          "brightness_gain": 0.8604
+        },
+        "removed_isolated_speck_pixels": 0,
+        "remaining_alpha_component_sizes": [
+          3857
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "visible_bbox": [
+          17,
+          16,
+          111,
+          112
+        ],
+        "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+      },
+      "review": {
+        "status": "keep",
+        "overall": 8.4,
+        "anatomy": 8.9,
+        "pixel_style": 9.0,
+        "reason": "Complete dark radial silhouette retains all eight arm tips, mantle and eyes; not the earlier six/seven-arm failure."
+      },
+      "accepted": true
+    }
+  ]
+}

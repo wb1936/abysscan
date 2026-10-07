@@ -1,0 +1,7 @@
+{
+  "native_reference": "ocean-style-prototypes\\codex-creature-refinement\\matched\\octopus-sunlight.png",
+  "native_reference_sha256": "db27829e06a9a5e11d44d2243e2f8de323d7f9642cfe46ddae30c7d1ae19fef5",
+  "game_reference": "ocean-style-prototypes\\codex-creature-refinement\\exports\\octopus-sunlight-128.png",
+  "game_reference_sha256": "601f45952d1f8ece56970653f70ef88c47f3e3979026e92bdc6697501684ad71",
+  "layout_guide_role": "Eight repeated copies of existing still: LAYOUT CONDITIONING ONLY, not generated motion, not candidate frames, not final art."
+}

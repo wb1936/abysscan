@@ -1,0 +1,444 @@
+{
+  "outputs": [
+    {
+      "family": "octopus",
+      "depth": "sunlight",
+      "file": "octopus-sunlight.png",
+      "exact_prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is STYLE ONLY: copy the large square pixel blocks, dark outline, simple 16-24 color palette, and flat 2-3-step shading. Do not copy its siphonophore anatomy. Image 2 is STRUCTURE GUIDE ONLY: use its eight radial directions and center connection, but do not copy the guide graphics, colors, marker circles, lines, labels, or heading.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus with a small rounded mantle, two small readable eyes, and exactly eight fleshy flexible arms with simple sucker dots.\nComposition/framing: centered overhead radial pose with generous margin. Exactly one arm occupies each guide direction: N, NE, E, SE, S, SW, W, NW. Each of the eight arms must remain separately visible and visibly connected to the central body. Give every arm its own clear curling rounded tip. Keep all eight arms separated, with no crossings, overlaps, hidden arms, merged branches, detached parts, or clipping at the canvas edge. Arrange the body and arms so all eight end tips can be counted individually.\nStyle/medium: crisp chunky pixel art, large square pixel clusters, flat 2-3-step shading, dark clean outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: bright shallow-water daylight, minimal glow.\nColor palette: sea-green and turquoise body, cream underside accents, small gold highlights.\nConstraints: genuine transparent alpha background; whole animal only; one octopus; soft-bodied anatomy; exactly eight connected arms and eight countable curling tips. No text, scenery, props, bubbles, extra fins, crab legs, fish parts, or any extra appendages. No parts from the reference images except the style treatment and eight-slot radial layout.",
+      "tool": "image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-db7cd2ee-f52b-43ca-bcc1-fd4a63d49dbc.png",
+      "references": [
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+          "role": "style only: chunky pixel blocks, limited palette, stepped shading, dark outline"
+        },
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\matched\\octopus-eight-arm-pose-guide.png",
+          "role": "structural layout only: eight radial arm slots"
+        }
+      ],
+      "visual_review": {
+        "arm_count": 8,
+        "visible_tips": 8,
+        "tip_directions": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "basis": "manual count on the actual native preview"
+      },
+      "dimensions": {
+        "height": 1254,
+        "width": 1254
+      },
+      "transparency": {
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "format": "PNG",
+        "opaque_pixels": 4124,
+        "mode": "RGBA",
+        "fully_transparent_pixels": 978299,
+        "partial_alpha_pixels": 590093,
+        "alpha_channel_present": true
+      },
+      "source_sha256": "db27829e06a9a5e11d44d2243e2f8de323d7f9642cfe46ddae30c7d1ae19fef5",
+      "copy_sha256": "db27829e06a9a5e11d44d2243e2f8de323d7f9642cfe46ddae30c7d1ae19fef5",
+      "attempt_status": "candidate"
+    },
+    {
+      "family": "octopus",
+      "depth": "twilight",
+      "file": "octopus-twilight.png",
+      "exact_prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is the approved sunlight octopus and is STRUCTURE/POSE ONLY: preserve its same central rounded mantle, eyes, eight-arm arrangement, connections, curls, and sucker placement. Change only the color palette and lighting for twilight. Image 2 is STYLE ONLY: use its large square pixel blocks, dark outline, simple limited palette, and flat stepped shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus matching Image 1 with exactly eight fleshy flexible arms.\nComposition/framing: centered overhead radial pose, same layout as Image 1. Keep exactly eight separately visible connected arms with eight distinct curled end tips occupying N, NE, E, SE, S, SW, W, NW. No crossing, overlapping, hidden arms, merged branches, detached parts, or clipping.\nStyle/medium: crisp chunky pixel art with large square pixel clusters, flat 2-3-step shading, clean dark outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: twilight, reduced ambient light, only a few restrained cyan luminous spots.\nColor palette: cobalt and muted teal body, lavender shadows, a few cyan accents.\nConstraints: genuine transparent alpha background; keep the exact eight-arm octopus structure from Image 1; whole animal centered with generous margin; no text, scenery, props, bubbles, extra fins, crab legs, fish parts, or additional appendages. Do not make full-body neon fill.",
+      "tool": "image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-31d05a17-f3bc-4177-b95f-3f8b607759b8.png",
+      "references": [
+        {
+          "path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-db7cd2ee-f52b-43ca-bcc1-fd4a63d49dbc.png",
+          "role": "sunlight octopus structure and pose reference"
+        },
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+          "role": "style only: chunky pixel blocks, limited palette, stepped shading, dark outline"
+        }
+      ],
+      "visual_review": {
+        "arm_count": 8,
+        "visible_tips": 8,
+        "tip_directions": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "basis": "manual count on the actual native preview; layout matches sunlight master"
+      },
+      "dimensions": {
+        "height": 1254,
+        "width": 1254
+      },
+      "transparency": {
+        "format": "PNG",
+        "alpha_channel_present": true,
+        "partial_alpha_pixels": 575646,
+        "fully_transparent_pixels": 992713,
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "mode": "RGBA",
+        "opaque_pixels": 4157
+      },
+      "source_sha256": "577785581dde143cbdcaea65c0ea735f1467cf2d2aa61e49620401a47c15a5dc",
+      "copy_sha256": "577785581dde143cbdcaea65c0ea735f1467cf2d2aa61e49620401a47c15a5dc",
+      "attempt_status": "candidate"
+    },
+    {
+      "family": "octopus",
+      "depth": "midnight",
+      "file": "octopus-midnight.png",
+      "exact_prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is the approved sunlight octopus and is STRUCTURE/POSE ONLY: preserve its same central rounded mantle, eyes, eight-arm arrangement, connections, curls, and sucker placement. Change only the color palette and lighting for midnight. Image 2 is STYLE ONLY: use its large square pixel blocks, dark outline, simple limited palette, and flat stepped shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus matching Image 1 with exactly eight fleshy flexible arms.\nComposition/framing: centered overhead radial pose, same layout as Image 1. Keep exactly eight separately visible connected arms with eight distinct curled end tips occupying N, NE, E, SE, S, SW, W, NW. No crossing, overlapping, hidden arms, merged branches, detached parts, or clipping.\nStyle/medium: crisp chunky pixel art with large square pixel clusters, flat 2-3-step shading, clean dark outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: midnight darkness with selective low-intensity cyan accents only.\nColor palette: dark indigo and violet body, selective cyan highlights.\nConstraints: genuine transparent alpha background; keep the exact eight-arm octopus structure from Image 1; whole animal centered with generous margin; no text, scenery, props, bubbles, extra fins, crab legs, fish parts, or additional appendages. Do not fill the whole body with neon.",
+      "tool": "image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-e2afc76a-d40e-4161-9f0c-813dd6111614.png",
+      "references": [
+        {
+          "path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-db7cd2ee-f52b-43ca-bcc1-fd4a63d49dbc.png",
+          "role": "sunlight octopus structure and pose reference"
+        },
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+          "role": "style only: chunky pixel blocks, limited palette, stepped shading, dark outline"
+        }
+      ],
+      "visual_review": {
+        "arm_count": 8,
+        "visible_tips": 8,
+        "tip_directions": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "basis": "manual count on the actual native preview; layout matches sunlight master"
+      },
+      "dimensions": {
+        "height": 1254,
+        "width": 1254
+      },
+      "transparency": {
+        "opaque_pixels": 3117,
+        "format": "PNG",
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "partial_alpha_pixels": 576648,
+        "alpha_channel_present": true,
+        "fully_transparent_pixels": 992751
+      },
+      "source_sha256": "606e8d8c2ac3f680e02c22cf0386a77df2b9fc4727d45ccd985ebb3edf54cb40",
+      "copy_sha256": "606e8d8c2ac3f680e02c22cf0386a77df2b9fc4727d45ccd985ebb3edf54cb40",
+      "attempt_status": "candidate"
+    },
+    {
+      "family": "octopus",
+      "depth": "abyss",
+      "file": "octopus-abyss.png",
+      "exact_prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is the approved sunlight octopus and is STRUCTURE/POSE ONLY: preserve its same central rounded mantle, eyes, eight-arm arrangement, connections, curls, and sucker placement. Change only the color palette and lighting for abyss. Image 2 is STYLE ONLY: use its large square pixel blocks, dark outline, simple limited palette, and flat stepped shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus matching Image 1 with exactly eight fleshy flexible arms.\nComposition/framing: centered overhead radial pose, same layout as Image 1. Keep exactly eight separately visible connected arms with eight distinct curled end tips occupying N, NE, E, SE, S, SW, W, NW. No crossing, overlapping, hidden arms, merged branches, detached parts, or clipping.\nStyle/medium: crisp chunky pixel art with large square pixel clusters, flat 2-3-step shading, clean dark outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: very deep water, dimmer than midnight, with sparse pale-blue rim light and small bioluminescent points; maintain a readable dark outline.\nColor palette: deep navy and cold teal, restrained pale-blue highlights.\nConstraints: genuine transparent alpha background; keep the exact eight-arm octopus structure from Image 1; whole animal centered with generous margin; no text, scenery, props, bubbles, extra fins, crab legs, fish parts, or additional appendages. Do not brighten the whole sprite.",
+      "tool": "image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-5f1731da-a435-464e-8fe4-0f4757868375.png",
+      "references": [
+        {
+          "path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-db7cd2ee-f52b-43ca-bcc1-fd4a63d49dbc.png",
+          "role": "sunlight octopus structure and pose reference"
+        },
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+          "role": "style only: chunky pixel blocks, limited palette, stepped shading, dark outline"
+        }
+      ],
+      "visual_review": {
+        "arm_count": 8,
+        "visible_tips": 8,
+        "tip_directions": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "basis": "manual count on the actual native preview; layout matches sunlight master"
+      },
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "transparency": {
+        "partial_alpha_pixels": 587737,
+        "format": "PNG",
+        "fully_transparent_pixels": 980904,
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "opaque_pixels": 3875,
+        "mode": "RGBA",
+        "alpha_channel_present": true
+      },
+      "source_sha256": "fb06b0625f279ecb2140d55e7d214d9186232f36a36a2a0dcffc4b8e6f3f1fe3",
+      "copy_sha256": "fb06b0625f279ecb2140d55e7d214d9186232f36a36a2a0dcffc4b8e6f3f1fe3",
+      "attempt_status": "candidate"
+    },
+    {
+      "family": "octopus",
+      "depth": "trench",
+      "file": "octopus-trench.png",
+      "exact_prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is the approved sunlight octopus and is STRUCTURE/POSE ONLY: preserve its same central rounded mantle, eyes, eight-arm arrangement, connections, curls, and sucker placement. Change only the color palette and lighting for trench. Image 2 is STYLE ONLY: use its large square pixel blocks, dark outline, simple limited palette, and flat stepped shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one soft-bodied octopus matching Image 1 with exactly eight fleshy flexible arms.\nComposition/framing: centered overhead radial pose, same layout as Image 1. Keep exactly eight separately visible connected arms with eight distinct curled end tips occupying N, NE, E, SE, S, SW, W, NW. No crossing, overlapping, hidden arms, merged branches, detached parts, or clipping.\nStyle/medium: crisp chunky pixel art with large square pixel clusters, flat 2-3-step shading, clean dark outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: deepest trench darkness. Use only a few tiny icy light points and a restrained violet contour, keeping the silhouette readable.\nColor palette: near-black navy body with sparse muted violet and a few small icy-blue details.\nConstraints: genuine transparent alpha background; keep the exact eight-arm octopus structure from Image 1; whole animal centered with generous margin; keep most pixels dark; no white belly and no full bright white arm outline. No text, scenery, props, bubbles, extra fins, crab legs, fish parts, or additional appendages.",
+      "tool": "image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-42043d62-2673-44cd-9842-551a1c699bc2.png",
+      "references": [
+        {
+          "path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-db7cd2ee-f52b-43ca-bcc1-fd4a63d49dbc.png",
+          "role": "sunlight octopus structure and pose reference"
+        },
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+          "role": "style only: chunky pixel blocks, limited palette, stepped shading, dark outline"
+        }
+      ],
+      "visual_review": {
+        "arm_count": 8,
+        "visible_tips": 8,
+        "tip_directions": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "basis": "manual count on the actual native preview; layout matches sunlight master",
+        "color_note": "dark navy body with violet contours and bright sucker details; not a full bright outline"
+      },
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "transparency": {
+        "alpha_channel_present": true,
+        "fully_transparent_pixels": 993398,
+        "format": "PNG",
+        "opaque_pixels": 4451,
+        "mode": "RGBA",
+        "partial_alpha_pixels": 574667,
+        "alpha_extrema": [
+          0,
+          255
+        ]
+      },
+      "source_sha256": "21e8c2c6513a3060f5955bd07425704fb5faae769d39ca55be4bc6e48bd1b899",
+      "copy_sha256": "21e8c2c6513a3060f5955bd07425704fb5faae769d39ca55be4bc6e48bd1b899",
+      "attempt_status": "candidate"
+    },
+    {
+      "family": "anglerfish",
+      "depth": "twilight",
+      "file": "anglerfish-twilight.png",
+      "exact_prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is ANATOMY/SILHOUETTE ONLY: match its broad squat anglerfish head, single clear forehead-mounted curved bulb lure, toothy open mouth, eye, small fins, and fan tail. Preserve the same row geometry. Image 2 is STYLE ONLY: copy the large square pixel blocks, dark outline, simple 16-24 color palette, and flat 2-3-step shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one side-facing anglerfish specimen with the same silhouette and anatomy as Image 1.\nComposition/framing: centered in a square with generous margin; show the whole fish and lure with no clipping.\nStyle/medium: crisp chunky pixel art, clear pixel clusters, flat stepped shading, dark clean outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: twilight, subdued light with a few small luminous accents.\nColor palette: cobalt and muted teal body, lavender shadows, a few cyan highlights; avoid a light cream body.\nConstraints: genuine transparent alpha background; exactly one fish; preserve the curved forehead lure, open toothy mouth, one eye, small fins, and fan tail. No extra fins, beak, added eyes, extra animal, text, scenery, or props.",
+      "tool": "image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-ca69edc1-5c45-418f-8e38-24d2e384e5b9.png",
+      "references": [
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-sunlight.png",
+          "role": "anatomy and row silhouette only"
+        },
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+          "role": "style only: chunky pixel blocks, limited palette, stepped shading, dark outline"
+        }
+      ],
+      "visual_review": {
+        "note": "single broad squat anglerfish; curved forehead bulb lure, open toothy mouth, eye, small fins, and fan tail visible"
+      },
+      "dimensions": {
+        "height": 1254,
+        "width": 1254
+      },
+      "transparency": {
+        "fully_transparent_pixels": 1134575,
+        "format": "PNG",
+        "partial_alpha_pixels": 435800,
+        "mode": "RGBA",
+        "alpha_channel_present": true,
+        "opaque_pixels": 2141,
+        "alpha_extrema": [
+          0,
+          255
+        ]
+      },
+      "source_sha256": "207ac65d888cab9360b751f7e3b334710c1a0b2a11ff4805616a15ae56d0c85f",
+      "copy_sha256": "207ac65d888cab9360b751f7e3b334710c1a0b2a11ff4805616a15ae56d0c85f",
+      "attempt_status": "candidate"
+    },
+    {
+      "family": "viperfish",
+      "depth": "midnight",
+      "file": "viperfish-midnight.png",
+      "exact_prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is ANATOMY/SILHOUETTE ONLY: match its slim elongated viperfish body, clearly large open mouth with prominent needle teeth, small normal fins, and tail. Preserve the same row geometry. Image 2 is STYLE ONLY: copy the large square pixel blocks, dark outline, simple 16-24 color palette, and flat 2-3-step shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one side-facing viperfish specimen with the same elongated silhouette and anatomy as Image 1.\nComposition/framing: centered horizontally in a square with generous margin; show the entire fish from jaws to tail without clipping.\nStyle/medium: crisp chunky pixel art, clear pixel clusters, flat stepped shading, dark clean outline, simple 16-24 colors; no soft painting, gradients, blur, or texture.\nLighting/mood: midnight deep-water darkness with a few small cyan accents.\nColor palette: dark indigo and violet body with selective bright cyan accents; keep the eye, outline, and needle fangs readable.\nConstraints: genuine transparent alpha background; exactly one fish; preserve the large open mouth and prominent needle teeth, slim elongated body, small normal fins, and tail. No giant sail, no swordfish bill, no extra fins, no extra animals, text, scenery, or props.",
+      "tool": "image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-2f0e7cae-ed56-4dae-a616-a3eca50e9142.png",
+      "references": [
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-sunlight.png",
+          "role": "anatomy and row silhouette only"
+        },
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+          "role": "style only: chunky pixel blocks, limited palette, stepped shading, dark outline"
+        }
+      ],
+      "visual_review": {
+        "note": "slim elongated body with large open needle-toothed mouth, small fins, and tail; no swordfish bill; dorsal fin retained in reference-like proportion"
+      },
+      "dimensions": {
+        "height": 1254,
+        "width": 1254
+      },
+      "transparency": {
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "mode": "RGBA",
+        "partial_alpha_pixels": 216016,
+        "fully_transparent_pixels": 1354420,
+        "alpha_channel_present": true,
+        "opaque_pixels": 2080
+      },
+      "source_sha256": "85d342fee42996d1f5158ee154271952b25a36ed92d9568bb61476da785410c2",
+      "copy_sha256": "85d342fee42996d1f5158ee154271952b25a36ed92d9568bb61476da785410c2",
+      "attempt_status": "candidate"
+    },
+    {
+      "family": "isopod-host",
+      "depth": "sunlight",
+      "file": "isopod-host-sunlight-attempt-1.png",
+      "target_file": "isopod-host-sunlight.png",
+      "attempt_status": "rejected",
+      "exact_prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is ANATOMY/RELATIONSHIP ONLY: preserve the same whole host-fish body, side-facing row silhouette, open mouth, and parasite-in-mouth relationship. Image 2 is STYLE ONLY: copy the large square pixel blocks, dark outline, simple 16-24 color palette, and flat 2-3-step shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one whole host fish carrying one distinct oval segmented isopod parasite.\nComposition/framing: centered side-facing fish in a square with generous margin, entire host visible. Place the oval armored isopod clearly inside the open mouth aperture, visibly held between the upper and lower jaws and mostly enclosed by the mouth opening. Keep the parasite separate and sharply readable from the host.\nStyle/medium: crisp chunky pixel art with sharp clear pixel clusters, flat stepped shading, dark clean outline, simple 16-24 colors; no diffuse painting, gradients, blur, or texture.\nLighting/mood: shallow-water daylight, restrained highlights.\nColor palette: turquoise and sea-green host body with warm cream highlights; contrasting gold and brown armor segments on the isopod; small readable dark parasite eye.\nConstraints: genuine transparent alpha background; exactly one fish host and one oval segmented isopod. The isopod must be clearly in the mouth, not on the cheek, gill, or outside the jaw. No ambiguous blob, extra animals, extra fins, text, scenery, or props. Preserve the reference row silhouette and sharpen the pixel clusters.",
+      "tool": "image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-4452d677-ca85-4655-b1a8-67fb556a8e25.png",
+      "references": [
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-twilight.png",
+          "role": "host anatomy, row silhouette and mouth relationship only"
+        },
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+          "role": "style only: chunky pixel blocks, limited palette, stepped shading, dark outline"
+        }
+      ],
+      "visual_review": {
+        "note": "rejected: parasite is mostly protruding beyond the lips instead of sitting inside the mouth aperture"
+      },
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "transparency": {
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "partial_alpha_pixels": 446885,
+        "format": "PNG",
+        "fully_transparent_pixels": 1124309,
+        "alpha_channel_present": true,
+        "opaque_pixels": 1322,
+        "mode": "RGBA"
+      },
+      "source_sha256": "afaca45380737ca468ea9871dcbc94c83984ef64cd3c9c45101a7adcc94b0a91",
+      "copy_sha256": "afaca45380737ca468ea9871dcbc94c83984ef64cd3c9c45101a7adcc94b0a91"
+    },
+    {
+      "family": "isopod-host",
+      "depth": "sunlight",
+      "file": "isopod-host-sunlight.png",
+      "attempt_status": "candidate",
+      "exact_prompt": "Use case: game-asset\nAsset type: transparent pixel-art marine creature sprite\nInput images: Image 1 is ANATOMY/RELATIONSHIP ONLY: preserve its whole side-facing host-fish body, body proportions, fins, tail, and parasite-in-mouth idea. The parasite in the new image must be placed farther inside the jaw cavity than in Image 1. Image 2 is STYLE ONLY: copy the large square pixel blocks, dark outline, simple 16-24 color palette, and flat 2-3-step shading. Do not copy its siphonophore anatomy.\nScene/backdrop: transparent, no scenery.\nSubject: one complete host fish with one distinct oval segmented isopod living inside its mouth.\nComposition/framing: side-facing host fish centered in a square, head pointing left, whole tail visible. Open the mouth wide enough to show a clear interior cavity. Put the oval isopod deeper inside that cavity, to the right of the front lips and under the snout, between upper and lower jaws. The entire oval body must fit within the mouth opening, behind the outer lip line; do not let any part protrude past the fish's front lips.\nStyle/medium: crisp chunky pixel art with sharp clear clusters, flat 2-3-step shading, dark clean outline, simple 16-24 colors; no diffuse painting, gradients, blur, or texture.\nLighting/mood: shallow-water daylight with restrained highlights.\nColor palette: turquoise and sea-green host body with warm cream highlights; gold and brown parasite armor plates in clearly separated segments, with one small dark eye.\nConstraints: genuine transparent alpha background; exactly one whole host fish and one clearly oval armored isopod, visibly contained in the mouth cavity. Keep the parasite off the cheek and gill. No ambiguous blob, extra animal, extra fins, text, scenery, or props. Match the reference row body silhouette and sharpen the pixel clusters.",
+      "tool": "image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11173-c5ea-7a20-8ef7-85e21f03924e\\exec-d2f72694-acf7-414f-831a-c00b8d1393da.png",
+      "references": [
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-twilight.png",
+          "role": "host anatomy and row silhouette; parasite-in-mouth relationship; not placement"
+        },
+        {
+          "path": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+          "role": "style only: chunky pixel blocks, limited palette, stepped shading, dark outline"
+        }
+      ],
+      "visual_review": {
+        "note": "one whole host fish; distinct oval segmented isopod is clearly framed between upper and lower jaws in the open mouth; no cheek or gill placement"
+      },
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "transparency": {
+        "partial_alpha_pixels": 498168,
+        "opaque_pixels": 1794,
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "fully_transparent_pixels": 1072554,
+        "mode": "RGBA",
+        "alpha_channel_present": true,
+        "format": "PNG"
+      },
+      "source_sha256": "fe4daf0fb47eb8dd5dbb1abc4ea3e24f5fbf3acfa34132793956631728d0632b",
+      "copy_sha256": "fe4daf0fb47eb8dd5dbb1abc4ea3e24f5fbf3acfa34132793956631728d0632b"
+    }
+  ],
+  "report_version": 1,
+  "generated_count": 8,
+  "pass": "targeted creature depth refinement",
+  "provider": "built-in image_gen.imagegen using existing Codex ChatGPT authentication",
+  "pending": [],
+  "saved_copy_count": 9,
+  "target_generated_count": 8,
+  "review_status": "native previews manually inspected; game export review pending",
+  "native_generation_success_count": 9,
+  "native_generation_failure_count": 1,
+  "quota_errors": [],
+  "tool_errors": [
+    {
+      "stage": "reference read before generation",
+      "outcome": "no image generated; retried with the correct local style-reference path",
+      "message": "unable to read referenced image at C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\pilot\\siphonophore-sunlight-candidate.png: The system cannot find the path specified. (os error 3)"
+    }
+  ]
+}

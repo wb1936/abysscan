@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-ryan-collins-2014",
+  "scenario": "ryan-collins-2014",
+  "attackKind": "data-exfil",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: data-exfil, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "records-staged",
+      "label": "60 synthetic records staged",
+      "count": 60,
+      "total": 60
+    },
+    {
+      "seq": 2,
+      "kind": "record-exfiltrated",
+      "label": "Batch 1 copied to the local sink directory",
+      "count": 10,
+      "total": 60
+    },
+    {
+      "seq": 3,
+      "kind": "record-exfiltrated",
+      "label": "Batch 2 copied to the local sink directory",
+      "count": 20,
+      "total": 60
+    },
+    {
+      "seq": 4,
+      "kind": "record-exfiltrated",
+      "label": "Batch 3 copied to the local sink directory",
+      "count": 30,
+      "total": 60
+    },
+    {
+      "seq": 5,
+      "kind": "record-exfiltrated",
+      "label": "Batch 4 copied to the local sink directory",
+      "count": 40,
+      "total": 60
+    },
+    {
+      "seq": 6,
+      "kind": "record-exfiltrated",
+      "label": "Batch 5 copied to the local sink directory",
+      "count": 50,
+      "total": 60
+    },
+    {
+      "seq": 7,
+      "kind": "record-exfiltrated",
+      "label": "Batch 6 copied to the local sink directory",
+      "count": 60,
+      "total": 60
+    },
+    {
+      "seq": 8,
+      "kind": "archive-sealed",
+      "label": "Sink directory sealed; it never left the sandbox",
+      "count": 60,
+      "total": 60
+    },
+    {
+      "seq": 9,
+      "kind": "summary",
+      "label": "data-exfil finished: 7 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 7,
+      "total": 7
+    },
+    {
+      "seq": 10,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-ryan-collins-2014/69171febab77",
+    "startedAt": "2026-10-07T15:06:54.118Z",
+    "destroyedAt": "2026-10-07T15:06:56.439Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 7,
+    "bytes": 4003,
+    "layoutSha256": "7f5dc9d9e66f006e3ff95dd8b1be3b6cb014337a5917bfa8c9977f0032207bd8",
+    "kind": "data-exfil",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "69171febab77da1415d6e17c9efe5a2cb04c388d36ebba757d60a53d54cca398",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 13,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:06:56.445Z"
+}

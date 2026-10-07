@@ -1,0 +1,311 @@
+{
+  "project": "macos27.kimi.page (Kimi-generated \"macOS 27\" web simulation)",
+  "site": "https://macos27.kimi.page/",
+  "fetched": "2026-10-07T09:32:45.947Z",
+  "license": "No license verified. No LICENSE file or license text is served. Treat all code and artwork as all-rights-reserved. Private local evaluation only; not for redistribution. Inter font is SIL OFL 1.1 (Google Fonts). Apple names/Liquid Glass design language belong to Apple.",
+  "skipped": [
+    "https://www.kimi.com/sdk-seed.js",
+    "https://statics.kimi.ai/sdk/publish.DaygGu2u.min.js",
+    "https://lf3-data.volccdn.com/obj/data-static/log-sdk/collect/5.0/collect-rangers-v5.2.14.js",
+    "https://gator.volces.com/*"
+  ],
+  "adaptations": "local.html only: CSP (self-only), local Inter font CSS, Kimi SDK script and preconnect hints removed. Bundle, CSS and media are byte-identical to the live site.",
+  "files": [
+    {
+      "file": "original.html",
+      "url": "https://macos27.kimi.page/",
+      "bytes": 1809,
+      "sha256": "484f5062668c4074848ca614fa89c1a37750b5b67d59d883610ef26eeb2c4528",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "text/html"
+    },
+    {
+      "file": "assets/index-Bfk0NWYJ.js",
+      "url": "https://macos27.kimi.page/assets/index-Bfk0NWYJ.js",
+      "bytes": 2419416,
+      "sha256": "894c25442d5d48131b18a891ca45bf1d7b4ed4b17ed15d72430114a1d5944062",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "application/javascript"
+    },
+    {
+      "file": "assets/index-BqrKPhU7.css",
+      "url": "https://macos27.kimi.page/assets/index-BqrKPhU7.css",
+      "bytes": 83650,
+      "sha256": "7d746c8a7c64a26257a47d847145748019ae79ff1c6fe70706d743752a5546bf",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "text/css"
+    },
+    {
+      "file": "wallpaper-tahoe-day.jpg",
+      "url": "https://macos27.kimi.page/wallpaper-tahoe-day.jpg",
+      "bytes": 726176,
+      "sha256": "f0cdb7485a7e8799920e5bba5a4160cc890306100d3e1ef4236ea58fb585b9fc",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "wallpaper-glass-dark.jpg",
+      "url": "https://macos27.kimi.page/wallpaper-glass-dark.jpg",
+      "bytes": 222560,
+      "sha256": "438004d59bad4a4169c355d2082f0c537b87df9c2bb6d836dd7e2e987e535dc6",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "wallpaper-aurora.jpg",
+      "url": "https://macos27.kimi.page/wallpaper-aurora.jpg",
+      "bytes": 367244,
+      "sha256": "a0b875a2ecfb73a22b52caf17b087919f2f1d8f6700ffd913b4e96b72542c383",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "wallpaper-glass-light.jpg",
+      "url": "https://macos27.kimi.page/wallpaper-glass-light.jpg",
+      "bytes": 317658,
+      "sha256": "a0631566eeae08f7c42e9b8776928f8752fdc1eb098176daa38efab05733b5ea",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "cover-1.jpg",
+      "url": "https://macos27.kimi.page/cover-1.jpg",
+      "bytes": 148085,
+      "sha256": "7aa59d9e5bd163b97b7335d3201d6cfc08355eaecb166feb36668d64f857a250",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "wallpaper-bigsur.jpg",
+      "url": "https://macos27.kimi.page/wallpaper-bigsur.jpg",
+      "bytes": 119139,
+      "sha256": "9cc9aeab680fcfa28b8f9538cff7378ee8cb3fd33f9641569e721b55a686e950",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "cover-2.jpg",
+      "url": "https://macos27.kimi.page/cover-2.jpg",
+      "bytes": 193919,
+      "sha256": "b4cf3a01e921fed87dac7e8534829a0565f9602a74d572ecb6c7836d1c6ed354",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "cover-3.jpg",
+      "url": "https://macos27.kimi.page/cover-3.jpg",
+      "bytes": 167983,
+      "sha256": "6f65b0c93b4dc8b3b215d8c9f1901776b10213bd49053a4cc5b36a872b20d8d0",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "cover-4.jpg",
+      "url": "https://macos27.kimi.page/cover-4.jpg",
+      "bytes": 52548,
+      "sha256": "8a1446bf36e7c47112168331aeaae6623ae9d339dbb6678bacc3ab2fef464f58",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "photo-1.jpg",
+      "url": "https://macos27.kimi.page/photo-1.jpg",
+      "bytes": 405086,
+      "sha256": "0bc3fd37b362de0cd3034bd07a1495921caf883741e5a71eac0d8bceecdac511",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "photo-3.jpg",
+      "url": "https://macos27.kimi.page/photo-3.jpg",
+      "bytes": 179376,
+      "sha256": "f04bf94e91e9a7e50a0b9a472aed0c4eac0d8bfd9962cc59af80e14fbc9d66fb",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "photo-2.jpg",
+      "url": "https://macos27.kimi.page/photo-2.jpg",
+      "bytes": 381370,
+      "sha256": "dc639c560134686244710f5b09ec62e64dc29456ba28e5b5aec0e50ca7bb41c3",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "photo-6.jpg",
+      "url": "https://macos27.kimi.page/photo-6.jpg",
+      "bytes": 354830,
+      "sha256": "8c6fcffe8123c4cb12fac4664cb379479f63bcae9ef807230399546ff69514d0",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "photo-5.jpg",
+      "url": "https://macos27.kimi.page/photo-5.jpg",
+      "bytes": 372739,
+      "sha256": "289beafaf5ebd68e763f9dffa769418c8ae12b26396d436b44c0bc7103d2ca18",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "photo-7.jpg",
+      "url": "https://macos27.kimi.page/photo-7.jpg",
+      "bytes": 181738,
+      "sha256": "14cd29bf728d5b1f54e8ed801868b0ecd6178dc5beb2f659d7f61a62c13ad97a",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "photo-4.jpg",
+      "url": "https://macos27.kimi.page/photo-4.jpg",
+      "bytes": 194877,
+      "sha256": "e968aafdd95513116ebe245d8253df762395e0bc0fe16d1dd619a2215500b443",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "podcast-cover.jpg",
+      "url": "https://macos27.kimi.page/podcast-cover.jpg",
+      "bytes": 110271,
+      "sha256": "42d51d1746b126d3c4c639fbcd296b946cfae105e0f4774d74113ebe7d861232",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "track-1.mp3",
+      "url": "https://macos27.kimi.page/track-1.mp3",
+      "bytes": 321036,
+      "sha256": "c795db627e7c9955862a75a76bfca7e15e47f119545957e11032eb37be265de6",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "track-2.mp3",
+      "url": "https://macos27.kimi.page/track-2.mp3",
+      "bytes": 321036,
+      "sha256": "271268ba700806a06282eb6fdc137d370f3b7f2f97aa3d81a0556346fb785689",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "photo-8.jpg",
+      "url": "https://macos27.kimi.page/photo-8.jpg",
+      "bytes": 301883,
+      "sha256": "0efa72b04c080ccf9b005de2d4858448ada2842e177d312dc22fab4a74c6bbfc",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "track-4.mp3",
+      "url": "https://macos27.kimi.page/track-4.mp3",
+      "bytes": 321036,
+      "sha256": "c84b17e2b04389001c19074d915ce927544979358825fcb58ad5ef86a77e6012",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "track-3.mp3",
+      "url": "https://macos27.kimi.page/track-3.mp3",
+      "bytes": 321036,
+      "sha256": "54c1a11b6b1a515d8da7810aee7306437105c323f42db4322a83844dbf2e477c",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "fonts/inter-google.css",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap",
+      "bytes": 2380,
+      "sha256": "e17ed4af2848122fbc72b4ab373ad275dc3878d23a381f4a94b67bda7a0313cf",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "file": "fonts/inter-0.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcvvYwYL8g.woff2",
+      "bytes": 41520,
+      "sha256": "e3a8d2d7497a325b85c2e0c9d931ba1741415d23d1f828ebc5ce8c116dab44e8",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "font/woff2"
+    },
+    {
+      "file": "fonts/inter-1.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcvmYwYL8g.woff2",
+      "bytes": 29636,
+      "sha256": "e1dea13a93c69f52837e370541ffe132508352666e9288ab910f2c422f4b9b50",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "font/woff2"
+    },
+    {
+      "file": "fonts/inter-2.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcvuYwYL8g.woff2",
+      "bytes": 17376,
+      "sha256": "e0f32d9ee75a83f4031e1a7bc8926f962278e282d3535be7d8dbeb3bd62914b5",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "font/woff2"
+    },
+    {
+      "file": "fonts/inter-3.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcvhYwYL8g.woff2",
+      "bytes": 30200,
+      "sha256": "93c5ac80e25cda1cf289206c724027eeb187c9d398106f0079a912cbe80616ce",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "font/woff2"
+    },
+    {
+      "file": "fonts/inter-4.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcvtYwYL8g.woff2",
+      "bytes": 15268,
+      "sha256": "935ab355938e6cd9b5fa39f2c3250ee16f3b08807c65dc4162356b50dbc8c7a2",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "font/woff2"
+    },
+    {
+      "file": "fonts/inter-5.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcvsYwYL8g.woff2",
+      "bytes": 133336,
+      "sha256": "5e6d4fe9d9f4bff8b2a2469d25ab19576bb85331e22c6ed51398e16f95d56a9c",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "font/woff2"
+    },
+    {
+      "file": "fonts/inter-6.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2",
+      "bytes": 72920,
+      "sha256": "2c295d99e26dcf357d4d01bcf270fd6924b600c9a13dd8c363ef114f4c6976fa",
+      "fetched": "2026-10-07T09:32:45.947Z",
+      "contentType": "font/woff2"
+    }
+  ],
+  "derivedFiles": [
+    {
+      "file": "assets/index-Bfk0NWYJ.hooks.js",
+      "bytes": 2419568,
+      "sha256": "0aafeafb30238cc2f71c37712cfba835ff4f1734018cc7c36769fdf75bc2c8bf",
+      "note": "original bundle + one appended statement exposing window.__macos27"
+    },
+    {
+      "file": "hooks.html",
+      "bytes": 1708,
+      "sha256": "0327a211b20e7c533cbfbffb1a9913273af48c732749d9f8c6277761148a6298",
+      "note": "adapted/authored locally; not original Kimi bytes"
+    },
+    {
+      "file": "local.html",
+      "bytes": 1702,
+      "sha256": "e16c68e6d116a5fce2a9d3fb38ab724f9bcf8a66222364caa20a1179a248e6d8",
+      "note": "adapted/authored locally; not original Kimi bytes"
+    },
+    {
+      "file": "fonts/inter.css",
+      "bytes": 2026,
+      "sha256": "0abaf89a0108f3d7c4849cd7ed15938c24eb4533c06dc143e29c403bed004ef0",
+      "note": "adapted/authored locally; not original Kimi bytes"
+    },
+    {
+      "file": "serve.mjs",
+      "bytes": 1191,
+      "sha256": "9fa6d0245720a9647adbbd3f1d2b8772567d0421e277092bb26968d2f1038b20",
+      "note": "adapted/authored locally; not original Kimi bytes"
+    }
+  ]
+}

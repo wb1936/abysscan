@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-cambridge-analytica",
+  "scenario": "cambridge-analytica",
+  "attackKind": "oauth-consent",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: oauth-consent, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "consent-screen-rendered",
+      "label": "Synthetic consent screen shown",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 2,
+      "kind": "token-granted",
+      "label": "Synthetic token issued by the fake identity provider",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 3,
+      "kind": "mailbox-read",
+      "label": "Synthetic mailbox read: 4 of 12 messages",
+      "count": 4,
+      "total": 12
+    },
+    {
+      "seq": 4,
+      "kind": "mailbox-read",
+      "label": "Synthetic mailbox read: 8 of 12 messages",
+      "count": 8,
+      "total": 12
+    },
+    {
+      "seq": 5,
+      "kind": "mailbox-read",
+      "label": "Synthetic mailbox read: 12 of 12 messages",
+      "count": 12,
+      "total": 12
+    },
+    {
+      "seq": 6,
+      "kind": "summary",
+      "label": "oauth-consent finished: 5 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 5,
+      "total": 5
+    },
+    {
+      "seq": 7,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-cambridge-analytica/013ebcb8651f",
+    "startedAt": "2026-10-07T15:07:18.999Z",
+    "destroyedAt": "2026-10-07T15:07:21.102Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 5,
+    "bytes": 154,
+    "layoutSha256": "d85372f4b252a2ddcd7e3c85ea39bfe54dfa0f3d493d2409a8418505068158d1",
+    "kind": "oauth-consent",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "013ebcb8651f396beb9d702691e19d865ece07853774cd0bf9361e56aecb97e1",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 10,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:07:21.108Z"
+}

@@ -1,0 +1,382 @@
+.theme-light{
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --taskbar-bg: rgba(255, 255, 255, 0.75);
+    --taskbar-border: rgba(0, 0, 0, 0.125);
+    --window-bg: rgba(255, 255, 255, 0.9);
+    --window-border: rgba(0, 0, 0, 0.125);
+    --window-header-bg: rgba(255, 255, 255, 0.9);
+    --window-header-border: rgba(0, 0, 0, 0.125);
+    --window-content-bg: rgba(255, 255, 255, 0.9);
+    --window-content-border: rgba(0, 0, 0, 0.125);
+    --window-content-text-color: #000000;
+    --window-header-text-color: #000000;
+    --icon-bg: rgba(255, 255, 255, 0.8);
+    --icon-border: rgba(0, 0, 0, 0.125);
+    --context-menu-bg: rgba(255, 255, 255, 0.9);
+    --context-menu-border: rgba(0, 0, 0, 0.125);
+    --context-menu-text-color: #000000;
+    --hover-bg: rgba(0, 0, 0, 0.05);
+    --hover-text-color: #000000;
+}
+.theme-dark{
+    --bg-color: #111928;
+    --text-color: #ffffff;
+    --taskbar-bg: rgba(17, 25, 40, 0.75);
+    --taskbar-border: rgba(255, 255, 255, 0.125);
+    --window-bg: rgba(17, 25, 40, 0.9);
+    --window-border: rgba(255, 255, 255, 0.125);
+    --window-header-bg: rgba(17, 25, 40, 0.9);
+    --window-header-border: rgba(255, 255, 255, 0.125);
+    --window-content-bg: rgba(17, 25, 40, 0.9);
+    --window-content-border: rgba(255, 255, 255, 0.125);
+    --window-content-text-color: #ffffff;
+    --window-header-text-color: #ffffff;
+    --icon-bg: rgba(17, 25, 40, 0.8);
+    --icon-border: rgba(255, 255, 255, 0.125);
+    --context-menu-bg: rgba(17, 25, 40, 0.9);
+    --context-menu-border: rgba(255, 255, 255, 0.125);
+    --context-menu-text-color: #ffffff;
+    --hover-bg: rgba(255, 255, 255, 0.1);
+    --hover-text-color: #ffffff;
+}
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Satoshi', sans-serif;
+    box-sizing: border-box;
+}
+html , body{
+    height: 100%;
+    width: 100%;
+    color: var(--text-color);
+}
+#taskbar{
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background-color: var(--taskbar-bg);
+    border: 1px solid var(--taskbar-border);
+    color: var(--text-color);
+    padding: 0 15px;
+}
+#taskbar::selection{
+    background-color: transparent;
+}
+#taskbar button{
+    cursor: pointer;
+}
+.window-header{
+    padding: 0 1%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--window-header-bg);
+    border: 1px solid var(--window-header-border);
+    color: var(--window-header-text-color);
+    font-weight: 600;
+    font-size: 1.2em;
+    height: 40px;
+    line-height: 40px;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -o-user-select: none;
+    -webkit-app-region: drag;
+}
+.window-header button{
+    padding: 0 10px;
+}
+.window-header::selection{
+    background-color: transparent;
+}
+.window-content{
+    padding: 0 1%;
+    background-color: var(--window-content-bg);
+    border: 1px solid var(--window-content-border);
+    color: var(--window-content-text-color);
+    height: calc(100% - 40px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-size: 1em;
+    line-height: 1.5;
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    -o-user-select: text;
+    -webkit-app-region: no-drag;
+}
+.window-content::selection{
+    background-color: transparent;
+}
+.file-item:hover, .folder-item:hover{
+    background-color: var(--hover-bg);
+    color: var(--hover-text-color);
+}
+.minimize-button{
+    color: var(--window-header-text-color);
+}
+.icon-container{
+    padding: 5px;
+    margin: 2px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* background-color: var(--hover-bg); */
+    color: var(--hover-text-color);
+}
+.icon-container:hover{
+    background-color: var(--icon-bg);
+    color: var(--text-color);
+    border: 1px solid var(--icon-border);
+}
+
+.icon-container input{
+    text-align: center;
+    padding: 0 2px;
+    letter-spacing: 0.1px;
+    line-height: 0.8;
+    width: 100%;
+}
+.icons{
+    padding: 10px;
+}
+
+#context-menu{
+    padding: 10px;
+     backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background-color: var(--context-menu-bg);
+    border-radius: 12px;
+    border: 1px solid var(--context-menu-border);
+}
+#context-menu::selection{
+    background-color: transparent;
+}
+#context-menu li{
+    padding: 5px 10px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--context-menu-text-color);
+    display: flex;
+    align-items: center;
+}
+#context-menu li img{
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+}
+.taskbar {
+  width: 100vw;
+  height: 3rem;
+  position: absolute;
+  bottom: 0;
+  background-color: var(--taskbar-bg);
+  color: var(--text-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 1rem;
+}
+.taskbar .weather {
+    width: 8vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+.taskbar .weather img {
+  width: 2.5rem;
+}
+.taskbar .btns {
+  height: 100%;
+}
+.taskbar .btns img {
+  height: 2.4rem;
+  cursor: pointer;
+}
+.taskbar .dateCalendar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+  position: relative;
+}
+.taskbar .dateCalendar .date {
+  font-size: 0.9rem;
+}
+.taskbar .dateCalendar .calendar {
+  font-size: 1rem;
+}
+
+.menu {
+  width: 45rem;
+  height: 35rem;
+  position: absolute;
+  display: none;
+  transition: all ease-in cubic-bezier(0.47, 0, 0.745, 0.715);
+  transform: translateX(-50%);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  left: 50%;
+  bottom: 8%;
+  background-color: var(--taskbar-bg);
+  color: var(--text-color);
+}
+.menu input {
+  width: 100%;
+  border-radius: 1rem;
+  padding: 0.4rem 0.5rem;
+  background: transparent;
+  outline: none;
+  border: 1px solid gray;
+}
+.menu .apps {
+  margin-top: 2rem;
+}
+.menu .apps .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu .apps .heading h1 {
+  font-size: 1rem;
+}
+.menu .apps .heading button {
+  font-size: 0.8rem;
+  background-color: var(--hover-bg);
+  border: none;
+  padding: 0.1rem 0.2rem;
+  border-radius: 0.2rem;
+}
+.menu .apps .apps {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.menu .apps .apps img {
+  width: 3rem;
+  padding: 0.1rem;
+}
+.menu .apps .apps img:hover {
+  background-color: var(--hover-bg);
+  border-radius: 0.2rem;
+}
+.taskbar-button {
+  width: 32px;
+  height: 32px;
+  margin-right: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  padding: 2px;
+}
+
+.taskbar-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* Resize container */
+.resize-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Base resize handle styles */
+.resize-handle {
+  position: absolute;
+  pointer-events: all;
+  z-index: 11;
+}
+
+/* Corner handles - 8x8 pixels */
+.resize-nw {
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  cursor: nw-resize;
+}
+
+.resize-ne {
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  cursor: ne-resize;
+}
+
+.resize-sw {
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  cursor: sw-resize;
+}
+
+.resize-se {
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  cursor: se-resize;
+}
+
+/* Edge handles */
+.resize-n {
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  cursor: n-resize;
+}
+
+.resize-s {
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  cursor: s-resize;
+}
+
+.resize-w {
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  cursor: w-resize;
+}
+
+.resize-e {
+  right: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  cursor: e-resize;
+}
+
+/* Optional: Visual feedback on hover (for testing) */
+.resize-handle:hover {
+  background-color: rgba(0, 123, 255, 0.2);
+}
+
+/* Window positioning */
+.window {
+  position: absolute;
+  overflow: hidden;
+  min-width: 300px;
+  min-height: 200px;
+}

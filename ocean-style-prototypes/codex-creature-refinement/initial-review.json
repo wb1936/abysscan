@@ -1,0 +1,15 @@
+{
+  "reviewed_set": "codex-siphonophore-depth-study native originals",
+  "scope": "Original artwork viewed previously at native size and in actual browser table; structural review, not biological validation.",
+  "images": [
+    {"depth":"sunlight","overall":7.8,"colony_identity":8.5,"pixel_style":5.5,"finding":"Clear connected stem and warm palette, but fine softly shaded membranes instead of coarse game pixels."},
+    {"depth":"twilight","overall":7.7,"colony_identity":8.5,"pixel_style":5.5,"finding":"Stable layout and blue/lavender treatment; still finely shaded, with too much surface texture for a low-resolution sprite."},
+    {"depth":"midnight","overall":7.8,"colony_identity":8.5,"pixel_style":5.5,"finding":"Luminous chain reads clearly; highlights and texture are too detailed for the strict retro brief."},
+    {"depth":"abyss","overall":7.4,"colony_identity":8.5,"pixel_style":5.5,"finding":"Connected colony preserved, but brightness is close to Midnight and the pixel styling remains too soft."},
+    {"depth":"trench","overall":7.9,"colony_identity":8.5,"pixel_style":5.5,"finding":"Darkest body, readable outline and coherent structure; native rendering remains too finely textured."}
+  ],
+  "decision": "Improve the coarse-pixel method before expanding generation.",
+  "selection_gate": {"overall":"greater than 8.0/10","defining_anatomy":"greater than 8.0/10","pixel_style":"greater than 8.0/10","checks":["Readable full-body silhouette at actual game size","No malformed defining trait or ambiguous parasite relationship","No detached fragments or clipped body","Coherent family shape and distinguishable depth treatment","True alpha and original provenance verified"]},
+  "pipeline_note": "Preserve native originals. Explicitly labelled game-sprite exports may downsample, restrict palette and normalize alpha; they are not native-resolution outputs or procedurally drawn substitutes. Each new depth candidate must still come from a separate native image-generation call, not a local colour swap.",
+  "authorization": "User requests iterative Codex replacements until the set is worth keeping. Existing ChatGPT account only; no new purchases, subscriptions, RetroDiffusion calls, provider fallback or goal focus changes."
+}

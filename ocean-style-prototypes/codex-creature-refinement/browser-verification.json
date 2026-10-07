@@ -1,0 +1,8 @@
+{
+  "url":"http://127.0.0.1:8774/index.html",
+  "desktop":{"viewport":[1440,1000],"rows":6,"depth_columns":5,"game_images_loaded":30,"natural_game_dimensions":[256,256],"keepers":30,"page_overflow":false,"table_overflow":false},
+  "view_modes":{"native_sources_loaded":30,"native_dimensions":[1254,1254],"native_scores_explicitly_apply_to_game_exports":true,"before_originals_loaded":30,"before_dimensions":[256,256],"before_images_not_mislabeled_as_new_keepers":true,"before_preview_explanation_checked":true},
+  "controls":{"preview_modal":true,"close_preview":true,"light_checkerboard":true,"ocean_backdrop_restored":true},
+  "mobile":{"viewport":[390,844],"images_loaded":30,"keepers":30,"page_overflow":false,"table_scrolls_internally":true,"preview_modal":true},
+  "visual_review":"Actual current 30 game exports viewed as six labelled row sheets, native octopus master inspected, and full rendered desktop table screenshot reviewed on intended ocean backdrops. All five octopus exports have eight separately visible curled arm tips. Dark tiers remain deliberately subdued but silhouettes are readable. Scores are prototype game-art judgements, not independent biology validation."
+}

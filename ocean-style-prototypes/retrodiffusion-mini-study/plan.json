@@ -1,0 +1,32 @@
+{
+  "previous_microdollars": 3160000,
+  "budget_microdollars": 340000,
+  "estimated_microdollars": 300000,
+  "expected_outputs": 6,
+  "jobs": [
+    {
+      "id": "fast-low-res-octopus",
+      "cost_microdollars": 30000
+    },
+    {
+      "id": "fast-low-res-anglerfish",
+      "cost_microdollars": 30000
+    },
+    {
+      "id": "classic-octopus",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "classic-anglerfish",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "low-resolution-octopus",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "low-resolution-anglerfish",
+      "cost_microdollars": 60000
+    }
+  ]
+}

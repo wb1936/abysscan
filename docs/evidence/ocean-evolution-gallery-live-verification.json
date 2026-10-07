@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate previews; independent Sonnet review pending",
+  "route": "http://127.0.0.1:4197/ocean-style-prototypes/codex-creature-depth-evolution/index.html",
+  "gallerySource": "ocean-style-prototypes/codex-creature-depth-evolution/index.html",
+  "stageMapping": {
+    "sunlightTwilight": "shared Base form",
+    "midnightAbyss": "shared evolved form",
+    "trench": "advanced form"
+  },
+  "familyOrder": ["Anglerfish", "Viperfish", "Siphonophore", "Isopod Host Fish", "Cookiecutter Shark", "Squid → Kraken"],
+  "visibleCards": 18,
+  "candidateDeepCards": 12,
+  "squidBaseSource": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/squid-kraken-v1/squid-base-native.png",
+  "squidCandidateDeepSources": [
+    "ocean-style-prototypes/codex-creature-depth-evolution/revisions/squid-kraken-v1/squid-midnight-abyss-native.png",
+    "ocean-style-prototypes/codex-creature-depth-evolution/revisions/squid-kraken-v1/squid-trench-native.png"
+  ],
+  "originalOctopusAssetsPreserved": true,
+  "visualEvidence": {
+    "fullPageDesktop": "docs/evidence/ocean-evolution-gallery-three-form-current-20261007-1119.png",
+    "fullPageMobile": "docs/evidence/ocean-evolution-gallery-three-form-audit.png",
+    "desktopCapturePixels": [1425, 4094],
+    "reviewerReport": "docs/evidence/ocean-evolution-sonnet55-round1.md",
+    "reviewerReportStatus": "pending"
+  },
+  "browserChecks": {
+    "imageRequests": {"existingVariantExports": {"count": 15, "http200": 15}, "squidPreviewExports": {"count": 3, "http200": 3}},
+    "javascriptOrGalleryAssetErrors": 0,
+    "consoleNote": "The temporary Python static server returned 404 for /favicon.ico; all 18 gallery image requests succeeded."
+  },
+  "limits": [
+    "All current Midnight/Abyss and Trench images are marked candidate preview · redraw pending; this capture does not constitute final-art approval.",
+    "No new image-generation calls have been made. The requested Sonnet 5.5 high review is in progress; generation follows only for family stages the reviewer rejects, subject to action-review and native Codex availability."
+  ]
+}

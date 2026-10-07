@@ -1,0 +1,66 @@
+[
+    {
+        "name": "File Explorer",
+        "img": "./assets/file-explorer.png",
+        "contents": [
+            {
+                "name": "Resume.txt",
+                "type": "file"
+            },
+            {
+                "name": "Project",
+                "type": "folder",
+                "contents": [
+                    {
+                        "name": "index.html",
+                        "type": "file"
+                    },
+                    {
+                        "name": "style.css",
+                        "type": "file"
+                    },
+                    {
+                        "name": "script.js",
+                        "type": "file"
+                    }
+                ]
+            }
+        ]
+    },{
+        "name":"notes",
+        "img": "./assets/notes.png",
+        "contents": [
+            {
+                "name": "Note1.txt",
+                "type": "file"
+            },
+            {
+                "name": "Note2.txt",
+                "type": "file"
+            },
+            {
+                "name":"PrivateNote",
+                "type":"folder",
+                "contents": [
+                    {
+                        "name": "SecretNote.txt",
+                        "type": "file"
+                    }
+                ]
+            }
+        ]
+    },{
+        "name":"recycle bin",
+        "img": "./assets/recycle.png",
+        "contents": [
+            {
+                "name": "DeletedFile1.txt",
+                "type": "file"
+            },
+            {
+                "name": "DeletedFile2.txt",
+                "type": "file"
+            }
+        ]
+    }
+]

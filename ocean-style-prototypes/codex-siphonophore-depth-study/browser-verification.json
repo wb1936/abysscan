@@ -1,0 +1,7 @@
+{
+  "url": "http://127.0.0.1:8773/index.html",
+  "desktop": {"viewport": [1440,900], "images_loaded": 10, "native_images": 5, "original_comparisons": 5, "broken_images": 0, "rows": 2, "depth_columns": 5, "page_overflow": false, "table_overflow": false},
+  "mobile": {"viewport": [390,844], "images_loaded": 10, "page_overflow": false, "table_scrolls_internally": true, "preview_modal_worked": true},
+  "controls": {"light_backdrop": "checked", "image_preview": "checked", "close_preview": "checked"},
+  "visual_review": "All five native originals viewed independently, and full browser comparison screenshot inspected. Connected colony structure is substantially clearer and more consistent than RetroDiffusion originals. Fine pixel texture/soft shading remains a mismatch to strict coarse 16-bit sprites."
+}

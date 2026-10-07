@@ -1,0 +1,748 @@
+{
+  "version": 1,
+  "source": "Dioramas Abyss local production build",
+  "files": [
+    {
+      "path": "ui/abyss/assets/flock-BUJDfhon.js",
+      "sha256": "5c670519f4ca4bee0235b2f22418aeb83e9a8367ee4e3d63218163ec85d41ab7",
+      "bytes": 10721,
+      "mime": "text/javascript; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/assets/flock-Dy7q1YJ1.js",
+      "sha256": "38c934a8194ea7c947c77a2275ce6be2710bede8a217db1f7112d1baea238389",
+      "bytes": 65,
+      "mime": "text/javascript; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/assets/flock.worker-DYITylI0.js",
+      "sha256": "0669077d1933db2adc4fd24bcf7917fa298c26f50b5ef988a7138c6b9c4d1f79",
+      "bytes": 10835,
+      "mime": "text/javascript; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/assets/index-D8CplD1t.js",
+      "sha256": "f7e9622bf58cb2263ba6acc18ab2bc04c9e9a2cb0522cb448741468173d12b7f",
+      "bytes": 1374437,
+      "mime": "text/javascript; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/assets/index-DaFenpNB.css",
+      "sha256": "6d7036c126660ddc7b037dbd152009581ead9d1610aa9ba8fc5a0a2e10bf1793",
+      "bytes": 28153,
+      "mime": "text/css; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/desktop-entry.js",
+      "sha256": "ef365879038acd0d96d4e90aad80f814d91fd7c712354af0a4e97d7db7cd4103",
+      "bytes": 473,
+      "mime": "text/javascript; charset=utf-8",
+      "owner": "integration"
+    },
+    {
+      "path": "ui/abyss/index.html",
+      "sha256": "0ae55662bd46c40a26f1a4e5380e901c137bfff10b1e4e9c4fd37f863ad0ef94",
+      "bytes": 12144,
+      "mime": "text/html; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/LICENSE-dioramas.txt",
+      "sha256": "c17d0932e8bd123730dd9492d447f2b7bed9033c662fcd89fa8812912f1bc012",
+      "bytes": 1084,
+      "mime": "text/plain; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/LICENSE-gsap.txt",
+      "sha256": "66a79667b0538b19634b5a000a9a3debe588c98d390424e73e5d4de847270828",
+      "bytes": 6199,
+      "mime": "text/plain; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/LICENSE-lenis.txt",
+      "sha256": "bba15b1137346a73ed8c35e7f20961a69e0ed842d956a50339240c3e7b08c089",
+      "bytes": 1096,
+      "mime": "text/plain; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/LICENSE-postprocessing.txt",
+      "sha256": "b7650918449bd5fb011ce30ce0e5bcda27aa9639db1fb3aef8c67c32945237f2",
+      "bytes": 858,
+      "mime": "text/plain; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/LICENSE-three.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081,
+      "mime": "text/plain; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/barreleye.glb",
+      "sha256": "4dc41f2407dbe8576037a9b7be98d8017dc22b193e1f867faf02f030a26b89a7",
+      "bytes": 574656,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/cookiecutter.glb",
+      "sha256": "ee738d07c37147ff4d2f87336914e9203434c954aef09ad3b0dbe5528074be30",
+      "bytes": 502184,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/cuttlefish.glb",
+      "sha256": "0ca75959c545d0d31696dcedb5a31d051482c2649961f8e855dfbf981f6d03d9",
+      "bytes": 651632,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/frogfish-a.glb",
+      "sha256": "9e66c0859b9ca52347381b3e82d768887bb6805ee8d3951d802b8c8f75047d39",
+      "bytes": 872216,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/frogfish-b.glb",
+      "sha256": "75bf45afa4c3f6ca79119ef32c32b12434c4300a575b14c574a9c3d8b179baf2",
+      "bytes": 882752,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/gulper.glb",
+      "sha256": "9c61a1c202318c370b5874864c8fd75343a44d917aa37d6aca382902f1a21eca",
+      "bytes": 673696,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/hostfish.glb",
+      "sha256": "a8f10f585a55559cbc0ac55cce9cf14203f34ee87982b221a4336f39baee7aeb",
+      "bytes": 1046724,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/kraken.glb",
+      "sha256": "a2eea15725739986449276e6865c4469d6d55c5d30a60fd83e126d8a44ffd109",
+      "bytes": 716448,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/lamprey.glb",
+      "sha256": "0b6446b7bc4e82181987bbd2ce3bf7e2d74bccf1885dac8a912a01deeaee66e4",
+      "bytes": 487292,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/moray.glb",
+      "sha256": "27643d651a78ac609f32492fb8d0998af3723147b58a35cbbf772e074a0a09b2",
+      "bytes": 1460752,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/octopus.glb",
+      "sha256": "844e068a85a08faaa78b6e3c0be9c303922f33bea5260ddb25e7af7285a2b3b5",
+      "bytes": 665916,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyss-species/viperfish.glb",
+      "sha256": "3ca5026773f6d16d9b164317b59512806978064aeb9e5dbe13fb77eb21d03d1e",
+      "bytes": 507796,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/models/abyssal/angler.glb",
+      "sha256": "88ba6a336163e75f82bb16342fe971c11e7eb562e7d20b8f781e9f52dfa581cd",
+      "bytes": 4496044,
+      "mime": "model/gltf-binary",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/NOTICE.txt",
+      "sha256": "ab9d43f1c7d8b22b370bc5e90d84d6f64668b726b5c474a7f82db642722e470a",
+      "bytes": 906,
+      "mime": "text/plain; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/ground054/asset-grabber-manifest.json",
+      "sha256": "199d99c1738db617e0a83e8a0e6d62b1b77640ed5fed210fb99f51c9b0d77cc0",
+      "bytes": 4510,
+      "mime": "application/json; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/ground054/color.jpg",
+      "sha256": "bc40c2e47ae5be5f70bed08358d3b2e5bff2bd8cf44dfdff0f593f9268cbbd0e",
+      "bytes": 152649,
+      "mime": "image/jpeg",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/ground054/normal.jpg",
+      "sha256": "5cb01bf085dbffcc42402f87fbfef8c70fe26eaf51b0e1a3954a16c8935a3c61",
+      "bytes": 328662,
+      "mime": "image/jpeg",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/ground054/rough.jpg",
+      "sha256": "f80e9c49d7d0b134ee6ecace9c5146ffbfaeb3748b3bc83409f8efa158432c2d",
+      "bytes": 119988,
+      "mime": "image/jpeg",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/leather037/asset-grabber-manifest.json",
+      "sha256": "33a5484cea304757cc03f9df619839caac99b41aeda68dfdac66b77fcee2017b",
+      "bytes": 5164,
+      "mime": "application/json; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/leather037/normal.jpg",
+      "sha256": "50e5db357f904161fff19395a48d49d119283b424c0abec41e0bbbaa7aedff29",
+      "bytes": 334985,
+      "mime": "image/jpeg",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/leather037/rough.jpg",
+      "sha256": "336f23a345e34dc12bc3ff9aac56e6e4fe65780a8008f366f3c05678c2d86e4b",
+      "bytes": 213780,
+      "mime": "image/jpeg",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/bec.png",
+      "sha256": "01ec8598c0fce064eea97ce86f20de1be6695e6976bc6e0bbb5b9858979e6184",
+      "bytes": 15967,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/botnet.png",
+      "sha256": "0ba585dee520903e60a0f81261ff41b0646d8b85102de1930f313625bc213eb1",
+      "bytes": 10990,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/card-fraud.png",
+      "sha256": "ad34767bd87fe9632cef35316ca877a63e1df605d7a77894eaec6f49fb9dcb3b",
+      "bytes": 15359,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/espionage.png",
+      "sha256": "ff44212d8a5ecb8035adf6b5c632ea58f2ef6a1637467f029b8c5d43146dab47",
+      "bytes": 14798,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/exploit.png",
+      "sha256": "dc5ec37a9434fd92072664d95c14e55c31591018363e63529f8cb5ca46e58e1c",
+      "bytes": 16169,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/phishing.png",
+      "sha256": "84d97796d922d43eb25cff8670015f6044bbf675fa61000030809c074257fc96",
+      "bytes": 29631,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/provenance.json",
+      "sha256": "8712cb71452174702cfe1d3176aebe2b6e093c4cfcb36608e50ba9c1f6d1701e",
+      "bytes": 460,
+      "mime": "application/json; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/ransomware.png",
+      "sha256": "e2b56ad5f9dee67769c9c655821a4b23d25978c7dab647f9e297847a2c2650b1",
+      "bytes": 32627,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/social.png",
+      "sha256": "1c96181659f732111e2ce7df07ede5c766f614aa980a6e5e5a78fa6b440ec92c",
+      "bytes": 14591,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/supply-chain.png",
+      "sha256": "9d58fc6a2382413677d6444007706e22ddf76bb55cdc3cb3a306ac9831747062",
+      "bytes": 19654,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/theft.png",
+      "sha256": "f59287b92995f2946baa6f2f6a6250f5c0f6600b74cca6c13fa509bbb7e10563",
+      "bytes": 14946,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/vulnerability.png",
+      "sha256": "04ea4a51ae808b67dcfa7cb6b7eea5d06b2d401477292f51ac173258557e8abe",
+      "bytes": 38601,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/legend/wiper.png",
+      "sha256": "3f482dfc34ce8928a11b7dba49c2fa097b6f73a43b7f7d76474d5f8548085290",
+      "bytes": 14157,
+      "mime": "image/png",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/rock035/asset-grabber-manifest.json",
+      "sha256": "7f7d168fca8bd94cd999d019f5e741fec926fe14a12225a74ce5ea3a04e2fa28",
+      "bytes": 3427,
+      "mime": "application/json; charset=utf-8",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/rock035/color.jpg",
+      "sha256": "f5ba2fc3fcc0ce790674654f852d4edc05d8459cd583c63118d5b0b40b67b017",
+      "bytes": 209530,
+      "mime": "image/jpeg",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/rock035/normal.jpg",
+      "sha256": "42082f826d4c44e92d165ae05cdfcfbd2714a11ddd1c9a1d65123f7ed237b411",
+      "bytes": 922697,
+      "mime": "image/jpeg",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/textures/abyss/rock035/rough.jpg",
+      "sha256": "0ff71ffcadf090711a47997b5e3a7d0c4e9d8fa795c2c7db364e4326152b9cd9",
+      "bytes": 156736,
+      "mime": "image/jpeg",
+      "owner": "renderer"
+    },
+    {
+      "path": "ui/abyss/retro-pixel.css",
+      "owner": "retro-theme",
+      "sha256": "c139b8cbc513835e1dd02670a0e71a0148e8fb59c40569cef1811af4e6029a97",
+      "bytes": 26480,
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "path": "ui/abyss/retro-pixel.js",
+      "owner": "retro-theme",
+      "sha256": "b4434584338a3a2876d9bf4dd3ae1d22b7bce8592fa52b7006425df00a7798ec",
+      "bytes": 16014,
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/botnet.png",
+      "owner": "retro-theme",
+      "sha256": "10cc22f7942ba197c4a93a0ed0f45ecfdbd031177216b89bb6f0e3172caa685a",
+      "bytes": 5624,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/exploit.png",
+      "owner": "retro-theme",
+      "sha256": "8425ae7e67d9dd74e17a20fede2d34ad435a17c48fa8042777f55d22bdc09e29",
+      "bytes": 3663,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/phishing.png",
+      "owner": "retro-theme",
+      "sha256": "422b2bf1b7ea1839cd5c818db71267aa1812defca82be9619c239af35de05166",
+      "bytes": 8757,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/ransomware.png",
+      "owner": "retro-theme",
+      "sha256": "443cd5ede521b300120236fe890aee3314349ce10b7192b25f1501c49301b1d1",
+      "bytes": 9792,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/supply-chain.png",
+      "owner": "retro-theme",
+      "sha256": "cba95c6a6c5c470523a4da6938575801c4f8ad8f72007d7a9134958c032e367a",
+      "bytes": 4646,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/theft.png",
+      "owner": "retro-theme",
+      "sha256": "7b817a03ad95384bf46f7f9febb5427c384092377f2e926d3b611b59e402b97a",
+      "bytes": 4831,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/loader-angler.png",
+      "owner": "retro-theme",
+      "sha256": "70a01bdac17e8cd679548ea5dab0508419bfd9bac54a41b4e9457fb55f1fa187",
+      "bytes": 8214,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/fonts/Jersey10-Regular.woff",
+      "owner": "retro-theme",
+      "sha256": "fcda120de6113e7f86a52e9894c281fb4a06e8ac4dc33539da9687830d2b689b",
+      "bytes": 26920,
+      "mime": "font/woff"
+    },
+    {
+      "path": "ui/abyss/fonts/OFL-Jersey10.txt",
+      "owner": "retro-theme",
+      "sha256": "436d5836064cec796c7ddde6fb4faeabdb6f2f17443a24a30d0c38b75d13f922",
+      "bytes": 4395,
+      "mime": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "ui/abyss/fonts/AbyssPixelArrows.woff",
+      "owner": "retro-theme",
+      "sha256": "1d8d784b7188110cc53ec65e99863a00ecbec00d4ae9bbb89119aad6c574a5a7",
+      "bytes": 816,
+      "mime": "font/woff"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/bec.png",
+      "owner": "retro-theme",
+      "sha256": "3d1c4279279e3ad6142ef3dc63c41cde9e287c184d9d33a0f45288371a910ae9",
+      "bytes": 14690,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/card-fraud.png",
+      "owner": "retro-theme",
+      "sha256": "dac983a0b57c540255c83ed8ae45d26031b1cee5e4284951b150abb4a43da176",
+      "bytes": 5992,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/espionage.png",
+      "owner": "retro-theme",
+      "sha256": "bb4bd19b94d0c542e2e2ff9d45d651b6098e5c53ca66cf2b7976a8e1e39b4639",
+      "bytes": 11576,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/social.png",
+      "owner": "retro-theme",
+      "sha256": "d3a2d3ab7fdbcbd3b714fe153ae62eb2b3f046fc852cb58087cb492882692c19",
+      "bytes": 11359,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/vulnerability.png",
+      "owner": "retro-theme",
+      "sha256": "b24ddb40a506970f7bbf2f49ffa828af7b1c5d55342f5b9add4e8b3b5a90d4c4",
+      "bytes": 5190,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/legend/wiper.png",
+      "owner": "retro-theme",
+      "sha256": "85d74aea9c527513e2934c57a0c9040388b6f9640a79d371123fdeea1a64461a",
+      "bytes": 10810,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/provenance.json",
+      "owner": "retro-theme",
+      "sha256": "fef17c66049a04acd18da2fb6b8530902778dda89ea99071ff90739ab0a93e8c",
+      "bytes": 22708,
+      "mime": "application/json; charset=utf-8"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/anglerfish-abyss-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "d2a81517167e7bf72bdc647cb9f0d071d3aba6a1c9f4cadeb180c4b488b85900",
+      "bytes": 21074,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/anglerfish-midnight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "bd7bc2f9215067fc5a9238956762dab92887bd6d7c7ccff2b6a2cdd4b4ec0ac4",
+      "bytes": 23041,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/anglerfish-sunlight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "7cb71c74091d6bd89a3bb696d4697d8a11559ba0b8f6d46e96bf0e7da325faef",
+      "bytes": 27841,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/anglerfish-trench-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "edfc50ac0d175ac9e9fea6504ce12d45801127bbbd2c6606ce8ad9135f5fd537",
+      "bytes": 21666,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/anglerfish-twilight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "587cb105eeeb1943f3b086bc4bbda53ce151801aac4d3f69d3c24e283f82f3b1",
+      "bytes": 25880,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/bec.png",
+      "owner": "retro-theme",
+      "sha256": "e6f960bffe2e7672f9a8ce00d7beef8d5c7c51d9687d6f795f3334044095d230",
+      "bytes": 9026,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/card-fraud.png",
+      "owner": "retro-theme",
+      "sha256": "6e9ac7d2039a1035cb9feaaca479ec67d6b21b8782b459b4e1207179004bc484",
+      "bytes": 4955,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/cookiecutter-abyss-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "ca61cc514cff8387f14480b72ab932ee5c56eb20001ace1eb216ae37df58cf31",
+      "bytes": 16280,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/cookiecutter-midnight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "bfaa44874b4fec3dc3aa4c78e544d6d32defb048ca78d8b31a4fbeab99bec76e",
+      "bytes": 15602,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/cookiecutter-sunlight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "e4b2bc029033c366fe3b78fac547d477f11fdf1f98c48814c4cce5af4a4e7465",
+      "bytes": 18713,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/cookiecutter-trench-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "3f2c64fedc758c7315fd3cc7ada1dbe34e9e98efb6b14541cfb4c33429652168",
+      "bytes": 16664,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/cookiecutter-twilight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "05ebb80f806ad29f7ccf1bf39e15e6bffe519871e2b2cc95e249e149e832ef4e",
+      "bytes": 14096,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/espionage.png",
+      "owner": "retro-theme",
+      "sha256": "e1e825a52cde9334f495d3eb20170de8100ad8365ad54ad31d4b022835c5cd2a",
+      "bytes": 8829,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/isopod-host-abyss-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "5f64d41bd4804ddc62b73ecaaa5022df8ece8afcae04b3ee0992a316fb50a29a",
+      "bytes": 12505,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/isopod-host-midnight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "bf4495d678d98ae36d8777629fc940ac206e8a2da2bd10ed229db7c03793fa10",
+      "bytes": 12544,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/isopod-host-sunlight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "c1986ba3bd5f29b48263437aea9b04c4b4f02d56a6f7308467e1626a5bd16c82",
+      "bytes": 17189,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/isopod-host-trench-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "96cff05f83411f9086dbdd40c03eac2f1b745b8cc386bf5a539f92b620f37592",
+      "bytes": 11036,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/isopod-host-twilight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "a41762fac2c4bbd27b398b47c811f989a9f470c4d6c61b9732f561460342e1fd",
+      "bytes": 9906,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/octopus-abyss-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "66373e6e46aa865a5a4ba4465af902b40aa6c46e196ab0697f33cafbfb5b2d8f",
+      "bytes": 38194,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/octopus-midnight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "049dd1b6e5651a3fad3169c92c0f313562a2606bf4179a2bc487ad237a9148e1",
+      "bytes": 34007,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/octopus-sunlight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "945e200df95a65b04189dbe3ae944007ffa7e517d3f9ce989a35c10bd16a1092",
+      "bytes": 44377,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/octopus-trench-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "a34a662615f3d0271feab9c45ce3a45f714e962e980f84f39835de66b8c105a6",
+      "bytes": 39546,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/octopus-twilight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "276d296f6a8209722a0a72d5e85a565dcd0d53b34e8b68b107813ec259512aec",
+      "bytes": 36889,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/siphonophore-abyss-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "bb35bc0499c6734aa7f21b869195dded3b5788693a25eb087a430f699421b4d9",
+      "bytes": 17618,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/siphonophore-midnight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "4a83346a4d25e74de69acf24f9d7b860a83f43ab8d1f4a124e1cff879a9c799a",
+      "bytes": 19078,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/siphonophore-sunlight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "b2b2e59119a7c35e1fc07fbfcf3796405c4720fbf0deed5757c21dbd14cccaea",
+      "bytes": 20785,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/siphonophore-trench-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "68e9ece1a4c637f79066c2e6ba4c772860eff6549cd1c970eb2bbb90e354324a",
+      "bytes": 16957,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/siphonophore-twilight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "c2f2ad745b01b208914abe38a8a10f155766fabd409b419b8b8308bf286650ac",
+      "bytes": 16900,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/social.png",
+      "owner": "retro-theme",
+      "sha256": "dcecd66975aa8507e568bcc0d2d44b5a675b29df0bf4eed61dd8cff8c08efbe6",
+      "bytes": 9120,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/viperfish-abyss-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "78d6e5ad2c407e2c25943aad4b869243c7cd295131ff1225d1548d81e0162f38",
+      "bytes": 10772,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/viperfish-midnight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "054b4bf7b7a0fdc4684f80cad9baa7c03dbfe5543395e96dd12492aafd7f39f1",
+      "bytes": 10895,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/viperfish-sunlight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "a4beb46dc0ef76f55a44b89f6971bc24d1229f34bed54a2a1fd6e94df6e9c4b6",
+      "bytes": 13398,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/viperfish-trench-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "59b9211ecdd773186861081f2655100a92b1e0ef82faef61dad65ca02e65711c",
+      "bytes": 11088,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/viperfish-twilight-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "1ef121c563c5a024dd6e9d2e5eda35fc434a1c8e7816d65d3dec7a9417b4326e",
+      "bytes": 11573,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/vulnerability.png",
+      "owner": "retro-theme",
+      "sha256": "032f68a21155fe74067e461afd3684dcc6474ecd0d0729a98e2908336d84018e",
+      "bytes": 4990,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/wiper.png",
+      "owner": "retro-theme",
+      "sha256": "dabb6d27c8aeefa5d3489be7e268bfcefa0ff88230a5f9c37bf71880beab6c45",
+      "bytes": 9924,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/assets/index-retro.js",
+      "owner": "retro-theme",
+      "sha256": "ba3fb541bd7e5376ab4a19402a4be72818583990f13c24fcb45c46328463d358",
+      "bytes": 1374621,
+      "mime": "text/javascript; charset=utf-8"
+    }
+  ]
+}

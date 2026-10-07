@@ -1,0 +1,24 @@
+## Completed
+
+One built-in `image_gen.imagegen` request succeeded. Its exposed schema supports a prompt, reference-image paths, and transparency, with no animation or video output parameter. The native result is a still PNG sheet; the GIF below is an offline assembly of its eight cell crops. No retry or provider fallback was used, and no quota error appeared.
+
+- [Native sheet](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-animation/pilot/octopus-motion-sheet-native.png)
+- [Assembled 8-frame GIF](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-animation/pilot/octopus-motion-assembled.gif)
+- [Generation report](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-animation/pilot/generation-report.json)
+- [Original native staging PNG](C:/Users/warcr/.codex/generated_images/01a11243-9472-7411-b1e1-53a32e679aa8/exec-da8a541e-2a31-4b42-9087-169a46a3c2f1.png)
+
+The report records the full prompt, supported and submitted parameters, reference roles and hashes, source and copy hashes, and image metadata. The source and pilot copy SHA-256 values match: `e8f54cb4a70c6053333849de18533bc7846381037cb6c93a60fd23e36840f552`.
+
+## Review against the existing RD loop
+
+The sheet shows eight non-identical octopus poses. I saw eight arms and two eyes per pose, with no obviously missing or clipped octopus. The assembled GIF has eight unique decoded frames at 150 ms each. The existing RD native GIF is 8 frames at 128×128; its game GIF is 14 playback frames at 256×256. Visually, Codex kept the octopus identity and turquoise/cream palette, while the RD sheet leaves substantially more space around the creature.
+
+The main prompt failures are measurable:
+
+- All eight cells miss the requested 15% transparent margin. Their minimum margins range from **0.23% to 4.97%**.
+- The 1774×887 sheet has a 2:1 aspect ratio, but its dimensions do not divide evenly into integer 4×2 cells; extraction used 443/444-pixel crops.
+- It contains **more than 65,536 unique RGBA colors** and **256 alpha levels**, missing the requested 16–24 color flat pixel style and no-antialiasing constraint.
+
+The GIF uses direct crops, with only transparent padding to make its frames uniform. No pose pixels were drawn, recolored, resized, or warped.
+
+**Quality review:** identity/anatomy 8.0/10; motion variety 6.0/10; layout 2.0/10; pixel style 2.0/10; overall 4.5/10.

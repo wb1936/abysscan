@@ -1,0 +1,40 @@
+{
+  "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-twilight.png",
+  "source_sha256": "1e0878ff0f12fa41fb1be50022fa1011afddc28be46a01b818adf8c3b4f247bd",
+  "native_dimensions": [
+    1254,
+    1254
+  ],
+  "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-twilight-128.png",
+  "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-twilight-256.png",
+  "logical_dimensions": [
+    128,
+    128
+  ],
+  "display_dimensions": [
+    256,
+    256
+  ],
+  "visible_colours": 21,
+  "depth_exposure": {
+    "target_mean_srgb_luma": 95,
+    "native_export_mean_before": 88.02,
+    "game_mean_after": 94.98,
+    "brightness_gain": 1.0793
+  },
+  "removed_isolated_speck_pixels": 0,
+  "remaining_alpha_component_sizes": [
+    1623
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "visible_bbox": [
+    29,
+    16,
+    99,
+    112
+  ],
+  "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+}

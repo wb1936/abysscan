@@ -1,0 +1,50 @@
+{
+  "ok": false,
+  "error": "Vultr API returned HTTP 404. instance not found",
+  "runId": "live-google-docs-oauth-2017",
+  "scenario": "google-docs-oauth-2017",
+  "attackKind": "mass-mail-worm",
+  "mode": "vultr",
+  "status": "failed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "destroyed",
+      "label": "Instance deleted; provider no longer returns it",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "vultr",
+    "instance": "vultr/not-created",
+    "startedAt": "2026-10-07T18:35:19.998Z",
+    "destroyedAt": "2026-10-07T18:50:44.270Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": null,
+  "isolation": null,
+  "publish": {
+    "posted": 3,
+    "failures": []
+  },
+  "flagship": {
+    "scenario": "google-docs-oauth-2017",
+    "attackKind": "mass-mail-worm",
+    "choice": "network-abuse x abyss; content attackKind is mass-mail-worm"
+  },
+  "region": "lhr",
+  "plan": "vc2-1c-1gb",
+  "vpc": "10.77.0.0/24",
+  "privateOnly": true,
+  "imageSha256": "1fcd1245ac7c2b5ba4789835c0a50e5cabc6153e6fc661d3b9d2e086a83250e6",
+  "snapshotId": "613e1cbb-973d-496d-a30f-a5a642576b0a",
+  "independentVerification": {
+    "guestInstanceId": "vultr/not-created",
+    "guestGetStatus": null,
+    "taggedInstancesRemaining": []
+  },
+  "savedAt": "2026-10-07T18:50:44.622Z"
+}

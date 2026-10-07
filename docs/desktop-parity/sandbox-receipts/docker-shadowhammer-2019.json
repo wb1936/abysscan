@@ -1,0 +1,148 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-shadowhammer-2019",
+  "scenario": "shadowhammer-2019",
+  "attackKind": "supply-chain-update",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: supply-chain-update, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "package-built",
+      "label": "Benign package acme-lib 1.0.0 built",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 2,
+      "kind": "update-published",
+      "label": "Tampered-update stand-in 1.0.1 published to the local registry",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 3,
+      "kind": "update-installed",
+      "label": "Host build-1 pulled 1.0.1 automatically",
+      "count": 1,
+      "total": 8
+    },
+    {
+      "seq": 4,
+      "kind": "update-installed",
+      "label": "Host build-2 pulled 1.0.1 automatically",
+      "count": 2,
+      "total": 8
+    },
+    {
+      "seq": 5,
+      "kind": "update-installed",
+      "label": "Host build-3 pulled 1.0.1 automatically",
+      "count": 3,
+      "total": 8
+    },
+    {
+      "seq": 6,
+      "kind": "update-installed",
+      "label": "Host build-4 pulled 1.0.1 automatically",
+      "count": 4,
+      "total": 8
+    },
+    {
+      "seq": 7,
+      "kind": "update-installed",
+      "label": "Host build-5 pulled 1.0.1 automatically",
+      "count": 5,
+      "total": 8
+    },
+    {
+      "seq": 8,
+      "kind": "update-installed",
+      "label": "Host build-6 pulled 1.0.1 automatically",
+      "count": 6,
+      "total": 8
+    },
+    {
+      "seq": 9,
+      "kind": "update-installed",
+      "label": "Host build-7 pulled 1.0.1 automatically",
+      "count": 7,
+      "total": 8
+    },
+    {
+      "seq": 10,
+      "kind": "update-installed",
+      "label": "Host build-8 pulled 1.0.1 automatically",
+      "count": 8,
+      "total": 8
+    },
+    {
+      "seq": 11,
+      "kind": "canary-fired",
+      "label": "All canaries fired; no payload exists",
+      "count": 8,
+      "total": 8
+    },
+    {
+      "seq": 12,
+      "kind": "summary",
+      "label": "supply-chain-update finished: 10 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 10,
+      "total": 10
+    },
+    {
+      "seq": 13,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-shadowhammer-2019/335e582b89f3",
+    "startedAt": "2026-10-07T15:07:40.510Z",
+    "destroyedAt": "2026-10-07T15:07:42.695Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 10,
+    "bytes": 392,
+    "layoutSha256": "caa23b469e72487a948df4978cbd109b7a16e336c0debcb0009c19665d41dc97",
+    "kind": "supply-chain-update",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "335e582b89f34d157c8da0c292a30c25cdd00d68e12b14b373007d76bb657201",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 16,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:07:42.700Z"
+}

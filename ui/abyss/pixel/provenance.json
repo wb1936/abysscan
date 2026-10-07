@@ -1,0 +1,348 @@
+{
+  "note": "Existing RetroDiffusion family stills plus six menu legend sprites generated with tools/retrodiffusion-menu-legend.py (rd_plus__retro, $0.36). Provider terms apply; no CC0 claim.",
+  "files": [
+    {
+      "output": "ui/abyss/pixel/legend/phishing.png",
+      "output_sha256": "422b2bf1b7ea1839cd5c818db71267aa1812defca82be9619c239af35de05166",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/inputs/anglerfish-twilight-still.png",
+      "source_sha256": "4ff2ed7181b0ee41447598579ec1ede874375617f2bf573834c732bd5e99f71c",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/exploit.png",
+      "output_sha256": "8425ae7e67d9dd74e17a20fede2d34ad435a17c48fa8042777f55d22bdc09e29",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/inputs/viperfish-twilight-still.png",
+      "source_sha256": "1901360abf3b347d163d8664ba5990dca324265db1da2ae71f78104339a8492c",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/botnet.png",
+      "output_sha256": "10cc22f7942ba197c4a93a0ed0f45ecfdbd031177216b89bb6f0e3172caa685a",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/inputs/siphonophore-twilight-still.png",
+      "source_sha256": "17807be7ab6b0a5b1edb61c489f6d0e4904b113effa0709a684d8813ef5d8719",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/theft.png",
+      "output_sha256": "7b817a03ad95384bf46f7f9febb5427c384092377f2e926d3b611b59e402b97a",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/inputs/cookiecutter-twilight-still.png",
+      "source_sha256": "9b5cf8efbcd78b1c36afc395d01c7fcfb92636421ebad1203fd3ef98d4153c72",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/supply-chain.png",
+      "output_sha256": "cba95c6a6c5c470523a4da6938575801c4f8ad8f72007d7a9134958c032e367a",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/inputs/isopod-host-twilight-still.png",
+      "source_sha256": "ea5140aa9bcad4d95251f90b63fffa92abc60edc0bb6b7c5fc7c726cdbb2071a",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/ransomware.png",
+      "output_sha256": "443cd5ede521b300120236fe890aee3314349ce10b7192b25f1501c49301b1d1",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/inputs/octopus-twilight-still.png",
+      "source_sha256": "8921b7d0bf642d436fa08329ff03660598f145676ff23740bc940467c690ac57",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/bec.png",
+      "output_sha256": "3d1c4279279e3ad6142ef3dc63c41cde9e287c184d9d33a0f45288371a910ae9",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-bec-01.png",
+      "source_sha256": "d3b6d5d33c0bd58dfea5aa88663405b470da7f598010032874f7ebaad1a24e99",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/card-fraud.png",
+      "output_sha256": "dac983a0b57c540255c83ed8ae45d26031b1cee5e4284951b150abb4a43da176",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-card-fraud-01.png",
+      "source_sha256": "023fbb58e24a601c9c49e63808505de83636f396de37edabacf081739546c4f1",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/espionage.png",
+      "output_sha256": "bb4bd19b94d0c542e2e2ff9d45d651b6098e5c53ca66cf2b7976a8e1e39b4639",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-espionage-01.png",
+      "source_sha256": "c9b53816d1f53c94f5664b4f04a7d9d8449032c9705fdff5cc90bc0bac6a6060",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/social.png",
+      "output_sha256": "d3a2d3ab7fdbcbd3b714fe153ae62eb2b3f046fc852cb58087cb492882692c19",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-social-01.png",
+      "source_sha256": "ac85f5e911ab05dc7dd8b804bafd3cbfb1c877a795c9c79c37376e9ef6f3709b",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/vulnerability.png",
+      "output_sha256": "b24ddb40a506970f7bbf2f49ffa828af7b1c5d55342f5b9add4e8b3b5a90d4c4",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-vulnerability-01.png",
+      "source_sha256": "42622bd69726012a77898ca08fb573ae7bb55283ac35169772b33d18b5d61b22",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/legend/wiper.png",
+      "output_sha256": "85d74aea9c527513e2934c57a0c9040388b6f9640a79d371123fdeea1a64461a",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-wiper-01.png",
+      "source_sha256": "fbd05b0ade2652e5d7283f343f0345bbfd98cbc05506aa8a9edebd67022c5e27",
+      "transform": "crop to opaque bounds, 2x nearest-neighbour, 8px transparent margin"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/anglerfish-sunlight-spritesheet.png",
+      "output_sha256": "7cb71c74091d6bd89a3bb696d4697d8a11559ba0b8f6d46e96bf0e7da325faef",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/anglerfish-sunlight-spritesheet.png",
+      "source_sha256": "7cb71c74091d6bd89a3bb696d4697d8a11559ba0b8f6d46e96bf0e7da325faef",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/anglerfish-twilight-spritesheet.png",
+      "output_sha256": "587cb105eeeb1943f3b086bc4bbda53ce151801aac4d3f69d3c24e283f82f3b1",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/anglerfish-twilight-spritesheet.png",
+      "source_sha256": "587cb105eeeb1943f3b086bc4bbda53ce151801aac4d3f69d3c24e283f82f3b1",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/anglerfish-midnight-spritesheet.png",
+      "output_sha256": "bd7bc2f9215067fc5a9238956762dab92887bd6d7c7ccff2b6a2cdd4b4ec0ac4",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/anglerfish-midnight-spritesheet.png",
+      "source_sha256": "bd7bc2f9215067fc5a9238956762dab92887bd6d7c7ccff2b6a2cdd4b4ec0ac4",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/anglerfish-abyss-spritesheet.png",
+      "output_sha256": "d2a81517167e7bf72bdc647cb9f0d071d3aba6a1c9f4cadeb180c4b488b85900",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/anglerfish-abyss-spritesheet.png",
+      "source_sha256": "d2a81517167e7bf72bdc647cb9f0d071d3aba6a1c9f4cadeb180c4b488b85900",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/anglerfish-trench-spritesheet.png",
+      "output_sha256": "edfc50ac0d175ac9e9fea6504ce12d45801127bbbd2c6606ce8ad9135f5fd537",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/anglerfish-trench-spritesheet.png",
+      "source_sha256": "edfc50ac0d175ac9e9fea6504ce12d45801127bbbd2c6606ce8ad9135f5fd537",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/viperfish-sunlight-spritesheet.png",
+      "output_sha256": "a4beb46dc0ef76f55a44b89f6971bc24d1229f34bed54a2a1fd6e94df6e9c4b6",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/viperfish-sunlight-spritesheet.png",
+      "source_sha256": "a4beb46dc0ef76f55a44b89f6971bc24d1229f34bed54a2a1fd6e94df6e9c4b6",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/viperfish-twilight-spritesheet.png",
+      "output_sha256": "1ef121c563c5a024dd6e9d2e5eda35fc434a1c8e7816d65d3dec7a9417b4326e",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/viperfish-twilight-spritesheet.png",
+      "source_sha256": "1ef121c563c5a024dd6e9d2e5eda35fc434a1c8e7816d65d3dec7a9417b4326e",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/viperfish-midnight-spritesheet.png",
+      "output_sha256": "054b4bf7b7a0fdc4684f80cad9baa7c03dbfe5543395e96dd12492aafd7f39f1",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/viperfish-midnight-spritesheet.png",
+      "source_sha256": "054b4bf7b7a0fdc4684f80cad9baa7c03dbfe5543395e96dd12492aafd7f39f1",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/viperfish-abyss-spritesheet.png",
+      "output_sha256": "78d6e5ad2c407e2c25943aad4b869243c7cd295131ff1225d1548d81e0162f38",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/viperfish-abyss-spritesheet.png",
+      "source_sha256": "78d6e5ad2c407e2c25943aad4b869243c7cd295131ff1225d1548d81e0162f38",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/viperfish-trench-spritesheet.png",
+      "output_sha256": "59b9211ecdd773186861081f2655100a92b1e0ef82faef61dad65ca02e65711c",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/viperfish-trench-spritesheet.png",
+      "source_sha256": "59b9211ecdd773186861081f2655100a92b1e0ef82faef61dad65ca02e65711c",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/siphonophore-sunlight-spritesheet.png",
+      "output_sha256": "b2b2e59119a7c35e1fc07fbfcf3796405c4720fbf0deed5757c21dbd14cccaea",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/siphonophore-sunlight-spritesheet.png",
+      "source_sha256": "b2b2e59119a7c35e1fc07fbfcf3796405c4720fbf0deed5757c21dbd14cccaea",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/siphonophore-twilight-spritesheet.png",
+      "output_sha256": "c2f2ad745b01b208914abe38a8a10f155766fabd409b419b8b8308bf286650ac",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/siphonophore-twilight-spritesheet.png",
+      "source_sha256": "c2f2ad745b01b208914abe38a8a10f155766fabd409b419b8b8308bf286650ac",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/siphonophore-midnight-spritesheet.png",
+      "output_sha256": "4a83346a4d25e74de69acf24f9d7b860a83f43ab8d1f4a124e1cff879a9c799a",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/siphonophore-midnight-spritesheet.png",
+      "source_sha256": "4a83346a4d25e74de69acf24f9d7b860a83f43ab8d1f4a124e1cff879a9c799a",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/siphonophore-abyss-spritesheet.png",
+      "output_sha256": "bb35bc0499c6734aa7f21b869195dded3b5788693a25eb087a430f699421b4d9",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/siphonophore-abyss-spritesheet.png",
+      "source_sha256": "bb35bc0499c6734aa7f21b869195dded3b5788693a25eb087a430f699421b4d9",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/siphonophore-trench-spritesheet.png",
+      "output_sha256": "68e9ece1a4c637f79066c2e6ba4c772860eff6549cd1c970eb2bbb90e354324a",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/siphonophore-trench-spritesheet.png",
+      "source_sha256": "68e9ece1a4c637f79066c2e6ba4c772860eff6549cd1c970eb2bbb90e354324a",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/cookiecutter-sunlight-spritesheet.png",
+      "output_sha256": "e4b2bc029033c366fe3b78fac547d477f11fdf1f98c48814c4cce5af4a4e7465",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/cookiecutter-sunlight-spritesheet.png",
+      "source_sha256": "e4b2bc029033c366fe3b78fac547d477f11fdf1f98c48814c4cce5af4a4e7465",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/cookiecutter-twilight-spritesheet.png",
+      "output_sha256": "05ebb80f806ad29f7ccf1bf39e15e6bffe519871e2b2cc95e249e149e832ef4e",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/cookiecutter-twilight-spritesheet.png",
+      "source_sha256": "05ebb80f806ad29f7ccf1bf39e15e6bffe519871e2b2cc95e249e149e832ef4e",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/cookiecutter-midnight-spritesheet.png",
+      "output_sha256": "bfaa44874b4fec3dc3aa4c78e544d6d32defb048ca78d8b31a4fbeab99bec76e",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/cookiecutter-midnight-spritesheet.png",
+      "source_sha256": "bfaa44874b4fec3dc3aa4c78e544d6d32defb048ca78d8b31a4fbeab99bec76e",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/cookiecutter-abyss-spritesheet.png",
+      "output_sha256": "ca61cc514cff8387f14480b72ab932ee5c56eb20001ace1eb216ae37df58cf31",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/cookiecutter-abyss-spritesheet.png",
+      "source_sha256": "ca61cc514cff8387f14480b72ab932ee5c56eb20001ace1eb216ae37df58cf31",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/cookiecutter-trench-spritesheet.png",
+      "output_sha256": "3f2c64fedc758c7315fd3cc7ada1dbe34e9e98efb6b14541cfb4c33429652168",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/cookiecutter-trench-spritesheet.png",
+      "source_sha256": "3f2c64fedc758c7315fd3cc7ada1dbe34e9e98efb6b14541cfb4c33429652168",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/isopod-host-sunlight-spritesheet.png",
+      "output_sha256": "c1986ba3bd5f29b48263437aea9b04c4b4f02d56a6f7308467e1626a5bd16c82",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/isopod-host-sunlight-spritesheet.png",
+      "source_sha256": "c1986ba3bd5f29b48263437aea9b04c4b4f02d56a6f7308467e1626a5bd16c82",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/isopod-host-twilight-spritesheet.png",
+      "output_sha256": "a41762fac2c4bbd27b398b47c811f989a9f470c4d6c61b9732f561460342e1fd",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/isopod-host-twilight-spritesheet.png",
+      "source_sha256": "a41762fac2c4bbd27b398b47c811f989a9f470c4d6c61b9732f561460342e1fd",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/isopod-host-midnight-spritesheet.png",
+      "output_sha256": "bf4495d678d98ae36d8777629fc940ac206e8a2da2bd10ed229db7c03793fa10",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/isopod-host-midnight-spritesheet.png",
+      "source_sha256": "bf4495d678d98ae36d8777629fc940ac206e8a2da2bd10ed229db7c03793fa10",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/isopod-host-abyss-spritesheet.png",
+      "output_sha256": "5f64d41bd4804ddc62b73ecaaa5022df8ece8afcae04b3ee0992a316fb50a29a",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/isopod-host-abyss-spritesheet.png",
+      "source_sha256": "5f64d41bd4804ddc62b73ecaaa5022df8ece8afcae04b3ee0992a316fb50a29a",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/isopod-host-trench-spritesheet.png",
+      "output_sha256": "96cff05f83411f9086dbdd40c03eac2f1b745b8cc386bf5a539f92b620f37592",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/isopod-host-trench-spritesheet.png",
+      "source_sha256": "96cff05f83411f9086dbdd40c03eac2f1b745b8cc386bf5a539f92b620f37592",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/octopus-sunlight-spritesheet.png",
+      "output_sha256": "945e200df95a65b04189dbe3ae944007ffa7e517d3f9ce989a35c10bd16a1092",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/octopus-sunlight-spritesheet.png",
+      "source_sha256": "945e200df95a65b04189dbe3ae944007ffa7e517d3f9ce989a35c10bd16a1092",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/octopus-twilight-spritesheet.png",
+      "output_sha256": "276d296f6a8209722a0a72d5e85a565dcd0d53b34e8b68b107813ec259512aec",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/octopus-twilight-spritesheet.png",
+      "source_sha256": "276d296f6a8209722a0a72d5e85a565dcd0d53b34e8b68b107813ec259512aec",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/octopus-midnight-spritesheet.png",
+      "output_sha256": "049dd1b6e5651a3fad3169c92c0f313562a2606bf4179a2bc487ad237a9148e1",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/octopus-midnight-spritesheet.png",
+      "source_sha256": "049dd1b6e5651a3fad3169c92c0f313562a2606bf4179a2bc487ad237a9148e1",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/octopus-abyss-spritesheet.png",
+      "output_sha256": "66373e6e46aa865a5a4ba4465af902b40aa6c46e196ab0697f33cafbfb5b2d8f",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/octopus-abyss-spritesheet.png",
+      "source_sha256": "66373e6e46aa865a5a4ba4465af902b40aa6c46e196ab0697f33cafbfb5b2d8f",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/octopus-trench-spritesheet.png",
+      "output_sha256": "a34a662615f3d0271feab9c45ce3a45f714e962e980f84f39835de66b8c105a6",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/animations/octopus-trench-spritesheet.png",
+      "source_sha256": "a34a662615f3d0271feab9c45ce3a45f714e962e980f84f39835de66b8c105a6",
+      "transform": "copied unchanged (14 frames x 128 px)"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/bec.png",
+      "output_sha256": "e6f960bffe2e7672f9a8ce00d7beef8d5c7c51d9687d6f795f3334044095d230",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-bec-01.png",
+      "source_sha256": "d3b6d5d33c0bd58dfea5aa88663405b470da7f598010032874f7ebaad1a24e99",
+      "transform": "crop to opaque bounds, fit within 96 px (nearest) and centre on a 128 px transparent cell"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/card-fraud.png",
+      "output_sha256": "6e9ac7d2039a1035cb9feaaca479ec67d6b21b8782b459b4e1207179004bc484",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-card-fraud-01.png",
+      "source_sha256": "023fbb58e24a601c9c49e63808505de83636f396de37edabacf081739546c4f1",
+      "transform": "crop to opaque bounds, fit within 96 px (nearest) and centre on a 128 px transparent cell"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/espionage.png",
+      "output_sha256": "e1e825a52cde9334f495d3eb20170de8100ad8365ad54ad31d4b022835c5cd2a",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-espionage-01.png",
+      "source_sha256": "c9b53816d1f53c94f5664b4f04a7d9d8449032c9705fdff5cc90bc0bac6a6060",
+      "transform": "crop to opaque bounds, fit within 96 px (nearest) and centre on a 128 px transparent cell"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/social.png",
+      "output_sha256": "dcecd66975aa8507e568bcc0d2d44b5a675b29df0bf4eed61dd8cff8c08efbe6",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-social-01.png",
+      "source_sha256": "ac85f5e911ab05dc7dd8b804bafd3cbfb1c877a795c9c79c37376e9ef6f3709b",
+      "transform": "crop to opaque bounds, fit within 96 px (nearest) and centre on a 128 px transparent cell"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/vulnerability.png",
+      "output_sha256": "032f68a21155fe74067e461afd3684dcc6474ecd0d0729a98e2908336d84018e",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-vulnerability-01.png",
+      "source_sha256": "42622bd69726012a77898ca08fb573ae7bb55283ac35169772b33d18b5d61b22",
+      "transform": "crop to opaque bounds, fit within 96 px (nearest) and centre on a 128 px transparent cell"
+    },
+    {
+      "output": "ui/abyss/pixel/creatures/wiper.png",
+      "output_sha256": "dabb6d27c8aeefa5d3489be7e268bfcefa0ff88230a5f9c37bf71880beab6c45",
+      "source": "ocean-style-prototypes/retrodiffusion-menu-legend/images/legend-wiper-01.png",
+      "source_sha256": "fbd05b0ade2652e5d7283f343f0345bbfd98cbc05506aa8a9edebd67022c5e27",
+      "transform": "crop to opaque bounds, fit within 96 px (nearest) and centre on a 128 px transparent cell"
+    },
+    {
+      "output": "ui/abyss/pixel/loader-angler.png",
+      "output_sha256": "70a01bdac17e8cd679548ea5dab0508419bfd9bac54a41b4e9457fb55f1fa187",
+      "source": "ocean-style-prototypes/retrodiffusion-creature-animation/inputs/anglerfish-abyss-still.png",
+      "source_sha256": "70a01bdac17e8cd679548ea5dab0508419bfd9bac54a41b4e9457fb55f1fa187",
+      "transform": "copied unchanged"
+    }
+  ]
+}

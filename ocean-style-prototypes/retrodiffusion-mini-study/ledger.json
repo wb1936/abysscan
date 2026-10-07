@@ -1,0 +1,18 @@
+{
+  "reservations": {
+    "fast-low-res-octopus": 30000,
+    "fast-low-res-anglerfish": 30000,
+    "classic-octopus": 60000,
+    "classic-anglerfish": 60000,
+    "low-resolution-octopus": 60000,
+    "low-resolution-anglerfish": 60000
+  },
+  "actual_charges": {
+    "fast-low-res-octopus": 30000,
+    "fast-low-res-anglerfish": 30000,
+    "classic-octopus": 60000,
+    "classic-anglerfish": 60000,
+    "low-resolution-octopus": 60000,
+    "low-resolution-anglerfish": 60000
+  }
+}

@@ -1,0 +1,11 @@
+Generated all **five** native Codex image outputs and saved them in the project folder:
+
+- [01-sunlight.png](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-siphonophore-depth-study/01-sunlight.png)
+- [02-twilight.png](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-siphonophore-depth-study/02-twilight.png)
+- [03-midnight.png](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-siphonophore-depth-study/03-midnight.png)
+- [04-abyss.png](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-siphonophore-depth-study/04-abyss.png)
+- [05-trench.png](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-siphonophore-depth-study/05-trench.png)
+
+[ generation-report.json ](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-siphonophore-depth-study/generation-report.json) records each exact prompt, native source path, dimensions, alpha checks, and SHA-256. All five are 1254×1254 RGBA PNGs; copied files match their native staging sources byte-for-byte. No generation errors.
+
+The images keep the same connected colony layout across the depth palettes. The rendering is pixel-textured but more softly shaded than strict, coarse 16-bit sprite art.

@@ -1,0 +1,93 @@
+{
+  "verifiedAtUtc": "2026-10-06T21:45:39.412270+00:00",
+  "browser": "Chrome via chrome-devtools",
+  "url": "file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/index.html",
+  "title": "Ocean \u00b7 Scroll through the depths",
+  "interaction": "Changed the actual style dropdown sequentially through all six options; waited for and decoded every rendered image after each change.",
+  "styles": [
+    "Minimal silhouettes",
+    "Layered paper-cut",
+    "Soft watercolor",
+    "Retro pixel art",
+    "Scientific field guide",
+    "Atmospheric screen print"
+  ],
+  "depthsPerStyle": 5,
+  "panelsPerStyle": 5,
+  "imagePairsPerStyle": 5,
+  "totalDecoded": 60,
+  "nativeCreatureLayersDecoded": 30,
+  "backgroundsDecoded": 30,
+  "checks": {
+    "allSixStylesRendered": true,
+    "fivePanelsEach": true,
+    "fiveBackgroundsAndFiveCreatureOverlaysEach": true,
+    "allImagesDecoded": true,
+    "allImages1600x900": true,
+    "allPanels16by9": true,
+    "eachImageMatchesSelectedStyleFolder": true
+  },
+  "perStyle": [
+    {
+      "style": "Minimal silhouettes",
+      "panels": 5,
+      "backgrounds": 5,
+      "creatures": 5,
+      "decoded": 10,
+      "sourceFolderMatch": true,
+      "dimensions1600x900": true,
+      "allPanels16by9": true
+    },
+    {
+      "style": "Layered paper-cut",
+      "panels": 5,
+      "backgrounds": 5,
+      "creatures": 5,
+      "decoded": 10,
+      "sourceFolderMatch": true,
+      "dimensions1600x900": true,
+      "allPanels16by9": true
+    },
+    {
+      "style": "Soft watercolor",
+      "panels": 5,
+      "backgrounds": 5,
+      "creatures": 5,
+      "decoded": 10,
+      "sourceFolderMatch": true,
+      "dimensions1600x900": true,
+      "allPanels16by9": true
+    },
+    {
+      "style": "Retro pixel art",
+      "panels": 5,
+      "backgrounds": 5,
+      "creatures": 5,
+      "decoded": 10,
+      "sourceFolderMatch": true,
+      "dimensions1600x900": true,
+      "allPanels16by9": true
+    },
+    {
+      "style": "Scientific field guide",
+      "panels": 5,
+      "backgrounds": 5,
+      "creatures": 5,
+      "decoded": 10,
+      "sourceFolderMatch": true,
+      "dimensions1600x900": true,
+      "allPanels16by9": true
+    },
+    {
+      "style": "Atmospheric screen print",
+      "panels": 5,
+      "backgrounds": 5,
+      "creatures": 5,
+      "decoded": 10,
+      "sourceFolderMatch": true,
+      "dimensions1600x900": true,
+      "allPanels16by9": true
+    }
+  ],
+  "otherPriorMobileCheck": "creature-browser-verification.json records the 390x844 layout and 60 asset decode check."
+}

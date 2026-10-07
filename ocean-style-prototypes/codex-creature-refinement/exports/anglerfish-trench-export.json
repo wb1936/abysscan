@@ -1,0 +1,40 @@
+{
+  "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-trench.png",
+  "source_sha256": "30d9fd0e094ac121f6681ebfb6162ef9a298d9c7f451ad5cea3e4604d4485b18",
+  "native_dimensions": [
+    1254,
+    1254
+  ],
+  "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-trench-128.png",
+  "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\anglerfish-trench-256.png",
+  "logical_dimensions": [
+    128,
+    128
+  ],
+  "display_dimensions": [
+    256,
+    256
+  ],
+  "visible_colours": 24,
+  "depth_exposure": {
+    "target_mean_srgb_luma": 38,
+    "native_export_mean_before": 65.44,
+    "game_mean_after": 38.0,
+    "brightness_gain": 0.5807
+  },
+  "removed_isolated_speck_pixels": 0,
+  "remaining_alpha_component_sizes": [
+    4686
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "visible_bbox": [
+    16,
+    16,
+    112,
+    111
+  ],
+  "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+}

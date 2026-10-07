@@ -1,0 +1,40 @@
+{
+  "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-sunlight.png",
+  "source_sha256": "1b76afb2b8580a13379276c0b2e86a26f32cf6575b39dab5872a8e7f9f9d380f",
+  "native_dimensions": [
+    1254,
+    1254
+  ],
+  "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-sunlight-128.png",
+  "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\viperfish-sunlight-256.png",
+  "logical_dimensions": [
+    128,
+    128
+  ],
+  "display_dimensions": [
+    256,
+    256
+  ],
+  "visible_colours": 22,
+  "depth_exposure": {
+    "target_mean_srgb_luma": 130,
+    "native_export_mean_before": 109.33,
+    "game_mean_after": 127.36,
+    "brightness_gain": 1.1891
+  },
+  "removed_isolated_speck_pixels": 0,
+  "remaining_alpha_component_sizes": [
+    1498
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "visible_bbox": [
+    16,
+    48,
+    112,
+    79
+  ],
+  "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+}

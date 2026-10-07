@@ -1,0 +1,30 @@
+{
+  "budget_microdollars": 600000,
+  "estimated_microdollars": 360000,
+  "jobs": [
+    {
+      "id": "legend-bec",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "legend-card-fraud",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "legend-espionage",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "legend-social",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "legend-vulnerability",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "legend-wiper",
+      "cost_microdollars": 60000
+    }
+  ]
+}

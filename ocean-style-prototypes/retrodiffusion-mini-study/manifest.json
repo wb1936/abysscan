@@ -1,0 +1,156 @@
+{
+  "budget": 0.34,
+  "combined_cap": 3.5,
+  "previous_cost": 3.16,
+  "expected_outputs": 6,
+  "outputs": [
+    {
+      "file": "images/fast-low-res-octopus-01.png",
+      "job_id": "fast-low-res-octopus",
+      "group": "fast-low-res",
+      "title": "Fast Low Resolution",
+      "subject": "octopus",
+      "type": "RD Mini text-to-image",
+      "style": "rd_mini__fast_low_res",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1946,
+      "sha256": "7ccc6f3e22e4a10df118c46e475ed82096c38e1834706c449ce4f09da665ede2",
+      "prompt": "One blue-ringed octopus game sprite: gold rounded mantle with blue rings, eight separate curled arms, small eyes. Three-quarter view, compact readable silhouette, limited palette, crisp large pixel clusters, transparent background, no text.",
+      "seed": 416,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/fast-low-res-anglerfish-01.png",
+      "job_id": "fast-low-res-anglerfish",
+      "group": "fast-low-res",
+      "title": "Fast Low Resolution",
+      "subject": "anglerfish",
+      "type": "RD Mini text-to-image",
+      "style": "rd_mini__fast_low_res",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 2208,
+      "sha256": "28a50d20aad8a4d61f05a906f1ddcbe20139d76520cc587dd420032fa5bd9856",
+      "prompt": "One deep-sea anglerfish game sprite: squat teal body, large toothed mouth, small eyes, curved forehead stalk with cyan glowing bulb, fins and fan tail. Three-quarter view, compact readable silhouette, crisp large pixel clusters, transparent background, no text.",
+      "seed": 416,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/classic-octopus-01.png",
+      "job_id": "classic-octopus",
+      "group": "classic",
+      "title": "Classic",
+      "subject": "octopus",
+      "type": "RD Mini text-to-image",
+      "style": "rd_mini__classic",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1249,
+      "sha256": "e87da28de50cbd6d83059f20967c88d854c7ab47b6873a0eaa4d745b7027a29e",
+      "prompt": "One blue-ringed octopus game sprite: gold rounded mantle with blue rings, eight separate curled arms, small eyes. Three-quarter view, compact readable silhouette, limited palette, crisp large pixel clusters, transparent background, no text.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/classic-anglerfish-01.png",
+      "job_id": "classic-anglerfish",
+      "group": "classic",
+      "title": "Classic",
+      "subject": "anglerfish",
+      "type": "RD Mini text-to-image",
+      "style": "rd_mini__classic",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1481,
+      "sha256": "68610458b06ca1ee9692dbc54592e2308a32cd9acc6eae75575e2d2b56945489",
+      "prompt": "One deep-sea anglerfish game sprite: squat teal body, large toothed mouth, small eyes, curved forehead stalk with cyan glowing bulb, fins and fan tail. Three-quarter view, compact readable silhouette, crisp large pixel clusters, transparent background, no text.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/low-resolution-octopus-01.png",
+      "job_id": "low-resolution-octopus",
+      "group": "low-resolution",
+      "title": "Low Resolution",
+      "subject": "octopus",
+      "type": "RD Mini text-to-image",
+      "style": "rd_mini__low_res",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 4426,
+      "sha256": "4bcc2cc394ab244e87e7db1a7e329d002c243c72aa8fdc643aaee22508790805",
+      "prompt": "One blue-ringed octopus game sprite: gold rounded mantle with blue rings, eight separate curled arms, small eyes. Three-quarter view, compact readable silhouette, limited palette, crisp large pixel clusters, transparent background, no text.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/low-resolution-anglerfish-01.png",
+      "job_id": "low-resolution-anglerfish",
+      "group": "low-resolution",
+      "title": "Low Resolution",
+      "subject": "anglerfish",
+      "type": "RD Mini text-to-image",
+      "style": "rd_mini__low_res",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 3076,
+      "sha256": "1309f3c1e48a329bd3d2413f35783b6f952f642d439465fbc84c4d516aacbe02",
+      "prompt": "One deep-sea anglerfish game sprite: squat teal body, large toothed mouth, small eyes, curved forehead stalk with cyan glowing bulb, fins and fan tail. Three-quarter view, compact readable silhouette, crisp large pixel clusters, transparent background, no text.",
+      "seed": 416,
+      "model": "rd_plus"
+    }
+  ],
+  "failures": [],
+  "reserved_cost": 0.3,
+  "actual_success_cost": 0.3,
+  "combined_reserved_cost": 3.46
+}

@@ -1,0 +1,128 @@
+.np-app {
+  .np-tabs {
+    gap: 2px;
+    height: 38px;
+    padding: 6px 8px 0;
+    background: var(--oc-pane);
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+  .np-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    width: 200px;
+    padding: 0 12px;
+    border-radius: 6px 6px 0 0;
+    background: var(--oc-card);
+    svg {
+      width: 12px;
+      color: var(--oc-text2);
+    }
+  }
+  .np-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--oc-text);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .np-new {
+    width: 30px;
+    height: 28px;
+    margin-bottom: 2px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--oc-text);
+    svg {
+      width: 11px;
+    }
+    &:hover {
+      background: var(--oc-hover);
+    }
+  }
+  .np-menubar {
+    gap: 0;
+    padding: 2px 6px;
+    background: var(--oc-card);
+    border-bottom: 1px solid var(--oc-stroke);
+    flex-shrink: 0;
+  }
+  .np-menu {
+    padding: 5px 10px;
+    border-radius: 4px;
+    &:hover {
+      background: var(--oc-hover);
+    }
+  }
+  .np-text {
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    outline: none;
+    resize: none;
+    background: var(--oc-card);
+    font-family: Consolas, "Cascadia Mono", monospace;
+    line-height: 1.45;
+    user-select: text;
+    white-space: pre;
+    overflow: auto;
+    &[data-wrap="true"] {
+      white-space: pre-wrap;
+    }
+  }
+  .np-status {
+    gap: 0;
+    height: 26px;
+    font-size: 12px;
+    color: var(--oc-text2);
+    background: var(--oc-pane);
+    border-top: 1px solid var(--oc-stroke);
+    flex-shrink: 0;
+    span {
+      padding: 0 14px;
+      border-left: 1px solid var(--oc-stroke);
+    }
+    span:first-child {
+      border-left: none;
+    }
+  }
+  .np-path {
+    padding: 4px 8px;
+    border: 1px solid var(--oc-stroke);
+    border-radius: 4px;
+    flex: 1;
+  }
+  .np-picker {
+    height: 170px;
+    border: 1px solid var(--oc-stroke);
+    border-radius: 4px;
+    background: var(--oc-card);
+    padding: 4px;
+  }
+  .np-pick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    svg {
+      width: 13px;
+    }
+    &:hover {
+      background: var(--oc-hover);
+    }
+    &[data-sel="true"] {
+      background: color-mix(in srgb, var(--oc-accent) 18%, transparent);
+    }
+  }
+  .np-folder {
+    color: #e8b43a;
+  }
+  .np-none {
+    padding: 10px;
+  }
+}

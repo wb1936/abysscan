@@ -1,0 +1,120 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-kind-account-takeover-post",
+  "scenario": "kind-account-takeover-post",
+  "attackKind": "account-takeover-post",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: account-takeover-post, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "session-hijacked",
+      "label": "Synthetic session cookie reused on the local feed",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 2,
+      "kind": "profile-changed",
+      "label": "Display name changed on the local feed",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 3,
+      "kind": "post-published",
+      "label": "Post 1 published to the local feed",
+      "count": 1,
+      "total": 4
+    },
+    {
+      "seq": 4,
+      "kind": "post-published",
+      "label": "Post 2 published to the local feed",
+      "count": 2,
+      "total": 4
+    },
+    {
+      "seq": 5,
+      "kind": "post-published",
+      "label": "Post 3 published to the local feed",
+      "count": 3,
+      "total": 4
+    },
+    {
+      "seq": 6,
+      "kind": "post-published",
+      "label": "Post 4 published to the local feed",
+      "count": 4,
+      "total": 4
+    },
+    {
+      "seq": 7,
+      "kind": "followers-reached",
+      "label": "480 synthetic followers would see the posts",
+      "count": 480,
+      "total": 480
+    },
+    {
+      "seq": 8,
+      "kind": "summary",
+      "label": "account-takeover-post finished: 3 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 3,
+      "total": 3
+    },
+    {
+      "seq": 9,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-kind-account-takeover-post/3d23a307d93b",
+    "startedAt": "2026-10-07T15:03:59.794Z",
+    "destroyedAt": "2026-10-07T15:04:01.257Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 3,
+    "bytes": 331,
+    "layoutSha256": "5efd070e555c4edae355977d8470134d9fc266765f8b7259a98dfc1feede4cb9",
+    "kind": "account-takeover-post",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "3d23a307d93b4a668ade10acab407b9bc9e333a7050c4fff810feadbb11687ab",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 0,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:04:01.257Z"
+}

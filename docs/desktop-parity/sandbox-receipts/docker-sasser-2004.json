@@ -1,0 +1,295 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-sasser-2004",
+  "scenario": "sasser-2004",
+  "attackKind": "network-worm",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: network-worm, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "host-infected",
+      "label": "Patient zero marked (host-01, a directory)",
+      "count": 1,
+      "total": 24
+    },
+    {
+      "seq": 2,
+      "kind": "host-scanned",
+      "label": "Round 1: scanning neighbours of 1 hosts (simulated)",
+      "count": 1,
+      "total": 24
+    },
+    {
+      "seq": 3,
+      "kind": "host-infected",
+      "label": "host-02 marked infected",
+      "count": 2,
+      "total": 24
+    },
+    {
+      "seq": 4,
+      "kind": "host-infected",
+      "label": "host-03 marked infected",
+      "count": 3,
+      "total": 24
+    },
+    {
+      "seq": 5,
+      "kind": "host-scanned",
+      "label": "Round 2: scanning neighbours of 3 hosts (simulated)",
+      "count": 3,
+      "total": 24
+    },
+    {
+      "seq": 6,
+      "kind": "host-infected",
+      "label": "host-04 marked infected",
+      "count": 4,
+      "total": 24
+    },
+    {
+      "seq": 7,
+      "kind": "host-infected",
+      "label": "host-05 marked infected",
+      "count": 5,
+      "total": 24
+    },
+    {
+      "seq": 8,
+      "kind": "host-infected",
+      "label": "host-06 marked infected",
+      "count": 6,
+      "total": 24
+    },
+    {
+      "seq": 9,
+      "kind": "host-infected",
+      "label": "host-07 marked infected",
+      "count": 7,
+      "total": 24
+    },
+    {
+      "seq": 10,
+      "kind": "host-scanned",
+      "label": "Round 3: scanning neighbours of 7 hosts (simulated)",
+      "count": 7,
+      "total": 24
+    },
+    {
+      "seq": 11,
+      "kind": "host-infected",
+      "label": "host-08 marked infected",
+      "count": 8,
+      "total": 24
+    },
+    {
+      "seq": 12,
+      "kind": "host-scanned",
+      "label": "Round 4: scanning neighbours of 8 hosts (simulated)",
+      "count": 8,
+      "total": 24
+    },
+    {
+      "seq": 13,
+      "kind": "host-infected",
+      "label": "host-09 marked infected",
+      "count": 9,
+      "total": 24
+    },
+    {
+      "seq": 14,
+      "kind": "host-infected",
+      "label": "host-10 marked infected",
+      "count": 10,
+      "total": 24
+    },
+    {
+      "seq": 15,
+      "kind": "host-infected",
+      "label": "host-11 marked infected",
+      "count": 11,
+      "total": 24
+    },
+    {
+      "seq": 16,
+      "kind": "host-infected",
+      "label": "host-12 marked infected",
+      "count": 12,
+      "total": 24
+    },
+    {
+      "seq": 17,
+      "kind": "host-scanned",
+      "label": "Round 5: scanning neighbours of 12 hosts (simulated)",
+      "count": 12,
+      "total": 24
+    },
+    {
+      "seq": 18,
+      "kind": "host-infected",
+      "label": "host-13 marked infected",
+      "count": 13,
+      "total": 24
+    },
+    {
+      "seq": 19,
+      "kind": "host-infected",
+      "label": "host-14 marked infected",
+      "count": 14,
+      "total": 24
+    },
+    {
+      "seq": 20,
+      "kind": "host-infected",
+      "label": "host-15 marked infected",
+      "count": 15,
+      "total": 24
+    },
+    {
+      "seq": 21,
+      "kind": "host-infected",
+      "label": "host-16 marked infected",
+      "count": 16,
+      "total": 24
+    },
+    {
+      "seq": 22,
+      "kind": "host-scanned",
+      "label": "Round 6: scanning neighbours of 16 hosts (simulated)",
+      "count": 16,
+      "total": 24
+    },
+    {
+      "seq": 23,
+      "kind": "host-infected",
+      "label": "host-17 marked infected",
+      "count": 17,
+      "total": 24
+    },
+    {
+      "seq": 24,
+      "kind": "host-infected",
+      "label": "host-18 marked infected",
+      "count": 18,
+      "total": 24
+    },
+    {
+      "seq": 25,
+      "kind": "host-infected",
+      "label": "host-19 marked infected",
+      "count": 19,
+      "total": 24
+    },
+    {
+      "seq": 26,
+      "kind": "host-infected",
+      "label": "host-20 marked infected",
+      "count": 20,
+      "total": 24
+    },
+    {
+      "seq": 27,
+      "kind": "host-scanned",
+      "label": "Round 7: scanning neighbours of 20 hosts (simulated)",
+      "count": 20,
+      "total": 24
+    },
+    {
+      "seq": 28,
+      "kind": "host-infected",
+      "label": "host-21 marked infected",
+      "count": 21,
+      "total": 24
+    },
+    {
+      "seq": 29,
+      "kind": "host-infected",
+      "label": "host-22 marked infected",
+      "count": 22,
+      "total": 24
+    },
+    {
+      "seq": 30,
+      "kind": "host-infected",
+      "label": "host-23 marked infected",
+      "count": 23,
+      "total": 24
+    },
+    {
+      "seq": 31,
+      "kind": "host-scanned",
+      "label": "Round 8: scanning neighbours of 23 hosts (simulated)",
+      "count": 23,
+      "total": 24
+    },
+    {
+      "seq": 32,
+      "kind": "host-infected",
+      "label": "host-24 marked infected",
+      "count": 24,
+      "total": 24
+    },
+    {
+      "seq": 33,
+      "kind": "summary",
+      "label": "network-worm finished: 24 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 24,
+      "total": 24
+    },
+    {
+      "seq": 34,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-sasser-2004/1ac64036d88d",
+    "startedAt": "2026-10-07T15:07:51.599Z",
+    "destroyedAt": "2026-10-07T15:07:53.537Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 24,
+    "bytes": 387,
+    "layoutSha256": "f70ceb0fcc10b70d70b4e36cf2f8512802b2ebca2bdd021b91fcde9a771cf65e",
+    "kind": "network-worm",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "1ac64036d88d723499fe836bf87f87eb4b7e7f5aea6887818d80677b35389b68",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 37,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:07:53.542Z"
+}

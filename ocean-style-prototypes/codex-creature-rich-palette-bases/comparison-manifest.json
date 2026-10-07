@@ -1,0 +1,38 @@
+[
+  {
+    "family": "anglerfish",
+    "file": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/anglerfish-before-3-marker-base.png",
+    "sha256": "e056a8e48c48c1e690e32d5945b7597fbcd648b61b8be413e90091adb790a242",
+    "role": "before comparison only; NOT a Codex image generation input"
+  },
+  {
+    "family": "viperfish",
+    "file": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/viperfish-before-3-marker-base.png",
+    "sha256": "bcc88d51b136942245924232648b7f3065adcee4dc7996b2d0862fe8f2abf07b",
+    "role": "before comparison only; NOT a Codex image generation input"
+  },
+  {
+    "family": "siphonophore",
+    "file": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/siphonophore-before-3-marker-base.png",
+    "sha256": "f2a6c5417f8e6adfb48405d212ec585c9b9d266b3b1cbbebb03411735f3a0017",
+    "role": "before comparison only; NOT a Codex image generation input"
+  },
+  {
+    "family": "isopod-host",
+    "file": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/isopod-host-before-3-marker-base.png",
+    "sha256": "e888e159471500671e6bfc194bad2fc320ae9680abf258ea09d7545bab312389",
+    "role": "before comparison only; NOT a Codex image generation input"
+  },
+  {
+    "family": "cookiecutter",
+    "file": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/cookiecutter-before-3-marker-base.png",
+    "sha256": "0b9fb9e13470acf42b2bf20710ec8f111e4f4420f459f7fb7296b1bf9631aa55",
+    "role": "before comparison only; NOT a Codex image generation input"
+  },
+  {
+    "family": "octopus",
+    "file": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/octopus-before-3-marker-base.png",
+    "sha256": "3a331480199f1e0c943ddc15717c8fc42d3e0e42b0c077866c8391156395cac1",
+    "role": "before comparison only; NOT a Codex image generation input"
+  }
+]

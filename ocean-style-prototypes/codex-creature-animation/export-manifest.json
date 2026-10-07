@@ -1,0 +1,46 @@
+{
+  "native_sheet_file": "pilot/octopus-motion-sheet-native.png",
+  "native_sheet_sha256": "e8f54cb4a70c6053333849de18533bc7846381037cb6c93a60fd23e36840f552",
+  "native_sheet_dimensions": [
+    1774,
+    887
+  ],
+  "native_output_type": "Still PNG spritesheet, not animated GIF/video",
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "ordering": "row-major"
+  },
+  "native_pose_count": 8,
+  "logical_pose_dimensions": [
+    128,
+    128
+  ],
+  "common_cell_crop": [
+    46,
+    55,
+    399,
+    412
+  ],
+  "common_scale": 0.2689075630252101,
+  "loop_pose_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "playback_duration_ms_per_pose": 120,
+  "unique_exported_pose_hashes": 8,
+  "provenance": "Every source pose cropped from one native Codex sheet; shared framing/global 24-colour palette/binary alpha/nearest-neighbour display, GIF assembly and forward/reverse playback are local derivatives. No creature drawing, procedural deformation, motion interpolation or native animation endpoint claim.",
+  "review_status": "pending actual parent review"
+}

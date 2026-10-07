@@ -1,0 +1,129 @@
+{
+  "site": "https://win11.kimi.page/",
+  "fetchDate": "2026-10-07T09:41:22.770Z",
+  "license": "No license verified. No LICENSE, README or source repository found for this Kimi-published page. Treat all code and artwork as all-rights-reserved; private local evaluation only, no redistribution.",
+  "omitted": [
+    "https://www.kimi.com/sdk-seed.js (Kimi analytics/watermark seed script, intentionally not downloaded)"
+  ],
+  "externalRequestsObservedOnLoad": [
+    "https://www.kimi.com/sdk-seed.js"
+  ],
+  "adaptations": "Mirrored files are original bytes. Only local.html is derived (see adapterFiles).",
+  "files": [
+    {
+      "file": "original.html",
+      "url": "https://win11.kimi.page/",
+      "bytes": 624,
+      "sha256": "5e21f8d8332955e655103cb2904f293e4747772748e61308879333f4f3c80acf"
+    },
+    {
+      "file": "assets/index-BBwESIq-.js",
+      "url": "https://win11.kimi.page/assets/index-BBwESIq-.js",
+      "bytes": 351662,
+      "sha256": "756abd3ffb20b6c8c7321266c5623989d6bd28e79f75db4f2c5e823db8fa393a"
+    },
+    {
+      "file": "assets/index-CpQc6V1i.css",
+      "url": "https://win11.kimi.page/assets/index-CpQc6V1i.css",
+      "bytes": 90313,
+      "sha256": "323740e2338ce21bb8152983b596440984514dfe6a8f67e92824122f9eb76864"
+    },
+    {
+      "file": "photos/lock.png",
+      "url": "https://win11.kimi.page/photos/lock.png",
+      "bytes": 397902,
+      "sha256": "a1cd4c514fa748b421b988e4d9d9f8f315faed4953891040368e8ff9ef039cbf"
+    },
+    {
+      "file": "photos/p1_beach.png",
+      "url": "https://win11.kimi.page/photos/p1_beach.png",
+      "bytes": 205296,
+      "sha256": "6e57479e259b3ed6e1166d38269312d9367c3dd760b312e5791b78703d4c9a05"
+    },
+    {
+      "file": "photos/p2_lake.png",
+      "url": "https://win11.kimi.page/photos/p2_lake.png",
+      "bytes": 964754,
+      "sha256": "c6dbf7e48ac1b06340c453553a5898226e0d2f5315b03045710c576003446b35"
+    },
+    {
+      "file": "photos/p3_ocean.png",
+      "url": "https://win11.kimi.page/photos/p3_ocean.png",
+      "bytes": 1490238,
+      "sha256": "b3111315484989d1cb82a984b103372e131f85bb2da95608aaeae3bfb9fbb2f6"
+    },
+    {
+      "file": "photos/p4_lavender.png",
+      "url": "https://win11.kimi.page/photos/p4_lavender.png",
+      "bytes": 1809899,
+      "sha256": "c6d0fc10a9ad25a756be3bbbe12eb4c37abca394e52af9866ac7f3236cef78a2"
+    },
+    {
+      "file": "photos/p5_city.png",
+      "url": "https://win11.kimi.page/photos/p5_city.png",
+      "bytes": 345707,
+      "sha256": "34d73eedf4199287786e62f71ecdff007ec26994085977e3728550eb3c6163e1"
+    },
+    {
+      "file": "photos/p6_sakura.png",
+      "url": "https://win11.kimi.page/photos/p6_sakura.png",
+      "bytes": 3234947,
+      "sha256": "7550a9ad980cf3733bb99f8faf23238a3f3eaa89e7e2b067333086ab2d781810"
+    },
+    {
+      "file": "photos/p7_autumn.png",
+      "url": "https://win11.kimi.page/photos/p7_autumn.png",
+      "bytes": 2056227,
+      "sha256": "fed27a0f71a33b6f40653e043eaa51ed5febce189f86acb8401065ed38fdcc93"
+    },
+    {
+      "file": "photos/p8_sunset.png",
+      "url": "https://win11.kimi.page/photos/p8_sunset.png",
+      "bytes": 1626845,
+      "sha256": "d1de42844243c5fe819653410e0664bb049be3fb2779fdfd6aa2dbab727abb3c"
+    },
+    {
+      "file": "photos/p9_mountain.png",
+      "url": "https://win11.kimi.page/photos/p9_mountain.png",
+      "bytes": 462574,
+      "sha256": "7efcbc167a473b593c040bc5c342411b8f5a457fd745d9bf3c1f9fbaffaaacc2"
+    },
+    {
+      "file": "photos/p10_fog.png",
+      "url": "https://win11.kimi.page/photos/p10_fog.png",
+      "bytes": 486573,
+      "sha256": "d5ef0865db620ef61ab2226384c4c87a8eaa5ffe83ce79ce49891e49ef14ca5d"
+    },
+    {
+      "file": "photos/p11_snow.png",
+      "url": "https://win11.kimi.page/photos/p11_snow.png",
+      "bytes": 206084,
+      "sha256": "77f03bc353a3cefa55303655fd3cf3e3deffd62ec1d8c2fc23d26cd1723eef5a"
+    },
+    {
+      "file": "photos/p12_blueflower.png",
+      "url": "https://win11.kimi.page/photos/p12_blueflower.png",
+      "bytes": 37210,
+      "sha256": "da4433ad7b64f16e48c4431b7a5237cdcdb770302ab98cee6d75f3fa838eb4ca"
+    },
+    {
+      "file": "photos/p13_windmill.png",
+      "url": "https://win11.kimi.page/photos/p13_windmill.png",
+      "bytes": 216368,
+      "sha256": "6d2c262000d77cd3c30a7afdc6ea8c9cfe381980ea8d99633877afc378a05466"
+    }
+  ],
+  "adapterFiles": [
+    {
+      "file": "local.html",
+      "derivedFrom": "original.html",
+      "bytes": 1064,
+      "sha256": "ef7e077d6f94ef9524b3d15c698208e98dcd2b3f0a1b718e6a2da981c1d4ad6e",
+      "changes": [
+        "removed https://www.kimi.com/sdk-seed.js",
+        "added restrictive CSP meta (frame-src none, connect-src none)",
+        "added memory-only localStorage/sessionStorage shim"
+      ]
+    }
+  ]
+}

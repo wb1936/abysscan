@@ -1,0 +1,149 @@
+{
+  "created": [
+    {
+      "type": "ssh-key",
+      "id": "e5f34193-4c29-4916-ba9b-ab0ca474a512",
+      "label": "temporary key for builder and controller, private half in the OS temp directory",
+      "createdAt": "2026-10-07T15:54:51.175Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "vpc",
+      "id": "6232477a-8c7b-49c2-acb4-93ed3c4d5ef3",
+      "label": "ocean-sandbox-vpc 10.77.0.0/24 lhr",
+      "createdAt": "2026-10-07T15:54:51.725Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "firewall",
+      "id": "687da3eb-953c-481a-8a8e-1fe476ea8de7",
+      "label": "ocean-sandbox-fw: inbound tcp/22 from the operator /32 only",
+      "createdAt": "2026-10-07T15:54:51.901Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "nat-gateway",
+      "id": "f65afd19-e72e-44e9-b1d1-17b7e11ce4dd",
+      "label": "NAT gateway on the sandbox VPC (Vultr requires one for VPC-only instances; the guest's own nftables still allow only the controller)",
+      "parentId": "6232477a-8c7b-49c2-acb4-93ed3c4d5ef3",
+      "createdAt": "2026-10-07T16:52:07.000Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "instance",
+      "id": "dcff6284-acfd-4d1f-8a46-ac7ba748d37c",
+      "label": "ocean-sandbox-builder, vc2-1c-1gb, lhr, tag ocean-sandbox-builder",
+      "createdAt": "2026-10-07T15:55:08.347Z",
+      "deletedAt": "2026-10-07T16:06:12.562Z",
+      "deletionConfirmed": true
+    },
+    {
+      "type": "snapshot",
+      "id": "3cca6852-4a81-4342-a63b-42cff48e02be",
+      "label": "guest image, digest e1073b4f1cb806fba6a0bfafa3bce82c4b0cde6765c54cecf7dd1ac92737300b",
+      "createdAt": "2026-10-07T15:58:51.830Z",
+      "deletedAt": "2026-10-07T18:14:24.993Z",
+      "deletionConfirmed": true
+    },
+    {
+      "type": "instance",
+      "id": "cd2ab640-7c02-4e7b-b3f4-7b677d18abfa",
+      "label": "ocean-sandbox-controller, vc2-1c-1gb, lhr, tag ocean-sandbox-controller",
+      "createdAt": "2026-10-07T16:06:33.135Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "instance",
+      "id": "797252dc-0f66-4dc6-9dd3-8cad7d71594e",
+      "label": "guest, vc2-1c-1gb, lhr, created by VultrComputeAdapter, tags blast-radius-zero/brz-run-live-google-docs-oauth-2017/ephemeral-synthetic",
+      "createdAt": "2026-10-07T16:54:26.279Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "instance",
+      "id": "d3c4c72d-d22d-46fc-821e-610b66839f35",
+      "label": "guest, vc2-1c-1gb, lhr, created by VultrComputeAdapter, tags blast-radius-zero/brz-run-live-google-docs-oauth-2017/ephemeral-synthetic",
+      "createdAt": "2026-10-07T17:04:44.557Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "instance",
+      "id": "18116838-b131-47c4-aa16-c9b12d8eeca6",
+      "label": "guest, vc2-1c-1gb, lhr, created by VultrComputeAdapter, tags blast-radius-zero/brz-run-live-google-docs-oauth-2017/ephemeral-synthetic",
+      "createdAt": "2026-10-07T17:08:52.952Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "instance",
+      "id": "2328edba-3bfc-4e0d-a1af-11e1bd7065c1",
+      "label": "guest, vc2-1c-1gb, lhr, created by VultrComputeAdapter, tags blast-radius-zero/brz-run-live-google-docs-oauth-2017/ephemeral-synthetic",
+      "createdAt": "2026-10-07T17:20:27.720Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "instance",
+      "id": "b09ef378-7537-4e2d-95e4-d0ac129688cc",
+      "label": "guest, vc2-1c-1gb, lhr, created by VultrComputeAdapter, tags blast-radius-zero/brz-run-live-google-docs-oauth-2017/ephemeral-synthetic",
+      "createdAt": "2026-10-07T17:40:54.740Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "instance",
+      "id": "29e7acb4-256d-4da7-8eca-e50c6ce48d72",
+      "label": "ocean-sandbox-builder, vc2-1c-1gb, lhr, tag ocean-sandbox-builder",
+      "createdAt": "2026-10-07T18:00:02.771Z",
+      "deletedAt": "2026-10-07T18:13:48.993Z",
+      "deletionConfirmed": true
+    },
+    {
+      "type": "snapshot",
+      "id": "613e1cbb-973d-496d-a30f-a5a642576b0a",
+      "label": "guest image, digest 1fcd1245ac7c2b5ba4789835c0a50e5cabc6153e6fc661d3b9d2e086a83250e6",
+      "createdAt": "2026-10-07T18:04:36.268Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "instance",
+      "id": "2318fa27-bdc2-479e-8f2e-a7d5094eb201",
+      "label": "guest, vc2-1c-1gb, lhr, created by VultrComputeAdapter, tags blast-radius-zero/brz-run-live-google-docs-oauth-2017/ephemeral-synthetic",
+      "createdAt": "2026-10-07T18:14:47.353Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    },
+    {
+      "type": "instance",
+      "id": "144585e3-8509-4299-bb52-d349bc6ba5c3",
+      "label": "guest, vc2-1c-1gb, lhr, created by VultrComputeAdapter, tags blast-radius-zero/brz-run-live-google-docs-oauth-2017/ephemeral-synthetic",
+      "createdAt": "2026-10-07T18:35:24.253Z",
+      "deletedAt": null,
+      "deletionConfirmed": false
+    }
+  ],
+  "values": {
+    "sshKeyId": "e5f34193-4c29-4916-ba9b-ab0ca474a512",
+    "vpcId": "6232477a-8c7b-49c2-acb4-93ed3c4d5ef3",
+    "firewallId": "687da3eb-953c-481a-8a8e-1fe476ea8de7",
+    "natGatewayId": "f65afd19-e72e-44e9-b1d1-17b7e11ce4dd",
+    "supersededSnapshotId": "3cca6852-4a81-4342-a63b-42cff48e02be",
+    "supersededImageSha256": "e1073b4f1cb806fba6a0bfafa3bce82c4b0cde6765c54cecf7dd1ac92737300b",
+    "controllerId": "cd2ab640-7c02-4e7b-b3f4-7b677d18abfa",
+    "controllerPublicIp": "209.250.224.172",
+    "controllerIPv4": "10.77.0.3",
+    "builderId": "29e7acb4-256d-4da7-8eca-e50c6ce48d72",
+    "builderIp": "192.248.168.44",
+    "imageSha256": "1fcd1245ac7c2b5ba4789835c0a50e5cabc6153e6fc661d3b9d2e086a83250e6",
+    "snapshotId": "613e1cbb-973d-496d-a30f-a5a642576b0a",
+    "snapshotSize": 26843545600
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-cisco-2022",
+  "scenario": "cisco-2022",
+  "attackKind": "mfa-fatigue",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: mfa-fatigue, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "mfa-prompt-sent",
+      "label": "Push prompt 1 queued for the synthetic user",
+      "count": 1,
+      "total": 8
+    },
+    {
+      "seq": 2,
+      "kind": "mfa-prompt-sent",
+      "label": "Push prompt 2 queued for the synthetic user",
+      "count": 2,
+      "total": 8
+    },
+    {
+      "seq": 3,
+      "kind": "mfa-prompt-sent",
+      "label": "Push prompt 3 queued for the synthetic user",
+      "count": 3,
+      "total": 8
+    },
+    {
+      "seq": 4,
+      "kind": "mfa-prompt-sent",
+      "label": "Push prompt 4 queued for the synthetic user",
+      "count": 4,
+      "total": 8
+    },
+    {
+      "seq": 5,
+      "kind": "mfa-prompt-sent",
+      "label": "Push prompt 5 queued for the synthetic user",
+      "count": 5,
+      "total": 8
+    },
+    {
+      "seq": 6,
+      "kind": "mfa-prompt-sent",
+      "label": "Push prompt 6 queued for the synthetic user",
+      "count": 6,
+      "total": 8
+    },
+    {
+      "seq": 7,
+      "kind": "mfa-prompt-sent",
+      "label": "Push prompt 7 queued for the synthetic user",
+      "count": 7,
+      "total": 8
+    },
+    {
+      "seq": 8,
+      "kind": "mfa-prompt-sent",
+      "label": "Push prompt 8 queued for the synthetic user",
+      "count": 8,
+      "total": 8
+    },
+    {
+      "seq": 9,
+      "kind": "mfa-prompt-denied",
+      "label": "7 prompts denied by the synthetic user",
+      "count": 7,
+      "total": 8
+    },
+    {
+      "seq": 10,
+      "kind": "mfa-prompt-approved",
+      "label": "Prompt 8 approved to stop the noise",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 11,
+      "kind": "summary",
+      "label": "mfa-fatigue finished: 9 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 9,
+      "total": 9
+    },
+    {
+      "seq": 12,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-cisco-2022/86b78730913d",
+    "startedAt": "2026-10-07T15:06:34.724Z",
+    "destroyedAt": "2026-10-07T15:06:37.248Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 9,
+    "bytes": 351,
+    "layoutSha256": "43757b179bf94dc8c9fbff4c355a407d3e76322a7c48734afb4da6d9160efa56",
+    "kind": "mfa-fatigue",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "86b78730913d5f66d1a814258b34c27e9e06f0daeff825d95070c293f654a415",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 15,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:06:37.256Z"
+}

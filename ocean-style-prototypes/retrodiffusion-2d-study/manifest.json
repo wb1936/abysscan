@@ -1,0 +1,778 @@
+{
+  "budget": 3.5,
+  "expected_outputs": 32,
+  "interpretation": "Pixel-art interpretations of six existing ocean directions, not exact replicas of their full-resolution art.",
+  "outputs": [
+    {
+      "file": "images/minimal-silhouettes-octopus-01.png",
+      "job_id": "minimal-silhouettes-octopus",
+      "group": "minimal-silhouettes",
+      "title": "Minimal silhouettes",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_fast__1_bit",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "bytes": 2464,
+      "sha256": "77ecdfa2279f086e27bae6fb3ff07e1888ad236e655f08b1c0a1bf5635372191",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Clean flat silhouette, extremely simplified filled shapes, tiny identifying features, no shading or grain; monochrome graphic icon. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/minimal-silhouettes-octopus-02.png",
+      "job_id": "minimal-silhouettes-octopus",
+      "group": "minimal-silhouettes",
+      "title": "Minimal silhouettes",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_fast__1_bit",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "bytes": 3475,
+      "sha256": "96e2a3d6e100e2e042d7e0765225c7d8bbc17f5bce8fe28e344cb0054a2e9bb5",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Clean flat silhouette, extremely simplified filled shapes, tiny identifying features, no shading or grain; monochrome graphic icon. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/minimal-silhouettes-anglerfish-01.png",
+      "job_id": "minimal-silhouettes-anglerfish",
+      "group": "minimal-silhouettes",
+      "title": "Minimal silhouettes",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_fast__1_bit",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "bytes": 937,
+      "sha256": "b5220e719bb42cc126cbc12da9aff3af26ec9ee8e790732f64bc54a9d77a4778",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Clean flat silhouette, extremely simplified filled shapes, tiny identifying features, no shading or grain; monochrome graphic icon. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/minimal-silhouettes-anglerfish-02.png",
+      "job_id": "minimal-silhouettes-anglerfish",
+      "group": "minimal-silhouettes",
+      "title": "Minimal silhouettes",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_fast__1_bit",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "bytes": 1024,
+      "sha256": "754c714dcc4ee6776fcf57d2cb63d4fa9429164afa63c6c6fb55de1ebc79626d",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Clean flat silhouette, extremely simplified filled shapes, tiny identifying features, no shading or grain; monochrome graphic icon. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/paper-cut-octopus-01.png",
+      "job_id": "paper-cut-octopus",
+      "group": "paper-cut",
+      "title": "Layered paper-cut",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_pro__simple",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 21435,
+      "sha256": "bd83a866b06df73028d318f327a267496bfa6a65e92f775acc829b3eb641bc0d",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Layered cut-paper illustration, broad simplified teal coral gold shapes, visible paper edges, tiny soft shadows only between body layers. Flat illustration, not a sculpture or 3D render. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/paper-cut-octopus-02.png",
+      "job_id": "paper-cut-octopus",
+      "group": "paper-cut",
+      "title": "Layered paper-cut",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_pro__simple",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 19756,
+      "sha256": "edbf74421e8266c27f30a9b39e3aae6cb9201fe4dbe48022a86613499e04124c",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Layered cut-paper illustration, broad simplified teal coral gold shapes, visible paper edges, tiny soft shadows only between body layers. Flat illustration, not a sculpture or 3D render. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/paper-cut-anglerfish-01.png",
+      "job_id": "paper-cut-anglerfish",
+      "group": "paper-cut",
+      "title": "Layered paper-cut",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_pro__simple",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 13793,
+      "sha256": "0f44e1c5c1dfce5d7dc89b5fc35e7d1ac5102116652ac30bad65c3a5e90e8562",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Layered cut-paper illustration, broad simplified teal coral gold shapes, visible paper edges, tiny soft shadows only between body layers. Flat illustration, not a sculpture or 3D render. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/paper-cut-anglerfish-02.png",
+      "job_id": "paper-cut-anglerfish",
+      "group": "paper-cut",
+      "title": "Layered paper-cut",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_pro__simple",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 17272,
+      "sha256": "9fd37b4a186058f596176b03f07ede6eefdcb1cbbeec7a53c0bec8e931ac6764",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Layered cut-paper illustration, broad simplified teal coral gold shapes, visible paper edges, tiny soft shadows only between body layers. Flat illustration, not a sculpture or 3D render. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/watercolor-octopus-01.png",
+      "job_id": "watercolor-octopus",
+      "group": "watercolor",
+      "title": "Soft watercolor",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_plus__watercolor",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 24610,
+      "sha256": "f7b5c91bd9b5fe30229b9d99fdcfecb5308887045fb8419a76a67124f3558022",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Translucent watercolor pigment, soft expressive edges, gentle granulation inside the animal, marine anatomy and luminous small accents. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/watercolor-octopus-02.png",
+      "job_id": "watercolor-octopus",
+      "group": "watercolor",
+      "title": "Soft watercolor",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_plus__watercolor",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 21965,
+      "sha256": "fc7931350f42ee6106ab55086b18cc5734f41aff0b3c2e77d951a604238282ee",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Translucent watercolor pigment, soft expressive edges, gentle granulation inside the animal, marine anatomy and luminous small accents. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/watercolor-anglerfish-01.png",
+      "job_id": "watercolor-anglerfish",
+      "group": "watercolor",
+      "title": "Soft watercolor",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_plus__watercolor",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 34190,
+      "sha256": "3dc3835c8bc9714974bb93ccc84553474ece872dcc142745aff5bbc8b7cf0ba0",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Translucent watercolor pigment, soft expressive edges, gentle granulation inside the animal, marine anatomy and luminous small accents. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/watercolor-anglerfish-02.png",
+      "job_id": "watercolor-anglerfish",
+      "group": "watercolor",
+      "title": "Soft watercolor",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_plus__watercolor",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 28556,
+      "sha256": "8bafed02c23eacbecf9242eb7bdbafa54051386953a9d039820ff54ff74d1364",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Translucent watercolor pigment, soft expressive edges, gentle granulation inside the animal, marine anatomy and luminous small accents. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/pixel-art-octopus-01.png",
+      "job_id": "pixel-art-octopus",
+      "group": "pixel-art",
+      "title": "Retro pixel art",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 26790,
+      "sha256": "0d5816cec173604fd4f9aa86a08ab0104e05dd895fdf89973f3716fddcaf5422",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. True 16-bit game sprite, crisp square pixel clusters, stepped contours, limited cyan teal gold coral violet palette, no smooth gradients. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/pixel-art-octopus-02.png",
+      "job_id": "pixel-art-octopus",
+      "group": "pixel-art",
+      "title": "Retro pixel art",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 31808,
+      "sha256": "7a7dfd9ccaab796285b4fe397000ba96e7d6cf4c5250dd19b215257cfa6caf88",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. True 16-bit game sprite, crisp square pixel clusters, stepped contours, limited cyan teal gold coral violet palette, no smooth gradients. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/pixel-art-anglerfish-01.png",
+      "job_id": "pixel-art-anglerfish",
+      "group": "pixel-art",
+      "title": "Retro pixel art",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 28677,
+      "sha256": "7a9b75e3404f95454ca9415cd6fd353b1ad93c64ede3bfea5616169fd1bbec46",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. True 16-bit game sprite, crisp square pixel clusters, stepped contours, limited cyan teal gold coral violet palette, no smooth gradients. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/pixel-art-anglerfish-02.png",
+      "job_id": "pixel-art-anglerfish",
+      "group": "pixel-art",
+      "title": "Retro pixel art",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 33551,
+      "sha256": "a1443f68989bd87a26ed19854a09ac2d7bc452c68244f261c9c9de2b86ee6f5c",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. True 16-bit game sprite, crisp square pixel clusters, stepped contours, limited cyan teal gold coral violet palette, no smooth gradients. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/field-guide-octopus-01.png",
+      "job_id": "field-guide-octopus",
+      "group": "field-guide",
+      "title": "Scientific field guide",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_pro__painterly",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 41496,
+      "sha256": "90aef14f9041306252ef1eee5194ae681868e2780a02b364bec4631b306cc3bb",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Scientific marine specimen ink illustration, fine engraved anatomical linework, sparse pale blue teal gold wash, clear species details, no text or labels. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/field-guide-octopus-02.png",
+      "job_id": "field-guide-octopus",
+      "group": "field-guide",
+      "title": "Scientific field guide",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_pro__painterly",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 50194,
+      "sha256": "3464a763ef4d38a150244f8484918f1755cf0f0be7921ef9b2dc7fc3c4f70cef",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Scientific marine specimen ink illustration, fine engraved anatomical linework, sparse pale blue teal gold wash, clear species details, no text or labels. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/field-guide-anglerfish-01.png",
+      "job_id": "field-guide-anglerfish",
+      "group": "field-guide",
+      "title": "Scientific field guide",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_pro__painterly",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 34428,
+      "sha256": "166459cd9615e7af633e6ce2616285070228c7d41b1543d576235519f5b7e7c6",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Scientific marine specimen ink illustration, fine engraved anatomical linework, sparse pale blue teal gold wash, clear species details, no text or labels. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/field-guide-anglerfish-02.png",
+      "job_id": "field-guide-anglerfish",
+      "group": "field-guide",
+      "title": "Scientific field guide",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_pro__painterly",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 34113,
+      "sha256": "2f8deb9074479d6dabc184cf01ea371e7228f7786caa09bf71684adc4eabebff",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Scientific marine specimen ink illustration, fine engraved anatomical linework, sparse pale blue teal gold wash, clear species details, no text or labels. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/screen-print-octopus-01.png",
+      "job_id": "screen-print-octopus",
+      "group": "screen-print",
+      "title": "Atmospheric screen print",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_plus__textured",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 41320,
+      "sha256": "8f09a6b801837a17a911b9f7749ad51eef338afcf8ee5c5ca597ff62e63e9675",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Limited-ink screen-print illustration, bold flat graphic shapes, restrained halftone grain only inside the body, deliberate rough edges and overlapping teal indigo coral cyan inks. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/screen-print-octopus-02.png",
+      "job_id": "screen-print-octopus",
+      "group": "screen-print",
+      "title": "Atmospheric screen print",
+      "subject": "octopus",
+      "type": "Text-to-image",
+      "style": "rd_plus__textured",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 33313,
+      "sha256": "fc5a38e5a1965b5f328dfa8a23638b53a027fe79975921bcd2dab2c97fdcbd91",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Limited-ink screen-print illustration, bold flat graphic shapes, restrained halftone grain only inside the body, deliberate rough edges and overlapping teal indigo coral cyan inks. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/screen-print-anglerfish-01.png",
+      "job_id": "screen-print-anglerfish",
+      "group": "screen-print",
+      "title": "Atmospheric screen print",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_plus__textured",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 48740,
+      "sha256": "01e98ca5d7edea943300f17ad1a2823d08680931c856d2b4596984616806386b",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Limited-ink screen-print illustration, bold flat graphic shapes, restrained halftone grain only inside the body, deliberate rough edges and overlapping teal indigo coral cyan inks. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/screen-print-anglerfish-02.png",
+      "job_id": "screen-print-anglerfish",
+      "group": "screen-print",
+      "title": "Atmospheric screen print",
+      "subject": "anglerfish",
+      "type": "Text-to-image",
+      "style": "rd_plus__textured",
+      "variation": 2,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 25631,
+      "sha256": "19f36f0e7a9248ababac18b52c59d2df363d06101abfc2b629258c51d1bc1c60",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Limited-ink screen-print illustration, bold flat graphic shapes, restrained halftone grain only inside the body, deliberate rough edges and overlapping teal indigo coral cyan inks. Isolated animal on transparent background; no scenery, text, labels, panels or border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/turnaround-octopus-01.png",
+      "job_id": "turnaround-octopus",
+      "group": "turnaround",
+      "title": "Character turnaround",
+      "subject": "octopus",
+      "type": "Character turnaround",
+      "style": "rd_plus__character_turnaround",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 27174,
+      "sha256": "2ce6f7a7fef2cc20c474b129042b3ad9be1f241308fbade83c27481e47850d0a",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Character turnaround with front, side and back views of the same creature, consistent proportions. No labels.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/turnaround-anglerfish-01.png",
+      "job_id": "turnaround-anglerfish",
+      "group": "turnaround",
+      "title": "Character turnaround",
+      "subject": "anglerfish",
+      "type": "Character turnaround",
+      "style": "rd_plus__character_turnaround",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 23666,
+      "sha256": "abbcdfba10b0d8b8d992399a55a232d8d7d071c023f971363711afedb8e595cf",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Character turnaround with front, side and back views of the same creature, consistent proportions. No labels.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/spritesheet-octopus-01.png",
+      "job_id": "spritesheet-octopus",
+      "group": "spritesheet",
+      "title": "Pose sprite sheet",
+      "subject": "octopus",
+      "type": "Pose sprite sheet",
+      "style": "rd_pro__spritesheet",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 34460,
+      "sha256": "0ac7a74dfd277d13b5fda9dfd1f325c7ac7d4b4be54b30be02537e4dead64fb8",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. A neatly spaced 2 by 2 sprite sheet of four idle and swimming poses of the same animal, identical scale and palette, no text.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/spritesheet-anglerfish-01.png",
+      "job_id": "spritesheet-anglerfish",
+      "group": "spritesheet",
+      "title": "Pose sprite sheet",
+      "subject": "anglerfish",
+      "type": "Pose sprite sheet",
+      "style": "rd_pro__spritesheet",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 28064,
+      "sha256": "a606600dc987bc40c32ad20e17d170edf5695fce4e6a1a96ea43c2406ea42f43",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. A neatly spaced 2 by 2 sprite sheet of four idle and swimming poses of the same animal, identical scale and palette, no text.",
+      "seed": 416,
+      "model": "rd_pro"
+    },
+    {
+      "file": "images/palette-edit-octopus-01.png",
+      "job_id": "palette-edit-octopus",
+      "group": "palette-edit",
+      "title": "Palette-constrained img2img",
+      "subject": "octopus",
+      "type": "Palette-constrained img2img",
+      "style": "rd_plus__default",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 9938,
+      "sha256": "90d2927fe31799b904d738241b2e9444593bc744b9fdb200678d7dfbaf2c03c4",
+      "prompt": "One blue-ringed octopus: rounded golden ochre mantle, two dark eyes, exactly eight distinct curled arms with suckers and electric-blue rings. Full body, readable silhouette, separate arms, generous empty margin. Preserve pose and silhouette; redraw as a clean sprite in a restrained ocean palette.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/palette-edit-anglerfish-01.png",
+      "job_id": "palette-edit-anglerfish",
+      "group": "palette-edit",
+      "title": "Palette-constrained img2img",
+      "subject": "anglerfish",
+      "type": "Palette-constrained img2img",
+      "style": "rd_plus__default",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 5408,
+      "sha256": "ba97d21a75a85edc432530fec3bb8ae08131774204e7a1236961eced493a8ec7",
+      "prompt": "One deep-sea anglerfish: squat dark teal body, huge open mouth with ivory needle teeth, small eyes, curved forehead stalk ending in a mint cyan glowing bulb, paired fins and fan tail. Full body, generous empty margin. Preserve pose and silhouette; redraw as a clean sprite in a restrained ocean palette.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/idle-animation-octopus-01.gif",
+      "job_id": "idle-animation-octopus",
+      "group": "idle-animation",
+      "title": "Animated idle GIF",
+      "subject": "octopus",
+      "type": "Animated idle GIF",
+      "style": "rd_advanced_animation__idle",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 55820,
+      "sha256": "69b7c19344902058cfb6da1c842259ba16669501191a745f4098c68a8da1d1d7",
+      "prompt": "Gentle idle loop: all eight arms slowly curl with subtle mantle breathing; stays centered.",
+      "seed": 416,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/idle-animation-anglerfish-01.gif",
+      "job_id": "idle-animation-anglerfish",
+      "group": "idle-animation",
+      "title": "Animated idle GIF",
+      "subject": "anglerfish",
+      "type": "Animated idle GIF",
+      "style": "rd_advanced_animation__idle",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 58624,
+      "sha256": "e7a6fb1afdf5625558b0e4b5d212069dc240b7ede56277ddb960023507b3242c",
+      "prompt": "Gentle idle loop: fins paddle, tail softly swishes and the glowing lure sways; stays centered.",
+      "seed": 416,
+      "model": "rd_fast"
+    }
+  ],
+  "failures": [],
+  "reserved_cost": 3.16,
+  "actual_success_cost": 3.16
+}

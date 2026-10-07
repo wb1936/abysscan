@@ -1,0 +1,6 @@
+{
+  "status": "accepted",
+  "task_id": "c5be34a7-94b6-4ba9-a1ce-90524f2797f6",
+  "request_id": "c5be34a7-94b6-4ba9-a1ce-90524f2797f6",
+  "message": "Inference accepted. Poll GET /v2/inferences/tasks/{task_id} for status."
+}

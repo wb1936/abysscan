@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Windows 11 网页版</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 24 24&#39;%3E%3Crect x=&#39;2&#39; y=&#39;2&#39; width=&#39;9.5&#39; height=&#39;9.5&#39; rx=&#39;1.5&#39; fill=&#39;%231aa3f0&#39;/%3E%3Crect x=&#39;12.5&#39; y=&#39;2&#39; width=&#39;9.5&#39; height=&#39;9.5&#39; rx=&#39;1.5&#39; fill=&#39;%231aa3f0&#39;/%3E%3Crect x=&#39;2&#39; y=&#39;12.5&#39; width=&#39;9.5&#39; height=&#39;9.5&#39; rx=&#39;1.5&#39; fill=&#39;%231aa3f0&#39;/%3E%3Crect x=&#39;12.5&#39; y=&#39;12.5&#39; width=&#39;9.5&#39; height=&#39;9.5&#39; rx=&#39;1.5&#39; fill=&#39;%231aa3f0&#39;/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="style.css"/>
+<script src="https://www.kimi.com/sdk-seed.js" defer="" data-kimi-disable-watermark="false" data-kimi-analytics="true" data-kimi-website-id="1a03776a-0aa2-80f8-8000-000029dd3c77" data-kimi-website-env="published"></script></head>
+<body class="theme-light wp-bloom">
+
+<!-- ============ 开机画面 ============ -->
+<div id="boot-screen">
+  <svg class="boot-logo" viewBox="0 0 24 24">
+    <rect x="2" y="2" width="9.5" height="9.5" rx="1.5"></rect>
+    <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.5"></rect>
+    <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.5"></rect>
+    <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.5"></rect>
+  </svg>
+  <div class="boot-spinner"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<!-- ============ 锁屏 ============ -->
+<div id="lock-screen">
+  <div class="lock-inner">
+    <div class="lock-time" id="lock-time">15:04</div>
+    <div class="lock-date" id="lock-date">7月17日，星期四</div>
+  </div>
+  <div class="lock-hint">🔒 点击任意位置解锁</div>
+</div>
+
+<!-- ============ 桌面 ============ -->
+<div id="desktop">
+  <div id="desktop-icons"></div>
+  <div id="windows-layer"></div>
+  <div id="night-overlay"></div>
+  <div id="brightness-overlay"></div>
+</div>
+
+<!-- ============ 任务栏 ============ -->
+<div id="taskbar">
+  <button class="tb-widgets keep-open" id="widgets-btn" title="小组件">
+    <span class="wb-icon">🌤️</span>
+    <span class="wb-text"><b>26°</b> 晴</span>
+  </button>
+
+  <div class="tb-center">
+    <button class="tb-btn keep-open" id="start-btn" title="开始">
+      <svg viewBox="0 0 24 24" class="win-logo">
+        <rect x="2" y="2" width="9.5" height="9.5" rx="1.5"></rect>
+        <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.5"></rect>
+        <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.5"></rect>
+        <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.5"></rect>
+      </svg>
+    </button>
+    <button class="tb-btn keep-open" id="search-btn" title="搜索">
+      <svg viewBox="0 0 24 24" class="tb-svg"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15 15l5.2 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+    <button class="tb-btn keep-open" id="taskview-btn" title="任务视图">
+      <svg viewBox="0 0 24 24" class="tb-svg"><rect x="3" y="6" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M18 5V4a2 2 0 0 1 2-2h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"></path><path d="M19 8v11a2 2 0 0 1-2 2H8" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"></path></svg>
+    </button>
+    <span class="tb-sep"></span>
+    <div id="tb-pinned"></div>
+  </div>
+
+  <div class="tb-tray">
+    <button class="tray-btn" id="tray-chevron" title="显示隐藏的图标">
+      <svg viewBox="0 0 24 24" class="tray-svg"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+    <button class="tray-btn" title="WLAN 已连接">
+      <svg viewBox="0 0 24 24" class="tray-svg"><path d="M12 17.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM12 12.4c2.2 0 4.2.9 5.7 2.3l1.4-1.4A10 10 0 0 0 12 10.4a10 10 0 0 0-7.1 2.9l1.4 1.4a8 8 0 0 1 5.7-2.3zm0-5.6c3.6 0 6.9 1.4 9.3 3.8l1.4-1.4A13 13 0 0 0 12 4.2a13 13 0 0 0-10.7 5l1.4 1.4A11 11 0 0 1 12 6.8z"></path></svg>
+    </button>
+    <button class="tray-btn" title="音量 65%">
+      <svg viewBox="0 0 24 24" class="tray-svg"><path d="M14 4.5L8.5 9H4v6h4.5L14 19.5v-15zM16.6 12a4.4 4.4 0 0 0-2.3-3.9v7.8a4.4 4.4 0 0 0 2.3-3.9zm-2.3-8.6v2.1a7 7 0 0 1 0 12.2v2.1a9.1 9.1 0 0 0 0-16.4z"></path></svg>
+    </button>
+    <button class="tray-btn" id="battery-btn" title="电池">
+      <span class="battery"><i id="battery-fill"></i></span>
+      <span class="battery-pct" id="battery-pct">100%</span>
+    </button>
+    <button class="tray-clock keep-open" id="clock-btn" title="日期和时间">
+      <div id="clock-time">15:04</div>
+      <div id="clock-date">2026/7/17</div>
+    </button>
+    <button class="tray-btn keep-open" id="notif-btn" title="通知">
+      <svg viewBox="0 0 24 24" class="tray-svg"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.4H9.6A2.4 2.4 0 0 0 12 22zm7-6.2v-5.3c0-3.8-2.5-7-6.2-7.8V2a.8.8 0 0 0-1.6 0v.7C7.5 3.5 5 6.7 5 10.5v5.3l-1.8 1.8a.6.6 0 0 0 .4 1h16.8a.6.6 0 0 0 .4-1L19 15.8z"></path></svg>
+      <span class="notif-badge" id="notif-badge">1</span>
+    </button>
+    <div id="show-desktop" title="显示桌面"></div>
+  </div>
+</div>
+
+<!-- ============ 开始菜单 ============ -->
+<div id="start-menu" class="panel">
+  <div class="start-search">
+    <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15 15l5.2 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    <input id="start-search-input" type="text" placeholder="在此键入以搜索" autocomplete="off"/>
+  </div>
+  <div class="start-section"><span>已固定</span><button class="start-more">所有应用 ›</button></div>
+  <div class="start-grid" id="start-grid"></div>
+  <div class="start-section"><span>推荐的项目</span><button class="start-more">更多 ›</button></div>
+  <div class="start-recommended" id="start-recommended"></div>
+  <div class="start-footer">
+    <div class="start-user"><span class="avatar">K</span><span>Kimi</span></div>
+    <button class="start-power keep-open" id="power-btn" title="电源">
+      <svg viewBox="0 0 24 24"><path d="M12 3v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M6.5 6.2a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============ 电源菜单 ============ -->
+<div id="power-menu" class="panel">
+  <button data-power="lock"><span>🔒</span> 锁定</button>
+  <button data-power="restart"><span>🔄</span> 重启</button>
+  <button data-power="shutdown"><span>⏻</span> 关机</button>
+</div>
+
+<!-- ============ 小组件面板 ============ -->
+<div id="widgets-panel" class="panel">
+  <div class="wg-head">
+    <span class="wg-title">小组件</span>
+    <span class="wg-time" id="wg-time"></span>
+  </div>
+  <div class="wg-grid" id="wg-grid"></div>
+</div>
+
+<!-- ============ 日历 / 通知面板 ============ -->
+<div id="calendar-panel" class="panel">
+  <div class="notif-area">
+    <div class="notif-head"><span>通知</span><button id="notif-clear">全部清除</button></div>
+    <div id="notif-list"></div>
+  </div>
+  <div class="cal-area">
+    <div class="cal-head">
+      <span id="cal-title">2026年7月</span>
+      <span class="cal-nav">
+        <button id="cal-prev">‹</button>
+        <button id="cal-today">今天</button>
+        <button id="cal-next">›</button>
+      </span>
+    </div>
+    <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+</div>
+
+<!-- ============ 任务视图 ============ -->
+<div id="taskview" class="panel">
+  <div class="tv-title">任务视图</div>
+  <div class="tv-list" id="tv-list"></div>
+</div>
+
+<!-- ============ 右键菜单 ============ -->
+<div id="context-menu" class="panel"></div>
+
+<!-- ============ 关机覆盖层 ============ -->
+<div id="shutdown-overlay">
+  <div class="sd-spinner" id="sd-spinner"></div>
+  <div class="sd-text" id="sd-text">正在关机…</div>
+  <button id="boot-again">⏻ 重新开机</button>
+</div>
+
+<div id="toast-layer"></div>
+
+<script src="script.js"></script>
+
+
+</body></html>

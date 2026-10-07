@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+const base='https://win11.blueedge.me/';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const directory=path.join(root,'previews/windows11');
+if(fs.existsSync(directory))throw Error('Windows preview already exists; refusing overwrite');
+fs.mkdirSync(directory,{recursive:true});
+const files=[];
+async function save(relative,url){const r=await fetch(url,{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error(r.status+' '+url);const data=Buffer.from(await r.arrayBuffer());const full=path.join(directory,relative);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,data,{flag:'wx'});files.push({file:relative,url,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')});return data.toString('utf8')}
+const html=await save('original.html',base);
+for(const file of ['assets/index.4c11ca2a.js','assets/index.c72a4103.css','dycalendar.js','dycalendar.css','favicon.ico','assets/server.f30e785e.jpg','assets/spotify.2699cb74.woff2','assets/spotify.e2d45b27.ttf','assets/SettingsIcons.166d2107.woff2'])await save(file,new URL(file,base).href);
+const treeResponse=await fetch('https://api.github.com/repos/blueedgetechno/win11React/git/trees/master?recursive=1');
+if(!treeResponse.ok)throw Error('Source asset listing unavailable');
+const tree=await treeResponse.json();if(tree.truncated||!Array.isArray(tree.tree))throw Error('Incomplete listing');
+const wanted=tree.tree.filter(x=>x.type==='blob'&&((x.path.startsWith('public/img/')&&!x.path.includes('/wallpaper/')&&/\.(png|jpg|jpeg|svg|webp|gif)$/i.test(x.path))||x.path==='public/img/wallpaper/default/img0.jpg'||x.path==='public/img/wallpaper/lock.jpg'||x.path.startsWith('public/locales/en')));
+for(let offset=0;offset<wanted.length;offset+=6)await Promise.all(wanted.slice(offset,offset+6).map(x=>save(x.path.slice(7),'https://raw.githubusercontent.com/blueedgetechno/win11React/'+tree.sha+'/'+x.path)));
+await save('LICENSE.txt','https://raw.githubusercontent.com/blueedgetechno/win11React/'+tree.sha+'/LICENSE');
+const policy=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">`;
+const storage=`<script>for(const name of ['localStorage','sessionStorage']){const m=new Map();Object.defineProperty(window,name,{configurable:true,value:{getItem:k=>m.get(String(k))??null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}const originalFetch=window.fetch.bind(window);window.fetch=(input,options)=>{if(typeof input==='string'&&/^\\/(locales|img)\\//.test(input))input='/previews/windows11'+input;return originalFetch(input,options)};</script>`;
+let local=html.replace('<head>','<head>'+policy+storage).replace(/<script[^>]+src="\.\/(?:registerSW|react-pwa)\.js"[^>]*>\s*<\/script>/g,'').replace(/<link[^>]+rel="manifest"[^>]*>/g,'');
+// Keep the original compiled bundle separately. Only absolute local image prefixes are adapted for this subdirectory.
+const originalJS=fs.readFileSync(path.join(directory,'assets/index.4c11ca2a.js'),'utf8');
+const adapted=originalJS.replaceAll('"/img/','"./img/').replaceAll("'/img/","'./img/").replaceAll('`/img/','`./img/');
+fs.writeFileSync(path.join(directory,'assets/local.js'),adapted,{flag:'wx'});
+local=local.replace('./assets/index.4c11ca2a.js','./assets/local.js');
+fs.writeFileSync(path.join(directory,'local.html'),local,{flag:'wx'});
+fs.writeFileSync(path.join(directory,'provenance.json'),JSON.stringify({project:'blueedgetechno/win11React',sourceCommit:tree.sha,license:'CC0-1.0 project code; bundled libraries/assets retain their own rights. Private evaluation only.',deploymentBuildCommit:'Not independently matched to source commit',adaptations:'Memory-only storage, local image/locale prefixes, PWA removed, external network blocked',files},null,2),{flag:'wx'});
+console.log(JSON.stringify({files:files.length,bytes:files.reduce((s,f)=>s+f.bytes,0),sourceCommit:tree.sha}));

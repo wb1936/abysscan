@@ -1,0 +1,1089 @@
+{
+  "tool": "Codex built-in image_gen.imagegen",
+  "generatedAtUtc": "2026-10-06T13:12:29.4050580Z",
+  "targets": [
+    "anglerfish-sunlight",
+    "anglerfish-midnight",
+    "anglerfish-abyss",
+    "anglerfish-trench",
+    "viperfish-sunlight",
+    "viperfish-twilight",
+    "viperfish-abyss",
+    "viperfish-trench",
+    "siphonophore-twilight",
+    "siphonophore-midnight",
+    "siphonophore-abyss",
+    "siphonophore-trench",
+    "isopod-host-twilight",
+    "isopod-host-midnight",
+    "isopod-host-abyss",
+    "isopod-host-trench",
+    "cookiecutter-sunlight",
+    "cookiecutter-twilight",
+    "cookiecutter-midnight",
+    "cookiecutter-abyss",
+    "cookiecutter-trench",
+    "octopus-twilight",
+    "octopus-midnight",
+    "octopus-abyss",
+    "octopus-trench"
+  ],
+  "successfulCandidates": [
+    {
+      "family": "anglerfish",
+      "depth": "sunlight",
+      "file": "anglerfish-sunlight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-sunlight.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and pose reference only): anglerfish reference. Preserve its recognizable squat, compact anglerfish body and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n\nDraw one anglerfish for the Sunlight depth. It must have a broad, squat head; one clearly forehead-mounted curved lure rising from the top-front of the head and ending in a distinct round bulb; one large eye on the head; a plainly visible open mouth with several small triangular teeth; simple small fins; and one fan-shaped tail. Keep the lure separate from the mouth and clearly attached to the forehead. This is unmistakably an anglerfish, not a beaked fish.\n\nStyle: small SNES-era / PC98 sprite intended to read at 64-128 logical pixels. Big square colour blocks snapped to a visibly uniform coarse grid, simple shapes, 16-24 solid colours, clear dark outline, only 2-3 stepped flat shading tones per part. No smooth blending, painterly or finely shaded surfaces, microscopic texture, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: sea-green and turquoise body, warm cream underside/rim, a few small gold/ochre lure highlights. Body fully readable with little glow.\n\nComposition: square transparent canvas, centered full body, same general three-quarter side view as Image 1. Keep the whole lure, fins, mouth, and tail inside the frame with at least 12 percent empty margin on every side. One creature only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-17035846-2275-42b8-8692-2ff00cb20a0c.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\anglerfish-twilight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "Format32bppArgb",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "transparentCornerConfirmed": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "counts": {
+          "transparent": 1135312,
+          "partial": 435461,
+          "opaque": 1743
+        }
+      },
+      "sourceSha256": "4b74747f7af418c90b6d808cef26bbf5caf9127d9ab71396073ef75f12b4adba",
+      "copySha256": "4b74747f7af418c90b6d808cef26bbf5caf9127d9ab71396073ef75f12b4adba",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "anglerfish",
+      "depth": "midnight",
+      "file": "anglerfish-midnight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-midnight.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original anglerfish. It shows the intended family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): newly generated Anglerfish/Sunlight candidate. Keep its compact head, forehead lure, eye, toothed mouth, simple fins, fan tail, body proportions, and overall pose. Change only depth colour and local light.\n\nDraw one Anglerfish/Midnight sprite. Keep one broad squat head, one large head eye, one clearly forehead-mounted curved lure with a distinct bulb, one open mouth with visible small triangular teeth, simple small fins, and one fan-shaped tail. The lure rises from the forehead and stays separate from the mouth. Do not add parts or change species.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks snapped to the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, painterly or fine surface shading, microscopic texture, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: dark indigo and violet body, selective bright cyan dotted or striped accents. Keep most of the body dark; do not fill it with neon.\n\nComposition: square transparent canvas, centered full body with the whole lure, fins, mouth, and tail inside and at least 12 percent empty margin on every side. Preserve Image 3 framing. One creature only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-d6949257-ad6c-4afe-b5c7-18ec8ea08430.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\anglerfish-twilight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1136781,
+          "partial": 434261,
+          "opaque": 1474
+        }
+      },
+      "sourceSha256": "2a32efcb23c40991319f4a080bd166ca6e56838eaac325799149443dee72f760",
+      "copySha256": "2a32efcb23c40991319f4a080bd166ca6e56838eaac325799149443dee72f760",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "anglerfish",
+      "depth": "abyss",
+      "file": "anglerfish-abyss.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-abyss.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original anglerfish. It shows the intended family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): newly generated Anglerfish/Sunlight candidate. Keep its compact head, forehead lure, eye, toothed mouth, simple fins, fan tail, body proportions, and overall pose. Change only depth colour and local light.\n\nDraw one Anglerfish/Abyss sprite. Keep one broad squat head, one large head eye, one clearly forehead-mounted curved lure with a distinct bulb, one open mouth with visible small triangular teeth, simple small fins, and one fan-shaped tail. The lure rises from the forehead and stays separate from the mouth. Do not add parts or change species.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks snapped to the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, painterly or fine surface shading, microscopic texture, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: deep navy and cold teal, a pale-blue rim, and sparse lights. Use fewer bright areas than Midnight; keep the complete outline legible.\n\nComposition: square transparent canvas, centered full body with the whole lure, fins, mouth, and tail inside and at least 12 percent empty margin on every side. Preserve Image 3 framing. One creature only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-7d2b9425-382e-47bf-bb01-4ba1b3b1134b.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\anglerfish-twilight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1142913,
+          "partial": 427465,
+          "opaque": 2138
+        }
+      },
+      "sourceSha256": "9269c68154a6aeedbfb1c744958df7adbe61873a2f45dcda7aac23d993f7616c",
+      "copySha256": "9269c68154a6aeedbfb1c744958df7adbe61873a2f45dcda7aac23d993f7616c",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "anglerfish",
+      "depth": "trench",
+      "file": "anglerfish-trench.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-trench.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original anglerfish, for family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): newly generated Anglerfish/Sunlight candidate. Keep its compact head, forehead lure, eye, toothed mouth, simple fins, fan tail, body proportions, and pose. Change only depth colour and local light.\n\nDraw one Anglerfish/Trench sprite with one broad squat head, one large head eye, one clearly forehead-mounted curved lure ending in a distinct bulb, one open mouth with visible small triangular teeth, simple small fins, and one fan-shaped tail. Keep the lure attached to the forehead and separate from the mouth. Do not add parts or change species.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine surface shading, microscopic texture, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: near-black navy with a few icy-white lights and restrained violet contour. Make it the darkest palette while keeping the complete silhouette readable.\n\nComposition: square transparent canvas, centered full body, whole lure, fins, mouth, and tail inside with at least 12 percent empty margin on every side. Preserve Image 3 framing. One creature only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-95949781-4da8-44bd-9315-e57634fdf6d0.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\anglerfish-twilight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\anglerfish-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1149996,
+          "partial": 420569,
+          "opaque": 1951
+        }
+      },
+      "sourceSha256": "30d9fd0e094ac121f6681ebfb6162ef9a298d9c7f451ad5cea3e4604d4485b18",
+      "copySha256": "30d9fd0e094ac121f6681ebfb6162ef9a298d9c7f451ad5cea3e4604d4485b18",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "viperfish",
+      "depth": "sunlight",
+      "file": "viperfish-sunlight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-sunlight.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and pose reference only): viperfish anatomy. Keep it recognizably a slim viperfish.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n\nDraw one Viperfish/Sunlight. Required anatomy: a slim elongated fish body with a clear eye; a large open mouth at the front with long, prominent needle-like fangs that remain readable at thumbnail size; small normal pectoral and dorsal fins; and a small simple tail. The mouth is a jaw with visible teeth, not a long bill or sword. Keep the body slender, not squat; use ordinary small fins, no sail or alien spikes.\n\nStyle: small SNES-era / PC98 2D sprite intended to read at 64-128 logical pixels. Big square colour blocks snapped to one visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine surface texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: sea-green and turquoise body, warm cream underside and rim, a few small gold or ochre highlights. Fully readable body, little glow.\n\nComposition: square transparent canvas, centered full-body side/three-quarter view. Keep the entire head, fangs, fins, and tail inside with at least 12 percent empty margin on all sides. One fish only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-764514ea-e094-4253-8624-c12b8f608253.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\viperfish-midnight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1355789,
+          "partial": 214946,
+          "opaque": 1781
+        }
+      },
+      "sourceSha256": "1b76afb2b8580a13379276c0b2e86a26f32cf6575b39dab5872a8e7f9f9d380f",
+      "copySha256": "1b76afb2b8580a13379276c0b2e86a26f32cf6575b39dab5872a8e7f9f9d380f",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "viperfish",
+      "depth": "twilight",
+      "file": "viperfish-twilight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-twilight.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and pose reference only): viperfish anatomy. Keep it recognizably a slim viperfish.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): newly generated Viperfish/Sunlight. Preserve its elongated body, clear eye, large open toothed jaw, prominent needle-like fangs, small fins, and tail. Change only depth colour and local light.\n\nDraw one Viperfish/Twilight with the same slim elongated body, clear eye, large open jaw and long needle-like fangs that remain readable at thumbnail size, small normal fins, and simple tail. Keep the mouth as a jaw, not a long bill. Keep the body slim; no sail or alien spikes.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: cobalt, muted teal, lavender shadows, and a few cyan luminous clusters. Darker ambient treatment than Sunlight.\n\nComposition: square transparent canvas, centered full-body side/three-quarter view. Keep the entire head, fangs, fins, and tail inside with at least 12 percent empty margin on all sides. Preserve Image 3 pose. One fish only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-1900c31e-0d53-4a52-8528-8968c1709fc6.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\viperfish-midnight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1360245,
+          "partial": 210447,
+          "opaque": 1824
+        }
+      },
+      "sourceSha256": "f072dc5171c3b28a56e699c48dfc9a6aeeec65aa6ec47657750e74f084d51489",
+      "copySha256": "f072dc5171c3b28a56e699c48dfc9a6aeeec65aa6ec47657750e74f084d51489",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "viperfish",
+      "depth": "abyss",
+      "file": "viperfish-abyss.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-abyss.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original viperfish, for its family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): Viperfish/Sunlight candidate. Preserve the elongated body, clear eye, large open jaw, long needle-like fangs, small fins, and tail. Change only depth palette and local light.\n\nDraw one Viperfish/Abyss with the same slim elongated body, clear eye, large open jaw and long prominent needle-like fangs readable at thumbnail size, small normal fins, and simple tail. Keep the jaw distinct from a long bill. No squat body, oversized sail, or alien spikes.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: deep navy and cold teal, pale-blue rim, sparse lights, and fewer bright areas than Midnight. Keep the complete outline legible.\n\nComposition: square transparent canvas, centered full-body side/three-quarter view. Keep the entire head, fangs, fins, and tail inside with at least 12 percent empty margin on all sides. Preserve Image 3 pose. One fish only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-2bb9fe47-f73e-4d0f-9a0f-3de23010b7cd.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\viperfish-midnight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1358186,
+          "partial": 212822,
+          "opaque": 1508
+        }
+      },
+      "sourceSha256": "ce26397aca0cb99b3b7521efc4ac2232d6bac1b7f079ac6a273590efad12a03a",
+      "copySha256": "ce26397aca0cb99b3b7521efc4ac2232d6bac1b7f079ac6a273590efad12a03a",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "viperfish",
+      "depth": "trench",
+      "file": "viperfish-trench.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-trench.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): original viperfish, for its family anatomy and pose.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its large square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n- Image 3 (same-family silhouette and pose reference): Viperfish/Sunlight candidate. Preserve the elongated body, clear eye, large open jaw, long needle-like fangs, small fins, and tail. Change only depth palette and local light.\n\nDraw one Viperfish/Trench with the same slim elongated body, clear eye, large open jaw and long prominent needle-like fangs readable at thumbnail size, small normal fins, and simple tail. Keep the jaw distinct from a long bill. No squat body, oversized sail, or alien spikes.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 2; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, particles, extra faces or limbs.\n\nPalette: near-black navy with a few icy-white lights and restrained violet contour. Make this the darkest treatment while keeping the complete silhouette legible.\n\nComposition: square transparent canvas, centered full-body side/three-quarter view. Keep the entire head, fangs, fins, and tail inside with at least 12 percent empty margin on all sides. Preserve Image 3 pose. One fish only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-72d9bfef-c717-4cc7-959e-e77c1530172a.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\viperfish-midnight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\viperfish-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1342234,
+          "partial": 228932,
+          "opaque": 1350
+        }
+      },
+      "sourceSha256": "3dab7d9864822dcb87473bc472a902642642b71c6e91940546ea6f82653c3677",
+      "copySha256": "3dab7d9864822dcb87473bc472a902642642b71c6e91940546ea6f82653c3677",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "siphonophore",
+      "depth": "twilight",
+      "file": "siphonophore-twilight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-twilight.png",
+      "exactPrompt": "Use case: one isolated full-body siphonophore colony sprite, transparent PNG.\n\nInput reference:\n- Image 1 (anatomy and pixel style reference): the approved coarse Siphonophore/Sunlight candidate. Preserve its one connected colony, continuous stem, attached serial swimming units, small float, and simple attached feeding filaments. Match its big square colour clusters and coarse uniform pixel grid. Do not redesign the animal.\n\nDraw one Siphonophore/Twilight sprite. Keep one continuous curved stem or stolon clearly connecting a sequence of small swimming units attached along it, a small float, and a few simple feeding filaments attached to the colony. The stem must stay visible between the units and remain connected at small size. One colony only: not a single jellyfish umbrella, not separated jellyfish. No face, eyes, mouth, exoskeleton, or extra bodies.\n\nStyle: small SNES-era / PC98 2D game sprite for 64-128 logical pixels. Big square colour blocks snapped to a visibly uniform coarse grid like Image 1; very simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, painterly or microscopic texture, translucent membranes, glossy reflection, wispy glow, detached particles, extra faces or limbs.\n\nPalette: cobalt, muted teal, lavender shadows, and a few cyan luminous clusters. Darker ambient treatment than Sunlight.\n\nComposition: square transparent canvas, centered full-body colony; keep the entire float, stem, units, and filaments inside with at least 12 percent empty margin on every side. Preserve the connected-colony framing from Image 1. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-90c3427a-a63b-43b7-8421-b1788d53a058.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1326580,
+          "partial": 244399,
+          "opaque": 1537
+        }
+      },
+      "sourceSha256": "1e0878ff0f12fa41fb1be50022fa1011afddc28be46a01b818adf8c3b4f247bd",
+      "copySha256": "1e0878ff0f12fa41fb1be50022fa1011afddc28be46a01b818adf8c3b4f247bd",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "siphonophore",
+      "depth": "midnight",
+      "file": "siphonophore-midnight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-midnight.png",
+      "exactPrompt": "Use case: one isolated full-body siphonophore colony sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and coarse pixel style reference): approved Siphonophore/Sunlight. Preserve one connected colony, a continuous stem, attached serial swimming units, a small float, simple feeding filaments, and its large square pixel clusters.\n- Image 2 (same-family pose and layout reference): new Siphonophore/Twilight. Preserve the exact colony silhouette, unit count and attachment pattern, stem path, float, and filament layout. Change only depth palette and local light.\n\nDraw one Siphonophore/Midnight. Keep its continuous curved stem clearly connecting every swimming unit, plus the same small float and attached feeding filaments. Keep the stem visible between units and recognizable at small size. One connected colony only, not a single jellyfish umbrella or separate jellyfish. No face, eyes, mouth, exoskeleton, or extra bodies.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks snapped to the same visibly uniform coarse grid as the references; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, painterly or microscopic texture, translucent membranes, glossy reflection, wispy glow, detached particles, extra faces or limbs.\n\nPalette: dark indigo and violet body with selective bright cyan dotted or striped accents. Keep most of the colony dark, not a full neon fill.\n\nComposition: square transparent canvas, centered full-body colony; keep the entire float, stem, units, and filaments inside with at least 12 percent empty margin on every side. Preserve Image 2 framing. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-9875b895-bd52-4db9-aff3-84a7dbd2bec4.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-twilight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1332954,
+          "partial": 237978,
+          "opaque": 1584
+        }
+      },
+      "sourceSha256": "524c33313af468e129eb46ed1d47a3b584344693648116064da855b1a5312c2f",
+      "copySha256": "524c33313af468e129eb46ed1d47a3b584344693648116064da855b1a5312c2f",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "siphonophore",
+      "depth": "abyss",
+      "file": "siphonophore-abyss.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-abyss.png",
+      "exactPrompt": "Use case: one isolated full-body siphonophore colony sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and coarse pixel style reference): approved Siphonophore/Sunlight. Preserve one connected colony, continuous stem, attached serial swimming units, small float, simple feeding filaments, and its large square pixel clusters.\n- Image 2 (same-family pose and layout reference): new Siphonophore/Twilight. Preserve the exact colony silhouette, unit count and attachment pattern, stem path, float, and filament layout. Change only depth palette and local light.\n\nDraw one Siphonophore/Abyss. Keep the continuous curved stem clearly connecting every swimming unit, plus the same small float and attached feeding filaments. Keep the stem visible between the units and readable at small size. One connected colony only, not a single jellyfish umbrella or separate jellyfish. No face, eyes, mouth, exoskeleton, or extra bodies.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as the references; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine texture, translucency, glossy reflection, wispy glow, detached particles, extra faces or limbs.\n\nPalette: deep navy and cold teal, pale-blue rim, sparse lights, and fewer bright areas than Midnight. Keep the whole colony outline legible.\n\nComposition: square transparent canvas, centered full-body colony; keep the entire float, stem, units, and filaments inside with at least 12 percent empty margin on every side. Preserve Image 2 framing. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-33ffc78e-8c03-4fd7-8d76-d8210827f496.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-twilight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1326479,
+          "partial": 244438,
+          "opaque": 1599
+        }
+      },
+      "sourceSha256": "9e371f50df4028ace58b14229d3916f2a3a2bc3fd93bc8657b86f01e2255951e",
+      "copySha256": "9e371f50df4028ace58b14229d3916f2a3a2bc3fd93bc8657b86f01e2255951e",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "siphonophore",
+      "depth": "trench",
+      "file": "siphonophore-trench.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-trench.png",
+      "exactPrompt": "Use case: one isolated full-body siphonophore colony sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and coarse pixel style reference): approved Siphonophore/Sunlight. Preserve one connected colony, continuous stem, attached serial swimming units, small float, simple feeding filaments, and its large square pixel clusters.\n- Image 2 (same-family pose and layout reference): new Siphonophore/Twilight. Preserve the exact colony silhouette, unit count and attachment pattern, stem path, float, and filament layout. Change only depth palette and local light.\n\nDraw one Siphonophore/Trench. Keep the continuous curved stem clearly connecting every swimming unit, plus the same small float and attached feeding filaments. Keep the stem visible between the units and readable at small size. One connected colony only, not a single jellyfish umbrella or separate jellyfish. No face, eyes, mouth, exoskeleton, or extra bodies.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as the references; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine texture, translucency, glossy reflection, wispy glow, detached particles, extra faces or limbs.\n\nPalette: near-black navy with a few icy-white lights and restrained violet contour. Make this the darkest palette while keeping the complete colony outline readable.\n\nComposition: square transparent canvas, centered full-body colony; keep the entire float, stem, units, and filaments inside with at least 12 percent empty margin on every side. Preserve Image 2 framing. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-bc057d96-151a-4eea-8ea1-d849173178c4.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\siphonophore-twilight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1330259,
+          "partial": 240457,
+          "opaque": 1800
+        }
+      },
+      "sourceSha256": "8aa3352a26ceec8cff1e820c930ef64f9a9b2a5572f48ed2fd357270fea19f28",
+      "copySha256": "8aa3352a26ceec8cff1e820c930ef64f9a9b2a5572f48ed2fd357270fea19f28",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "isopod-host",
+      "depth": "twilight",
+      "file": "isopod-host-twilight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-twilight.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (host and parasite anatomy/pose reference only): existing Isopod-host/Sunlight. Keep one small host fish in its same recognizable pose, with an open mouth occupied by one distinct isopod.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid. Do not copy its creature.\n\nDraw one Isopod-host/Twilight: exactly one whole small host fish with a clearly open mouth, and exactly one distinct gold/cream oval isopod inside and protruding from that mouth. Make the isopod read as a separate armored parasite, not as teeth or a blue blob: show several large simple segment plates across its oval back and a few tiny simple legs along its edge. The host and parasite must remain recognizable together in one connected composition. The parasite sits in the mouth cavity, not on the cheek or gill. No second fish or parasite.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks snapped to a visibly uniform coarse grid like Image 2; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic legs, translucency, glossy reflection, glow haze, detached particles, extra faces or limbs.\n\nPalette: cobalt, muted teal, lavender shadows, and a few cyan luminous clusters. Darker ambient treatment than Sunlight. Keep the host and warm gold/cream parasite strongly distinct.\n\nComposition: square transparent canvas, centered full body. Keep the entire host, tail, fins, open mouth, and parasite inside with at least 12 percent empty margin on every side. Preserve Image 1 pose and framing. No scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-b7295400-397d-4ffb-8614-bfac72563af4.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\isopod-host-sunlight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1166397,
+          "partial": 405163,
+          "opaque": 956
+        }
+      },
+      "sourceSha256": "680b7328f21534cb30b58a98b291f26041eb725b326a29236de033ecfa458a69",
+      "copySha256": "680b7328f21534cb30b58a98b291f26041eb725b326a29236de033ecfa458a69",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "isopod-host",
+      "depth": "midnight",
+      "file": "isopod-host-midnight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-midnight.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): existing Isopod-host/Sunlight. Preserve its whole host-fish anatomy and parasite placement.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 3 (same-family pose reference): new Isopod-host/Twilight. Preserve the exact host silhouette, open mouth, isopod position, and one-composition framing. Change only depth colours and local light.\n\nDraw one Isopod-host/Midnight: one whole small host fish with a clearly open mouth occupied by one distinct gold/cream oval isopod. The isopod remains inside and protrudes from the mouth, with several large simple armored segment plates and a few tiny visible legs along its edge. Keep host and parasite recognizable together, not a second fish or separate parasite. Do not put the parasite on the cheek or gill, or turn it into teeth or a blue blob.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic legs, translucency, glossy reflection, glow haze, detached particles, extra faces or limbs.\n\nPalette: dark indigo and violet host body with selective bright cyan dotted or striped accents. Keep most of the host dark, not full neon. Keep the parasite warm gold/cream for strong contrast.\n\nComposition: square transparent canvas, centered whole fish, tail, fins, open mouth, and parasite inside with at least 12 percent empty margin on every side. Preserve Image 3 framing. One host and one parasite only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-e0ab078d-cf4b-44ac-b9e9-0336ebd6623f.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\isopod-host-sunlight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-twilight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1169097,
+          "partial": 402252,
+          "opaque": 1167
+        }
+      },
+      "sourceSha256": "4288a3f7ad135a73aeae6295a22adf74d578019eb4011ad2677a8d417e506460",
+      "copySha256": "4288a3f7ad135a73aeae6295a22adf74d578019eb4011ad2677a8d417e506460",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "isopod-host",
+      "depth": "abyss",
+      "file": "isopod-host-abyss.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-abyss.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): existing Isopod-host/Sunlight. Preserve its whole host-fish anatomy and parasite placement.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 3 (same-family pose reference): new Isopod-host/Twilight. Preserve the exact host silhouette, open mouth, isopod position, and one-composition framing. Change only depth colours and local light.\n\nDraw one Isopod-host/Abyss: one whole small host fish with a clearly open mouth occupied by one distinct gold/cream oval isopod. The isopod remains inside and protrudes from the mouth, with several large simple armored segment plates and a few tiny visible legs along its edge. Keep host and parasite recognizable together, not a second fish or separate parasite. Do not put the parasite on the cheek or gill, or turn it into teeth or a blue blob.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic legs, translucency, glossy reflection, glow haze, detached particles, extra faces or limbs.\n\nPalette: deep navy and cold teal host body, pale-blue rim, sparse lights, and fewer bright areas than Midnight. Keep the whole outline legible. Keep the parasite warm gold/cream for strong contrast.\n\nComposition: square transparent canvas, centered whole fish, tail, fins, open mouth, and parasite inside with at least 12 percent empty margin on every side. Preserve Image 3 framing. One host and one parasite only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-1082c903-4db2-4224-8bba-23c75f4eb84f.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\isopod-host-sunlight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-twilight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1169063,
+          "partial": 402606,
+          "opaque": 847
+        }
+      },
+      "sourceSha256": "d88be1ad4dd736c789532ba79c5bd73a0fcc571547e47212f883806e9b80a5d4",
+      "copySha256": "d88be1ad4dd736c789532ba79c5bd73a0fcc571547e47212f883806e9b80a5d4",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "isopod-host",
+      "depth": "trench",
+      "file": "isopod-host-trench.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-trench.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): existing Isopod-host/Sunlight. Preserve its whole host-fish anatomy and parasite placement.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 3 (same-family pose reference): new Isopod-host/Twilight. Preserve the exact host silhouette, open mouth, isopod position, and one-composition framing. Change only depth colours and local light.\n\nDraw one Isopod-host/Trench: one whole small host fish with a clearly open mouth occupied by one distinct gold/cream oval isopod. The isopod remains inside and protrudes from the mouth, with several large simple armored segment plates and a few tiny visible legs along its edge. Keep the host and parasite recognizable together in one connected composition. Do not put the parasite on the cheek or gill, or turn it into teeth or a blue blob. No second fish or parasite.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, fine textures, painterly shading, microscopic legs, translucency, glossy reflection, glow haze, detached particles, extra faces or limbs.\n\nPalette: near-black navy host body with a few icy-white lights and restrained violet contour. Make the host darkest while keeping its complete outline readable. Keep the parasite warm gold/cream with clear segment contrast against the dark mouth.\n\nComposition: square transparent canvas, centered whole fish, tail, fins, open mouth, and parasite inside with at least 12 percent empty margin on every side. Preserve Image 3 framing. One host and one parasite only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-dfd49468-add0-496c-991f-0cb312c5e430.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\isopod-host-sunlight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\isopod-host-twilight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1167897,
+          "partial": 403313,
+          "opaque": 1306
+        }
+      },
+      "sourceSha256": "101349d79f0f6a4fcb455f4bdc1e7de70f2ed1ee34dd235337c792e5e35acb29",
+      "copySha256": "101349d79f0f6a4fcb455f4bdc1e7de70f2ed1ee34dd235337c792e5e35acb29",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "cookiecutter",
+      "depth": "sunlight",
+      "file": "cookiecutter-sunlight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-sunlight.png",
+      "exactPrompt": "Use case: one isolated full-body shark sprite, transparent PNG.\n\nInput reference:\n- Image 1 (pixel style only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid. Do not copy its animal or anatomy.\n\nDraw one Cookiecutter shark for the Sunlight depth. Required silhouette and anatomy: compact elongated cigar-shaped shark, blunt rounded snout, one large dark eye, a dark collar immediately behind the head, small pectoral fins, exactly two small dorsal fins near the rear, and a small forked/asymmetric shark tail. Show a slight three-quarter side and underside view so the mouth on the underside of the head is clearly visible as a round suction disc. The circular disc mouth must be distinct from the snout and edged by a simple ring of small triangular teeth. Keep its shape circular and suction-like, not a horizontal jaw. This must read as a small shark, not an eel or lamprey.\n\nStyle: small SNES-era / PC98 2D game sprite intended for 64-128 logical pixels. Big square colour blocks snapped to one visibly uniform coarse grid like Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, painterly or finely shaded texture, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: sea-green and turquoise body, warm cream underside/rim, a few small gold or ochre highlights. Body fully readable, little glow.\n\nComposition: square transparent canvas, centered whole shark from snout through tail, with all fins and the underside disc mouth visible and at least 12 percent empty margin on every side. One fish only. No great-white triangular dorsal, no broad gaping Jaws mouth, no wound, prey, scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-108b3672-1498-47b6-bd59-45121ecf6eb2.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1291664,
+          "partial": 279454,
+          "opaque": 1398
+        }
+      },
+      "sourceSha256": "5fba0005fc510afa3fe168e063c3c9ac75a0a32ba6565e19351a0868147ab2a7",
+      "copySha256": "5fba0005fc510afa3fe168e063c3c9ac75a0a32ba6565e19351a0868147ab2a7",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "cookiecutter",
+      "depth": "twilight",
+      "file": "cookiecutter-twilight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-twilight.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 2 (same-family shape and pose reference): new Cookiecutter/Sunlight. Preserve the exact cigar-shaped shark, blunt snout, dark collar, large dark eye, circular toothed underside disc mouth, small pectoral fins, two small rear dorsal fins, forked tail, and three-quarter side/underside angle. Change only depth palette and local light.\n\nDraw one Cookiecutter/Twilight. The round suction-disc mouth remains clearly visible on the underside of the head, distinct from the snout and ringed with small triangular teeth. Keep the collar immediately behind the head. Do not change it into a normal horizontal jaw, eel, lamprey, great white, or broad-gape shark.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: cobalt, muted teal, lavender shadows, and a few cyan luminous clusters. Darker ambient treatment than Sunlight.\n\nComposition: square transparent canvas, same centered full body and framing as Image 2. Keep the whole snout, disc mouth, all fins, and forked tail inside with at least 12 percent empty margin on all sides. One fish only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-13bfc434-1bdb-4035-986b-8ddfe5866693.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1289571,
+          "partial": 281428,
+          "opaque": 1517
+        }
+      },
+      "sourceSha256": "2dda67e38ee342092aaa90ca3c8ad86f3046ef47d35904180765571b01cbe5fd",
+      "copySha256": "2dda67e38ee342092aaa90ca3c8ad86f3046ef47d35904180765571b01cbe5fd",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "cookiecutter",
+      "depth": "midnight",
+      "file": "cookiecutter-midnight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-midnight.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 2 (same-family shape and pose reference): new Cookiecutter/Sunlight. Preserve the exact cigar-shaped shark, blunt snout, dark collar, large dark eye, circular toothed underside disc mouth, small pectoral fins, two small rear dorsal fins, forked tail, and three-quarter side/underside angle. Change only depth palette and local light.\n\nDraw one Cookiecutter/Midnight. Keep the round suction-disc mouth clearly visible on the underside of the head, distinct from the snout and ringed with small triangular teeth. Keep the collar immediately behind the head. Do not change it into a normal horizontal jaw, eel, lamprey, great white, or broad-gape shark.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: dark indigo and violet body with selective bright cyan dotted or striped accents. Keep most of the shark dark, not full neon.\n\nComposition: square transparent canvas, same centered full body and framing as Image 2. Keep the whole snout, disc mouth, all fins, and forked tail inside with at least 12 percent empty margin on all sides. One fish only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-d4d9b72d-57ea-4dcb-a759-bd9b75e11fc4.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1290273,
+          "partial": 280994,
+          "opaque": 1249
+        }
+      },
+      "sourceSha256": "ca989885551febb1a883d5604c82dbf6708e2be2652b41c78442e062667bb0ed",
+      "copySha256": "ca989885551febb1a883d5604c82dbf6708e2be2652b41c78442e062667bb0ed",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "cookiecutter",
+      "depth": "abyss",
+      "file": "cookiecutter-abyss.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-abyss.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 2 (same-family shape and pose reference): new Cookiecutter/Sunlight. Preserve the exact cigar-shaped shark, blunt snout, dark collar, large dark eye, circular toothed underside disc mouth, small pectoral fins, two small rear dorsal fins, forked tail, and three-quarter side/underside angle. Change only depth palette and local light.\n\nDraw one Cookiecutter/Abyss. Keep the round suction-disc mouth clearly visible on the underside of the head, distinct from the snout and ringed with small triangular teeth. Keep the collar immediately behind the head. Do not change it into a normal horizontal jaw, eel, lamprey, great white, or broad-gape shark.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: deep navy and cold teal, pale-blue rim, sparse lights, and fewer bright areas than Midnight. Keep the complete shark outline legible.\n\nComposition: square transparent canvas, same centered full body and framing as Image 2. Keep the whole snout, disc mouth, all fins, and forked tail inside with at least 12 percent empty margin on all sides. One fish only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-dde9ff89-6c31-42ba-a850-7482e6698c55.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1293191,
+          "partial": 277862,
+          "opaque": 1463
+        }
+      },
+      "sourceSha256": "35d42115e0ecb1c97588239a6d4d22ef61d239a4beabf2e29266b2b95d387ec2",
+      "copySha256": "35d42115e0ecb1c97588239a6d4d22ef61d239a4beabf2e29266b2b95d387ec2",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "cookiecutter",
+      "depth": "trench",
+      "file": "cookiecutter-trench.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-trench.png",
+      "exactPrompt": "Use case: one isolated full-body 2D game sprite, transparent PNG.\n\nInput references:\n- Image 1 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 2 (same-family shape and pose reference): new Cookiecutter/Sunlight. Preserve the exact cigar-shaped shark, blunt snout, dark collar, large dark eye, circular toothed underside disc mouth, small pectoral fins, two small rear dorsal fins, forked tail, and three-quarter side/underside angle. Change only depth palette and local light.\n\nDraw one Cookiecutter/Trench. Keep the round suction-disc mouth clearly visible on the underside of the head, distinct from the snout and ringed with small triangular teeth. Keep the collar immediately behind the head. Do not change it into a normal horizontal jaw, eel, lamprey, great white, or broad-gape shark.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on the same visibly uniform coarse grid as Image 1; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, fine texture, painterly shading, microscopic detail, translucency, glossy reflection, glow haze, detached particles, extra faces or fins.\n\nPalette: near-black navy with a few icy-white lights and restrained violet contour. Make it the darkest palette while keeping the complete shark outline legible.\n\nComposition: square transparent canvas, same centered full body and framing as Image 2. Keep the whole snout, disc mouth, all fins, and forked tail inside with at least 12 percent empty margin on all sides. One fish only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-cc3e3812-5992-4244-bc11-398669383694.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\cookiecutter-sunlight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1289582,
+          "partial": 281974,
+          "opaque": 960
+        }
+      },
+      "sourceSha256": "e180f711dce5ee9c7b6e072400f5e6f78f643f9a684077c1233d19bdc2fa6f20",
+      "copySha256": "e180f711dce5ee9c7b6e072400f5e6f78f643f9a684077c1233d19bdc2fa6f20",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "octopus",
+      "depth": "twilight",
+      "file": "octopus-twilight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\octopus-twilight.png",
+      "exactPrompt": "Use case: one isolated full-body octopus sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy and pose reference only): existing Octopus/Sunlight. Keep its rounded mantle, two eyes, and recognizable octopus body plan.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid. Do not copy its animal.\n\nDraw one Octopus/Twilight with a rounded mantle and exactly two eyes. It has exactly eight visible arms, all clearly connected to the body and ending in eight separately countable tips. Fan exactly four arms to the left and four to the right, in a simple balanced arrangement. Give each arm a distinct path with clear negative-space gaps; no crossings, overlapping, hidden tips, or arms behind other arms. Use simple curls only where they do not obscure arm separation. Add sparse simple sucker dots along the arms. No bubbles, particles, detached fragments, extra limbs, six-arm silhouette, or tall squid mantle.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid like Image 2; simple shapes; 16-24 solid colours; clear dark outline; only 2-3 stepped flat shading tones per part. No smooth blending, painterly shading, fine texture, microscopic suckers, translucency, glossy reflection, glow haze, extra faces or limbs.\n\nPalette: cobalt, muted teal, lavender shadows, and a few cyan luminous clusters. Darker ambient treatment than Sunlight.\n\nComposition: square transparent canvas, centered full body. Keep the mantle and all eight connected arms and eight tips inside with at least 12 percent empty margin on every side. Preserve the spirit and framing of Image 1 while making every arm countable. One octopus only, no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-2b8026fe-f934-4e8c-840a-a997e1f5dce2.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\octopus-sunlight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 920974,
+          "partial": 648284,
+          "opaque": 3258
+        }
+      },
+      "sourceSha256": "cd88d8e26b68b980564bdf0cb53611e56d9321bbc2ff0b2572f8ac1b06da4ac0",
+      "copySha256": "cd88d8e26b68b980564bdf0cb53611e56d9321bbc2ff0b2572f8ac1b06da4ac0",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "octopus",
+      "depth": "midnight",
+      "file": "octopus-midnight.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\octopus-midnight.png",
+      "exactPrompt": "Use case: one isolated full-body octopus sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): existing Octopus/Sunlight. Preserve the rounded mantle, two eyes, and octopus anatomy.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 3 (same-family arrangement reference): new Octopus/Twilight. Preserve its rounded mantle, exactly two eyes, exactly eight connected arms, eight separately countable tips, four arms fanning left and four right, and the same separated curl arrangement. Change only depth palette and local light.\n\nDraw one Octopus/Midnight with exactly eight visible arms. Keep every arm connected to the body and every tip visible. Use the same four-left/four-right fan with clear gaps and no crossings or hidden arms. Preserve sparse simple sucker dots only. Keep the mantle and arms proportionate; if needed, scale the complete octopus down uniformly as a single group so all parts have at least 12 percent empty canvas margin without changing the arm count or arrangement. No bubbles, particles, detached fragments, extra limbs, or tall squid mantle.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, painterly shading, fine textures, microscopic suckers, translucency, glossy reflection, glow haze, extra faces or limbs.\n\nPalette: dark indigo and violet body with selective bright cyan dotted or striped accents. Keep most of the octopus dark, not full neon.\n\nComposition: square transparent canvas, centered full body with all eight tips inside and at least 12 percent empty margin on every side. Preserve Image 3 arrangement. One octopus only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-859d1bdc-e646-4de1-8a6d-0cc233fae007.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\octopus-sunlight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\octopus-twilight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 965956,
+          "partial": 603094,
+          "opaque": 3466
+        }
+      },
+      "sourceSha256": "edb4213f749e43b0f3b321f8b27fcca6b8ead992be827cfadc5df127d3edf4b9",
+      "copySha256": "edb4213f749e43b0f3b321f8b27fcca6b8ead992be827cfadc5df127d3edf4b9",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "octopus",
+      "depth": "abyss",
+      "file": "octopus-abyss.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\octopus-abyss.png",
+      "exactPrompt": "Use case: one isolated full-body octopus sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): existing Octopus/Sunlight. Preserve the rounded mantle, two eyes, and octopus anatomy.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 3 (same-family arrangement reference): new Octopus/Twilight. Preserve its rounded mantle, exactly two eyes, exactly eight connected arms, eight separately countable tips, four arms fanning left and four right, and the same separated curl arrangement. Change only depth palette and local light.\n\nDraw one Octopus/Abyss with exactly eight visible arms. Keep every arm connected to the body and every tip visible. Use the same four-left/four-right fan with clear gaps and no crossings or hidden arms. Preserve sparse simple sucker dots only. If needed, scale the complete octopus down uniformly as one group so all parts have at least 12 percent empty canvas margin without changing the arm count or arrangement. No bubbles, particles, detached fragments, extra limbs, or tall squid mantle.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, painterly shading, fine textures, microscopic suckers, translucency, glossy reflection, glow haze, extra faces or limbs.\n\nPalette: deep navy and cold teal body, pale-blue rim, sparse lights, and fewer bright areas than Midnight. Keep the whole outline legible.\n\nComposition: square transparent canvas, centered full body with all eight tips inside and at least 12 percent empty margin on every side. Preserve Image 3 arrangement. One octopus only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-144b42c2-6a49-402d-a096-b6ee5a2e9fee.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\octopus-sunlight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\octopus-twilight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 954857,
+          "partial": 615827,
+          "opaque": 1832
+        }
+      },
+      "sourceSha256": "3f9ffcdf764617e3195c53e9eabc22431aaa30e92c113d06d2c89bc6daa16755",
+      "copySha256": "3f9ffcdf764617e3195c53e9eabc22431aaa30e92c113d06d2c89bc6daa16755",
+      "copiedByteForByte": true
+    },
+    {
+      "family": "octopus",
+      "depth": "trench",
+      "file": "octopus-trench.png",
+      "candidatePath": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\octopus-trench.png",
+      "exactPrompt": "Use case: one isolated full-body octopus sprite, transparent PNG.\n\nInput references:\n- Image 1 (anatomy reference only): existing Octopus/Sunlight. Preserve the rounded mantle, two eyes, and octopus anatomy.\n- Image 2 (pixel style reference only): approved coarse siphonophore sprite. Match its big square colour clusters and visibly uniform coarse pixel grid.\n- Image 3 (same-family arrangement reference): new Octopus/Twilight. Preserve its rounded mantle, exactly two eyes, exactly eight connected arms, eight separately countable tips, four arms fanning left and four right, and the same separated curl arrangement. Change only depth palette and local light.\n\nDraw one Octopus/Trench with exactly eight visible arms. Keep every arm connected to the body and every tip visible. Use the same four-left/four-right fan with clear gaps and no crossings or hidden arms. Preserve sparse simple sucker dots only. If needed, scale the complete octopus down uniformly as one group so all parts have at least 12 percent empty canvas margin without changing the arm count or arrangement. No bubbles, particles, detached fragments, extra limbs, or tall squid mantle.\n\nStyle: small SNES-era / PC98 sprite for 64-128 logical pixels. Big square colour blocks on a visibly uniform coarse grid; simple shapes; 16-24 solid colours; clear dark outline; 2-3 stepped flat shading tones per part. No smooth blending, painterly shading, fine textures, microscopic suckers, translucency, glossy reflection, glow haze, extra faces or limbs.\n\nPalette: near-black navy with a few icy-white lights and restrained violet contour. Make this the darkest palette while keeping the complete octopus outline legible.\n\nComposition: square transparent canvas, centered full body with all eight tips inside and at least 12 percent empty margin on every side. Preserve Image 3 arrangement. One octopus only; no scenery, text, frame, or props. Sprite pixels opaque; background genuinely transparent.",
+      "tool": "Codex built-in image_gen.imagegen",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a11135-f737-75f1-9503-837da9168d44\\exec-ddd33458-aeb7-4a34-97e9-03b61cd277b7.png",
+      "references": [
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\retrodiffusion-family-depth-study\\images\\octopus-sunlight-01.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+        "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\remaining\\octopus-twilight.png"
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "alpha": {
+        "channelPresent": true,
+        "pixelFormat": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "uniqueAlphaValuesCount": 256,
+        "transparentCornerConfirmed": true,
+        "counts": {
+          "transparent": 1016990,
+          "partial": 553293,
+          "opaque": 2233
+        }
+      },
+      "sourceSha256": "4c89ca71a84dad0aca8ba5b80a60b7745072229f22a59434d15460973f3e0c75",
+      "copySha256": "4c89ca71a84dad0aca8ba5b80a60b7745072229f22a59434d15460973f3e0c75",
+      "copiedByteForByte": true
+    }
+  ],
+  "remainingTargets": [],
+  "errors": [
+    {
+      "target": "viperfish-twilight",
+      "category": "report_write_recovery",
+      "error": "CreateProcessAsUserW failed: 206 (The filename or extension is too long.) while rewriting the report after copy.",
+      "recovered": true,
+      "native_copy_retained": true,
+      "recovery": "Rewrote the complete report through bounded base64 chunks; provenance entry and hashes verified.",
+      "timeUtc": "2026-10-06T13:12:27.856Z"
+    },
+    {
+      "target": "viperfish-trench",
+      "category": "report_write_recovery",
+      "error": "ReferenceError: b64utf8 is not defined in the report helper after native generation and copy.",
+      "recovered": true,
+      "native_copy_retained": true,
+      "recovery": "Verified local source and copy metadata, then added the exact prompt, references, dimensions, alpha checks, and matching hashes.",
+      "timeUtc": "2026-10-06T13:12:27.856Z"
+    }
+  ]
+}

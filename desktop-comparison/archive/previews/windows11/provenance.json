@@ -1,0 +1,1815 @@
+{
+  "project": "blueedgetechno/win11React",
+  "sourceCommit": "afb02e797106c208314abbf837ec11bf50da9d62",
+  "license": "CC0-1.0 project code; bundled libraries/assets retain their own rights. Private evaluation only.",
+  "deploymentBuildCommit": "Not independently matched to source commit",
+  "adaptations": "Memory-only storage, local image/locale prefixes, PWA removed, external network blocked",
+  "files": [
+    {
+      "file": "original.html",
+      "url": "https://win11.blueedge.me/",
+      "bytes": 1365,
+      "sha256": "f72bb47e7e94f2c08733aaaae0a2c3b6bbc064f2ddd8891f92a9c1e94dcadeb3"
+    },
+    {
+      "file": "assets/index.4c11ca2a.js",
+      "url": "https://win11.blueedge.me/assets/index.4c11ca2a.js",
+      "bytes": 2185217,
+      "sha256": "0c59a424ca0116e7b640199f2121596e5a3d4a0a00935d97570b43fdb9bcd5cc"
+    },
+    {
+      "file": "assets/index.c72a4103.css",
+      "url": "https://win11.blueedge.me/assets/index.c72a4103.css",
+      "bytes": 90968,
+      "sha256": "c72a410304119b5c969180bfb5e461dbde140a463f83018ad727bdfd4b41306d"
+    },
+    {
+      "file": "dycalendar.js",
+      "url": "https://win11.blueedge.me/dycalendar.js",
+      "bytes": 17013,
+      "sha256": "2169f11af456df7663114bc64544ee09e675bd3c0f3dfda131c63d42d8f42bf0"
+    },
+    {
+      "file": "dycalendar.css",
+      "url": "https://win11.blueedge.me/dycalendar.css",
+      "bytes": 9879,
+      "sha256": "bd3b936ec3a86503d2a2da22e546151c335345319b71585dbe729525da8129fd"
+    },
+    {
+      "file": "favicon.ico",
+      "url": "https://win11.blueedge.me/favicon.ico",
+      "bytes": 15406,
+      "sha256": "0ad0850cb71614738ee9ef09131385c962a089b59586afc0bb815bfef369c66e"
+    },
+    {
+      "file": "assets/server.f30e785e.jpg",
+      "url": "https://win11.blueedge.me/assets/server.f30e785e.jpg",
+      "bytes": 21924,
+      "sha256": "f30e785ed96aec18ee3cabf8971c421b24d02963f4f832efbdd41888cf48a9fe"
+    },
+    {
+      "file": "assets/spotify.2699cb74.woff2",
+      "url": "https://win11.blueedge.me/assets/spotify.2699cb74.woff2",
+      "bytes": 55532,
+      "sha256": "2699cb74bc4deb68a9f363917abbd04bcc55aff295f36603e90a88a15d09a92f"
+    },
+    {
+      "file": "assets/spotify.e2d45b27.ttf",
+      "url": "https://win11.blueedge.me/assets/spotify.e2d45b27.ttf",
+      "bytes": 188924,
+      "sha256": "e2d45b277e36a0f1f511b705a7f410fe62e5ef96436f770d34c753882641aaea"
+    },
+    {
+      "file": "assets/SettingsIcons.166d2107.woff2",
+      "url": "https://win11.blueedge.me/assets/SettingsIcons.166d2107.woff2",
+      "bytes": 62004,
+      "sha256": "166d2107fce53e3e741a0ff030d6c7c2ae8c2d2e05e3d6a5b07e22c33cbec72f"
+    },
+    {
+      "file": "img/asset/discord.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/discord.png",
+      "bytes": 2394,
+      "sha256": "4b484e16da452005c1ec47230f5cf926f3d73cfc62492096851045b1d68a8cc8"
+    },
+    {
+      "file": "img/asset/community.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/community.jpg",
+      "bytes": 69890,
+      "sha256": "e9fc8df2b4e9c11235e00a780fb35f7327942f5bd73d6e46dfca82d50b243828"
+    },
+    {
+      "file": "img/asset/aliyss.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/aliyss.png",
+      "bytes": 26748,
+      "sha256": "b27b9eb4007118e77b6105ceb1fafbf165343e41cd3ea706e661818b0c7c851d"
+    },
+    {
+      "file": "img/asset/arrtective.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/arrtective.png",
+      "bytes": 25794,
+      "sha256": "eea8d962a9f15f156b69679551f7fc6db73410434eb65b1ab761ae84ec420c6f"
+    },
+    {
+      "file": "img/asset/album.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/album.png",
+      "bytes": 783,
+      "sha256": "a00ff6265dfb6034e0c0fc5965427bd5420c8bf12a30d70649e52da6e10990d6"
+    },
+    {
+      "file": "img/asset/bootlogo.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/bootlogo.png",
+      "bytes": 23562,
+      "sha256": "33dfb209b4b1aa613e5dde229a5ae3d53f8b303fc3c28ceb5d67c854d63303fc"
+    },
+    {
+      "file": "img/asset/equaliser.gif",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/equaliser.gif",
+      "bytes": 3342,
+      "sha256": "f5eb96f2b2745164bdfb28009be62cab3e112b3239edc3eef75b511195b1cdd3"
+    },
+    {
+      "file": "img/asset/english.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/english.jpg",
+      "bytes": 41409,
+      "sha256": "cfcc5e6f52081405a4373ed6311a546ef93412b18cbecf805f80842a20c9424c"
+    },
+    {
+      "file": "img/asset/hindi.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/hindi.jpg",
+      "bytes": 65437,
+      "sha256": "f21d1f8d3332ed4e81350b164f77a16b9bfb8d00c284c945d8b47f54c94a4016"
+    },
+    {
+      "file": "img/asset/loader.gif",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/loader.gif",
+      "bytes": 7503,
+      "sha256": "d2461a4ec5f79c1abcdb32b963d072ea8b80b7db6c6bef266ca1af408ea535ca"
+    },
+    {
+      "file": "img/asset/mimi.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/mimi.png",
+      "bytes": 3026,
+      "sha256": "36efa1f288403ff3b932dbd257e8cfe0801d2ac8a9f268222f89d58b5d0a0e5c"
+    },
+    {
+      "file": "img/asset/logo.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/logo.png",
+      "bytes": 152650,
+      "sha256": "c9777201beb891ce6d6d6b464b11ae7e31b0484ef4ade8cbbfd134c8a2eeeeb0"
+    },
+    {
+      "file": "img/asset/mixdef.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/mixdef.jpg",
+      "bytes": 920,
+      "sha256": "88616b56740c18ef88be5b3a6dd4021b15eff34a7652e41f58c65a1e20f3d11d"
+    },
+    {
+      "file": "img/asset/server.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/server.jpg",
+      "bytes": 21924,
+      "sha256": "f30e785ed96aec18ee3cabf8971c421b24d02963f4f832efbdd41888cf48a9fe"
+    },
+    {
+      "file": "img/asset/server.gif",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/server.gif",
+      "bytes": 221110,
+      "sha256": "3362ef73733253235026834ab67118c82dbe972e00aa5887fd91738e54aa564e"
+    },
+    {
+      "file": "img/asset/mix.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/mix.jpg",
+      "bytes": 16813,
+      "sha256": "8edc7ad5f90f2d5209384a3e81d7080ccd5d34debeb2c4bf6d6c2f13c2d1330a"
+    },
+    {
+      "file": "img/asset/prof.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/prof.jpg",
+      "bytes": 75976,
+      "sha256": "9b241f1d3b41518d25e8b5be5c3be7cd97a1aa33d921759be1336916216c1e85"
+    },
+    {
+      "file": "img/asset/narjiday.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/asset/narjiday.png",
+      "bytes": 12061,
+      "sha256": "b130bbc247ef514ccf3218d829713aa4af66c55dc2ed89b0b544f2ffc61bce71"
+    },
+    {
+      "file": "img/gallery2.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/gallery2.jpg",
+      "bytes": 166687,
+      "sha256": "a13ee0cb871658e9f0658d85cae4a8f44f07db5c644a5d3b3e5e054d3f39b59c"
+    },
+    {
+      "file": "img/home.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/home.jpg",
+      "bytes": 71319,
+      "sha256": "32d453b69da9603dad174a9a526212d8185ae03490419030ca23f0a591ba0925"
+    },
+    {
+      "file": "img/icon/alarm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/alarm.png",
+      "bytes": 4200,
+      "sha256": "36fd50420b45ff9059971aedb2425a33bff2c8c3214aa087ad8996d4f467f67d"
+    },
+    {
+      "file": "img/background_2.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/background_2.png",
+      "bytes": 67329,
+      "sha256": "c8ec95dd93f6ef0a95d4d0c7af95b50a4dfd616ae2582b4fe150d7693bab6370"
+    },
+    {
+      "file": "img/gallery3.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/gallery3.jpg",
+      "bytes": 359362,
+      "sha256": "3fd84c36bcd394f633632328e59c275f452c332b1078e6c6a90b757ca4ea803b"
+    },
+    {
+      "file": "img/gallery1.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/gallery1.jpg",
+      "bytes": 323669,
+      "sha256": "fbbef014b3f9d1342141d693281fb9525b3b2157adb83b09b23677a7b3c85ddf"
+    },
+    {
+      "file": "img/icon/bin0.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/bin0.png",
+      "bytes": 5329,
+      "sha256": "61fee5ddb22215a5e35035c33fab07f9435a220ab9dfadf7c6973b29b35f82ed"
+    },
+    {
+      "file": "img/icon/calculator.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/calculator.png",
+      "bytes": 1984,
+      "sha256": "c36f7646eaf89926c692180dd3b27b118a1abc01efe2a192b5be0408fa8649e1"
+    },
+    {
+      "file": "img/icon/board.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/board.png",
+      "bytes": 2799,
+      "sha256": "f779b6899593cfe67fa3d83474a18eca885da44a1a59ec694ca825c32f392800"
+    },
+    {
+      "file": "img/icon/bin1.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/bin1.png",
+      "bytes": 4316,
+      "sha256": "7272d75de8b9ad54e2f61a442766c6cddc2bfc0c7ddccb1cbdfe1a688d2f1f27"
+    },
+    {
+      "file": "img/icon/buyme.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/buyme.png",
+      "bytes": 4204,
+      "sha256": "3d6740eee9069562237e201767cf7cb591b0fc8a489fdd72a0af8f2cc21da7b6"
+    },
+    {
+      "file": "img/icon/calendar.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/calendar.png",
+      "bytes": 2422,
+      "sha256": "759eeccd9b66fe3036ccdb4110b2e28e5cc0393f52d4e217f95239dbbe6b3ca6"
+    },
+    {
+      "file": "img/icon/edge.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/edge.png",
+      "bytes": 4659,
+      "sha256": "2b815a8d10492fc70e7aabcaf9d64c9658057365982eacace4ae2fb321aef895"
+    },
+    {
+      "file": "img/icon/cortana.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/cortana.png",
+      "bytes": 3455,
+      "sha256": "a353f68d0c9a79799b1704c465e7e972d3e48bccd3c5c770f0f6c58759e5f1ed"
+    },
+    {
+      "file": "img/icon/discord.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/discord.png",
+      "bytes": 2618,
+      "sha256": "dd001ed1d77660af37488514bc28e05d34fea7c06181fa46e0f6a005e4794cbe"
+    },
+    {
+      "file": "img/icon/code.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/code.png",
+      "bytes": 2098,
+      "sha256": "f5dccd3a0686cf04d300195872b1ea5631c0bbd13a62e495025b4fb1a3fb4fdb"
+    },
+    {
+      "file": "img/icon/defender.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/defender.png",
+      "bytes": 1335,
+      "sha256": "7161e51ed895b50c1561151ca841eb8b11834b2544550eec5cc8da8d162907f0"
+    },
+    {
+      "file": "img/icon/camera.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/camera.png",
+      "bytes": 3423,
+      "sha256": "c2f0e9b6efef687554d110d67d346b9e7aa13007c93f7d7bcb636f40ef61350f"
+    },
+    {
+      "file": "img/icon/explorer.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/explorer.png",
+      "bytes": 2087,
+      "sha256": "c7cab0a820afb2b08f6c39777b738ca7be6e05a4dcc7f89989153835fd6fb6a7"
+    },
+    {
+      "file": "img/icon/groove.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/groove.png",
+      "bytes": 3142,
+      "sha256": "3f34f178d50e0df05e985aeabd08cb5ae729c593acfe57c0ed650f135ca927f1"
+    },
+    {
+      "file": "img/icon/getstarted.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/getstarted.png",
+      "bytes": 4698,
+      "sha256": "1f3e5c0070a18ad297b392ccc7c23c69f58edf64b6936a7516b01699466e6cf7"
+    },
+    {
+      "file": "img/icon/excel.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/excel.png",
+      "bytes": 2008,
+      "sha256": "42548cedbb8c7eb9f3016ed307fb392ba99b281c02596a7f00bdb69f908bb5cf"
+    },
+    {
+      "file": "img/icon/github.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/github.png",
+      "bytes": 1416,
+      "sha256": "a2a36014f805f7fd1cbe3a4f7fd2d643b9b89be98a6c92fe068b6c80ab69ee2b"
+    },
+    {
+      "file": "img/icon/feedback.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/feedback.png",
+      "bytes": 1613,
+      "sha256": "804377831d3d4d12039136bde352ab0c3f3e3e1ffe4235604f73eb37b9445974"
+    },
+    {
+      "file": "img/icon/home.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/home.png",
+      "bytes": 2715,
+      "sha256": "bde8e1b278f8ff08fef2bba4baa7ac29fc3e02fc027c33f3f7245017f42f264f"
+    },
+    {
+      "file": "img/icon/help.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/help.png",
+      "bytes": 3478,
+      "sha256": "2789e4afa0829eaabcc2605e87616152f81ac942360a6746ef2d4e0d7ea83ba6"
+    },
+    {
+      "file": "img/icon/maps.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/maps.png",
+      "bytes": 2581,
+      "sha256": "b45da681e2854fdef66e772b335c6cea52bd50e0fc8cf95e084c2ba0c869e7f1"
+    },
+    {
+      "file": "img/icon/movies.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/movies.png",
+      "bytes": 3508,
+      "sha256": "5d3e48ad3cda877dea037c15d7f6fcfd0f631015a30fbec451ae05d5c9907b56"
+    },
+    {
+      "file": "img/icon/minecraft.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/minecraft.png",
+      "bytes": 20112,
+      "sha256": "e74e2974ec525e738ada920b12962ca7d7e190b55795bbf537666d5b9665eee7"
+    },
+    {
+      "file": "img/icon/mail.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/mail.png",
+      "bytes": 2341,
+      "sha256": "ed4710a37b75f30199e67c49cdf0e5735b0e7e135f79c104c6e6eb1f7fe98a95"
+    },
+    {
+      "file": "img/icon/news.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/news.png",
+      "bytes": 1636,
+      "sha256": "f29984ee1cb75438deafef583362bce5fce52431377a7d107501b8676a6b9b5b"
+    },
+    {
+      "file": "img/icon/narrator.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/narrator.png",
+      "bytes": 2522,
+      "sha256": "1ecb0494cfc8495b589290c9bf70b3bcc32f979fd7264359cc2815049f72e763"
+    },
+    {
+      "file": "img/icon/msoffice.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/msoffice.png",
+      "bytes": 2126,
+      "sha256": "4f2a8eb931b033370cd4d202490b10c3d3216cabf13c9b8fa2b69c65b5bf737c"
+    },
+    {
+      "file": "img/icon/notepad.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/notepad.png",
+      "bytes": 1482,
+      "sha256": "772cda4d4e63ec7397c20422798fb74379ac864996efdb06fa3e9126d119f513"
+    },
+    {
+      "file": "img/icon/oneDrive.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/oneDrive.png",
+      "bytes": 1014,
+      "sha256": "e144d358bd4550efcf160b560076c25c99b669fc0bca063df09aff5d6320fdc2"
+    },
+    {
+      "file": "img/icon/notes.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/notes.png",
+      "bytes": 1760,
+      "sha256": "82b916f712e961136ea31bc1ab9c14d2e66f3c7cbd8464893e32ab5b7114e1be"
+    },
+    {
+      "file": "img/icon/people.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/people.png",
+      "bytes": 2668,
+      "sha256": "3f5790dd504546ced32012efe528178335a5c7fa4bc65bf1d2a0aacd9b602311"
+    },
+    {
+      "file": "img/icon/paint.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/paint.png",
+      "bytes": 3897,
+      "sha256": "7b70321c28eefa1028c472783594121ce273aa474862a9718bc14711730fd2c2"
+    },
+    {
+      "file": "img/icon/onenote.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/onenote.png",
+      "bytes": 2033,
+      "sha256": "a57fd3cee57de6e518b272027b5e3301ae0aeb9333e43e961cfa0e7e5347eef5"
+    },
+    {
+      "file": "img/icon/photos.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/photos.png",
+      "bytes": 1837,
+      "sha256": "2334c6f89a52525b127c1f8cc0df69ddc6c494a5fd1379281704b508d900ffe2"
+    },
+    {
+      "file": "img/icon/outlook.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/outlook.png",
+      "bytes": 2950,
+      "sha256": "165eb36d0e797b9ae0a49918605120addbb9220a51e0451b36f84db3acb2f129"
+    },
+    {
+      "file": "img/icon/pinterest.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/pinterest.png",
+      "bytes": 1211,
+      "sha256": "00dafea3772deb2a387804f1b68f6c31f746555b5983beeba7e75b08ad99df45"
+    },
+    {
+      "file": "img/icon/powerpoint.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/powerpoint.png",
+      "bytes": 2526,
+      "sha256": "391cb9dc98425f454fcc26bfa8ec4ea5adffc1a2851640a4ebb5eac7e27682c4"
+    },
+    {
+      "file": "img/icon/security.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/security.png",
+      "bytes": 1835,
+      "sha256": "03eabf4cfb705a95e641d3e59ba6b10f465d9f5cda04d18afb35143982c590eb"
+    },
+    {
+      "file": "img/icon/search.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/search.png",
+      "bytes": 1156,
+      "sha256": "a0ad332413e41f5ab68bcd6c07b6400d48f0f33567a9c75a3058011d1d049a77"
+    },
+    {
+      "file": "img/icon/share.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/share.png",
+      "bytes": 3650,
+      "sha256": "04338b3514ebd0f561f8682f4c40e9cb00599837b860d2d314a0009802787ef7"
+    },
+    {
+      "file": "img/icon/settings.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/settings.png",
+      "bytes": 2815,
+      "sha256": "ac32f048ecda5209aa4170d6874ec45d2367f6a7e28180e94f6469eb2d75ff3b"
+    },
+    {
+      "file": "img/icon/skype.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/skype.png",
+      "bytes": 3293,
+      "sha256": "ccb7017946b0cde256e8703b007812f0de56a76cdd58be9ac0eed09f97f00d1a"
+    },
+    {
+      "file": "img/icon/store.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/store.png",
+      "bytes": 4120,
+      "sha256": "2c5b99cf5a327c633cdadd7b779dc5570e04374f61fd8a567edad9562a784737"
+    },
+    {
+      "file": "img/icon/spotify.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/spotify.png",
+      "bytes": 2302,
+      "sha256": "9e072a68611740171f197274d506da143ad4117261f7138a103bca33dc79c6c6"
+    },
+    {
+      "file": "img/icon/teams.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/teams.png",
+      "bytes": 2961,
+      "sha256": "330be4bb180032e5f351bdca1ec0cfd0ffcb6ff50ef88fed43a06ac533c2aa80"
+    },
+    {
+      "file": "img/icon/taskmanager.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/taskmanager.png",
+      "bytes": 2314,
+      "sha256": "0653ed6d931ef9405c0b8e4b3d879c61c72f78e3085038585bdaeeb5d277df94"
+    },
+    {
+      "file": "img/icon/snip.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/snip.png",
+      "bytes": 2305,
+      "sha256": "25c55b827db96789ddb1cd211a1955b0c7b9130aadc3ff9ad809419bedd15034"
+    },
+    {
+      "file": "img/icon/soltaire.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/soltaire.png",
+      "bytes": 3446,
+      "sha256": "0e7178c93f11878ec5f642d3f7978e0b3b0975d1ea7ba1ec599bbb1fe2f21682"
+    },
+    {
+      "file": "img/icon/tips.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/tips.png",
+      "bytes": 3154,
+      "sha256": "328ccdf5de0c26b0fabd59e9669a99b5940fe89080430519b284b2f30e148664"
+    },
+    {
+      "file": "img/icon/terminal.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/terminal.png",
+      "bytes": 1036,
+      "sha256": "f60a0625c378574cd32cc9ccb5723164b57d698d7bce2bb1c3be58013105cf95"
+    },
+    {
+      "file": "img/icon/ui/Contact.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/Contact.png",
+      "bytes": 765,
+      "sha256": "cdc94948bf50740d89e26d68b05ff702e028a5ab114a5d7c0320640ac9a6a136"
+    },
+    {
+      "file": "img/icon/twitter.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/twitter.png",
+      "bytes": 1137,
+      "sha256": "ae8756e1a253c3e3b10e56ebea09810e7f34d1e36d4921ebec47f844b01ced43"
+    },
+    {
+      "file": "img/icon/todo.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/todo.png",
+      "bytes": 2046,
+      "sha256": "247add7a40151f9766847bef8d0c8627b8e72d753be86ff2aaf00d46249ab53e"
+    },
+    {
+      "file": "img/icon/ui/Apps.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/Apps.png",
+      "bytes": 162,
+      "sha256": "7669c399c512133550eb0805c69884e4b982bceb1f8c8b0c3071f7301e1da1aa"
+    },
+    {
+      "file": "img/icon/ui/Icon.targetsize-256.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/Icon.targetsize-256.png",
+      "bytes": 2963,
+      "sha256": "4af0664b93dcd18e8671cac429ccf559ac08d66d662c622dd131755ae83ca7ea"
+    },
+    {
+      "file": "img/icon/ui/audio1.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/audio1.png",
+      "bytes": 1209,
+      "sha256": "4803f4376312740424b6297fefd358a4cbc8841405bffb97fe8246aa8523747c"
+    },
+    {
+      "file": "img/icon/ui/audio2.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/audio2.png",
+      "bytes": 1264,
+      "sha256": "01ff4340ceff05079e4d5ff54a46bc4414fc28b9e89379bc7ae56f17605768f6"
+    },
+    {
+      "file": "img/icon/ui/audio0.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/audio0.png",
+      "bytes": 850,
+      "sha256": "c49988f8336d6a1ca4ff54cc46d69a64da0a4f64d7198921011b7a0296abdc44"
+    },
+    {
+      "file": "img/icon/ui/airplane.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/airplane.png",
+      "bytes": 1255,
+      "sha256": "d93e0e7ee0ffcf22b13a57be93a6027d8922b784a3dcd5048e44f750083fa9b8"
+    },
+    {
+      "file": "img/icon/ui/audio3.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/audio3.png",
+      "bytes": 1180,
+      "sha256": "63c52cf046e89db490e0067edd1324a85446d4989c2613b5b4702480620a080d"
+    },
+    {
+      "file": "img/icon/ui/blueProf.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/blueProf.png",
+      "bytes": 20573,
+      "sha256": "79ed9809f349e97611c78cba687082a574dc689b042c23be752dad57a1a32886"
+    },
+    {
+      "file": "img/icon/ui/bluetooth.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/bluetooth.png",
+      "bytes": 1192,
+      "sha256": "5ba2f2617a66e2a875d420577b0ab246135e7142236c91e51cd52700885869e9"
+    },
+    {
+      "file": "img/icon/ui/brightness.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/brightness.png",
+      "bytes": 1492,
+      "sha256": "9332d09b4c442286e4f71dcd75f20c6244e37b3125e42557772f8b86972231b9"
+    },
+    {
+      "file": "img/icon/ui/battery.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/battery.png",
+      "bytes": 1168,
+      "sha256": "841729f508b33635733efcb0234d2b6de945a009fe849915882cccf70e4c384c"
+    },
+    {
+      "file": "img/icon/ui/connect.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/connect.png",
+      "bytes": 1147,
+      "sha256": "8b390b6c3e64ab5e000849abc7ae17cd2ad2d36674ebbf5cbe18da29ae913e2b"
+    },
+    {
+      "file": "img/icon/ui/close.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/close.png",
+      "bytes": 2244,
+      "sha256": "fc80859b1ea79b93f5f05fdaafa1616bea0cff6dddb524d5496f815b515807d9"
+    },
+    {
+      "file": "img/icon/ui/defAccount.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/defAccount.png",
+      "bytes": 16523,
+      "sha256": "4b059d3b8e80ae3a04872c90e85ee72a3935e7c61ae358268595631ae1cc02b2"
+    },
+    {
+      "file": "img/icon/ui/dash.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/dash.png",
+      "bytes": 742,
+      "sha256": "6ef03ead0d542afb5670947812d74e20a4ac533e5bac7716324c9fc2768518ff"
+    },
+    {
+      "file": "img/icon/ui/copy.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/copy.png",
+      "bytes": 3743,
+      "sha256": "565d771a861ee141e9a2f08d438ec5662d97a43190b0c79b40a4479a3049bc08"
+    },
+    {
+      "file": "img/icon/ui/downloads.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/downloads.png",
+      "bytes": 377,
+      "sha256": "db5840bb3a113fd7045fded2dfeff1551036fa4c72f59d8b7b65ea0f1222766c"
+    },
+    {
+      "file": "img/icon/ui/cut.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/cut.png",
+      "bytes": 3181,
+      "sha256": "eccd75a2fb5f4ab8b4ee274779598cbde2443aa348046f3eeaafd0ab8ff07bb5"
+    },
+    {
+      "file": "img/icon/ui/display.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/display.png",
+      "bytes": 2072,
+      "sha256": "af215a4b31e9ccee458efcecf0f7b4d053d51c0a6f65316e761254a32de3862d"
+    },
+    {
+      "file": "img/icon/ui/dustbin.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/dustbin.png",
+      "bytes": 4907,
+      "sha256": "645cd9f5d974468230f443ead69a4fafd25cb8abb1bb8758c45c0f2b8789c810"
+    },
+    {
+      "file": "img/icon/ui/link.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/link.png",
+      "bytes": 266,
+      "sha256": "1890bde11b3a5d619d15bc0a51b00c7300ba366d077b51ce31691046134db1e8"
+    },
+    {
+      "file": "img/icon/ui/keyboard.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/keyboard.png",
+      "bytes": 1018,
+      "sha256": "135b7801ee98babf27a29764fcf1457fd4d2965bd7a5318aa920961c26d83d30"
+    },
+    {
+      "file": "img/icon/ui/left.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/left.png",
+      "bytes": 1155,
+      "sha256": "a72f5159ddb35df58c6d68464df41fae07c9c1667d3d16f321b022a04ef62275"
+    },
+    {
+      "file": "img/icon/ui/google.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/google.png",
+      "bytes": 2350,
+      "sha256": "4e13cf0550865b53ff447388a6a9259d682a3f5b57deea3f89bbdb5c77320221"
+    },
+    {
+      "file": "img/icon/ui/location.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/location.png",
+      "bytes": 697,
+      "sha256": "232036cf3e6db50123097aa995041e3efceb8afe8d11d95f907dc4eb52d2955b"
+    },
+    {
+      "file": "img/icon/ui/marker.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/marker.png",
+      "bytes": 18827,
+      "sha256": "00b2144cefddd8a5d8b69af35fe97b1bb6f7d1e9616578d0abd3ce1cb393ffb7"
+    },
+    {
+      "file": "img/icon/ui/maxmin.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/maxmin.png",
+      "bytes": 2902,
+      "sha256": "126bd327d97de257bf46b01c1304ce5a5d57d3e33bc5f3e443e8d12ebbcca287"
+    },
+    {
+      "file": "img/icon/ui/maximize.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/maximize.png",
+      "bytes": 3925,
+      "sha256": "7b9af5a51bf48afcab9a93d3760682af3bfb901a68aee7a134c48aebd93e88bd"
+    },
+    {
+      "file": "img/icon/ui/mail.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/mail.png",
+      "bytes": 336,
+      "sha256": "edef4779da1bfa947f3dfd47a3499ba634ed86a8162e79702e4e1424b85c0068"
+    },
+    {
+      "file": "img/icon/ui/minimize.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/minimize.png",
+      "bytes": 774,
+      "sha256": "913ce505f626d14929dd9a7d1391c98602b5c50284e84d5ddda6a93f2c352249"
+    },
+    {
+      "file": "img/icon/ui/moon.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/moon.png",
+      "bytes": 2433,
+      "sha256": "a11c6eab5afda8cf43e40f087c06cd2edc5b713902901b88472ebe178383465b"
+    },
+    {
+      "file": "img/icon/ui/network.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/network.png",
+      "bytes": 137,
+      "sha256": "f1f8b5a3cbe9dc9c28b5926c8e7947010a3a131340b4aac272b5a4fc284ef89e"
+    },
+    {
+      "file": "img/icon/ui/new.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/new.png",
+      "bytes": 1940,
+      "sha256": "986f5a8a93d4a5b63aa2be77ef595d4aa1e881feb385cea07654fd0cc564c345"
+    },
+    {
+      "file": "img/icon/ui/passkey.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/passkey.png",
+      "bytes": 994,
+      "sha256": "c281890b502c29663b899d4674540092be51509d090fabce3422a700c2d366d0"
+    },
+    {
+      "file": "img/icon/ui/nightlight.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/nightlight.png",
+      "bytes": 760,
+      "sha256": "45008d2f7aa8e82f4f8527e01de3826190038093e21c5de864eaac6747d090d9"
+    },
+    {
+      "file": "img/icon/ui/more.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/more.png",
+      "bytes": 1368,
+      "sha256": "10b5cb9b5de537770fa60e7a58d51d49b6ad21a3ce2db4e3f38d0a0161c0c498"
+    },
+    {
+      "file": "img/icon/ui/nearshare.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/nearshare.png",
+      "bytes": 672,
+      "sha256": "16194bb5be361035994762b16f77b331397e9ee4676bcad0d884690a26ba7ad6"
+    },
+    {
+      "file": "img/icon/ui/project.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/project.png",
+      "bytes": 484,
+      "sha256": "dcb463f6bb92290b93b24897a912f7e8405210e103d3efed96c4a2beb025b075"
+    },
+    {
+      "file": "img/icon/ui/pinlock.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/pinlock.png",
+      "bytes": 330,
+      "sha256": "900d4dcbbbabc41ad9ff33370d0b2e7a292f5413840287d1c5d5f8b6759b3a4f"
+    },
+    {
+      "file": "img/icon/ui/personalize.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/personalize.png",
+      "bytes": 2125,
+      "sha256": "3c15f5327603c437559852d61239633cf536905f3a14a0222462472fdd34c72e"
+    },
+    {
+      "file": "img/icon/ui/power.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/power.png",
+      "bytes": 759,
+      "sha256": "e9d0a6f95fd3cb65674d1acb6085f41f0496719a6e7fdc13e78dd158aba9ca6b"
+    },
+    {
+      "file": "img/icon/ui/plug.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/plug.png",
+      "bytes": 275,
+      "sha256": "7bc3a229c10c5668d40fcc5fc210f396703ebcd1d36c084601bee86a77d4464c"
+    },
+    {
+      "file": "img/icon/ui/paste.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/paste.png",
+      "bytes": 5012,
+      "sha256": "493e785073ae26e522f0aab0abcc3e19bc3d7ff195ff42166e808f2baac2f98e"
+    },
+    {
+      "file": "img/icon/ui/reply.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/reply.png",
+      "bytes": 2646,
+      "sha256": "73a970348d59ce1621d26db5c2228cce0a6b134d73ffa1fae8e9cfb77bdf2e67"
+    },
+    {
+      "file": "img/icon/ui/refresh.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/refresh.png",
+      "bytes": 2556,
+      "sha256": "046638b5e154cab06a8aa83b3fa51d4ec2d3698c380884ef2d096f1a7cfc2dc1"
+    },
+    {
+      "file": "img/icon/ui/search.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/search.png",
+      "bytes": 508,
+      "sha256": "61e2f62b39cee348f5fee68392143872660559ca59f688d6d9ae7c6719e28322"
+    },
+    {
+      "file": "img/icon/ui/right.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/right.png",
+      "bytes": 1158,
+      "sha256": "c184403c692c7a1633f8a58bfb4fabe0a3a88d5e234a0eb29ad1278680b5ba6a"
+    },
+    {
+      "file": "img/icon/ui/rename.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/rename.png",
+      "bytes": 4345,
+      "sha256": "e17a00ab68f975d115370dbbd5c4d939470aaf472cce4fe0a4a8a4a69e8f5df1"
+    },
+    {
+      "file": "img/icon/ui/saver.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/saver.png",
+      "bytes": 1208,
+      "sha256": "a997e4db8388a36faa66e056633413595ed79ec54236212ec7a40a219b37a78b"
+    },
+    {
+      "file": "img/icon/ui/sort0.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/sort0.png",
+      "bytes": 2591,
+      "sha256": "7c821d3ca116619c27bf4c2db4945d427ada81c5337de2051624fa51dd1645f3"
+    },
+    {
+      "file": "img/icon/ui/shield.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/shield.png",
+      "bytes": 581,
+      "sha256": "27d4619cd8a401e285d8578ad7f0799cc693fa0404ccd12232f30bd2cc9365fa"
+    },
+    {
+      "file": "img/icon/ui/settings.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/settings.png",
+      "bytes": 354,
+      "sha256": "6b05fb9f09fdb608dcce58226b9b7e246a30873906af8a5feac124c371bda37e"
+    },
+    {
+      "file": "img/icon/ui/sort.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/sort.png",
+      "bytes": 2808,
+      "sha256": "de19a38d4b14400101f88e714d6a10aae2eefca9edbb6d629e112c700f7f683f"
+    },
+    {
+      "file": "img/icon/ui/share.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/share.png",
+      "bytes": 2899,
+      "sha256": "93832958c8b45ca632f01e1a27ee95625c282e8f1d30e37d5b0193dfd5904c3a"
+    },
+    {
+      "file": "img/icon/ui/sidepane.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/sidepane.png",
+      "bytes": 390,
+      "sha256": "392ecc44f9a18b9757b73e1f449ebf2ab666eda343f337141a8b581bcb5b47f7"
+    },
+    {
+      "file": "img/icon/ui/tablet.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/tablet.png",
+      "bytes": 2797,
+      "sha256": "07a1bcec8d1120481f88b560c087446683805efe8a24b7eb1e1184e36e2adc64"
+    },
+    {
+      "file": "img/icon/ui/tesla.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/tesla.png",
+      "bytes": 1870,
+      "sha256": "186715a7c583fd3c776efccbdd4fd514f5d099217d4a4f5a8f963cfae99ab684"
+    },
+    {
+      "file": "img/icon/ui/trouble.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/trouble.png",
+      "bytes": 232,
+      "sha256": "89ec548c14582b2bdc7739bc0fa007ea5fd648e1690564638fdc6264103098a7"
+    },
+    {
+      "file": "img/icon/ui/view.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/view.png",
+      "bytes": 626,
+      "sha256": "2e8d8752358ee0f1f711aac001af053d2e4a8c9b0de076c234febf78cd7a17d0"
+    },
+    {
+      "file": "img/icon/ui/sun.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/sun.png",
+      "bytes": 1492,
+      "sha256": "67c95de11350e958dcffb95ad9c9a31191873f9eabcf944448814385299eb230"
+    },
+    {
+      "file": "img/icon/ui/update.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/update.png",
+      "bytes": 565,
+      "sha256": "428fcbd6a20328e13f9c6bd92a8230497dc8be85e8e052724b1ff273306aad7a"
+    },
+    {
+      "file": "img/icon/voice.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/voice.png",
+      "bytes": 1827,
+      "sha256": "5fafaf7bdffe37abd3fa318ad0ada287fb033defaffeca42cc13840a5af26a51"
+    },
+    {
+      "file": "img/icon/unescape.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/unescape.png",
+      "bytes": 27598,
+      "sha256": "98196ee0c84e116e7798a8d477e46d9e6a26aff352fddb6af0075b98704fecb4"
+    },
+    {
+      "file": "img/icon/widget.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/widget.png",
+      "bytes": 2826,
+      "sha256": "54c62f3da7f3f0284973a1ac8fe00092f54be2e63b59b6440f4c39da61cd0b5e"
+    },
+    {
+      "file": "img/icon/weather.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/weather.png",
+      "bytes": 1677,
+      "sha256": "37a8101a88714e911d803075b62ebaf5f05d734dd55951669ac33f5ff19e0ed1"
+    },
+    {
+      "file": "img/icon/ui/wifi.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/ui/wifi.png",
+      "bytes": 1386,
+      "sha256": "baffa4cb5aa815966dd679943cd23f6854b94fda2761773e5f4235b88a55ba64"
+    },
+    {
+      "file": "img/icon/win/106.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/106.png",
+      "bytes": 1738,
+      "sha256": "91ce8bde5aeecb58a656fdf95dcee45f1e5096b25a8702167b7863dae0644e2a"
+    },
+    {
+      "file": "img/icon/win/1085.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1085.png",
+      "bytes": 1590,
+      "sha256": "13b34019472d101afc393d4bdd430e3de90150c163441222d924045bbdb403df"
+    },
+    {
+      "file": "img/icon/win/1093.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1093.png",
+      "bytes": 1235,
+      "sha256": "b3fe8cbe616833fe2f2baa33613fc1aafc0bcb472b411ab15280b5a15a24af62"
+    },
+    {
+      "file": "img/icon/win/1077.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1077.png",
+      "bytes": 957,
+      "sha256": "3786a4398a4a69589b7f07c55364e900a62fdfc6a5d3728d39d18d0d946d93f6"
+    },
+    {
+      "file": "img/icon/win/114.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/114.png",
+      "bytes": 1278,
+      "sha256": "8713e1cc258b84d6ffc178d1936ab3047a714299a971c102f17dbc259d9fbefa"
+    },
+    {
+      "file": "img/icon/win/1101.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1101.png",
+      "bytes": 1514,
+      "sha256": "684253138672576223a69cbe00263e4d5e6f59c6bdc48dc7d2e9b800e52f8be6"
+    },
+    {
+      "file": "img/icon/win/1154.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1154.png",
+      "bytes": 3556,
+      "sha256": "8f8f07f0d691faebbebb0965531c5e4ba5728d996f6add540177c66deae8a15f"
+    },
+    {
+      "file": "img/icon/win/122.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/122.png",
+      "bytes": 3718,
+      "sha256": "d38cc5435a38b452c9ac200fe2437e72c1d3117cc1e226503604851de0b4b241"
+    },
+    {
+      "file": "img/icon/win/1278.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1278.png",
+      "bytes": 1344,
+      "sha256": "6f57e9969b4c8e59bdd214e166b22d6288dd3a80f03f3a0e7d4ff2b775b93579"
+    },
+    {
+      "file": "img/icon/win/130.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/130.png",
+      "bytes": 2537,
+      "sha256": "df6d17f6f55fb18c35c9782dd053a25bde1880d0aa03852fc65e3730bf793031"
+    },
+    {
+      "file": "img/icon/win/1294.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1294.png",
+      "bytes": 1747,
+      "sha256": "66af8294e7b424427d8a00e020770f0cad0dabeaba415e72f35f91b3e4d2ec26"
+    },
+    {
+      "file": "img/icon/win/1247.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1247.png",
+      "bytes": 4410,
+      "sha256": "7dc592f87734e552ab3421d86dbca53364625c3c39bc8792b27fe0b3edae484e"
+    },
+    {
+      "file": "img/icon/win/1286.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1286.png",
+      "bytes": 2113,
+      "sha256": "c499606c22056122ae8a87f68e1dd4154624a6ecf8877812a54f0db4bbb379c8"
+    },
+    {
+      "file": "img/icon/win/1437.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1437.png",
+      "bytes": 2589,
+      "sha256": "63bc27db3ca3f8b38568fb01e872efbe962e86cecc7cce6ddb35956a150ae56f"
+    },
+    {
+      "file": "img/icon/win/1593.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1593.png",
+      "bytes": 3333,
+      "sha256": "9e53c065d7461b491d65b23792ba47101901d631bbc08e0f46e2b49355458feb"
+    },
+    {
+      "file": "img/icon/win/1577.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1577.png",
+      "bytes": 2959,
+      "sha256": "e9e6a3cc0ed5580948c2e309e7bd86347bab596e59565878fc2a07fe2c7ff5c3"
+    },
+    {
+      "file": "img/icon/win/1479.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1479.png",
+      "bytes": 2506,
+      "sha256": "7de5d4b92d2a8d86e075d8918ff2bf7a17196015c84c7ce3705dcf633186aee2"
+    },
+    {
+      "file": "img/icon/win/1569.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1569.png",
+      "bytes": 2868,
+      "sha256": "96a27f2b8a8a47d669f8d650043b623d72aae44d9ac568416cc9a81b7ea56ba1"
+    },
+    {
+      "file": "img/icon/win/1585.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1585.png",
+      "bytes": 3986,
+      "sha256": "4d792efe5f9c96c7adeb6cbdfbf8f71bcdea7d68f8d5a798a9297e03002ee504"
+    },
+    {
+      "file": "img/icon/win/1736.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1736.png",
+      "bytes": 247,
+      "sha256": "c55ba460a3be1f3b7ce7942d287e1d554fb7d2c8ef03b945f5b166f3f0434b51"
+    },
+    {
+      "file": "img/icon/win/1609.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1609.png",
+      "bytes": 2884,
+      "sha256": "e1846d2501eccb3fa8d5c5a77eb197cda820bb941dcb491edb8637d36980a701"
+    },
+    {
+      "file": "img/icon/win/1693.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1693.png",
+      "bytes": 1923,
+      "sha256": "955baee8079be10b60d43d9d808897fa02f4447e6486d1defcbe4b49551b6024"
+    },
+    {
+      "file": "img/icon/win/1677.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1677.png",
+      "bytes": 4558,
+      "sha256": "9eccafddf2975d8cdb278e3d952ad36bb1866cae4413bc09d7aa6556bde147ca"
+    },
+    {
+      "file": "img/icon/win/1669.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1669.png",
+      "bytes": 1800,
+      "sha256": "53d3a0e06e9852c905c9ed9b05f1c67a156b3349ae2bac09e7e0d02d705f448e"
+    },
+    {
+      "file": "img/icon/win/170.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/170.png",
+      "bytes": 3835,
+      "sha256": "2531f350100ec731ac78d59bbb2043bafc8489e4cb6e240344a5f7120b4a4385"
+    },
+    {
+      "file": "img/icon/win/1836.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1836.png",
+      "bytes": 1160,
+      "sha256": "5855c25cbd8cf46fe767f09b45d82bfa03252f58214a9abc0ba9636b800d765e"
+    },
+    {
+      "file": "img/icon/win/1788.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1788.png",
+      "bytes": 1325,
+      "sha256": "1f69566c96b7966a889983cb2cf4a9b8d868f66be37a3102c4a4b1285cad7c0e"
+    },
+    {
+      "file": "img/icon/win/183.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/183.png",
+      "bytes": 4506,
+      "sha256": "2eeb29bdcbd2f3353e9cb57ccf2af7be6dcfee4f9250f6accca171aa032da3ee"
+    },
+    {
+      "file": "img/icon/win/175.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/175.png",
+      "bytes": 6334,
+      "sha256": "a04b3bfec2f1e3715a9877d57d7de872423d5925344d12ed779a9df02f0c9f05"
+    },
+    {
+      "file": "img/icon/win/1780.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/1780.png",
+      "bytes": 1881,
+      "sha256": "dbf18b21e61abe7dad56e4a15ff5034b4e6ac99d81d02de76d417465965a697d"
+    },
+    {
+      "file": "img/icon/win/199.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/199.png",
+      "bytes": 1965,
+      "sha256": "f976ba25b039ce301cc8688f7cc58db3fd42696605c38468b09fc0482f714f35"
+    },
+    {
+      "file": "img/icon/win/67.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/67.png",
+      "bytes": 1196,
+      "sha256": "e4c3682313ec87ce1d4a4826dc930dc9fd2e50af9ecae3af9fdb053b4c161463"
+    },
+    {
+      "file": "img/icon/win/3.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/3.png",
+      "bytes": 228,
+      "sha256": "2cdcb6ad4133f5f276035d993c926e1b55b162b19b66d859601fbb409de298df"
+    },
+    {
+      "file": "img/icon/win/50.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/50.png",
+      "bytes": 1641,
+      "sha256": "ee0e5ad8657cf4355906aba4784f123518e12da64c5d966ca9fcdd6c1a9184b9"
+    },
+    {
+      "file": "img/icon/win/2000.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/2000.png",
+      "bytes": 1235,
+      "sha256": "cf13c20fa76418c00aa6fb5b647beeb00cab3d2e0b5e4d6c80d4c8a8891a1803"
+    },
+    {
+      "file": "img/icon/win/58.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/58.png",
+      "bytes": 2212,
+      "sha256": "13112394e2a7f5a5293c9e3d3483d9535d5e76063478e75c13b3ee59f7e3c649"
+    },
+    {
+      "file": "img/icon/win/255.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/255.png",
+      "bytes": 4962,
+      "sha256": "bd290c4efbca9f3ba50379919e9375156c63c918f584d3dafd7c46b097aab124"
+    },
+    {
+      "file": "img/icon/win/797.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/797.png",
+      "bytes": 3264,
+      "sha256": "681fc677cb1a5cbc54575d07892e81b050cdd87720f425837951569baf4fde3e"
+    },
+    {
+      "file": "img/icon/win/90.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/90.png",
+      "bytes": 255,
+      "sha256": "512a5c882b8815b579433d7d77cf41d456e82bff3d010745fe5750ff707a0b0a"
+    },
+    {
+      "file": "img/icon/win/877.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/877.png",
+      "bytes": 2804,
+      "sha256": "87feed37e1eb5a858eeeb67a167fe82256b5e591df87886e44daa5cfaf340384"
+    },
+    {
+      "file": "img/icon/win/837.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/837.png",
+      "bytes": 1477,
+      "sha256": "cd7bc11005306323c384755cd0ff9768e0076a82ab15297119f3bec94f0d6113"
+    },
+    {
+      "file": "img/icon/win/805.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/805.png",
+      "bytes": 412,
+      "sha256": "1ef05c8b054bda1845ea3e2b0d3f0c35e2feff84873f7dc78c23b675e832065b"
+    },
+    {
+      "file": "img/icon/win/893.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/893.png",
+      "bytes": 243,
+      "sha256": "5d378a5d203fc25be0c871cdf153fe8df42735e0e713df73e545d4a1dc54c16f"
+    },
+    {
+      "file": "img/icon/win/disc-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/disc-sm.png",
+      "bytes": 1805,
+      "sha256": "11e71bb0c684e173ea4c925b4fab199f5d7483f3d96e72a57335704e347afc8e"
+    },
+    {
+      "file": "img/icon/win/bin-em.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/bin-em.png",
+      "bytes": 37750,
+      "sha256": "1ec1b7ee1201fc8026e7f998f22ab1060503916775295c7af63c8f7f5ca549ca"
+    },
+    {
+      "file": "img/icon/win/desk.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/desk.png",
+      "bytes": 27282,
+      "sha256": "ad7013716731a4cf9b8bcc3af13bae6dbb89f7fa77766ef8f12c788e45aa3ec9"
+    },
+    {
+      "file": "img/icon/win/desk-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/desk-sm.png",
+      "bytes": 3087,
+      "sha256": "3fca9aa98c4075ec8551d96360f423189e012d3e32e0a73cb0fd5a6db23e6573"
+    },
+    {
+      "file": "img/icon/win/bin.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/bin.png",
+      "bytes": 40265,
+      "sha256": "e33cc61d6ed3ab5711fb3068c632e7e0fc2e1c1c994349ce528910cfe4ba2b05"
+    },
+    {
+      "file": "img/icon/win/98.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/98.png",
+      "bytes": 1138,
+      "sha256": "f087f34dca65fca7b601e5666e5dc50e993f87d77ccbed0545ca49388a4ae6f2"
+    },
+    {
+      "file": "img/icon/win/docs-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/docs-sm.png",
+      "bytes": 4140,
+      "sha256": "04ef855934fbf876f6b8ac721967a84acfd5ea5205afdbfa1577aad5efc40f60"
+    },
+    {
+      "file": "img/icon/win/down-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/down-sm.png",
+      "bytes": 2324,
+      "sha256": "de7d385c46d05ca690f9211c95cc781cdd29462c01fc161ac939bb7bc3f493e7"
+    },
+    {
+      "file": "img/icon/win/folder-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/folder-sm.png",
+      "bytes": 1866,
+      "sha256": "2b9bd3c88e9b688b2328890b6e706efb02b271d8fea29b19a27052dbe3951108"
+    },
+    {
+      "file": "img/icon/win/disk-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/disk-sm.png",
+      "bytes": 1473,
+      "sha256": "fb8fba94d75d6cd0873a1f0fa18854be378b1a8b332dcb3a268dc8ca1570f03b"
+    },
+    {
+      "file": "img/icon/win/docs.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/docs.png",
+      "bytes": 27677,
+      "sha256": "d9c46cca230456b8b30e6bd9df7fe61e5da416e6d69d6306fbf072f8f443ee83"
+    },
+    {
+      "file": "img/icon/win/down.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/down.png",
+      "bytes": 30315,
+      "sha256": "25cc34eaddda631d5c90eb2f147e8b82077bf5bd650fb8e904dfa7411a3b119c"
+    },
+    {
+      "file": "img/icon/win/music.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/music.png",
+      "bytes": 29511,
+      "sha256": "f4b64b806ae32fa5012384be647af637bf7880ff9316910e22d9ed5047373d11"
+    },
+    {
+      "file": "img/icon/win/music-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/music-sm.png",
+      "bytes": 6476,
+      "sha256": "e306d29fdd7eb4860b710fd87c37d76920dacae0b995e0ae2d6b312f0422f24a"
+    },
+    {
+      "file": "img/icon/win/folder.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/folder.png",
+      "bytes": 19536,
+      "sha256": "9a61f31e7408e80360b28b3ac72689469c1c298ee693701b35fb5905b10c90e7"
+    },
+    {
+      "file": "img/icon/win/info.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/info.png",
+      "bytes": 763,
+      "sha256": "f1b11e2b7dc2772d13ccb73781d753e16989601e2787643d650e954e3e5fe779"
+    },
+    {
+      "file": "img/icon/win/folder3d-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/folder3d-sm.png",
+      "bytes": 3102,
+      "sha256": "017a4f977bda37dfe3a3f7726ccd1816e48dd76ffc2c011e7376b00391043c91"
+    },
+    {
+      "file": "img/icon/win/folder3d.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/folder3d.png",
+      "bytes": 30062,
+      "sha256": "73b19826d0f48ec2a303d854dad65598afa04e5a3f99dafc8b2a06e0d1ac5b61"
+    },
+    {
+      "file": "img/icon/win/onedrive.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/onedrive.png",
+      "bytes": 26469,
+      "sha256": "e6fd49244a9b0dd6331cd713b8696f21404d8fc30d8a35494c9a54c13674e9aa"
+    },
+    {
+      "file": "img/icon/win/onedrive-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/onedrive-sm.png",
+      "bytes": 1014,
+      "sha256": "9fb10e43ec93a4b0a97ed3a866dd0d5eb1ccfb1248e78cd6f8643e3ca4a8c1ec"
+    },
+    {
+      "file": "img/icon/win/pinned.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/pinned.png",
+      "bytes": 427,
+      "sha256": "dff7deeab72d5d2d522ecbdfa09e897fd0dfeca5cbc2705cb922d362d07d8dd4"
+    },
+    {
+      "file": "img/icon/win/pics-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/pics-sm.png",
+      "bytes": 4661,
+      "sha256": "42b5da7ef3978aac6a614d7425d0f97324376d7b4730fe6419442f13a1643ee1"
+    },
+    {
+      "file": "img/icon/win/net.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/net.png",
+      "bytes": 42694,
+      "sha256": "d7735c1a0d2f5e30d3031057edd5e9071a4c3fc9c63fef7d00ffa6f8ccc2680a"
+    },
+    {
+      "file": "img/icon/win/pics.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/pics.png",
+      "bytes": 30965,
+      "sha256": "e57f564ba89b00dfd0fe812892a8c05ea849beb4343697563dc178ae2f9a100d"
+    },
+    {
+      "file": "img/icon/win/thispc.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/thispc.png",
+      "bytes": 33873,
+      "sha256": "c786eeb1c03b589d51dc520616a27b578467a15f9b9f4e8e6b58a57fc63504ee"
+    },
+    {
+      "file": "img/icon/win/shield.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/shield.png",
+      "bytes": 3868,
+      "sha256": "0007872c1165df12cabedee6381cc8573cded8ab38890cac34d47afa42e9054a"
+    },
+    {
+      "file": "img/icon/win/thispc-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/thispc-sm.png",
+      "bytes": 2710,
+      "sha256": "74a04776336a8bb992d12d13ad370c4a3ccae1fe8c061dc6f9c45b5a68a884df"
+    },
+    {
+      "file": "img/icon/win/store.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/store.png",
+      "bytes": 795,
+      "sha256": "72eb3680b3d0ad399b166014a832ad7f8db922f4540bb47df1bc8beeccac353f"
+    },
+    {
+      "file": "img/icon/win/themes.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/themes.png",
+      "bytes": 2424,
+      "sha256": "4fa5db7899a42d92d33bd722cd31455c4b4aa88ecb7c75508c76a71f17913fb7"
+    },
+    {
+      "file": "img/icon/win/star-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/star-sm.png",
+      "bytes": 2473,
+      "sha256": "f64b1e080129e6df849520511f3ecad60695788a5c4de0a6acbc7cfa2ca72930"
+    },
+    {
+      "file": "img/icon/win/vid-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/vid-sm.png",
+      "bytes": 6197,
+      "sha256": "a8d9d6377234691d473025199af81e2f863f23d65198b8b4fc2ec357a6b59125"
+    },
+    {
+      "file": "img/icon/win/user-sm.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/user-sm.png",
+      "bytes": 3487,
+      "sha256": "5c5f9b2a18271b56ac76a4471263f6308705ae2b28e2e2429fec97ebf432619b"
+    },
+    {
+      "file": "img/icon/win/user.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/user.png",
+      "bytes": 17253,
+      "sha256": "f9718eb536ee5456272dfad849565d95e767a9363aac3bea4d2a8fe537c8f4d0"
+    },
+    {
+      "file": "img/icon/win/vid.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/vid.png",
+      "bytes": 29188,
+      "sha256": "9b89b5e6059eaa94256ae32e84f65e23083a829abed7caf869e068ea741cb129"
+    },
+    {
+      "file": "img/icon/win/viewinfo.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/viewinfo.png",
+      "bytes": 478,
+      "sha256": "2b5aea8433ffb16734a59b5150cc970ef10a2c0f368f37b1926fc5165735392b"
+    },
+    {
+      "file": "img/icon/win/viewlarge.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/win/viewlarge.png",
+      "bytes": 554,
+      "sha256": "6f5f792d347769b7f99f7526b247f9161995e56c432a1a15a102dfffa0f6ade2"
+    },
+    {
+      "file": "img/icon/yammer.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/yammer.png",
+      "bytes": 2520,
+      "sha256": "df0da556532ce375b9d094ec8fa220216f0dc1816df54d1026a4496a5758d872"
+    },
+    {
+      "file": "img/icon/winWord.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/winWord.png",
+      "bytes": 1889,
+      "sha256": "e188ec46bf3a2e368378bef71afa65ee93b2731e3077ba578ea6da6a1891642f"
+    },
+    {
+      "file": "img/oobe/window11_oobe_accessibility.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_accessibility.png",
+      "bytes": 39086,
+      "sha256": "674020e2c4434dca8d664e70f6e221c76b688e19bb738e077306b1708b45688a"
+    },
+    {
+      "file": "img/icon/xbox.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/xbox.png",
+      "bytes": 2161,
+      "sha256": "bbfebe3f19bafe0f058d38e1ad785b4d60913260d3c59374783bb6a64153e602"
+    },
+    {
+      "file": "img/oobe/window11_oobe_games.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_games.png",
+      "bytes": 38418,
+      "sha256": "4221ed87ae591dcdbfa5aff9509f36ec00e43a0e68bab7102c004a10f2c50d76"
+    },
+    {
+      "file": "img/icon/yphone.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/icon/yphone.png",
+      "bytes": 180,
+      "sha256": "971303e2aa3ba5459f79fb9f943b545cfcf0881beb5ddcbe30e438063bb33d32"
+    },
+    {
+      "file": "img/oobe/window11_oobe_privacy.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_privacy.png",
+      "bytes": 30060,
+      "sha256": "12981ca7ad23708b625212ee2d63792a66cdabe9deefd18ea5c7cb3f89cb97ef"
+    },
+    {
+      "file": "img/oobe/window11_oobe_region.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_region.png",
+      "bytes": 9029,
+      "sha256": "7208936f8d3baa5be40f5d84f82eab81f51e477680c5a03a33a0d826643d4ad9"
+    },
+    {
+      "file": "img/oobe/window11_oobe_keyb_layout.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_keyb_layout.png",
+      "bytes": 253953,
+      "sha256": "348c30a27749158a17ee06f2cd739ef5dede4c5c96ee644aca1924ea21ddc44e"
+    },
+    {
+      "file": "img/oobe/window11_oobe_games_services.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_games_services.png",
+      "bytes": 31094,
+      "sha256": "46c329ae7a65e34886be8595389066eab7d5a373f7c6e266a7117da4ff2289c3"
+    },
+    {
+      "file": "img/oobe/window11_oobe_name.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_name.png",
+      "bytes": 30161,
+      "sha256": "283ce95fadc78ab7ecd1f1e26801b1fc9af42293f7f9eaa118471303f611d671"
+    },
+    {
+      "file": "img/oobe/window11_oobe_privacy2.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_privacy2.png",
+      "bytes": 29687,
+      "sha256": "a949f9b32c4ab9fb77bc718834e2cac02f8119e1ff33e8c5e8cc414d75accd6d"
+    },
+    {
+      "file": "img/oobe/window11_oobe_update.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_update.png",
+      "bytes": 5330,
+      "sha256": "7905d3d94e19182820f9a78869c73482c175c9d90d12cb9bdb627ac11bea89df"
+    },
+    {
+      "file": "img/settings/Accessibility.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Accessibility.webp",
+      "bytes": 2170,
+      "sha256": "57dd001ddb0df70b53d1953843b16c68393bb16fa5ab131a341c7836b0c1b6f5"
+    },
+    {
+      "file": "img/qr.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/qr.png",
+      "bytes": 2567,
+      "sha256": "f7d5f3462d4b739a0c42de019f2cc1053b8b75fd0aaea098348bc44830025ceb"
+    },
+    {
+      "file": "img/oobe/window11_oobe_sync.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_sync.png",
+      "bytes": 40419,
+      "sha256": "2f7396f07f4ce8084703c3dc4608afa14f7f394fafca53f6421e9695758d43cc"
+    },
+    {
+      "file": "img/oobe/window11_oobe_wifi.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_wifi.png",
+      "bytes": 126306,
+      "sha256": "28dcb4d71174beeed755a9f26418eb7e51f37ce8f131ce44496c09c77ac00eb7"
+    },
+    {
+      "file": "img/oobe/window11_oobe_user.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/oobe/window11_oobe_user.png",
+      "bytes": 49727,
+      "sha256": "1fcfcb26927a372f7d13ab7a976da5f132e89eac6136a4edbcb661985a22973a"
+    },
+    {
+      "file": "img/settings/Apps.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Apps.webp",
+      "bytes": 2330,
+      "sha256": "64ea54cab9752a60d135479e2ddb9b9e54429244713cb46e456810ac04179b9d"
+    },
+    {
+      "file": "img/settings/Bluetooth & devices.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Bluetooth & devices.webp",
+      "bytes": 1658,
+      "sha256": "cc8af93acff39a993ff4b9c536c6e21275ab46125cb1fec3bbd1e37479a54061"
+    },
+    {
+      "file": "img/settings/Gaming.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Gaming.webp",
+      "bytes": 2094,
+      "sha256": "6bc4b31adb7b42c85ae6d1646e4ccb6401c415d8ec5255ef412b0255a165c56d"
+    },
+    {
+      "file": "img/settings/Accounts.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Accounts.webp",
+      "bytes": 1738,
+      "sha256": "000704f341af59e4523e65febf05e86e4501bc10868de73de5532e6335c39941"
+    },
+    {
+      "file": "img/settings/Personalisation.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Personalisation.webp",
+      "bytes": 1812,
+      "sha256": "3db3b1ef657b96c3d338370b63474e7ee23889454120bf02454c103edb5287d7"
+    },
+    {
+      "file": "img/settings/Network & internet.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Network & internet.webp",
+      "bytes": 1404,
+      "sha256": "cb01713d9c4251d4147b7e147ffe0b7e291012bb76026a0c0cd8107fa1b84621"
+    },
+    {
+      "file": "img/settings/update.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/update.png",
+      "bytes": 17407,
+      "sha256": "2f97aa59efff005b68bf0c0edecc9e902998d0928c8f36c993265bc9a10dfe47"
+    },
+    {
+      "file": "img/settings/System.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/System.webp",
+      "bytes": 1676,
+      "sha256": "80ccc9628799c056260b726f66322c62e4b88e700e7aa2444a90cd3b59a6583f"
+    },
+    {
+      "file": "img/settings/defAccount.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/defAccount.webp",
+      "bytes": 3286,
+      "sha256": "b72f29cce273bf929f6e0a709dda09c8a2ec258bb42666c19ebe4ee072cd4c6e"
+    },
+    {
+      "file": "img/settings/Privacy & security.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Privacy & security.webp",
+      "bytes": 1410,
+      "sha256": "dfdb95a32313bd5508137900d8d25c46c625fe0428081ba3d96f5bd23f847943"
+    },
+    {
+      "file": "img/settings/Windows Update.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Windows Update.webp",
+      "bytes": 2382,
+      "sha256": "dc323ccf21e2ddb349322747255d133444282352d06af3ff7fbdffd40f48a5b5"
+    },
+    {
+      "file": "img/settings/Time & language.webp",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/Time & language.webp",
+      "bytes": 2752,
+      "sha256": "9f443a54e0b46055a850b0a586f6508a77684e6e460eeb406a9eb18d05118fda"
+    },
+    {
+      "file": "img/store/apps/amazon prime.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/apps/amazon prime.png",
+      "bytes": 20849,
+      "sha256": "258274da8797d312106e0f3bc8048be44a04a748b365cf9a663c0eca8ecf520b"
+    },
+    {
+      "file": "img/store/apps/office.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/apps/office.png",
+      "bytes": 8086,
+      "sha256": "e1a911505db8b953f6ea7c0fb85a3accd12d0837229b44eb3d11dcedd0a2ce69"
+    },
+    {
+      "file": "img/store/apps/netflix.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/apps/netflix.png",
+      "bytes": 4001,
+      "sha256": "14ac0b5e57b04706d4065cff06fd8c3596c48090ce46d367b3732b8da10f82ce"
+    },
+    {
+      "file": "img/settings/wifi.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/settings/wifi.png",
+      "bytes": 16172,
+      "sha256": "6c0310deca4845fd0f47167c6f3a7e271c72ed39abe932bcb88beaf9cf43daee"
+    },
+    {
+      "file": "img/store/apps/lightroom.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/apps/lightroom.png",
+      "bytes": 3528,
+      "sha256": "b8871f236a32fecd6adfbd5d6aa416b51c998ea3d2f1ac3f1ecb7651c14f5b43"
+    },
+    {
+      "file": "img/store/apps/facebook.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/apps/facebook.png",
+      "bytes": 12189,
+      "sha256": "d8fdc94851b702ccc1e50b60afd61b3d356438648627a39a1f1b19317fdf3794"
+    },
+    {
+      "file": "img/store/float/kids apps.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/kids apps.png",
+      "bytes": 20574,
+      "sha256": "5cf074bae31108527bc13a96229e86508cefe5c1ede26827e4c0dbf20d3adc27"
+    },
+    {
+      "file": "img/store/float/luca.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/luca.png",
+      "bytes": 168610,
+      "sha256": "f000e17504dadfe50c4455831df3cc9a163c1d4c768c18c789a8fa1ed06b1087"
+    },
+    {
+      "file": "img/store/apps/telegram.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/apps/telegram.png",
+      "bytes": 7222,
+      "sha256": "f66ea75469aa4f95c60419839c082ccd839660c83d03d6ee640dd325abbc61b4"
+    },
+    {
+      "file": "img/store/float/essential apps.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/essential apps.png",
+      "bytes": 97685,
+      "sha256": "b8b9f9b58691cdf8f0a5ece35c651184d789f72fc25226ee6dd3d13d4348c90c"
+    },
+    {
+      "file": "img/store/float/forza horizon.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/forza horizon.png",
+      "bytes": 460397,
+      "sha256": "5b34d4c2c588a6fbdc937a8c3e611aed0d5bd085a6812f3b5290da567246d008"
+    },
+    {
+      "file": "img/store/apps/whatsApp.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/apps/whatsApp.png",
+      "bytes": 23488,
+      "sha256": "192874cdd62a5d76021d73be2c12cedece5e92262dfac02b1dcd03c6036f4f33"
+    },
+    {
+      "file": "img/store/float/security.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/security.png",
+      "bytes": 5477,
+      "sha256": "44acd7cef5cf4b2df15ee2212ff96517ffc28cfdf4790a4bfd81f2496269e8ea"
+    },
+    {
+      "file": "img/store/float/spotify.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/spotify.png",
+      "bytes": 19984,
+      "sha256": "3e5a4781ea8f346750b7ee041a29f89d4a2cd9023d0fdba0379bf5b3edd25229"
+    },
+    {
+      "file": "img/store/float/utility apps.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/utility apps.png",
+      "bytes": 115388,
+      "sha256": "31c627547fe451675b682fbe119cce97362ec26e93e323673505920b645b292b"
+    },
+    {
+      "file": "img/store/float/unescape.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/unescape.png",
+      "bytes": 130879,
+      "sha256": "34b8cd7520aa5b8fa985f0dcf26f592627bbd6145c64f0b0cb189bc07294a0ef"
+    },
+    {
+      "file": "img/store/float/social media.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/social media.png",
+      "bytes": 9832,
+      "sha256": "38d1a586632576b50f07aee91f584192d466b61010720b2efeabfa1e2a7fff51"
+    },
+    {
+      "file": "img/store/float/microsoft 365.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/microsoft 365.png",
+      "bytes": 108572,
+      "sha256": "61cd8a7b101940a2367ad4a9a6a8f6325e5025c3419dfe521e8700a0d007b7b9"
+    },
+    {
+      "file": "img/store/games/call of duty.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/games/call of duty.png",
+      "bytes": 14456,
+      "sha256": "535a838ce3f0978180812d3f2e6e428d3b15d43d8de21848c0317ce83b7a80fa"
+    },
+    {
+      "file": "img/store/games/hitman 3.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/games/hitman 3.png",
+      "bytes": 6075,
+      "sha256": "f0d494977f51fae553f9f5a46eb81d039452457fbd5e775c906cdbc40cb4342a"
+    },
+    {
+      "file": "img/store/games/battle field v.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/games/battle field v.png",
+      "bytes": 14137,
+      "sha256": "dea74432d6d1d7dad2b86add5f8264a4898bbb65c15d6154d480420065c43b75"
+    },
+    {
+      "file": "img/store/float/xbox gamepass.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/float/xbox gamepass.png",
+      "bytes": 298898,
+      "sha256": "d5cea7d70129330265b31fa7f740bb55af3fdeac740acc6666ad8d33fe390f6a"
+    },
+    {
+      "file": "img/store/games/far cry 5.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/games/far cry 5.png",
+      "bytes": 20561,
+      "sha256": "5b791574d3470adaba19bbf48f8f5de45c0a2d26153e988c08bc8f203266486e"
+    },
+    {
+      "file": "img/store/games/cyberpunk 2077.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/games/cyberpunk 2077.png",
+      "bytes": 15985,
+      "sha256": "aee986d7a818b0e222e778fa1a669c35d3b3f8a92852ab72edd3bd4a69baa578"
+    },
+    {
+      "file": "img/store/movies/john wick.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/movies/john wick.png",
+      "bytes": 14286,
+      "sha256": "0878cc23933b4d19dc5a0d4e16bef9bafea341df2368763228f39e083e29cfa3"
+    },
+    {
+      "file": "img/store/movies/antman.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/movies/antman.png",
+      "bytes": 13459,
+      "sha256": "0e5e44f5f3a65700af627537bcb7668ea64de5c73a81ad1ba55b32883fa9041b"
+    },
+    {
+      "file": "img/store/games/minecraft.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/games/minecraft.png",
+      "bytes": 17651,
+      "sha256": "100cfa72df79d4b7469a1f814d01f667296d2099ebae3aac3257cd6afb35a3af"
+    },
+    {
+      "file": "img/store/games/residental evil.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/games/residental evil.png",
+      "bytes": 11588,
+      "sha256": "c079504b6e29b0b52c7eb37a8fcff1c72e9c6de80c82c2e309558e4333dbdd2f"
+    },
+    {
+      "file": "img/store/movies/godzilla vs kong.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/movies/godzilla vs kong.png",
+      "bytes": 19151,
+      "sha256": "3748011abab79f3af196d27636132ee766ea123724a267b50bad22c7a5dc65a9"
+    },
+    {
+      "file": "img/store/lucacover.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/lucacover.jpg",
+      "bytes": 303203,
+      "sha256": "2558850313ac73f3f5e6b1f27a1e842a44a0ab38dd1b50ada55d358f971bf435"
+    },
+    {
+      "file": "img/store/movies/wonder woman 1984.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/movies/wonder woman 1984.png",
+      "bytes": 24003,
+      "sha256": "5b1223fe16dbec135a184de60014f30110ed5a8f5ab1cd3252d8992653663b21"
+    },
+    {
+      "file": "img/store/movies/tom and jerry.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/movies/tom and jerry.png",
+      "bytes": 16788,
+      "sha256": "3558fe41c376cfafbd94f8105ab3d9d5c9a4c325c8110d43cd0656e390d0c07a"
+    },
+    {
+      "file": "img/store/movies/wrath of man.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/movies/wrath of man.png",
+      "bytes": 10321,
+      "sha256": "450d06daa75f6674b16141564ab0c20e81c0e44a3112cda88be8df9ea3e52127"
+    },
+    {
+      "file": "img/store/movies/nobody.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/store/movies/nobody.png",
+      "bytes": 14407,
+      "sha256": "f0bfde67ea525c4679b444f01e9062e3fc1a36f446390bd69ff4b959cca0abfc"
+    },
+    {
+      "file": "img/wallpaper/lock.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/wallpaper/lock.jpg",
+      "bytes": 108826,
+      "sha256": "dbbc91fbb28281a7e6a328b481899de48283e6cfe976b867adafe247340b1aa1"
+    },
+    {
+      "file": "img/wallpaper/default/img0.jpg",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/wallpaper/default/img0.jpg",
+      "bytes": 405144,
+      "sha256": "86032ef7f2eada028231dfba46237edeb42515640a93b5dfce0cbb2b671bbc4e"
+    },
+    {
+      "file": "img/windows11.png",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/img/windows11.png",
+      "bytes": 6707,
+      "sha256": "72242732406fd08242032564242fdba40622706f9e5b448b2344c12cb659970f"
+    },
+    {
+      "file": "locales/en/translate.json",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/public/locales/en/translate.json",
+      "bytes": 1606,
+      "sha256": "c6f18811aaa61495c9e5b30897c1052f0788852fcc5f854290fa3cb7cdcf338c"
+    },
+    {
+      "file": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/blueedgetechno/win11React/afb02e797106c208314abbf837ec11bf50da9d62/LICENSE",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  ]
+}

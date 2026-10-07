@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewType": "parent visual review of accepted matched candidates",
+  "scope": "Eight selected native PNGs in codex-creature-refinement/matched; excludes isopod-host-sunlight-attempt-1.png and does not review the full 30-cell set.",
+  "basis": "Viewed the actual PNGs at their native 1254x1254 dimensions. Scores reflect this inspection, not copied generation-report scores. Rechecked PNG dimensions, RGBA color type, hashes, and alpha counts with Python/Pillow.",
+  "criteria": {
+    "anatomy": "Does the sprite read as the intended creature and preserve defining traits?",
+    "pixelStyle": "Are the pixel clusters, outlines, and palette coherent at game-sprite scale?",
+    "framing": "Is the whole subject readable and comfortably inside the transparent canvas?",
+    "overall": "Combined suitability for the separate six-style/five-depth viewer."
+  },
+  "technicalSummary": {
+    "imagesVerified": 8,
+    "dimensions": "All 1254x1254, 8-bit PNG color type 6 (RGBA).",
+    "alpha": "All have genuine transparency; no baked checkerboard. Partial-alpha edge pixels are present in native outputs.",
+    "hashes": "SHA-256 values recorded per image below."
+  },
+  "results": [
+    {
+      "file": "isopod-host-sunlight.png",
+      "sha256": "fe4daf0fb47eb8dd5dbb1abc4ea3e24f5fbf3acfa34132793956631728d0632b",
+      "alphaPixels": {"transparent": 1072554, "opaque": 1794, "partial": 498168},
+      "scores": {"anatomy": 8.6, "pixelStyle": 8.5, "framing": 8.7, "overall": 8.6},
+      "decision": "keep",
+      "notes": "Reads as a broad host fish with a clearly segmented parasite occupying the mouth. Bright palette and silhouette are legible; the parasite is large but still visibly attached/in the mouth."
+    },
+    {
+      "file": "viperfish-midnight.png",
+      "sha256": "85d342fee42996d1f5158ee154271952b25a36ed92d9568bb61476da785410c2",
+      "alphaPixels": {"transparent": 1354420, "opaque": 2080, "partial": 216016},
+      "scores": {"anatomy": 9.0, "pixelStyle": 8.9, "framing": 8.8, "overall": 8.9},
+      "decision": "keep",
+      "notes": "Strong long, narrow fish identity with oversized needle teeth, small fins, and a complete tail. High-contrast pixel clusters remain readable against transparency."
+    },
+    {
+      "file": "anglerfish-twilight.png",
+      "sha256": "207ac65d888cab9360b751f7e3b334710c1a0b2a11ff4805616a15ae56d0c85f",
+      "alphaPixels": {"transparent": 1134575, "opaque": 2141, "partial": 435800},
+      "scores": {"anatomy": 8.9, "pixelStyle": 8.8, "framing": 8.9, "overall": 8.9},
+      "decision": "keep",
+      "notes": "Distinct forehead-mounted lure and bulb, visible eye and toothy mouth, small fins, and a complete fan tail. Twilight blue/cyan palette preserves the family silhouette."
+    },
+    {
+      "file": "octopus-sunlight.png",
+      "sha256": "db27829e06a9a5e11d44d2243e2f8de323d7f9642cfe46ddae30c7d1ae19fef5",
+      "alphaPixels": {"transparent": 978299, "opaque": 4124, "partial": 590093},
+      "scores": {"anatomy": 9.0, "pixelStyle": 8.8, "framing": 8.9, "overall": 8.9},
+      "decision": "keep-original-octopus-asset",
+      "notes": "Eight connected arms and their curled tips are individually countable; suckers, mantle, and eyes read clearly. Preserve as an original octopus asset for the five-depth viewer; it is not the Squid/Kraken evolution base."
+    },
+    {
+      "file": "octopus-twilight.png",
+      "sha256": "577785581dde143cbdcaea65c0ea735f1467cf2d2aa61e49620401a47c15a5dc",
+      "alphaPixels": {"transparent": 992713, "opaque": 4157, "partial": 575646},
+      "scores": {"anatomy": 9.0, "pixelStyle": 8.8, "framing": 8.9, "overall": 8.9},
+      "decision": "keep-original-octopus-asset",
+      "notes": "Same clear eight-arm silhouette as Sunlight with coherent cobalt/cyan color shift. Correct for a depth-color variant, not a distinct evolutionary morphology."
+    },
+    {
+      "file": "octopus-midnight.png",
+      "sha256": "606e8d8c2ac3f680e02c22cf0386a77df2b9fc4727d45ccd985ebb3edf54cb40",
+      "alphaPixels": {"transparent": 992751, "opaque": 3117, "partial": 576648},
+      "scores": {"anatomy": 9.0, "pixelStyle": 8.8, "framing": 8.9, "overall": 8.9},
+      "decision": "keep-original-octopus-asset",
+      "notes": "All eight connected arms remain countable; indigo/violet and cyan details are readable. Silhouette is essentially the same as the shallower octopus, as expected in the separate depth viewer."
+    },
+    {
+      "file": "octopus-abyss.png",
+      "sha256": "fb06b0625f279ecb2140d55e7d214d9186232f36a36a2a0dcffc4b8e6f3f1fe3",
+      "alphaPixels": {"transparent": 980904, "opaque": 3875, "partial": 587737},
+      "scores": {"anatomy": 8.9, "pixelStyle": 8.8, "framing": 8.8, "overall": 8.8},
+      "decision": "keep-original-octopus-asset",
+      "notes": "Eight arms and sucker rows remain visible in the dark cold palette. Same model as shallower forms; retain only for the original depth-viewer artwork, not the evolutionary gallery."
+    },
+    {
+      "file": "octopus-trench.png",
+      "sha256": "21e8c2c6513a3060f5955bd07425704fb5faae769d39ca55be4bc6e48bd1b899",
+      "alphaPixels": {"transparent": 993398, "opaque": 4451, "partial": 574667},
+      "scores": {"anatomy": 8.9, "pixelStyle": 8.8, "framing": 8.8, "overall": 8.8},
+      "decision": "keep-original-octopus-asset",
+      "notes": "Complete eight-arm silhouette and sucker details are still countable at Trench brightness. This is a darkened version of the same octopus morphology, not a Kraken evolution."
+    }
+  ],
+  "crossCandidateFindings": [
+    "The isopod, viperfish, and anglerfish candidates have clear family-specific anatomy and fit the intended retro sprite treatment.",
+    "The five octopus depth assets share one morphology and mainly change palette/lighting. That is acceptable for the separate five-depth viewer, where the same creature family persists across depth; it does not satisfy the distinct Base -> Midnight/Abyss -> Trench morphology requirement for the separate evolution gallery.",
+    "The original octopus sources remain valuable and must not be overwritten. The evolution gallery should use the separately generated Squid base and its new deeper forms instead."
+  ],
+  "limitations": [
+    "This is a visual concept-art review, not biological validation.",
+    "The review covers only the eight named matched candidates, not every source or export in the refinement folder."
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "provider": "Codex built-in image_gen.imagegen",
+  "requests_authorized": 6,
+  "request_count": 6,
+  "schema_version": 1,
+  "color_swatches": {
+    "primary": "#FF00A8",
+    "secondary": "#00E5FF",
+    "tertiary": "#B6FF00"
+  },
+  "requests": [
+    {
+      "family": "anglerfish",
+      "prompt": "Use case: stylized-concept. Asset type: reusable transparent retro pixel-art game sprite for exact-color region replacement.\nInput image 1 is the anglerfish anatomy and style reference only. Match its recognizable species, silhouette, proportions, and view; create a new sprite, not an edit of its colors.\nCreate one centered full-body 2D pixel-art anglerfish on a genuinely transparent square canvas. Keep the complete shape inside the central 70 percent of the canvas, leaving at least 15 percent fully transparent on every side. Use the same apparent creature scale and coarse crisp pixel cluster style as the other family bases. At 128-pixel display size it must read clearly as an anglerfish.\nRecolorability is the main goal. Use only these exact flat solid interior swatches, each in one coherent anatomical region with hard stepped boundaries: PRIMARY dominant broad torso and head surface #FF00A8; SECONDARY underside, small fins, and fan tail surfaces #00E5FF; TERTIARY the single lure bulb plus a few compact dorsal markings #B6FF00. Preserve one obvious forehead stalk ending in a clearly shaped bulb, a large toothed jaw, a visible eye, small fins, and a fan tail. Do not lose the lure. The swatches are segmentation markers and do not glow.\nSeparate zones with a clean stepped very dark neutral outline #101820. Preserve eye whites and teeth in off-white #F4F0D8; use near-black #080D10 only for pupil and mouth void. Use no more than these six RGB colors. Keep marker RGB values exact and uniform. No antialiasing, blending, gradients, halftone, texture, dithering, highlights, or intermediate colors inside marker regions. Do not scatter marker colors as spots or noise.\nOne creature only. No text, labels, frame, background, props, duplicate, detached parts, or shadow outside the silhouette.",
+      "prompt_sha256": "0442d0bfdf3f5a1dd53be2334f771ca4adac4a4db4eee89b7649abe29759df37",
+      "tool": "image_gen.imagegen",
+      "references": [
+        {
+          "path": "ocean-style-prototypes/codex-creature-palette-base/inputs/anglerfish-anatomy-reference.png",
+          "sha256": "e3b7b830f15025aead4b112546efbbfa844d48354e075826671998c92cb20d6a"
+        }
+      ],
+      "native_staging_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11275-8be7-72e0-941f-f87f86d149ac\\exec-09e2a1f6-bb1e-4429-b8d8-689bc54b2d4a.png",
+      "native_sha256": "f9a9d2b5e12bd99eeaa8a43d33e02507f5a6c2905b789937ce11574ae9418d9d",
+      "copy_path": "anglerfish-base-native.png",
+      "copy_sha256": "f9a9d2b5e12bd99eeaa8a43d33e02507f5a6c2905b789937ce11574ae9418d9d",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "rgba_alpha_metrics": {
+        "mode": "RGBA",
+        "bands": [
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "has_alpha_channel": true,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "alpha": {
+          "transparent_pixels": 1185280,
+          "opaque_pixels": 2200,
+          "partial_alpha_pixels": 385036,
+          "transparent_pct": 75.3747,
+          "opaque_pct": 0.1399,
+          "min": 0,
+          "max": 255,
+          "nontransparent_bbox": [
+            33,
+            53,
+            1194,
+            1196
+          ],
+          "transparent_margins": {
+            "left_px": 33,
+            "top_px": 53,
+            "right_px": 60,
+            "bottom_px": 58,
+            "left_pct": 2.632,
+            "top_pct": 4.226,
+            "right_pct": 4.785,
+            "bottom_pct": 4.625
+          },
+          "at_least_15pct_each_side": false
+        },
+        "unique_rgba_colors": 60248,
+        "exact_swatches": {
+          "counts": {
+            "primary": 1,
+            "secondary": 117,
+            "tertiary": 2
+          },
+          "pct_of_canvas": {
+            "primary": 0.0001,
+            "secondary": 0.0074,
+            "tertiary": 0.0001
+          }
+        }
+      },
+      "request_count": 1,
+      "status": "copied_byte_for_byte_and_parent_visually_inspected",
+      "visual_review": {
+        "species_anatomy": "visually_present",
+        "exact_marker_rgb_counts": {
+          "primary": 1,
+          "secondary": 117,
+          "tertiary": 2
+        },
+        "native_exact_swatch_compliance": "not exact; use indexed derivatives for reliable replacement",
+        "margin_15_percent": false
+      }
+    },
+    {
+      "family": "viperfish",
+      "prompt": "Use case: stylized-concept. Asset type: reusable transparent retro pixel-art game sprite for exact-color region replacement.\nInput image 1 is the viperfish anatomy and style reference only. Match its recognizable species, long slim silhouette, proportions, pose, and view; create a new sprite, not an edit of its colors.\nCreate one centered full-body 2D pixel-art viperfish on a genuinely transparent square canvas. The complete creature must fit inside the central 70 percent of the canvas with at least 15 percent fully transparent margin on every side. Match the coarse crisp pixel-cluster style and apparent scale of the other family bases. It must read clearly as a viperfish at 128-pixel display size.\nRecolorability is the main goal. Use only these exact flat solid interior swatches, each in one coherent anatomical region with hard stepped boundaries: PRIMARY dominant long upper and flank body #FF00A8; SECONDARY belly, large jaw underside, fins, and tail #00E5FF; TERTIARY several distinct needle teeth plus a few short lateral dashes #B6FF00. Preserve the slim body and unmistakable needle-toothed mouth. Teeth must remain separated and countable; do not let the lime markings replace the teeth.\nSeparate zones with a clean stepped very dark neutral outline #101820. Preserve eye whites and teeth in off-white #F4F0D8; use near-black #080D10 only for pupil and mouth void. Use no more than these six RGB colors. Render swatch pixels as literal exact RGB values, with no antialiasing or partial transparency on creature interiors. No blending, gradients, halftone, texture, dithering, highlights, or intermediate colors inside marker regions. Do not scatter marker colors as noise.\nOne creature only. No text, labels, frame, background, props, duplicate, detached parts, or shadow outside the silhouette.",
+      "prompt_sha256": "72785eb79a2f55b152a50f30d88bf94b86989191470da6487177af30d0e7f6e8",
+      "tool": "image_gen.imagegen",
+      "references": [
+        {
+          "path": "ocean-style-prototypes/codex-creature-palette-base/inputs/viperfish-anatomy-reference.png",
+          "sha256": "8b0ecdd8010dd087281dc0a162b7cd48d7e8bff8499c0a73a4abe3aaf600f115"
+        }
+      ],
+      "native_staging_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11275-8be7-72e0-941f-f87f86d149ac\\exec-58dd04f6-96ef-4767-a6b0-6b5aa4feec13.png",
+      "native_sha256": "ab8771d2e47359347cfec67e77336e8775b0db378c66521fa027419def78882e",
+      "copy_path": "viperfish-base-native.png",
+      "copy_sha256": "ab8771d2e47359347cfec67e77336e8775b0db378c66521fa027419def78882e",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "rgba_alpha_metrics": {
+        "mode": "RGBA",
+        "bands": [
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "has_alpha_channel": true,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "alpha": {
+          "transparent_pixels": 1421702,
+          "opaque_pixels": 559,
+          "partial_alpha_pixels": 150255,
+          "transparent_pct": 90.4094,
+          "opaque_pct": 0.0355,
+          "min": 0,
+          "max": 255,
+          "nontransparent_bbox": [
+            0,
+            63,
+            1210,
+            1206
+          ],
+          "transparent_margins": {
+            "left_px": 0,
+            "top_px": 63,
+            "right_px": 44,
+            "bottom_px": 48,
+            "left_pct": 0.0,
+            "top_pct": 5.024,
+            "right_pct": 3.509,
+            "bottom_pct": 3.828
+          },
+          "at_least_15pct_each_side": false
+        },
+        "unique_rgba_colors": 47314,
+        "exact_swatches": {
+          "counts": {
+            "primary": 1,
+            "secondary": 234,
+            "tertiary": 0
+          },
+          "pct_of_canvas": {
+            "primary": 0.0001,
+            "secondary": 0.0149,
+            "tertiary": 0.0
+          }
+        }
+      },
+      "request_count": 1,
+      "status": "copied_byte_for_byte_and_parent_visually_inspected",
+      "visual_review": {
+        "species_anatomy": "visually_present",
+        "exact_marker_rgb_counts": {
+          "primary": 1,
+          "secondary": 234,
+          "tertiary": 0
+        },
+        "native_exact_swatch_compliance": "not exact; use indexed derivatives for reliable replacement",
+        "margin_15_percent": false
+      }
+    },
+    {
+      "family": "siphonophore",
+      "prompt": "Use case: stylized-concept. Asset type: reusable transparent retro pixel-art game sprite for exact-color region replacement.\nInput image 1 is the siphonophore anatomy and style reference only. Match its recognizable siphonophore colony, curved chain silhouette, proportions, diagonal pose, and view; create a new sprite, not an edit of its colors.\nCreate one centered full-body 2D pixel-art siphonophore on a genuinely transparent square canvas. Keep the complete colony inside the central 70 percent of the canvas with at least 15 percent fully transparent margin on every side. Match the coarse crisp pixel-cluster style and apparent scale of the other family bases. It must read clearly as a siphonophore colony at 128-pixel display size.\nRecolorability is the main goal. Use only these exact flat solid interior swatches, each in one coherent anatomical region with hard stepped boundaries: PRIMARY one continuous shared stem #FF00A8; SECONDARY the attached repeated bells or zooid surfaces and feeding filaments #00E5FF; TERTIARY one small terminal float plus several clearly visible tips #B6FF00. Keep the entire colony as one unbroken curved chain with every zooid attached to the shared stem. Never make an umbrella jellyfish, separate loose jellyfish, or detached body parts.\nSeparate zones with a clean stepped very dark neutral outline #101820. Tiny fixed eyes or mouth details may use off-white #F4F0D8 and near-black #080D10. Use no more than these six RGB colors. Render swatch pixels as literal exact RGB values, with no antialiasing or partial transparency on creature interiors. No blending, gradients, halftone, texture, dithering, highlights, or intermediate colors inside marker regions. Do not scatter marker colors as noise.\nOne colony only. No text, labels, frame, background, props, duplicate, detached parts, or shadow outside the silhouette.",
+      "prompt_sha256": "f73a19ac6cba8ffbbd92df15d93bbac3058a7de9e3b5784dc09f8a89846e7a87",
+      "tool": "image_gen.imagegen",
+      "references": [
+        {
+          "path": "ocean-style-prototypes/codex-creature-palette-base/inputs/siphonophore-anatomy-reference.png",
+          "sha256": "a8aa37077e7bb322b6c126f9dbf3b2fc16249f8f9ff309016c3e35a47def69e3"
+        }
+      ],
+      "native_staging_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11275-8be7-72e0-941f-f87f86d149ac\\exec-a5f50cab-8c34-463d-8ee2-912acf3eb9bb.png",
+      "native_sha256": "4702dc8806d81829da5ba2474a33f9573ff5e19c27c6112c1199125bcc52e09b",
+      "copy_path": "siphonophore-base-native.png",
+      "copy_sha256": "4702dc8806d81829da5ba2474a33f9573ff5e19c27c6112c1199125bcc52e09b",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "rgba_alpha_metrics": {
+        "mode": "RGBA",
+        "bands": [
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "has_alpha_channel": true,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "alpha": {
+          "transparent_pixels": 1388454,
+          "opaque_pixels": 1144,
+          "partial_alpha_pixels": 182918,
+          "transparent_pct": 88.2951,
+          "opaque_pct": 0.0727,
+          "min": 0,
+          "max": 255,
+          "nontransparent_bbox": [
+            89,
+            3,
+            1212,
+            1254
+          ],
+          "transparent_margins": {
+            "left_px": 89,
+            "top_px": 3,
+            "right_px": 42,
+            "bottom_px": 0,
+            "left_pct": 7.097,
+            "top_pct": 0.239,
+            "right_pct": 3.349,
+            "bottom_pct": 0.0
+          },
+          "at_least_15pct_each_side": false
+        },
+        "unique_rgba_colors": 57758,
+        "exact_swatches": {
+          "counts": {
+            "primary": 0,
+            "secondary": 290,
+            "tertiary": 0
+          },
+          "pct_of_canvas": {
+            "primary": 0.0,
+            "secondary": 0.0184,
+            "tertiary": 0.0
+          }
+        }
+      },
+      "request_count": 1,
+      "status": "copied_byte_for_byte_and_parent_visually_inspected",
+      "visual_review": {
+        "species_anatomy": "visually_present",
+        "exact_marker_rgb_counts": {
+          "primary": 0,
+          "secondary": 290,
+          "tertiary": 0
+        },
+        "native_exact_swatch_compliance": "not exact; use indexed derivatives for reliable replacement",
+        "margin_15_percent": false
+      }
+    },
+    {
+      "family": "isopod-host",
+      "prompt": "Use case: stylized-concept. Asset type: reusable transparent retro pixel-art game sprite for exact-color region replacement.\nInput image 1 is the isopod-host anatomy and style reference only. Match the recognizable host fish silhouette, proportions, pose, and view; create a new sprite, not an edit of its colors.\nCreate one centered full-body 2D pixel-art host fish on a genuinely transparent square canvas. Keep the complete silhouette inside the central 70 percent of the canvas with at least 15 percent fully transparent margin on every side. Match the coarse crisp pixel-cluster style and apparent scale of the other family bases. It must read clearly as the same fish family at 128-pixel display size.\nRecolorability is the main goal. Use only these exact flat solid interior swatches with hard stepped boundaries: PRIMARY the broad host fish body #FF00A8; SECONDARY belly, fins, and tail #00E5FF; TERTIARY one distinctly segmented parasitic isopod nestled INSIDE the open mouth #B6FF00. The parasite must be recognizable as a small segmented crustacean inside the mouth cavity, clearly separate from the mouth teeth, not on the cheek or gill, and not a second loose animal. Keep the mouth open enough to see the parasite. Preserve the fish eye, teeth, and tail.\nSeparate zones with a clean stepped very dark neutral outline #101820. Keep teeth and eye whites off-white #F4F0D8; use near-black #080D10 only for pupil and mouth void. Use no more than these six RGB colors. Render swatch pixels as literal exact RGB values, with no antialiasing or partial transparency on creature interiors. No blending, gradients, halftone, texture, dithering, highlights, or intermediate colors inside marker regions. Do not scatter marker colors as noise.\nOne host fish and its in-mouth parasite only. No text, labels, frame, background, props, duplicate animal, detached parts, or shadow outside the silhouette.",
+      "prompt_sha256": "a737e5f85d257601949b25bbff1df4ef29194b6a501777aa852f5ce6392d0bfa",
+      "tool": "image_gen.imagegen",
+      "references": [
+        {
+          "path": "ocean-style-prototypes/codex-creature-palette-base/inputs/isopod-host-anatomy-reference.png",
+          "sha256": "32a860b7c044f7f5cf4b2247910f9ce16940abb5e58c29e8a60ee9f1ed096ee1"
+        }
+      ],
+      "native_staging_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11275-8be7-72e0-941f-f87f86d149ac\\exec-fcccf437-17a6-4367-9c4c-925c6c2dc372.png",
+      "native_sha256": "9c8cea3972ffb88db7e731f0624997f0a9c1c25c245dde9dcd80f4970a5aaa99",
+      "copy_path": "isopod-host-base-native.png",
+      "copy_sha256": "9c8cea3972ffb88db7e731f0624997f0a9c1c25c245dde9dcd80f4970a5aaa99",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "rgba_alpha_metrics": {
+        "mode": "RGBA",
+        "bands": [
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "has_alpha_channel": true,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "alpha": {
+          "transparent_pixels": 1208706,
+          "opaque_pixels": 1112,
+          "partial_alpha_pixels": 362698,
+          "transparent_pct": 76.8645,
+          "opaque_pct": 0.0707,
+          "min": 0,
+          "max": 255,
+          "nontransparent_bbox": [
+            65,
+            53,
+            1182,
+            1180
+          ],
+          "transparent_margins": {
+            "left_px": 65,
+            "top_px": 53,
+            "right_px": 72,
+            "bottom_px": 74,
+            "left_pct": 5.183,
+            "top_pct": 4.226,
+            "right_pct": 5.742,
+            "bottom_pct": 5.901
+          },
+          "at_least_15pct_each_side": false
+        },
+        "unique_rgba_colors": 41565,
+        "exact_swatches": {
+          "counts": {
+            "primary": 3,
+            "secondary": 18,
+            "tertiary": 0
+          },
+          "pct_of_canvas": {
+            "primary": 0.0002,
+            "secondary": 0.0011,
+            "tertiary": 0.0
+          }
+        }
+      },
+      "request_count": 1,
+      "status": "copied_byte_for_byte_and_parent_visually_inspected",
+      "visual_review": {
+        "species_anatomy": "visually_present",
+        "exact_marker_rgb_counts": {
+          "primary": 3,
+          "secondary": 18,
+          "tertiary": 0
+        },
+        "native_exact_swatch_compliance": "not exact; use indexed derivatives for reliable replacement",
+        "margin_15_percent": false
+      }
+    },
+    {
+      "family": "cookiecutter",
+      "prompt": "Use case: stylized-concept. Asset type: reusable transparent retro pixel-art game sprite for exact-color region replacement.\nInput image 1 is the cookiecutter shark anatomy and style reference only. Match its recognizable compact shark silhouette, proportions, pose, and view; create a new sprite, not an edit of its colors.\nCreate one centered full-body 2D pixel-art cookiecutter shark on a genuinely transparent square canvas. Keep the complete silhouette inside the central 70 percent of the canvas with at least 15 percent fully transparent margin on every side. Match the coarse crisp pixel-cluster style and apparent scale of the other family bases. At 128-pixel display size it must read as a compact cookiecutter shark, not an eel or generic large-dorsal shark.\nRecolorability is the main goal. Use only these exact flat solid interior swatches with hard stepped boundaries: PRIMARY the compact upper and cigar-shaped body #FF00A8; SECONDARY underside, small fins, and tail #00E5FF; TERTIARY one thick distinctive body collar behind the head, plus clear circular suction-mouth lip details #B6FF00. Keep the true circular mouth opening itself near-black, not lime; make the lime form a ring around the dark opening. Keep the shark short-bodied, with a small dorsal fin and recognizably shark-like head and tail.\nSeparate zones with a clean stepped very dark neutral outline #101820. Keep eye whites off-white #F4F0D8; use near-black #080D10 only for pupil and mouth opening. Use no more than these six RGB colors. Render swatch pixels as literal exact RGB values, with no antialiasing or partial transparency on creature interiors. No blending, gradients, halftone, texture, dithering, highlights, or intermediate colors inside marker regions. Do not scatter marker colors as noise.\nOne shark only. No text, labels, frame, background, props, duplicate, detached parts, or shadow outside the silhouette.",
+      "prompt_sha256": "3503739fa619ac5fb2bea90b7e18baa4e033dc5d66cfbd83474350e3267eee99",
+      "tool": "image_gen.imagegen",
+      "references": [
+        {
+          "path": "ocean-style-prototypes/codex-creature-palette-base/inputs/cookiecutter-anatomy-reference.png",
+          "sha256": "7ec56bf501dba48e21ef8a66004e9ac3f2dd763be3c3cbfbc07c181f99252285"
+        }
+      ],
+      "native_staging_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11275-8be7-72e0-941f-f87f86d149ac\\exec-605e5a58-f981-4fc3-94d6-17095481a56e.png",
+      "native_sha256": "b7f00d012c37c91b8a0385ea57fdc53cbad1bfb644aa0a9c83daae00ea08aa9d",
+      "copy_path": "cookiecutter-base-native.png",
+      "copy_sha256": "b7f00d012c37c91b8a0385ea57fdc53cbad1bfb644aa0a9c83daae00ea08aa9d",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "rgba_alpha_metrics": {
+        "mode": "RGBA",
+        "bands": [
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "has_alpha_channel": true,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "alpha": {
+          "transparent_pixels": 1384240,
+          "opaque_pixels": 1116,
+          "partial_alpha_pixels": 187160,
+          "transparent_pct": 88.0271,
+          "opaque_pct": 0.071,
+          "min": 0,
+          "max": 255,
+          "nontransparent_bbox": [
+            97,
+            53,
+            1192,
+            1228
+          ],
+          "transparent_margins": {
+            "left_px": 97,
+            "top_px": 53,
+            "right_px": 62,
+            "bottom_px": 26,
+            "left_pct": 7.735,
+            "top_pct": 4.226,
+            "right_pct": 4.944,
+            "bottom_pct": 2.073
+          },
+          "at_least_15pct_each_side": false
+        },
+        "unique_rgba_colors": 36469,
+        "exact_swatches": {
+          "counts": {
+            "primary": 5,
+            "secondary": 201,
+            "tertiary": 4
+          },
+          "pct_of_canvas": {
+            "primary": 0.0003,
+            "secondary": 0.0128,
+            "tertiary": 0.0003
+          }
+        }
+      },
+      "request_count": 1,
+      "status": "copied_byte_for_byte_and_parent_visually_inspected",
+      "visual_review": {
+        "species_anatomy": "visually_present",
+        "exact_marker_rgb_counts": {
+          "primary": 5,
+          "secondary": 201,
+          "tertiary": 4
+        },
+        "native_exact_swatch_compliance": "not exact; use indexed derivatives for reliable replacement",
+        "margin_15_percent": false
+      }
+    },
+    {
+      "family": "octopus",
+      "prompt": "Use case: stylized-concept. Asset type: reusable transparent retro pixel-art game sprite for exact-color region replacement.\nInput image 1 is the octopus anatomy and style reference only. Match its recognizable round mantle, proportions, radial pose, and view; create a new sprite, not an edit of its colors.\nCreate one centered full-body 2D pixel-art octopus on a genuinely transparent square canvas. Keep the entire sprite inside the central 70 percent of the canvas with at least 15 percent fully transparent margin on every side. Match the coarse crisp pixel-cluster style and apparent scale of the other family bases. At 128-pixel display size it must read clearly as an octopus.\nRecolorability is the main goal. Use only these exact flat solid interior swatches with hard stepped boundaries: PRIMARY the rounded central mantle #FF00A8; SECONDARY all eight attached flexible arms #00E5FF; TERTIARY the sucker rows on the arms and a few small spot accents #B6FF00.\nThe anatomy must have EXACTLY EIGHT arms, all attached separately to the mantle, each with its own visible curled terminal tip. Arrange them radially in eight clearly countable directions: N, NE, E, SE, S, SW, W, NW. Keep every arm and all eight tips fully visible, separated, and uncrossed. Do not merge, hide, crop, fork, or add arms. The round head has exactly two eyes.\nSeparate zones with a clean stepped very dark neutral outline #101820. Keep eye whites off-white #F4F0D8; use near-black #080D10 only for pupils and small mouth void. Use no more than these six RGB colors. Render swatch pixels as literal exact RGB values, with no antialiasing or partial transparency on creature interiors. No blending, gradients, halftone, texture, dithering, highlights, or intermediate colors inside marker regions. Do not scatter marker colors as noise.\nOne octopus only. No text, labels, frame, background, props, duplicate, detached arms, or shadow outside the silhouette.",
+      "prompt_sha256": "5821fccbad0f6a96387065fd603763f6aab296c863949986fb5f10241cbb0ca4",
+      "tool": "image_gen.imagegen",
+      "references": [
+        {
+          "path": "ocean-style-prototypes/codex-creature-palette-base/inputs/octopus-anatomy-reference.png",
+          "sha256": "601f45952d1f8ece56970653f70ef88c47f3e3979026e92bdc6697501684ad71"
+        }
+      ],
+      "native_staging_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a11275-8be7-72e0-941f-f87f86d149ac\\exec-182cd1c5-98a2-4fa2-a1d5-4a61a9f96542.png",
+      "native_sha256": "14bba5459fa54795eda77b94adb1f33d08b8303e0ead85dcbcf315c4383cfd91",
+      "copy_path": "octopus-base-native.png",
+      "copy_sha256": "14bba5459fa54795eda77b94adb1f33d08b8303e0ead85dcbcf315c4383cfd91",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "rgba_alpha_metrics": {
+        "mode": "RGBA",
+        "bands": [
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "has_alpha_channel": true,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "alpha": {
+          "transparent_pixels": 1225207,
+          "opaque_pixels": 2875,
+          "partial_alpha_pixels": 344434,
+          "transparent_pct": 77.9138,
+          "opaque_pct": 0.1828,
+          "min": 0,
+          "max": 255,
+          "nontransparent_bbox": [
+            33,
+            21,
+            1194,
+            1211
+          ],
+          "transparent_margins": {
+            "left_px": 33,
+            "top_px": 21,
+            "right_px": 60,
+            "bottom_px": 43,
+            "left_pct": 2.632,
+            "top_pct": 1.675,
+            "right_pct": 4.785,
+            "bottom_pct": 3.429
+          },
+          "at_least_15pct_each_side": false
+        },
+        "unique_rgba_colors": 66064,
+        "exact_swatches": {
+          "counts": {
+            "primary": 3,
+            "secondary": 564,
+            "tertiary": 2
+          },
+          "pct_of_canvas": {
+            "primary": 0.0002,
+            "secondary": 0.0359,
+            "tertiary": 0.0001
+          }
+        }
+      },
+      "request_count": 1,
+      "status": "copied_byte_for_byte_and_parent_visually_inspected",
+      "visual_review": {
+        "species_anatomy": "visually_present",
+        "exact_marker_rgb_counts": {
+          "primary": 3,
+          "secondary": 564,
+          "tertiary": 2
+        },
+        "native_exact_swatch_compliance": "not exact; use indexed derivatives for reliable replacement",
+        "margin_15_percent": false
+      }
+    }
+  ],
+  "native_outputs_untouched": true,
+  "price_or_quota": "Not returned by native tool; no zero-cost claim."
+}

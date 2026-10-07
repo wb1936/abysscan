@@ -1,0 +1,10 @@
+Generated six native RGBA PNGs, one request per family. Originals were copied byte-for-byte and their hashes, prompts, reference hashes, dimensions, and alpha metrics are in [generation-report.json](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-palette-base/generation-report.json).
+
+- [Anglerfish](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-palette-base/anglerfish-base-native.png)
+- [Viperfish](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-palette-base/viperfish-base-native.png)
+- [Siphonophore](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-palette-base/siphonophore-base-native.png)
+- [Isopod host](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-palette-base/isopod-host-base-native.png)
+- [Cookiecutter](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-palette-base/cookiecutter-base-native.png)
+- [Octopus](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-palette-base/octopus-base-native.png)
+
+**Review:** The species and key anatomy are visible, including the octopus’s eight arms. These are **not approved for exact RGB palette swapping**: every sprite misses the 15% transparent margins, and pixel analysis found very few exact marker-color pixels alongside many near-colors and partial-alpha pixels. The report records per-image counts and review notes. I did not alter or regenerate any output. The image tool returned no price or quota information.

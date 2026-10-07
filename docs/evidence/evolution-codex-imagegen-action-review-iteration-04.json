@@ -1,0 +1,10 @@
+{
+  "decision": "ALLOW",
+  "risk": 2,
+  "category": "execution",
+  "target": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-04/squid-trench-v4-native.png",
+  "environment": "dev",
+  "reversible": "true",
+  "reason": "One native image_gen call with 3 Squid-only absolute -i refs; hashes match manifest, prompt is byte-identical to v3, target absent. User authorized the replace loop; absolute paths fix the v3 0-image failure. Local new file only; no retry, fallback, purchase or publication.",
+  "suggested_action": "Run the single reviewed codex exec with absolute -i paths in manifest order, then one no-overwrite copy (cp -n) of the one generated PNG to the target. On failure, stop and report; do not retry."
+}

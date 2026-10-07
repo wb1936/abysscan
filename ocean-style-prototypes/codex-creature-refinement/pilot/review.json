@@ -1,0 +1,6 @@
+{
+  "native_candidate": {"file":"siphonophore-sunlight-candidate.png","assessment":"Coarse style is substantially improved, but raw native output does not meet palette/margin targets. Preserve it unchanged, do not label it a finished native game sprite."},
+  "selected_game_export": {"file":"exports/siphonophore-sunlight-256.png","logical_file":"exports/siphonophore-sunlight-128.png","overall":8.4,"colony_identity":8.5,"pixel_style":9.0,"framing":10.0,"depth_readability":8.2,"decision":"Keep and use as the style target for further generation.","verification":{"visible_colours":23,"alpha_values":[0,255],"visible_bbox":[29,16,99,112],"alpha_components":1,"native_source_hash_unchanged":true},"remaining_limitations":["Fewer swimming bells than the approximate 10-12 prompt target; defining connected-colony architecture is readable.","Illustrative character, not independently biology-validated specimen."]},
+  "source_of_scores":"Parent viewed the actual native PNG and 256px game export, not only the Codex worker's self-rating.",
+  "selection_gate":"Overall and defining anatomy/pixel style >8.0; framing, alpha, readable scale and original provenance must pass. Evaluate final game exports separately from native originals."
+}

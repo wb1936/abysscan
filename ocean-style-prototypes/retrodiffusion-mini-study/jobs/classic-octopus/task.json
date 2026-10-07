@@ -1,0 +1,20 @@
+{
+  "status": "succeeded",
+  "task_id": "9caa00da-175a-4d43-be85-fc0b4e0570ce",
+  "created_at": 1791224861,
+  "updated_at": 1791224878,
+  "result": {
+    "created_at": 1791224878,
+    "credit_cost": 2,
+    "balance_cost": 0.06,
+    "base64_images": [
+      "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEqElEQVR4nO2ZT0gcVxzHP6vuZhxXcaPZxQ5VtodpokLaJmW9FCqxoAdbWlSwtlQLLb3UnFJy9NBDCaHQ9pBDDi6FtKmXIkIrVAghkHZJShACVQmKBqur4izRTO3uyvSwmeeuf5K2zuxryXxh2fnzZvz+Pu/3fu/t02dZFk+zSmQbkC0PgGwDsuUBkG1AtjwAsg3IlgdAtgHZ8gDINiBbHgDZBmTLAyDbgGx5AGQbkC0PgGwDslVW7D+oKfqBm5CLWzO+YnqBIgKwA793qZSlDZ26yhn8zWEyd1f2tCkmCF8xdoU1Rbd+OhslenwBYE/g+edGspaXh5JFg+B6DcgP3t8cJqAFRbD+5jBAAYzwmRJuDUUeO1SclKsZoCm6dWsoQiiyRqDzrLhuzX0rju3gA1qQ9OImAHNT9VSHzKJkQlFmAbunbfmivfiivQX37ODzNdJT43omuAZAU3Tr3qVSwmdK8EV7C3p9twJasOA8enyBlKESqqtyy55Q0adB2BkCPsN8Yls7C9waCq4OASNZK47tlBfnj4LfL/UBMWO4LdczYOHnauopTP/8qg8HQzCWHrjmy5arGfDq9Q7qKmfI3F3BZ5jiE9CCnBx5lxcmz3H6h/cPfP5/XwMsM4ORrCUUWRO9vLSho5jr+IN+0nfuk3bTwN+QK+sATdGtkZ4aXmpN7XvfhmLXiFBkbU+buan6XNtHw2BgZJGZrQXHC6HjQ8AO3lZ+IbTP7YDt791tRNu8GjDco7myJnAUgB38wGon/fPtQGGQ+cHbCkXWSBkqc1P1otfzNbDaCUD/fDtqrM9xCI4BsIP/8I+3AIg3jIt7RrKW1359ndblAZY29D3Pds+20T3b9tipz36f0xAcAaApulXR2s/AaifpFZPhY2NEG3P11UjWkjJUrKZGABRzveDZual6sloNVlNjwYyQD8OGOtpyk3jDuKMQDg1AU3RLjfUBsH37KvGGcVo+f0+kNUBX+aBov6UefeI7RXGsq8IyM8AOhFBdFfGGcSpa+x2B4NgQ2L59la87Koh9HCA99gWQC7xt6zwA2cQk3x/5TmyEQC7QrvJBSqsjAFhNjZyav5j79agFef7cm8Qbxkmv5FaN3bNtojDaYA6rQ02DmqJbNy6c4JVPfkON9XG9YwKAlKHSVT7IdiqZMzu9zPCxMVreyQI7K7/Y+jcA/Hn/Dtb0MmWxk+LdE8pnhCJr+JvDJL5K0z/fTiCsApDZzAgAZuLKoX4yO7IO0BTdqu78gKxWU3Ddml7GMjOMttwEoDpkEoqsicABtn+ZILOZ4eG1OGqsD3/racoqnwEgcfRtIFcnjKUHYmYxE1fE8zcunBDHzw2O/mMQjq0EU2OX972uxvqoDpmkDJWUodLuzwWf3fidbGISgIfX4ixuzfg0RbdUwBfOFc1TGxe5PPspsLMe2N3js1++cagedH1HKPjReXF+5NkXAdia+BHLzOybvnZhq2jtxx/0i+t2HThsyu+W65ui/3Yb/KDnnN4XKMqu8H9ZT/1/hjwAsg3IlgdAtgHZ8gDINiBbHgDZBmTLAyDbgGx5AGQbkC0PgGwDsuUBkG1AtjwAsg3I1l/JIt+DaYrcrAAAAABJRU5ErkJggg=="
+    ],
+    "output_urls": [],
+    "model": "rd_plus",
+    "remaining_credits": 0,
+    "remaining_balance": 5.23,
+    "request_id": "9caa00da-175a-4d43-be85-fc0b4e0570ce",
+    "outputs_retained_until": 1791311261
+  }
+}

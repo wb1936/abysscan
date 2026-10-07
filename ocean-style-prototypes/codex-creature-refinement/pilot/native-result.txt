@@ -1,0 +1,13 @@
+The Sunlight pilot reads as both coarse pixel art and one connected colony, but I’d rate it **5/10 overall** and not consider it replacement ready.
+
+- **Pixel style: 6/10.** The stepped clusters and flat shading read as retro pixel art. The image has **80 distinct fully opaque colors**, above the 16–24 target.
+- **Colony readability: 7/10.** A continuous stem visibly connects the bells and lower units. I count about eight bells, and the stem reads more like a diagonal sweep than a clear S curve. This is a visual assessment, not biological validation.
+- **Framing: 2/10.** Measured transparent margins are 2.5% left, 3.2% top, 2.1% right, and 3.3% bottom, below the required 12%.
+
+I generated only this pilot. The native **1254×1254** PNG has an alpha channel with transparent corners, and the project copy matches the native source SHA-256: `01f886ca048d959be6601c32b161610d637cc172f2676415e15f3340457ae6cb`.
+
+- [Candidate PNG](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/pilot/siphonophore-sunlight-candidate.png)
+- [Generation report with exact prompt and provenance](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/pilot/generation-report.json)
+- Native source: `C:\Users\warcr\.codex\generated_images\01a11122-1ca7-7e13-9651-d9c7c3ed82e4\exec-378bf78c-709c-4cd8-8a9a-4b511fea943a.png`
+
+No low-resolution export or additional creature was generated.

@@ -1,0 +1,128 @@
+{
+  "budget_microdollars": 1800000,
+  "previous_microdollars": 3460000,
+  "estimated_microdollars": 1800000,
+  "expected_outputs": 30,
+  "jobs": [
+    {
+      "id": "anglerfish-sunlight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "anglerfish-twilight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "anglerfish-midnight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "anglerfish-abyss",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "anglerfish-trench",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "viperfish-sunlight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "viperfish-twilight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "viperfish-midnight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "viperfish-abyss",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "viperfish-trench",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "siphonophore-sunlight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "siphonophore-twilight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "siphonophore-midnight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "siphonophore-abyss",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "siphonophore-trench",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "isopod-host-sunlight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "isopod-host-twilight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "isopod-host-midnight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "isopod-host-abyss",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "isopod-host-trench",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "cookiecutter-sunlight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "cookiecutter-twilight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "cookiecutter-midnight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "cookiecutter-abyss",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "cookiecutter-trench",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "octopus-sunlight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "octopus-twilight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "octopus-midnight",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "octopus-abyss",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "octopus-trench",
+      "cost_microdollars": 60000
+    }
+  ]
+}

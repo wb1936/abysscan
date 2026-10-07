@@ -1,0 +1,107 @@
+$ node --test tests/*.test.mjs
+ℹ tests 256
+ℹ pass 256
+ℹ fail 0
+
+$ node tools/e2e/desktops-e2e.mjs
+PASS worm-fell: reached mail 
+PASS worm-fell: reached consent 
+PASS worm-fell: swap to macos keeps windows, mail and step 
+PASS worm-fell: macos shell renders the current revision 9 vs 9
+PASS worm-fell: reached mailbox 
+PASS worm-fell: worm copies in Sent 
+PASS worm-fell: malicious process in the world 
+PASS worm-fell: attack caption over the macos shell 
+PASS worm-fell: swap to windows keeps windows, mail and step 
+PASS worm-fell: windows shell renders the current revision 14 vs 14
+PASS worm-fell: debrief on the fell path fell
+PASS worm-fell: debrief window visible 
+PASS worm-fell: no page errors 
+PASS worm-safe: swap to macos keeps windows, mail and step 
+PASS worm-safe: macos shell renders the current revision 2 vs 2
+PASS worm-safe: debrief on the safe path safe
+PASS worm-safe: debrief window visible 
+PASS worm-safe: lure moved to Junk 
+PASS worm-safe: no attack played 
+PASS worm-safe: no page errors 
+PASS twilight-fell: swap to macos keeps windows, mail and step 
+PASS twilight-fell: macos shell renders the current revision 0 vs 0
+PASS twilight-fell: reached signin 
+PASS twilight-fell: reached mfa 
+PASS twilight-fell: code texted to Messages 
+PASS twilight-fell: swap to windows keeps windows, mail and step 
+PASS twilight-fell: windows shell renders the current revision 11 vs 11
+PASS twilight-fell: malicious process in the world 
+PASS twilight-fell: attack caption over the windows shell 
+PASS twilight-fell: debrief on the fell path fell
+PASS twilight-fell: debrief window visible 
+PASS twilight-fell: no page errors 
+PASS twilight-safe: reached signin 
+PASS twilight-safe: swap to macos keeps windows, mail and step 
+PASS twilight-safe: macos shell renders the current revision 9 vs 9
+PASS twilight-safe: debrief on the safe path safe
+PASS twilight-safe: debrief window visible 
+PASS twilight-safe: no page errors 
+PASS sunlight-fell: reached mail 
+PASS sunlight-fell: reached files 
+PASS sunlight-fell: swap to macos keeps windows, mail and step 
+PASS sunlight-fell: macos shell renders the current revision 9 vs 9
+PASS sunlight-fell: malicious process in the world 
+PASS sunlight-fell: attack caption over the macos shell 
+PASS sunlight-fell: debrief on the fell path fell
+PASS sunlight-fell: debrief window visible 
+PASS sunlight-fell: no page errors 
+PASS sunlight-safe: swap to macos keeps windows, mail and step 
+PASS sunlight-safe: macos shell renders the current revision 0 vs 0
+PASS sunlight-safe: swap to windows keeps windows, mail and step 
+PASS sunlight-safe: windows shell renders the current revision 6 vs 6
+PASS sunlight-safe: debrief on the safe path safe
+PASS sunlight-safe: debrief window visible 
+PASS sunlight-safe: no page errors 
+PASS config: overlay applied through GET /api/desktop/world 
+PASS config: swap to macos keeps windows, mail and step 
+PASS config: macos shell renders the current revision 2 vs 2
+PASS config: patchWorld accepted {"ok":true,"revision":3}
+PASS config: patch keeps the scene lure 
+PASS config: macOS shell shows the patched world 
+PASS config: swap to windows keeps windows, mail and step 
+PASS config: windows shell renders the current revision 3 vs 3
+PASS config: external wallpaper refused {"ok":false,"error":"sys"}
+PASS config: replaceWorld accepted {"ok":true,"revision":4}
+PASS config: replace keeps the session phase and re-applies the lure to the new user 
+PASS config: no page errors 
+PASS zero non-loopback requests 
+67/67 checks passed
+
+$ npm run verify (desktop-comparison/win11-final)
+== world model + seed copies: ok
+shell: 44/44 passed
+== shell suite: ok
+taskbar: all checks passed
+== taskbar suite: ok
+apps: 63/63 passed
+== apps suite: ok
+winpol: 28/28 passed
+== polish checks: ok
+
+$ macos-final check/world-ab.mjs
+27/27 checks passed
+$ macos-final check/polish.mjs
+28/28 checks passed
+$ macos-final check/standalone.mjs
+22/22 checks passed
+(seed) 200 none dark blue Alex Rivera 21 apps
+?profile=deception-midnight 200 applied light green Sam Novak 12 apps
+?profile=example-dark 200 applied dark purple Jordan Blake 16 apps
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+== rerun after cosmetic fixes
+ℹ tests 256
+ℹ pass 256
+ℹ fail 0
+67/67 checks passed
+== final gate after phase 4
+ℹ tests 276
+ℹ pass 276
+ℹ fail 0
+67/67 checks passed
+12/12 checks passed

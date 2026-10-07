@@ -1,0 +1,3 @@
+Saved the native imagegen output unchanged to [01-sunlight.png](/C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/creature-source-assets/minimal-silhouettes/01-sunlight.png).
+
+It has real alpha transparency (`Format32bppArgb`; sampled transparent pixels and corner alpha 0). The image is 1672 × 941, close to 16:9, and depicts six frogfish plus one blue-ringed octopus.

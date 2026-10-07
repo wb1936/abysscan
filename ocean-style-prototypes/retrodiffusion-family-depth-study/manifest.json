@@ -1,0 +1,852 @@
+{
+  "budget": 1.8,
+  "previous_cost": 3.46,
+  "expected_outputs": 30,
+  "style": "rd_plus__retro",
+  "families": [
+    [
+      "anglerfish",
+      "Anglerfish",
+      "Deception & impersonation"
+    ],
+    [
+      "viperfish",
+      "Viperfish",
+      "Intrusion & weaknesses"
+    ],
+    [
+      "siphonophore",
+      "Siphonophore",
+      "Coordinated & automated abuse"
+    ],
+    [
+      "isopod-host",
+      "Isopod host fish",
+      "Trusted-source compromise"
+    ],
+    [
+      "cookiecutter",
+      "Cookiecutter shark",
+      "Theft & surveillance"
+    ],
+    [
+      "octopus",
+      "Octopus / kraken",
+      "Extortion & destruction"
+    ]
+  ],
+  "depths": [
+    [
+      "sunlight",
+      "Sunlight",
+      "Open / run a file"
+    ],
+    [
+      "twilight",
+      "Twilight",
+      "Supply a factor / approve MFA"
+    ],
+    [
+      "midnight",
+      "Midnight",
+      "Supply a password"
+    ],
+    [
+      "abyss",
+      "Abyss",
+      "Visit / authorize"
+    ],
+    [
+      "trench",
+      "Trench",
+      "No fresh victim response"
+    ]
+  ],
+  "outputs": [
+    {
+      "file": "images/anglerfish-sunlight-01.png",
+      "job_id": "anglerfish-sunlight",
+      "group": "sunlight",
+      "title": "Anglerfish / Sunlight",
+      "subject": "anglerfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 31332,
+      "sha256": "3a2bcacb3fd94f7e8746774d0b68d9ee3cfdf4105f6542d019213dd109bc75fb",
+      "prompt": "A squat anglerfish facing right, broad head, large toothed mouth, small eye, curved forehead stalk ending in a round luminous lure, distinct fins and fan tail. Turquoise and sea-green body, warm cream underside, golden highlights from above. Fully illuminated body, clear natural markings, bright fins or arm tips, gentle crisp shading, only a small warm luminous accent. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 416,
+      "model": "rd_plus",
+      "family": "Deception & impersonation",
+      "depth": "sunlight"
+    },
+    {
+      "file": "images/anglerfish-twilight-01.png",
+      "job_id": "anglerfish-twilight",
+      "group": "twilight",
+      "title": "Anglerfish / Twilight",
+      "subject": "anglerfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 24362,
+      "sha256": "8f20c70b52cff9ed80c4c4b20d2e129edfb314414cb53ff5e362df671766afcc",
+      "prompt": "A squat anglerfish facing right, broad head, large toothed mouth, small eye, curved forehead stalk ending in a round luminous lure, distinct fins and fan tail. Cobalt-blue body, muted teal midtones, lavender shadows. Shadowed underside with two small separated cyan luminous bands or clusters. Preserve a clear outline and all anatomical identifying features. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 416,
+      "model": "rd_plus",
+      "family": "Deception & impersonation",
+      "depth": "twilight"
+    },
+    {
+      "file": "images/anglerfish-midnight-01.png",
+      "job_id": "anglerfish-midnight",
+      "group": "midnight",
+      "title": "Anglerfish / Midnight",
+      "subject": "anglerfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 52291,
+      "sha256": "aa608f0ea662cd65b634de05f64843720de6a4c50094d50b2ee2477ad15b921e",
+      "prompt": "A squat anglerfish facing right, broad head, large toothed mouth, small eye, curved forehead stalk ending in a round luminous lure, distinct fins and fan tail. Indigo and violet body, saturated cyan highlights. Strong light-dark contrast, a clearly visible broken luminous stripe or dotted chain following the body and appendages. Visible body, not just glowing eyes. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 416,
+      "model": "rd_plus",
+      "family": "Deception & impersonation",
+      "depth": "midnight"
+    },
+    {
+      "file": "images/anglerfish-abyss-01.png",
+      "job_id": "anglerfish-abyss",
+      "group": "abyss",
+      "title": "Anglerfish / Abyss",
+      "subject": "anglerfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 24022,
+      "sha256": "c3a2bf7e2f9743188a60668c454f1b46307d6a8eb383540a5c65e3df37790084",
+      "prompt": "A squat anglerfish facing right, broad head, large toothed mouth, small eye, curved forehead stalk ending in a round luminous lure, distinct fins and fan tail. Deep navy body, cold teal shadows, pale-blue thin rim lighting. Sparse sharply defined luminous spots on the fins, arms or colony segments. Restrained highlights but the ENTIRE silhouette remains readable. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 416,
+      "model": "rd_plus",
+      "family": "Deception & impersonation",
+      "depth": "abyss"
+    },
+    {
+      "file": "images/anglerfish-trench-01.png",
+      "job_id": "anglerfish-trench",
+      "group": "trench",
+      "title": "Anglerfish / Trench",
+      "subject": "anglerfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 20048,
+      "sha256": "310ea91f14d2810d09a1fd86e5e7eb4627d26b5772a150d7c3abd237aa8ca202",
+      "prompt": "A squat anglerfish facing right, broad head, large toothed mouth, small eye, curved forehead stalk ending in a round luminous lure, distinct fins and fan tail. Near-black blue body, icy-white focal lights and restrained violet accents. Minimal interior illumination, pale structural details and crisp violet-blue contour highlights so the ENTIRE animal remains clearly visible on a dark ocean background. No extra heads or monster mutations. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 416,
+      "model": "rd_plus",
+      "family": "Deception & impersonation",
+      "depth": "trench"
+    },
+    {
+      "file": "images/viperfish-sunlight-01.png",
+      "job_id": "viperfish-sunlight",
+      "group": "sunlight",
+      "title": "Viperfish / Sunlight",
+      "subject": "viperfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 10228,
+      "sha256": "81b069d14fdac027d11b62be4781440f5a4c2b189171e487acdbf9d8c5f989a0",
+      "prompt": "A slender elongated viperfish facing right, narrow tapering body, very large needle teeth, clear eye, small fins and forked tail; NOT a squat anglerfish and no forehead lure. Turquoise and sea-green body, warm cream underside, golden highlights from above. Fully illuminated body, clear natural markings, bright fins or arm tips, gentle crisp shading, only a small warm luminous accent. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 517,
+      "model": "rd_plus",
+      "family": "Intrusion & weaknesses",
+      "depth": "sunlight"
+    },
+    {
+      "file": "images/viperfish-twilight-01.png",
+      "job_id": "viperfish-twilight",
+      "group": "twilight",
+      "title": "Viperfish / Twilight",
+      "subject": "viperfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 7851,
+      "sha256": "86084ae76b5415d83f3c4db2e6cfd5c9b9b6bbf4ff5269328554f8fbd56c2fd8",
+      "prompt": "A slender elongated viperfish facing right, narrow tapering body, very large needle teeth, clear eye, small fins and forked tail; NOT a squat anglerfish and no forehead lure. Cobalt-blue body, muted teal midtones, lavender shadows. Shadowed underside with two small separated cyan luminous bands or clusters. Preserve a clear outline and all anatomical identifying features. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 517,
+      "model": "rd_plus",
+      "family": "Intrusion & weaknesses",
+      "depth": "twilight"
+    },
+    {
+      "file": "images/viperfish-midnight-01.png",
+      "job_id": "viperfish-midnight",
+      "group": "midnight",
+      "title": "Viperfish / Midnight",
+      "subject": "viperfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 14272,
+      "sha256": "b79daedeebf17b45def844719f6127472f3e1a5d517fa1818838eb9a274465f8",
+      "prompt": "A slender elongated viperfish facing right, narrow tapering body, very large needle teeth, clear eye, small fins and forked tail; NOT a squat anglerfish and no forehead lure. Indigo and violet body, saturated cyan highlights. Strong light-dark contrast, a clearly visible broken luminous stripe or dotted chain following the body and appendages. Visible body, not just glowing eyes. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 517,
+      "model": "rd_plus",
+      "family": "Intrusion & weaknesses",
+      "depth": "midnight"
+    },
+    {
+      "file": "images/viperfish-abyss-01.png",
+      "job_id": "viperfish-abyss",
+      "group": "abyss",
+      "title": "Viperfish / Abyss",
+      "subject": "viperfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 10724,
+      "sha256": "c5528408520456049bd2e236f95de32aede4ef0531dc43f335b4de4c4c185171",
+      "prompt": "A slender elongated viperfish facing right, narrow tapering body, very large needle teeth, clear eye, small fins and forked tail; NOT a squat anglerfish and no forehead lure. Deep navy body, cold teal shadows, pale-blue thin rim lighting. Sparse sharply defined luminous spots on the fins, arms or colony segments. Restrained highlights but the ENTIRE silhouette remains readable. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 517,
+      "model": "rd_plus",
+      "family": "Intrusion & weaknesses",
+      "depth": "abyss"
+    },
+    {
+      "file": "images/viperfish-trench-01.png",
+      "job_id": "viperfish-trench",
+      "group": "trench",
+      "title": "Viperfish / Trench",
+      "subject": "viperfish",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 29889,
+      "sha256": "c85018026f4049dac7edb52eb46f98d35ad9b11ca078218059724889b1ad1fb6",
+      "prompt": "A slender elongated viperfish facing right, narrow tapering body, very large needle teeth, clear eye, small fins and forked tail; NOT a squat anglerfish and no forehead lure. Near-black blue body, icy-white focal lights and restrained violet accents. Minimal interior illumination, pale structural details and crisp violet-blue contour highlights so the ENTIRE animal remains clearly visible on a dark ocean background. No extra heads or monster mutations. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 517,
+      "model": "rd_plus",
+      "family": "Intrusion & weaknesses",
+      "depth": "trench"
+    },
+    {
+      "file": "images/siphonophore-sunlight-01.png",
+      "job_id": "siphonophore-sunlight",
+      "group": "sunlight",
+      "title": "Siphonophore / Sunlight",
+      "subject": "siphonophore",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 36711,
+      "sha256": "d5648c1d6fbf5d177b7b1439e7273a21c2d8a0324662ab3cf0f2841664fa3a64",
+      "prompt": "One complete siphonophore colony, a gently curved diagonal chain of repeated translucent bell-shaped swimming segments, a visible float, several long delicate trailing feeding filaments; NOT a jellyfish umbrella or a fish. Turquoise and sea-green body, warm cream underside, golden highlights from above. Fully illuminated body, clear natural markings, bright fins or arm tips, gentle crisp shading, only a small warm luminous accent. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 618,
+      "model": "rd_plus",
+      "family": "Coordinated & automated abuse",
+      "depth": "sunlight"
+    },
+    {
+      "file": "images/siphonophore-twilight-01.png",
+      "job_id": "siphonophore-twilight",
+      "group": "twilight",
+      "title": "Siphonophore / Twilight",
+      "subject": "siphonophore",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 32567,
+      "sha256": "69e1a892a29d7f366986ab49eb126721d9971b7e53e3f1800861ec2225c3fb8b",
+      "prompt": "One complete siphonophore colony, a gently curved diagonal chain of repeated translucent bell-shaped swimming segments, a visible float, several long delicate trailing feeding filaments; NOT a jellyfish umbrella or a fish. Cobalt-blue body, muted teal midtones, lavender shadows. Shadowed underside with two small separated cyan luminous bands or clusters. Preserve a clear outline and all anatomical identifying features. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 618,
+      "model": "rd_plus",
+      "family": "Coordinated & automated abuse",
+      "depth": "twilight"
+    },
+    {
+      "file": "images/siphonophore-midnight-01.png",
+      "job_id": "siphonophore-midnight",
+      "group": "midnight",
+      "title": "Siphonophore / Midnight",
+      "subject": "siphonophore",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 34593,
+      "sha256": "00310baaa8bad88cb71efd20e6e9567dd48b59753d413a44592676c588976921",
+      "prompt": "One complete siphonophore colony, a gently curved diagonal chain of repeated translucent bell-shaped swimming segments, a visible float, several long delicate trailing feeding filaments; NOT a jellyfish umbrella or a fish. Indigo and violet body, saturated cyan highlights. Strong light-dark contrast, a clearly visible broken luminous stripe or dotted chain following the body and appendages. Visible body, not just glowing eyes. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 618,
+      "model": "rd_plus",
+      "family": "Coordinated & automated abuse",
+      "depth": "midnight"
+    },
+    {
+      "file": "images/siphonophore-abyss-01.png",
+      "job_id": "siphonophore-abyss",
+      "group": "abyss",
+      "title": "Siphonophore / Abyss",
+      "subject": "siphonophore",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 47427,
+      "sha256": "01691d85e406e1ab40e4e4a02c7f1723e16683c7e7e26f22378e837e510f7d5b",
+      "prompt": "One complete siphonophore colony, a gently curved diagonal chain of repeated translucent bell-shaped swimming segments, a visible float, several long delicate trailing feeding filaments; NOT a jellyfish umbrella or a fish. Deep navy body, cold teal shadows, pale-blue thin rim lighting. Sparse sharply defined luminous spots on the fins, arms or colony segments. Restrained highlights but the ENTIRE silhouette remains readable. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 618,
+      "model": "rd_plus",
+      "family": "Coordinated & automated abuse",
+      "depth": "abyss"
+    },
+    {
+      "file": "images/siphonophore-trench-01.png",
+      "job_id": "siphonophore-trench",
+      "group": "trench",
+      "title": "Siphonophore / Trench",
+      "subject": "siphonophore",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 40800,
+      "sha256": "6eba641f00148e53b9bff30d031d3b6dde8bf0e9f3c60f4dc9d98bb271744728",
+      "prompt": "One complete siphonophore colony, a gently curved diagonal chain of repeated translucent bell-shaped swimming segments, a visible float, several long delicate trailing feeding filaments; NOT a jellyfish umbrella or a fish. Near-black blue body, icy-white focal lights and restrained violet accents. Minimal interior illumination, pale structural details and crisp violet-blue contour highlights so the ENTIRE animal remains clearly visible on a dark ocean background. No extra heads or monster mutations. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 618,
+      "model": "rd_plus",
+      "family": "Coordinated & automated abuse",
+      "depth": "trench"
+    },
+    {
+      "file": "images/isopod-host-sunlight-01.png",
+      "job_id": "isopod-host-sunlight",
+      "group": "sunlight",
+      "title": "Isopod host fish / Sunlight",
+      "subject": "isopod-host",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 14469,
+      "sha256": "44e995206d3154b6f83e2ee3f51bace811c629198daf31586655b12a16f9504b",
+      "prompt": "One small host fish facing right, with a clearly visible oval segmented parasitic isopod nestled in the open mouth; show BOTH the whole fish and the distinct armored parasite as ONE composition, not a second loose animal. Turquoise and sea-green body, warm cream underside, golden highlights from above. Fully illuminated body, clear natural markings, bright fins or arm tips, gentle crisp shading, only a small warm luminous accent. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 719,
+      "model": "rd_plus",
+      "family": "Trusted-source compromise",
+      "depth": "sunlight"
+    },
+    {
+      "file": "images/isopod-host-twilight-01.png",
+      "job_id": "isopod-host-twilight",
+      "group": "twilight",
+      "title": "Isopod host fish / Twilight",
+      "subject": "isopod-host",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 23350,
+      "sha256": "02dc0fce5714e196221f5c9e9a95e275a83fe3c16afb4331679f9778ea313958",
+      "prompt": "One small host fish facing right, with a clearly visible oval segmented parasitic isopod nestled in the open mouth; show BOTH the whole fish and the distinct armored parasite as ONE composition, not a second loose animal. Cobalt-blue body, muted teal midtones, lavender shadows. Shadowed underside with two small separated cyan luminous bands or clusters. Preserve a clear outline and all anatomical identifying features. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 719,
+      "model": "rd_plus",
+      "family": "Trusted-source compromise",
+      "depth": "twilight"
+    },
+    {
+      "file": "images/isopod-host-midnight-01.png",
+      "job_id": "isopod-host-midnight",
+      "group": "midnight",
+      "title": "Isopod host fish / Midnight",
+      "subject": "isopod-host",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 39102,
+      "sha256": "3564b29c89024a83b0a5cf5bb9edf13442b6425e990e4f3121aef28879545ec5",
+      "prompt": "One small host fish facing right, with a clearly visible oval segmented parasitic isopod nestled in the open mouth; show BOTH the whole fish and the distinct armored parasite as ONE composition, not a second loose animal. Indigo and violet body, saturated cyan highlights. Strong light-dark contrast, a clearly visible broken luminous stripe or dotted chain following the body and appendages. Visible body, not just glowing eyes. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 719,
+      "model": "rd_plus",
+      "family": "Trusted-source compromise",
+      "depth": "midnight"
+    },
+    {
+      "file": "images/isopod-host-abyss-01.png",
+      "job_id": "isopod-host-abyss",
+      "group": "abyss",
+      "title": "Isopod host fish / Abyss",
+      "subject": "isopod-host",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 31311,
+      "sha256": "b2135ef76f6beafc38d52033a3c1e04fc746ca1127807f78344061c9aa44b2b0",
+      "prompt": "One small host fish facing right, with a clearly visible oval segmented parasitic isopod nestled in the open mouth; show BOTH the whole fish and the distinct armored parasite as ONE composition, not a second loose animal. Deep navy body, cold teal shadows, pale-blue thin rim lighting. Sparse sharply defined luminous spots on the fins, arms or colony segments. Restrained highlights but the ENTIRE silhouette remains readable. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 719,
+      "model": "rd_plus",
+      "family": "Trusted-source compromise",
+      "depth": "abyss"
+    },
+    {
+      "file": "images/isopod-host-trench-01.png",
+      "job_id": "isopod-host-trench",
+      "group": "trench",
+      "title": "Isopod host fish / Trench",
+      "subject": "isopod-host",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 23758,
+      "sha256": "268e9af19abd80430a094d47027142448b39518b2f17d3e361ab64a4b52bd30e",
+      "prompt": "One small host fish facing right, with a clearly visible oval segmented parasitic isopod nestled in the open mouth; show BOTH the whole fish and the distinct armored parasite as ONE composition, not a second loose animal. Near-black blue body, icy-white focal lights and restrained violet accents. Minimal interior illumination, pale structural details and crisp violet-blue contour highlights so the ENTIRE animal remains clearly visible on a dark ocean background. No extra heads or monster mutations. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 719,
+      "model": "rd_plus",
+      "family": "Trusted-source compromise",
+      "depth": "trench"
+    },
+    {
+      "file": "images/cookiecutter-sunlight-01.png",
+      "job_id": "cookiecutter-sunlight",
+      "group": "sunlight",
+      "title": "Cookiecutter shark / Sunlight",
+      "subject": "cookiecutter",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 10212,
+      "sha256": "ac6220ca0b641ccfbd9b33744da88519a00810b7515efc5fd6a5c70fc5932601",
+      "prompt": "A compact cookiecutter shark facing right, short cigar-shaped body, blunt rounded snout, large eye, small dorsal fins, strong tail and small circular suction mouth with visible teeth; recognizable SHARK, not an eel or anglerfish. Turquoise and sea-green body, warm cream underside, golden highlights from above. Fully illuminated body, clear natural markings, bright fins or arm tips, gentle crisp shading, only a small warm luminous accent. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 820,
+      "model": "rd_plus",
+      "family": "Theft & surveillance",
+      "depth": "sunlight"
+    },
+    {
+      "file": "images/cookiecutter-twilight-01.png",
+      "job_id": "cookiecutter-twilight",
+      "group": "twilight",
+      "title": "Cookiecutter shark / Twilight",
+      "subject": "cookiecutter",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 9348,
+      "sha256": "70adf406f210954329c26c7b786aa15d65d2e9b084bd03abd80d16dcd18d8ca0",
+      "prompt": "A compact cookiecutter shark facing right, short cigar-shaped body, blunt rounded snout, large eye, small dorsal fins, strong tail and small circular suction mouth with visible teeth; recognizable SHARK, not an eel or anglerfish. Cobalt-blue body, muted teal midtones, lavender shadows. Shadowed underside with two small separated cyan luminous bands or clusters. Preserve a clear outline and all anatomical identifying features. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 820,
+      "model": "rd_plus",
+      "family": "Theft & surveillance",
+      "depth": "twilight"
+    },
+    {
+      "file": "images/cookiecutter-midnight-01.png",
+      "job_id": "cookiecutter-midnight",
+      "group": "midnight",
+      "title": "Cookiecutter shark / Midnight",
+      "subject": "cookiecutter",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 14816,
+      "sha256": "3d8293e68c7becec8bdcc0786c00429d8fea6ed6c8fdca0e44127f572d5e9622",
+      "prompt": "A compact cookiecutter shark facing right, short cigar-shaped body, blunt rounded snout, large eye, small dorsal fins, strong tail and small circular suction mouth with visible teeth; recognizable SHARK, not an eel or anglerfish. Indigo and violet body, saturated cyan highlights. Strong light-dark contrast, a clearly visible broken luminous stripe or dotted chain following the body and appendages. Visible body, not just glowing eyes. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 820,
+      "model": "rd_plus",
+      "family": "Theft & surveillance",
+      "depth": "midnight"
+    },
+    {
+      "file": "images/cookiecutter-abyss-01.png",
+      "job_id": "cookiecutter-abyss",
+      "group": "abyss",
+      "title": "Cookiecutter shark / Abyss",
+      "subject": "cookiecutter",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 12801,
+      "sha256": "4c39b910ef8044d5ec980f1f907e8454db9a0b1a4d361eda4524893597f5518a",
+      "prompt": "A compact cookiecutter shark facing right, short cigar-shaped body, blunt rounded snout, large eye, small dorsal fins, strong tail and small circular suction mouth with visible teeth; recognizable SHARK, not an eel or anglerfish. Deep navy body, cold teal shadows, pale-blue thin rim lighting. Sparse sharply defined luminous spots on the fins, arms or colony segments. Restrained highlights but the ENTIRE silhouette remains readable. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 820,
+      "model": "rd_plus",
+      "family": "Theft & surveillance",
+      "depth": "abyss"
+    },
+    {
+      "file": "images/cookiecutter-trench-01.png",
+      "job_id": "cookiecutter-trench",
+      "group": "trench",
+      "title": "Cookiecutter shark / Trench",
+      "subject": "cookiecutter",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 8955,
+      "sha256": "213b39aeca386371a8d3a0268d7711732390a2daf993dcddd30b650d3b8c03d2",
+      "prompt": "A compact cookiecutter shark facing right, short cigar-shaped body, blunt rounded snout, large eye, small dorsal fins, strong tail and small circular suction mouth with visible teeth; recognizable SHARK, not an eel or anglerfish. Near-black blue body, icy-white focal lights and restrained violet accents. Minimal interior illumination, pale structural details and crisp violet-blue contour highlights so the ENTIRE animal remains clearly visible on a dark ocean background. No extra heads or monster mutations. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 820,
+      "model": "rd_plus",
+      "family": "Theft & surveillance",
+      "depth": "trench"
+    },
+    {
+      "file": "images/octopus-sunlight-01.png",
+      "job_id": "octopus-sunlight",
+      "group": "sunlight",
+      "title": "Octopus / kraken / Sunlight",
+      "subject": "octopus",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 33034,
+      "sha256": "8a0f71f153f8309a44b0a00bddbf45530228961fb1c9bb88f8278eece59d0203",
+      "prompt": "One octopus in three-quarter view, rounded mantle, two visible eyes, exactly eight clearly separated curled arms with suckers, no fish tail; readable full-body silhouette. Turquoise and sea-green body, warm cream underside, golden highlights from above. Fully illuminated body, clear natural markings, bright fins or arm tips, gentle crisp shading, only a small warm luminous accent. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 921,
+      "model": "rd_plus",
+      "family": "Extortion & destruction",
+      "depth": "sunlight"
+    },
+    {
+      "file": "images/octopus-twilight-01.png",
+      "job_id": "octopus-twilight",
+      "group": "twilight",
+      "title": "Octopus / kraken / Twilight",
+      "subject": "octopus",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 30838,
+      "sha256": "29ac542eb110909bb4efc495d0b3087a2ae4adfdab053393e78fe3237b8222c0",
+      "prompt": "One octopus in three-quarter view, rounded mantle, two visible eyes, exactly eight clearly separated curled arms with suckers, no fish tail; readable full-body silhouette. Cobalt-blue body, muted teal midtones, lavender shadows. Shadowed underside with two small separated cyan luminous bands or clusters. Preserve a clear outline and all anatomical identifying features. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 921,
+      "model": "rd_plus",
+      "family": "Extortion & destruction",
+      "depth": "twilight"
+    },
+    {
+      "file": "images/octopus-midnight-01.png",
+      "job_id": "octopus-midnight",
+      "group": "midnight",
+      "title": "Octopus / kraken / Midnight",
+      "subject": "octopus",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 62236,
+      "sha256": "6b2befafb7232af0822612d1d6719c5e337aa8588b9374bc0588453ecc43b9f1",
+      "prompt": "One octopus in three-quarter view, rounded mantle, two visible eyes, exactly eight clearly separated curled arms with suckers, no fish tail; readable full-body silhouette. Indigo and violet body, saturated cyan highlights. Strong light-dark contrast, a clearly visible broken luminous stripe or dotted chain following the body and appendages. Visible body, not just glowing eyes. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 921,
+      "model": "rd_plus",
+      "family": "Extortion & destruction",
+      "depth": "midnight"
+    },
+    {
+      "file": "images/octopus-abyss-01.png",
+      "job_id": "octopus-abyss",
+      "group": "abyss",
+      "title": "Octopus / kraken / Abyss",
+      "subject": "octopus",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 35056,
+      "sha256": "53e068cc1f7af3dd9fcccb188f5cdd7a331d4cac592d99c003a0863e3e7401a0",
+      "prompt": "One octopus in three-quarter view, rounded mantle, two visible eyes, exactly eight clearly separated curled arms with suckers, no fish tail; readable full-body silhouette. Deep navy body, cold teal shadows, pale-blue thin rim lighting. Sparse sharply defined luminous spots on the fins, arms or colony segments. Restrained highlights but the ENTIRE silhouette remains readable. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 921,
+      "model": "rd_plus",
+      "family": "Extortion & destruction",
+      "depth": "abyss"
+    },
+    {
+      "file": "images/octopus-trench-01.png",
+      "job_id": "octopus-trench",
+      "group": "trench",
+      "title": "Octopus / kraken / Trench",
+      "subject": "octopus",
+      "type": "Retro pixel sprite",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        256,
+        256
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 32266,
+      "sha256": "bb69b70125246e1c245c08cf540970b875656199c88b013c114a6923cbec7fd9",
+      "prompt": "One octopus in three-quarter view, rounded mantle, two visible eyes, exactly eight clearly separated curled arms with suckers, no fish tail; readable full-body silhouette. Near-black blue body, icy-white focal lights and restrained violet accents. Minimal interior illumination, pale structural details and crisp violet-blue contour highlights so the ENTIRE animal remains clearly visible on a dark ocean background. No extra heads or monster mutations. Full-body isolated marine creature game sprite, centered inside a 256 by 256 canvas with generous empty margins, consistent scale and anatomy. Classic PC98 / 16-bit RETRO PIXEL ART, crisp square pixel clusters and stepped contours, limited palette, no smooth gradients, no 3D render, no watercolor. Transparent background, no scenery, no text, no labels, no icons, no border, no sprite sheet. Depth is an illustrative lighting treatment, NOT a literal habitat claim or a power-level evolution.",
+      "seed": 921,
+      "model": "rd_plus",
+      "family": "Extortion & destruction",
+      "depth": "trench"
+    }
+  ],
+  "failures": [],
+  "notes": "Original text-to-image outputs; matched family prompts and seeds. Retro preset does not support reference_images; identical anatomy is not guaranteed. No paid retries or animations.",
+  "reserved_cost": 1.8,
+  "actual_success_cost": 1.8,
+  "combined_reserved_cost": 5.26
+}

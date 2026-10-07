@@ -1,0 +1,12 @@
+**Eight native candidate PNGs are complete**, with no remaining target IDs. Each file is 1254×1254 RGBA with verified transparency, and its SHA-256 matches its native source.
+
+- [anglerfish-twilight.png](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/anglerfish-twilight.png)
+- [viperfish-midnight.png](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/viperfish-midnight.png)
+- [isopod-host-sunlight.png](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/isopod-host-sunlight.png)
+- Octopus: [sunlight](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/octopus-sunlight.png), [twilight](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/octopus-twilight.png), [midnight](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/octopus-midnight.png), [abyss](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/octopus-abyss.png), [trench](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/octopus-trench.png)
+
+I manually counted eight connected arms and eight visible tips in each octopus preview. The first isopod attempt protruded too far from the mouth; it is preserved as [isopod-host-sunlight-attempt-1.png](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/isopod-host-sunlight-attempt-1.png). The second is the current candidate.
+
+The [generation report](C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/matched/generation-report.json) records prompts, references, native source paths, dimensions, transparency checks, and hashes. There were **no quota errors**. One image request failed before generation because a style-reference path was incorrect; it was retried successfully. The exact error is recorded in the report.
+
+These are manually reviewed native candidates, not biological validation or export signoff. Final game-export review remains pending.

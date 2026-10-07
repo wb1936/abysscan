@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-macdefender-2011",
+  "scenario": "macdefender-2011",
+  "attackKind": "scareware",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: scareware, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "popup-spawned",
+      "label": "Fake alert 1 drawn inside the sandbox",
+      "count": 1,
+      "total": 6
+    },
+    {
+      "seq": 2,
+      "kind": "popup-spawned",
+      "label": "Fake alert 2 drawn inside the sandbox",
+      "count": 2,
+      "total": 6
+    },
+    {
+      "seq": 3,
+      "kind": "popup-spawned",
+      "label": "Fake alert 3 drawn inside the sandbox",
+      "count": 3,
+      "total": 6
+    },
+    {
+      "seq": 4,
+      "kind": "popup-spawned",
+      "label": "Fake alert 4 drawn inside the sandbox",
+      "count": 4,
+      "total": 6
+    },
+    {
+      "seq": 5,
+      "kind": "popup-spawned",
+      "label": "Fake alert 5 drawn inside the sandbox",
+      "count": 5,
+      "total": 6
+    },
+    {
+      "seq": 6,
+      "kind": "popup-spawned",
+      "label": "Fake alert 6 drawn inside the sandbox",
+      "count": 6,
+      "total": 6
+    },
+    {
+      "seq": 7,
+      "kind": "fake-scan-result",
+      "label": "Fake scan claims 44 threats; 0 exist",
+      "count": 44,
+      "total": 44
+    },
+    {
+      "seq": 8,
+      "kind": "support-call-logged",
+      "label": "Victim call to the fictional support line recorded",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 9,
+      "kind": "summary",
+      "label": "scareware finished: 8 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 8,
+      "total": 8
+    },
+    {
+      "seq": 10,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-macdefender-2011/6994091b1cd2",
+    "startedAt": "2026-10-07T15:05:54.598Z",
+    "destroyedAt": "2026-10-07T15:05:58.726Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 8,
+    "bytes": 533,
+    "layoutSha256": "7dacfc0ee2a7af034b8a80f96e9910c91695a30ba512159245ef4dc67daee18e",
+    "kind": "scareware",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "6994091b1cd210ec57850009a03633529db29347bbf95e0b0993457b66ab8455",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 13,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:05:58.734Z"
+}

@@ -1,0 +1,44 @@
+{
+  "status": "completed",
+  "target": "siphonophore-trench-v4",
+  "requestCount": 1,
+  "retry": false,
+  "command": "rtk codex exec --json --skip-git-repo-check -s workspace-write -C <iteration-05 dir> -i Image1 -i Image2 -i Image3 - < requests/siphonophore-trench-v4.txt",
+  "threadId": "01a11697-3fa1-7493-8df1-2e5cf9289c90",
+  "exitCode": 0,
+  "promptSha256": "1188087df2aa34bdcc30d58a0982a981d3dec7ca5482ec61c403a255a7e80acf",
+  "referenceSha256": {
+    "image1_siphonophore-midnight-abyss-256.png": "6832d4f68711e73e9ae3149af176d0f625465db6fc086339c298d40dd66205f6",
+    "image2_siphonophore-base-rich-256.png": "0e5c8bb073da9e7908c21f7fd58abfb52f830bd8601a00f9c04c49b69f86edfc",
+    "image3_siphonophore-trench-v3-native.png": "b6a10dc9f70902576d2e3e541fa9c05aafcf990d3351cebee82bb79e6f6e7e78"
+  },
+  "hashesMatchedManifest": true,
+  "targetAbsentBeforeRun": true,
+  "stagingPath": "C:/Users/warcr/.codex/generated_images/01a11697-3fa1-7493-8df1-2e5cf9289c90/exec-aded26c7-d3a9-4316-9b5b-af53fb41a28f.png",
+  "stagingSha256": "a6edd95c2b010de671224f55cc3f983b5a141473b26abea944d5b4b86932e28a",
+  "candidatePath": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-05/siphonophore-trench-v4-native.png",
+  "candidateSha256": "a6edd95c2b010de671224f55cc3f983b5a141473b26abea944d5b4b86932e28a",
+  "copy": "cp -n (no-overwrite), byte-identical to staging; thread folder held exactly one PNG; model reply returned the exact path; no pixels modified",
+  "png": { "mode": "RGB", "width": 1254, "height": 1254, "alphaChannel": false },
+  "keyChecks": {
+    "background": "near-#FF00FF with noise (not exact flat); dominant colours (251,3,250), (250,2,249), (251,3,249)",
+    "corners": { "tl": [238,12,239], "tr": [245,18,243], "bl": [237,37,238], "br": [241,29,240] },
+    "edgeMidpoints": { "top": [248,5,250], "left": [244,3,249] },
+    "subjectBBox_threshold40": [235, 57, 1044, 1189],
+    "marginsPercent": { "left": 18.7, "top": 4.5, "right": 16.7, "bottom": 5.2 },
+    "subjectWidthPercent": 64.5,
+    "subjectHeightPercent": 90.3
+  },
+  "discrepancies": [
+    "Top/bottom margins (4.5% / 5.2%) are below the requested >=6% key margin per side.",
+    "Background is near-magenta with per-pixel noise (e.g. corners R 237-245, G 12-37), not an exactly flat #FF00FF; offline keying needs tolerance.",
+    "No alpha channel (RGB), as expected for the chroma-key intermediate.",
+    "Not visually reviewed for morphology (float width <=35%, 18-22 tendrils, 2-3 teeth); only pixel-level checks done."
+  ],
+  "logs": {
+    "jsonl": "revisions/evolution-iteration-05/logs/siphonophore-trench-v4.jsonl",
+    "stderr": "revisions/evolution-iteration-05/logs/siphonophore-trench-v4.stderr.log",
+    "stderrNote": "Only unrelated MCP AuthRequired errors (higgsfield, github); config-ignored warnings in JSONL."
+  },
+  "notes": "Other target (squid-trench-v5) not run. No source/gallery changes."
+}

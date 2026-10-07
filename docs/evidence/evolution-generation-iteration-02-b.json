@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "revision": "evolution-iteration-02",
+  "round": "b",
+  "kind": "evolution-generation-report",
+  "status": "completed",
+  "tool": "Codex native image_gen.imagegen",
+  "execution_note": "Each call: `rtk codex exec --json --skip-git-repo-check -s workspace-write -C <revision folder> -i <reference...> - < requests/<target>.txt`; stdin prompt asks for exactly one image_gen call and no scripts, other providers or retries.",
+  "authorization": "docs/evidence/evolution-codex-imagegen-action-review-iteration-02.md (ALLOW; six native calls max, no retries/purchases/fallbacks). This batch used the remaining 3 of the 6 (6 of 6 total).",
+  "summary": {
+    "authorized_in_batch": 3,
+    "actual_image_gen_requests": 3,
+    "completed": 3,
+    "failed_or_no_image": 0,
+    "retries": 0,
+    "other_provider_or_api_used": false,
+    "purchases": false,
+    "preexisting_targets_overwritten": 0,
+    "existing_assets_modified": 0,
+    "depth_tints_applied": false,
+    "gallery_integration": false,
+    "alpha_defects": 3
+  },
+  "palette_profile": {
+    "path": "ocean-style-prototypes/codex-creature-depth-evolution/palette-profiles.json",
+    "sha256": "c1dd02d3c9f7fe8889c173e00628bac9468bd7e62ccdb7148f782c3c5edf9712",
+    "note": "siphonophore and cookiecutter roles from this file; squid roles from revisions/squid-kraken-v1/palette-profile.json (reused Octopus role colours; Octopus art not used or modified)"
+  },
+  "squid_palette_profile": {
+    "path": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/squid-kraken-v1/palette-profile.json",
+    "sha256": "525dda6c1cf036181f37f1451df9dad712fe2ab070feaa7b910bcb24c5b29d56"
+  },
+  "entries": [
+    {
+      "target_id": "siphonophore-trench-v2-native.png",
+      "family": "siphonophore",
+      "stage": "trench",
+      "tool": "image_gen.imagegen",
+      "image_gen_request_count": 1,
+      "request_file": "revisions/evolution-iteration-02/requests/siphonophore-trench-v2.txt",
+      "request_file_sha256": "4579030f2e8140d291a0323a7f1e268e2fedad367a6f4a65a0a45eaf516dd0b5",
+      "prompt": "Use case: stylized-concept\nAsset type: one complete pixel-art game creature sprite for an evolution-gallery prototype.\nInput images: Image 1 is the Midnight/Abyss siphonophore, the lineage to advance from. Image 2 is the base-form siphonophore, the species identity reference.\nScene/backdrop: none; genuinely transparent background.\nSubject: Evolve the connected colony with a larger bell-shaped float, more varied/bigger attached zooids, long stinging tentacles with glowing tips and a second dangling layer, and a wider imposing S-curve or branching silhouette rather than the same thin diagonal. Preserve one connected continuous stem; match the established coarse pixel scale and Siphonophore role palette. Transparent background; no detached organism, scenery or text.\nStyle/medium: crisp SNES/PC98-era game-sprite pixel art, hard-edged pixel clusters, visible stepped dark outline, coherent flat stepped shading; no smoothing.\nComposition/framing: square canvas; one complete centered colony, all parts connected and in frame with generous transparent margin; no crop.\nColor palette: keep role clusters clean, contiguous and readable. Primary one continuous shared stem shadow/base/highlight: #30284E, #514D79, #9B95BC. Secondary attached zooids, bells and feeding filaments shadow/base/highlight: #07545D, #168A97, #73D2CF. Tertiary terminal float and small filament tips shadow/base/highlight: #7A4547, #C16B5A, #E9B47E. Neutral outline: #17232D. Mouth/pupil: #0B1118. Eye/teeth: #E9E3D3. Use these role colors and neutral details only, plus transparent pixels.\nConstraints: true RGBA alpha transparency outside the sprite. No background, checkerboard, soft paint, gradient, 3D, text, frame, detached prop, detached organism, scene or gore. Return one complete transparent PNG.",
+      "references": [
+        {
+          "path": "variants/siphonophore-midnight-abyss-256.png",
+          "sha256": "6832d4f68711e73e9ae3149af176d0f625465db6fc086339c298d40dd66205f6",
+          "role": "lineage"
+        },
+        {
+          "path": "variants/siphonophore-base-rich-256.png",
+          "sha256": "0e5c8bb073da9e7908c21f7fd58abfb52f830bd8601a00f9c04c49b69f86edfc",
+          "role": "identity"
+        }
+      ],
+      "logs": [
+        {
+          "path": "logs/siphonophore-trench-v2.jsonl",
+          "sha256": "87bb933e907f010d60a8552b81092055695e9ee01dc020ca76ee3f18fe54a7d1"
+        },
+        {
+          "path": "logs/siphonophore-trench-v2.stderr.log",
+          "sha256": "9c1d27a34192371e2820a513358a0e7f06e851c02a56af6d2cf10008b2895f25"
+        }
+      ],
+      "codex_thread_id": "01a1164a-df07-7a93-9520-a8bd10a6f5dd",
+      "codex_final_message": "The image-generation call returned no image.",
+      "native_staging": {
+        "path": "C:/Users/warcr/.codex/generated_images/01a1164a-df07-7a93-9520-a8bd10a6f5dd/exec-844d1eb2-5c64-4dd4-8471-4e3372000aed.png",
+        "sha256": "4c4a8e51413eb76942e4a202bccc54498cd771aeda223c11521157883dfbbd30"
+      },
+      "local_copy": {
+        "path": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-02/siphonophore-trench-v2-native.png",
+        "sha256": "4c4a8e51413eb76942e4a202bccc54498cd771aeda223c11521157883dfbbd30",
+        "byte_identical_to_native_staging": true,
+        "copy_semantics": "cp -n after test ! -e"
+      },
+      "png_facts": {
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGB",
+        "bit_depth": 8,
+        "png_color_type": 2,
+        "has_alpha_channel": false,
+        "alpha_min": 255,
+        "alpha_max": 255,
+        "fully_transparent_pixels": 0,
+        "partial_alpha_pixels": 0,
+        "opaque_pixels": 1572516,
+        "unique_rgba_colors": 218055,
+        "alpha_bbox_any_alpha": [
+          0,
+          0,
+          1253,
+          1253
+        ],
+        "alpha_bbox_alpha128": [
+          0,
+          0,
+          1253,
+          1253
+        ],
+        "corner_pixels_alpha": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "uniform_alpha": true
+      },
+      "notes": "Codex final message claimed no image, but its thread staging folder held exactly one PNG (same as batch A precedent); used with no re-request. Visual: larger orange-red bell float, long glowing-tip tentacles (second dangling layer), larger varied zooids on one continuous purple stem with a side branch; silhouette is still a mostly diagonal line, only mildly wider/S-curved than the Midnight/Abyss form. ALPHA DEFECT: returned PNG is 8-bit RGB (color type 2) with no alpha channel; a fake grey/white checkerboard is baked into the opaque pixels (corner alpha 255). Preserved byte-identical for review; not retried, not modified. Needs a later alpha/matte decision before any use.",
+      "alpha_defect": true,
+      "review_status": "candidate; preserved for review, not accepted"
+    },
+    {
+      "target_id": "cookiecutter-midnight-abyss-v2-native.png",
+      "family": "cookiecutter",
+      "stage": "midnight-abyss",
+      "tool": "image_gen.imagegen",
+      "image_gen_request_count": 1,
+      "request_file": "revisions/evolution-iteration-02/requests/cookiecutter-midnight-abyss-v2.txt",
+      "request_file_sha256": "de7be7361f9800ec36f0f00dca060bccee8dec46fea4ca2f1b05bd730d17d652",
+      "prompt": "Use case: stylized-concept\nAsset type: one complete pixel-art game creature sprite for an evolution-gallery prototype.\nInput images: Image 1 is the base-form cookiecutter shark, the Base identity and pose reference. Image 2 is the advanced Trench cookiecutter, the endpoint this stage must lead toward but not reach.\nScene/backdrop: none; genuinely transparent background.\nSubject: Make a true visible intermediate: shift from the round Base head toward a shark-like body; begin a swept dorsal fin and widen the tail; enlarge the circular ring-toothed mouth and thicken the collar with dark outlines. Preserve Cookiecutter identity and Base pose family; do not simply darken the Base; leave room for Trench to advance.\nStyle/medium: crisp SNES/PC98-era game-sprite pixel art, hard-edged pixel clusters, visible stepped dark outline, coherent flat stepped shading; no smoothing.\nComposition/framing: square canvas; one complete centered creature, all parts in frame with generous transparent margin; no crop.\nColor palette: keep role clusters clean, contiguous and readable. Primary compact dorsal cigar body shadow/base/highlight: #1E3445, #3F6277, #809FA4. Secondary belly, fins and tail shadow/base/highlight: #61574E, #A49580, #E3D6B7. Tertiary distinctive body collar and circular mouth rim shadow/base/highlight: #6C2F48, #A35540, #E0A85D. Neutral outline: #17232D. Mouth/pupil: #0B1118. Eye/teeth: #E9E3D3. Use these role colors and neutral details only, plus transparent pixels.\nConstraints: true RGBA alpha transparency outside the sprite. No scenery, text, background, checkerboard, soft paint, gradient, 3D, frame, detached prop, extra organism or gore. Return one complete transparent PNG.",
+      "references": [
+        {
+          "path": "variants/cookiecutter-base-rich-256.png",
+          "sha256": "271c7cac9b83774037e2c01dff188758bf1060d4ea1735cee6870ac32c9899b8",
+          "role": "Base identity/pose"
+        },
+        {
+          "path": "variants/cookiecutter-trench-256.png",
+          "sha256": "56f265b9d3f4bde095553b23d7ddf32dceb7ca237ff3ad21d0ee59ac0497a358",
+          "role": "advanced endpoint"
+        }
+      ],
+      "logs": [
+        {
+          "path": "logs/cookiecutter-midnight-abyss-v2.jsonl",
+          "sha256": "1d83cacd5c4d0ba292faf6b8de0cd3e40cf7263bab32c8f959639b9cc95c1614"
+        },
+        {
+          "path": "logs/cookiecutter-midnight-abyss-v2.stderr.log",
+          "sha256": "e7af00c729a42282b94812ec5c9fa62204d473184f783eeb009101c1240345ba"
+        }
+      ],
+      "codex_thread_id": "01a1164c-4364-7b20-816d-3b4eb4d92d61",
+      "codex_final_message": "The image call returned no PNG, so I can\u2019t provide a local path. I stopped without retrying.",
+      "native_staging": {
+        "path": "C:/Users/warcr/.codex/generated_images/01a1164c-4364-7b20-816d-3b4eb4d92d61/exec-f4f4d8ba-23c2-48d6-8840-3aa1c0813d25.png",
+        "sha256": "2416047ded4d49cb684fe3f405a9369bdfc2f0f37763ddbcb4f4f453c84dbdab"
+      },
+      "local_copy": {
+        "path": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-02/cookiecutter-midnight-abyss-v2-native.png",
+        "sha256": "2416047ded4d49cb684fe3f405a9369bdfc2f0f37763ddbcb4f4f453c84dbdab",
+        "byte_identical_to_native_staging": true,
+        "copy_semantics": "cp -n after test ! -e"
+      },
+      "png_facts": {
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGB",
+        "bit_depth": 8,
+        "png_color_type": 2,
+        "has_alpha_channel": false,
+        "alpha_min": 255,
+        "alpha_max": 255,
+        "fully_transparent_pixels": 0,
+        "partial_alpha_pixels": 0,
+        "opaque_pixels": 1572516,
+        "unique_rgba_colors": 53442,
+        "alpha_bbox_any_alpha": [
+          0,
+          0,
+          1253,
+          1253
+        ],
+        "alpha_bbox_alpha128": [
+          0,
+          0,
+          1253,
+          1253
+        ],
+        "corner_pixels_alpha": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "uniform_alpha": true
+      },
+      "notes": "Codex final message claimed no image, but staging held exactly one PNG; used with no re-request. Visual: clear shark-like body, swept dorsal fin, wider forked tail, large ring-toothed mouth with thick dark-outlined collar; Base pose family kept; reads as intermediate toward Trench. ALPHA DEFECT: returned PNG is 8-bit RGB (color type 2) with no alpha channel; a fake grey/white checkerboard is baked into the opaque pixels (corner alpha 255). Preserved byte-identical for review; not retried, not modified. Needs a later alpha/matte decision before any use.",
+      "alpha_defect": true,
+      "review_status": "candidate; preserved for review, not accepted"
+    },
+    {
+      "target_id": "squid-trench-v2-native.png",
+      "family": "squid",
+      "stage": "trench",
+      "tool": "image_gen.imagegen",
+      "image_gen_request_count": 1,
+      "request_file": "revisions/evolution-iteration-02/requests/squid-trench-v2.txt",
+      "request_file_sha256": "d2ddac8aa49760852ed6a40f5199cfaee17043ed9958b0cd0037bb47d926ed7e",
+      "prompt": "Use case: stylized-concept\nAsset type: one complete pixel-art game creature sprite for an evolution-gallery prototype.\nInput images: Image 1 is the Midnight/Abyss squid, the immediate lineage to advance from. Image 2 is the base-form squid, the species identity reference.\nScene/backdrop: none; genuinely transparent background.\nSubject: Keep one elongated squid mantle with fins, same facing direction and one compact grouped tentacle bundle. Absolutely no radial spread, eight separate curling arms, octopus-style arm spiral, detached clubs, or cuttlefish body. Keep Mid's striped mantle and advance with a larger scarred mantle, wider frilled yellow fin edge, thicker/longer single bundle, prominent clubs, sucker rows, hooked tips and larger dark eye.\nStyle/medium: crisp SNES/PC98-era game-sprite pixel art, hard-edged pixel clusters, visible stepped dark outline, coherent flat stepped shading; no smoothing.\nComposition/framing: square canvas; one complete centered creature, all parts connected and in frame with generous transparent margin; no crop.\nColor palette: keep each semantic region contiguous. Primary mantle, head and body shadow/base/highlight: #633A46, #A95650, #E28B6C. Secondary one compact grouped tentacle bundle shadow/base/highlight: #243B61, #3C6A93, #89ABD0. Tertiary mantle fins, sucker rows and tentacle-tip accents shadow/base/highlight: #79612C, #C0A33F, #F1D075. Neutral outline: #17232D. Mouth/pupil: #0B1118. Eye/teeth: #E9E3D3. Use these role colors and neutral details only, plus transparent pixels.\nConstraints: true RGBA alpha transparency outside the sprite. No background, checkerboard, soft paint, gradient, 3D, text, frame, detached prop, extra organism, gore, radial arrangement or detached limbs. Return one complete transparent PNG.",
+      "references": [
+        {
+          "path": "revisions/squid-kraken-v1/app-preview/squid-midnight-abyss-256.png",
+          "sha256": "628f125266d6176485d1ac9f8ad2830bfa5007163dd8e4492af157c9665ec290",
+          "role": "immediate lineage"
+        },
+        {
+          "path": "revisions/squid-kraken-v1/app-preview/squid-base-rich-256.png",
+          "sha256": "ce9c4fc74f9f3e7be7a03f17ccbe27979bb53de0703d50a7b4b2c1a88b7ef723",
+          "role": "identity"
+        }
+      ],
+      "logs": [
+        {
+          "path": "logs/squid-trench-v2.jsonl",
+          "sha256": "743491d35026a222b792c6d57b5ba9e4d9763e0cf84eba18343428ef7bf9c6e0"
+        },
+        {
+          "path": "logs/squid-trench-v2.stderr.log",
+          "sha256": "194c5075010a6a12fa2f4c644556da46533fcdd6a9b0df252ecb973b0be143e3"
+        }
+      ],
+      "codex_thread_id": "01a1164d-0bc8-75e1-8098-50c6eca06637",
+      "codex_final_message": "The image call returned no image, so there is no local PNG path.",
+      "native_staging": {
+        "path": "C:/Users/warcr/.codex/generated_images/01a1164d-0bc8-75e1-8098-50c6eca06637/exec-689cbd7e-d66b-42fe-a34c-4da5d22b3b77.png",
+        "sha256": "04ef3476ae4b2ff8cbdd69af3376437169479b7f3804e78bc7915266d2a7f5ca"
+      },
+      "local_copy": {
+        "path": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-02/squid-trench-v2-native.png",
+        "sha256": "04ef3476ae4b2ff8cbdd69af3376437169479b7f3804e78bc7915266d2a7f5ca",
+        "byte_identical_to_native_staging": true,
+        "copy_semantics": "cp -n after test ! -e"
+      },
+      "png_facts": {
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGB",
+        "bit_depth": 8,
+        "png_color_type": 2,
+        "has_alpha_channel": false,
+        "alpha_min": 255,
+        "alpha_max": 255,
+        "fully_transparent_pixels": 0,
+        "partial_alpha_pixels": 0,
+        "opaque_pixels": 1572516,
+        "unique_rgba_colors": 84389,
+        "alpha_bbox_any_alpha": [
+          0,
+          0,
+          1253,
+          1253
+        ],
+        "alpha_bbox_alpha128": [
+          0,
+          0,
+          1253,
+          1253
+        ],
+        "corner_pixels_alpha": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "uniform_alpha": true
+      },
+      "notes": "Codex final message claimed no image, but staging held exactly one PNG; used with no re-request. Visual: elongated striped scarred mantle, yellow frilled fin, large dark eye, single compact tentacle bundle with yellow hooked clubs and sucker dots, same left-facing direction, no radial spread; bundle is moderately short/stubby and individual arm tips fan slightly. ALPHA DEFECT: returned PNG is 8-bit RGB (color type 2) with no alpha channel; a fake grey/white checkerboard is baked into the opaque pixels (corner alpha 255). Preserved byte-identical for review; not retried, not modified. Needs a later alpha/matte decision before any use.",
+      "alpha_defect": true,
+      "review_status": "candidate; preserved for review, not accepted"
+    }
+  ],
+  "failures": [],
+  "files": [
+    {
+      "target": "siphonophore-trench-v2-native.png",
+      "path": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-02/siphonophore-trench-v2-native.png",
+      "sha256": "4c4a8e51413eb76942e4a202bccc54498cd771aeda223c11521157883dfbbd30",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "transparentPixels": false
+    },
+    {
+      "target": "cookiecutter-midnight-abyss-v2-native.png",
+      "path": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-02/cookiecutter-midnight-abyss-v2-native.png",
+      "sha256": "2416047ded4d49cb684fe3f405a9369bdfc2f0f37763ddbcb4f4f453c84dbdab",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "transparentPixels": false
+    },
+    {
+      "target": "squid-trench-v2-native.png",
+      "path": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/evolution-iteration-02/squid-trench-v2-native.png",
+      "sha256": "04ef3476ae4b2ff8cbdd69af3376437169479b7f3804e78bc7915266d2a7f5ca",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "transparentPixels": false
+    }
+  ],
+  "residual_risks": [
+    "All three PNGs are RGB with baked checkerboard backgrounds (no real transparency) \u2014 cannot be used as sprites without a separate matte/alpha decision; per brief, not retried (all 6 authorised calls consumed).",
+    "Siphonophore silhouette is only modestly wider than the prior diagonal; Squid bundle is somewhat short; Sonnet 5.5 review pending.",
+    "Codex final messages claimed no image though a PNG existed in the thread staging folder (consistent with batch A); log has no explicit image_gen item events."
+  ]
+}

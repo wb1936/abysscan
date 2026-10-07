@@ -1,0 +1,327 @@
+{
+  "note": "Kimi is external-reference only: no reusable license verified. No external media downloaded for macOS. Runtime network is restricted by the gallery server.",
+  "files": [
+    {
+      "file": "vendor/winbox.js",
+      "url": "https://raw.githubusercontent.com/nextapps-de/winbox/0.2.82/dist/winbox.bundle.min.js",
+      "license": "Apache-2.0",
+      "bytes": 15978,
+      "sha256": "dfd7e8cc105863d51558637b3671460bee60d3a84af2dd4676ea73fab21258e7"
+    },
+    {
+      "file": "licenses/winbox.txt",
+      "url": "https://raw.githubusercontent.com/nextapps-de/winbox/0.2.82/LICENSE",
+      "license": "Apache-2.0",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "file": "vendor/jspanel.js",
+      "url": "https://raw.githubusercontent.com/Flyer53/jsPanel4/master/dist/jspanel.min.js",
+      "license": "MIT",
+      "bytes": 100811,
+      "sha256": "14ccdf7fac697152fd6cebb76588267fb9ca3d5d7ce22b6f2d536e5f8a7b62f9"
+    },
+    {
+      "file": "vendor/jspanel.css",
+      "url": "https://raw.githubusercontent.com/Flyer53/jsPanel4/master/dist/jspanel.css",
+      "license": "MIT",
+      "bytes": 16275,
+      "sha256": "e441da573add63a9aa37c15123231ef21c0e99e330d5d7526e94fa2ece8dcbe9"
+    },
+    {
+      "file": "licenses/jspanel.txt",
+      "url": "https://raw.githubusercontent.com/Flyer53/jsPanel4/master/LICENSE",
+      "license": "MIT",
+      "bytes": 2212,
+      "sha256": "c71a4eb2a0079d8dbb2af7beb98bc833fc679c7ed29681c8efd8138f687f20b7"
+    },
+    {
+      "file": "vendor/98/theme.css",
+      "url": "https://jdan.github.io/98.css/98.css",
+      "license": "MIT",
+      "bytes": 26848,
+      "sha256": "2201559a3d41c645ca7ca3142d9488e68e6f3d79fb912f5acac6021ac75e66c0"
+    },
+    {
+      "file": "licenses/98.txt",
+      "url": "https://raw.githubusercontent.com/jdan/98.css/main/LICENSE",
+      "license": "MIT",
+      "bytes": 1053,
+      "sha256": "8933005629892c51d896f7591b5e79c39a17617ce678231e4c3aa7d412d2682f"
+    },
+    {
+      "file": "vendor/98/ms_sans_serif.woff",
+      "url": "https://jdan.github.io/98.css/ms_sans_serif.woff",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 8540,
+      "sha256": "11318ea166b8c0112088af3fa038da18071a3fe93d0a39c894998a940e804ba0"
+    },
+    {
+      "file": "vendor/98/ms_sans_serif.woff2",
+      "url": "https://jdan.github.io/98.css/ms_sans_serif.woff2",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 6508,
+      "sha256": "11b5a68acb6b967d1faa5a3f58432028e9c9cada37c8778d9dcc7415dca73a32"
+    },
+    {
+      "file": "vendor/98/ms_sans_serif_bold.woff",
+      "url": "https://jdan.github.io/98.css/ms_sans_serif_bold.woff",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 8304,
+      "sha256": "e7b28b601df431c5f7b62c466380ac9869395eacf4c9fafec5f4d7a67040e963"
+    },
+    {
+      "file": "vendor/98/ms_sans_serif_bold.woff2",
+      "url": "https://jdan.github.io/98.css/ms_sans_serif_bold.woff2",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 6264,
+      "sha256": "5f3fbc5790b315fc158b749078e7fd1d74e1f9b463f6b7266c1908cb82a450ae"
+    },
+    {
+      "file": "vendor/xp/theme.css",
+      "url": "https://botoxparty.github.io/XP.css/XP.css",
+      "license": "MIT",
+      "bytes": 256202,
+      "sha256": "b2a9ff8c8c1a608d7d0aecc707874f2a60af73d891c4a011a29b04a1e1b5c173"
+    },
+    {
+      "file": "licenses/xp.txt",
+      "url": "https://raw.githubusercontent.com/botoxparty/XP.css/main/LICENSE",
+      "license": "MIT",
+      "bytes": 1066,
+      "sha256": "d0897bd784b9b3e3fb8d61dd251a163f77f6c3b9a991211bbf38fa1c7903c076"
+    },
+    {
+      "file": "vendor/xp/ms_sans_serif.woff",
+      "url": "https://botoxparty.github.io/XP.css/ms_sans_serif.woff",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 8540,
+      "sha256": "11318ea166b8c0112088af3fa038da18071a3fe93d0a39c894998a940e804ba0"
+    },
+    {
+      "file": "vendor/xp/ms_sans_serif.woff2",
+      "url": "https://botoxparty.github.io/XP.css/ms_sans_serif.woff2",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 6508,
+      "sha256": "11b5a68acb6b967d1faa5a3f58432028e9c9cada37c8778d9dcc7415dca73a32"
+    },
+    {
+      "file": "vendor/xp/ms_sans_serif_bold.woff",
+      "url": "https://botoxparty.github.io/XP.css/ms_sans_serif_bold.woff",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 8304,
+      "sha256": "e7b28b601df431c5f7b62c466380ac9869395eacf4c9fafec5f4d7a67040e963"
+    },
+    {
+      "file": "vendor/xp/ms_sans_serif_bold.woff2",
+      "url": "https://botoxparty.github.io/XP.css/ms_sans_serif_bold.woff2",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 6264,
+      "sha256": "5f3fbc5790b315fc158b749078e7fd1d74e1f9b463f6b7266c1908cb82a450ae"
+    },
+    {
+      "file": "vendor/xp/PerfectDOSVGA437Win.woff2",
+      "url": "https://botoxparty.github.io/XP.css/PerfectDOSVGA437Win.woff2",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 17348,
+      "sha256": "1499ed0e99813c4df5081f65ed9036b7890f42f8784ce42c87a57e06f0292a84"
+    },
+    {
+      "file": "vendor/xp/PerfectDOSVGA437Win.woff",
+      "url": "https://botoxparty.github.io/XP.css/PerfectDOSVGA437Win.woff",
+      "license": "Third-party font/artwork: inspect upstream notices; evaluation only",
+      "bytes": 23624,
+      "sha256": "16b1c3a49a574adf7276127201911b5c862c5e7f1e87c2f619241d93b1a7d0ec"
+    },
+    {
+      "file": "vendor/7/theme.css",
+      "url": "https://khang-nd.github.io/7.css/7.css",
+      "license": "MIT",
+      "bytes": 80848,
+      "sha256": "ddb48c06d9ab1d27c7cbc90f618cd2df65d85c58b941e09425fa72d985765bfd"
+    },
+    {
+      "file": "licenses/7.txt",
+      "url": "https://raw.githubusercontent.com/khang-nd/7.css/main/LICENSE",
+      "license": "MIT",
+      "bytes": 1073,
+      "sha256": "5e2bed7a894d6c23a3fc9e2e8f4b90a6b27ed0c6d105eaefb66a8ad985f4b98b"
+    },
+    {
+      "file": "previews/mac/index.html",
+      "url": "https://raw.githubusercontent.com/StarKnightt/macos-web/main/index.html",
+      "license": "MIT code; external media retain their own licenses",
+      "bytes": 584313,
+      "sha256": "bd19a47053107896713132e35c9462154d413ca341644dbecde24d5ba7d7d985"
+    },
+    {
+      "file": "licenses/mac.txt",
+      "url": "https://raw.githubusercontent.com/StarKnightt/macos-web/main/LICENSE",
+      "license": "MIT",
+      "bytes": 1072,
+      "sha256": "bff891847be4fc98b48c3bb55f83a6dbb6e07de6745eb7a3ea6330de2bf8193c"
+    },
+    {
+      "file": "licenses/mac-README.md",
+      "url": "https://raw.githubusercontent.com/StarKnightt/macos-web/main/README.md",
+      "license": "MIT / asset credits",
+      "bytes": 7061,
+      "sha256": "2802c6651f0d5e50b3dbcfd8c3320364c76430a12f1c2377db84b78ce81465a4"
+    },
+    {
+      "file": "previews/vanilla/index.html",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/index.html",
+      "license": "MIT declared in README; asset rights not independently verified",
+      "bytes": 2774,
+      "sha256": "8b411851e2fd0cdb8b929fd61a77f355b2fdaeb32e319fd15ba00a4726cf56cc"
+    },
+    {
+      "file": "previews/vanilla/scripts/main.js",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/scripts/main.js",
+      "license": "MIT declared in README; asset rights not independently verified",
+      "bytes": 25497,
+      "sha256": "f55b7b3287f4784b82e828b2e9eec3bbba41dab68d6f33f388728349b84906df"
+    },
+    {
+      "file": "previews/vanilla/style/main.css",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/style/main.css",
+      "license": "MIT declared in README; asset rights not independently verified",
+      "bytes": 8014,
+      "sha256": "ba393072636569b7fa237c3643203c9d9f80f99764459272a5037d44f51e7aa4"
+    },
+    {
+      "file": "previews/vanilla/data/data.json",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/data/data.json",
+      "license": "MIT declared in README; asset rights not independently verified",
+      "bytes": 1646,
+      "sha256": "e2028d8d48fd3792351254c841bff00a5f39e62d10f9f8323ad9d554c5877772"
+    },
+    {
+      "file": "licenses/vanilla-README.md",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/README.md",
+      "license": "README declares MIT; no standalone LICENSE",
+      "bytes": 11718,
+      "sha256": "29063e6a4af89c3887947d99959ca40ce2174dfcd5eea41593316853f1e68373"
+    },
+    {
+      "file": "previews/vanilla/tailwind.js",
+      "url": "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.18/dist/index.global.js",
+      "license": "MIT",
+      "bytes": 262388,
+      "sha256": "02d70b1ae97aab2e87be23869b2bb5ad4ed0a3b63911c02612a028ee9e473a7b"
+    },
+    {
+      "file": "licenses/tailwind.txt",
+      "url": "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.18/LICENSE",
+      "license": "MIT",
+      "bytes": 1071,
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "file": "previews/vanilla/assets/change-wallpaper.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/change-wallpaper.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 722,
+      "sha256": "a8a959a93d984e1453d3446f645f6dd0c932354421930b53f1b1cb424e103f54"
+    },
+    {
+      "file": "previews/vanilla/assets/file-explorer.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/file-explorer.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 840,
+      "sha256": "0c3249eff3e91db5cd7830d42cc0119dbece86b8185683ca7202ae922bd60252"
+    },
+    {
+      "file": "previews/vanilla/assets/file.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/file.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 298,
+      "sha256": "baa0a8354de88fd4778948c903605757d74944bfa3f45d2acb0275cfbf2876ed"
+    },
+    {
+      "file": "previews/vanilla/assets/folder.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/folder.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 487,
+      "sha256": "56f7b0f880e9bca711cc9e4b87b39b1238d246a3f4da4b45b0166d001d7d1c86"
+    },
+    {
+      "file": "previews/vanilla/assets/notes.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/notes.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 1043,
+      "sha256": "37ef13ae13299594d34f098e9cacea7ce9fb42fbe51e1c2e82541afcc5376323"
+    },
+    {
+      "file": "previews/vanilla/assets/options.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/options.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 384,
+      "sha256": "7ca277ab93ee678f3896cfff201ff2c5b8a77d5b7cb1f2f30884ea26c0072840"
+    },
+    {
+      "file": "previews/vanilla/assets/recycle.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/recycle.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 1878,
+      "sha256": "11ca02cdcd298134d8a19243b36bc6f2f40cf8d18baf6a3aaf3bb01ad7f63a4f"
+    },
+    {
+      "file": "previews/vanilla/assets/refresh.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/refresh.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 1618,
+      "sha256": "2eb94a31d9809fcaa009e1304e675cd0a18c6315716223b911910b828e955ff5"
+    },
+    {
+      "file": "previews/vanilla/assets/theme.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/theme.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 968,
+      "sha256": "94d0a2ebeca322962f9d26f047743e3aa9b7411ff9a9bd2c489b3b2671440e6a"
+    },
+    {
+      "file": "previews/vanilla/assets/wallpapers/1.webp",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/wallpapers/1.webp",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 96000,
+      "sha256": "5ea47b92123a8e04d6e8e562499c18dd54aacf0dfa4e1dcef088da990ea13210"
+    },
+    {
+      "file": "previews/vanilla/assets/wallpapers/2.jpg",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/wallpapers/2.jpg",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 45663,
+      "sha256": "3d574ead31f0613a3ee915e352179a9485c52dbd6ebae78e73d9bc3880e6e653"
+    },
+    {
+      "file": "previews/vanilla/assets/wallpapers/3.jpg",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/wallpapers/3.jpg",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 120699,
+      "sha256": "c6462a2eea556c509502fd7dc04886e9502f2d4ca5d07395d5ccfd65fd3b1e7d"
+    },
+    {
+      "file": "previews/vanilla/assets/wallpapers/4.jpg",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/wallpapers/4.jpg",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 381786,
+      "sha256": "a79b2ca11e405b795987e77fc3fd454bca274fb58f27dc33c0d622ef67468f14"
+    },
+    {
+      "file": "previews/vanilla/assets/weather.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/weather.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 3996,
+      "sha256": "70b29ebd2967a689e248633ed21eebadf2066c795b6d4646ac0029118c2a91d4"
+    },
+    {
+      "file": "previews/vanilla/assets/windows.png",
+      "url": "https://raw.githubusercontent.com/Yashaswirai/vanilla-desktop-os/main/assets/windows.png",
+      "license": "Asset license unverified; private evaluation only",
+      "bytes": 209,
+      "sha256": "a9aa068058ebaa7d1bc7be62405b2e2782b72eac9ce99ea3adf92b4b1a608f72"
+    }
+  ]
+}

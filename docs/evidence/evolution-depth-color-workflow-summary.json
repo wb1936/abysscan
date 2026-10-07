@@ -1,0 +1,8 @@
+Workflow completed with 3 child run(s). Return: {
+  "status": "depth-color-qvl-finished",
+  "scout": "C:/Users/warcr/AppData/Local/Temp/evolution-depth-color-scout.md",
+  "writer": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/docs/evidence/evolution-depth-color-processing.md",
+  "qvlReport": "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/docs/evidence/evolution-depth-color-qvl.md",
+  "qvlRunId": "63de6cd0-2b47-4747-80d9-604d12641d73",
+  "qvlOutput": "Output saved to: C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\docs\\evidence\\evolution-depth-color-qvl.md (12.2 KB, 86 lines). Read this file if needed."
+} Trace: 6 event(s).

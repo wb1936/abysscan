@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><script>for(const name of ['localStorage','sessionStorage']){const m=new Map();Object.defineProperty(window,name,{configurable:true,value:{getItem:k=>m.get(String(k))??null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}Object.defineProperty(document,'cookie',{configurable:true,get:()=>'',set:()=>{}});const originalFetch=window.fetch.bind(window);window.fetch=(input,options)=>{if(typeof input==='string'&&/^\/(locales|img)\//.test(input))input='/previews/windows11'+input;return originalFetch(input,options)};</script>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./favicon.ico" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="og:title" property="og:title" content="Win11 made in React" />
+    <meta
+      name="og:description"
+      property="og:description"
+      content="Win11 made in React"
+    />
+    <meta name="og:color" content="#303030" />
+    <link rel="apple-touch-icon" href="./favicon.png" />
+    
+    <meta name="description" content="Win11 made in React" />
+    <title>Win11 in React</title>
+    <link rel="stylesheet" href="./dycalendar.css" />
+    <script type="module" crossorigin src="./assets/local.js"></script>
+    <link rel="stylesheet" href="./assets/index.c72a4103.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+
+    <span id="root"></span>
+
+    <span id="brightoverlay"></span>
+
+    <script type="text/javascript" src="./dycalendar.js"></script>
+    
+    
+
+    
+  </body>
+</html>

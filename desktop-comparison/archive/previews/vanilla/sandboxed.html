@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><script>for(const name of ['localStorage','sessionStorage']){const data=new Map();Object.defineProperty(window,name,{configurable:true,value:{getItem:key=>data.get(String(key))??null,setItem:(key,value)=>data.set(String(key),String(value)),removeItem:key=>data.delete(String(key)),clear:()=>data.clear(),key:index=>[...data.keys()][index]??null,get length(){return data.size}}})}</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vanilla-desktop-os</title>
+    <link rel="stylesheet" href="./style/main.css">
+    <script src="./tailwind.js"></script>
+</head>
+
+<body>
+    <div id="desktop" class="w-full h-screen overflow-hidden bg-[url('./assets/wallpapers/1.webp')] bg-cover bg-center relative">
+        <div class="icons w-full h-full relative flex flex-col flex-wrap">            
+        </div>
+        <div id="context-menu" class="absolute hidden shadow-lg rounded-lg p-4 z-80">
+            <ul class="list-none m-0 p-0">
+                <li id="create-folder" class="hover:bg-gray-200/10 rounded mb-1 cursor-pointer"><img src="./assets/folder.png" alt="">Create Folder</li>
+                <li id="refresh" class="hover:bg-gray-200/10 rounded mb-1 cursor-pointer"><img src="./assets/refresh.png" alt="">Refresh</li>
+                <li id="change-wallpaper" class="hover:bg-gray-200/10 rounded mb-1 cursor-pointer"><img src="./assets/change-wallpaper.png" alt="">Change Wallpaper</li>
+                <li id="change-theme" class="hover:bg-gray-200/10 rounded mb-1 cursor-pointer"><img src="./assets/theme.png" alt="">Change Theme</li>
+                <li id="show-more-options" class="hover:bg-gray-200/10 rounded mb-1 cursor-pointer"><img src="./assets/options.png" alt="">Show more options</li>
+            </ul>
+        </div>
+         <div class="menu">
+            <input type="text" placeholder="Search for apps, settings and documents">
+            <div class="apps">
+                <div class="heading">
+                    <h1>Recommended</h1>
+                    <button>All Apps</button>
+                </div>
+                <div class="apps">
+                    <img src="./assets/file.png" alt="">
+                    <img src="./assets/folder.png" alt="">
+                    <img src="./assets/file-explorer.png" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="taskbar">
+            <div class="weather">
+                <img class="weather-icon" src="./assets/weather.png" alt="loading">
+                <div>
+                    <div class="weather-temp">25°C</div>
+                    <div class="weather-city">City</div>
+                </div>
+            </div>
+            <div class="btns">
+                <img class="window-btn" src="./assets/windows.png" alt="windows">
+            </div>
+            <div class="dateCalendar">
+                <div class="date">11:23pm</div>
+                <div class="calendar">28/06/2025</div>
+            </div>
+        </div>
+    </div>
+    <script src="./scripts/main.js"></script>
+</body>
+
+</html>

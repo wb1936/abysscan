@@ -1,0 +1,40 @@
+node-v22.23.3-linux-x64.tar.xz: OK
+--- proving the final policy in a throwaway network namespace
+table inet brz {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state established,related accept
+		ip saddr 10.77.0.9 tcp dport 4174 accept
+	}
+
+	chain output {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state established,related accept
+		ip daddr 10.77.0.9 tcp dport 4174 accept
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+}
+verifyNftablesPolicy: {"verified":true,"egressPolicy":"brz-drop-except-private-controller-v1","allowedEgress":["10.77.0.9/32"],"publicEgress":false}
+--- proving the real systemd unit starts the agent and attests in the same namespace
+● brz-guest-agent.service - Blast Radius Zero synthetic OAuth guest agent
+     Loaded: loaded (/etc/systemd/system/brz-guest-agent.service; enabled; preset: enabled)
+    Drop-In: /run/systemd/system/brz-guest-agent.service.d
+             └─proof.conf
+     Active: active (running) since Wed 2026-10-07 18:06:14 UTC; 3s ago
+   Main PID: 3662 (node)
+      Tasks: 7 (limit: 1000)
+     Memory: 14.2M (peak: 15.4M)
+        CPU: 180ms
+     CGroup: /system.slice/brz-guest-agent.service
+             └─3662 /usr/bin/node /opt/blast-radius/backend/guest-agent.mjs
+
+attestation: {"runId":"imageproof","snapshotSha256":"c1cda26362828b69266512052b97cb3729e3b052e4ade47c0a1e3383defe73c7","egressPolicy":"brz-drop-except-private-controller-v1","allowedEgress":["10.77.0.9/32"],"publicEgress":false,"guestAgentVersion":"synthetic-oauth-v1"}
+--- the host namespace has no nft tables yet:
+170
+--- cleaning for snapshot
+IMAGE_SHA256=1fcd1245ac7c2b5ba4789835c0a50e5cabc6153e6fc661d3b9d2e086a83250e6

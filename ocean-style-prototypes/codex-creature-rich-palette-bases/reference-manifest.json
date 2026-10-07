@@ -1,0 +1,38 @@
+[
+  {
+    "family": "anglerfish",
+    "reference": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/anglerfish-anatomy-style-reference.png",
+    "sha256": "e3b7b830f15025aead4b112546efbbfa844d48354e075826671998c92cb20d6a",
+    "purpose": "Family silhouette/proportions/view reference only. Ignore reference palette."
+  },
+  {
+    "family": "viperfish",
+    "reference": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/viperfish-anatomy-style-reference.png",
+    "sha256": "8b0ecdd8010dd087281dc0a162b7cd48d7e8bff8499c0a73a4abe3aaf600f115",
+    "purpose": "Family silhouette/proportions/view reference only. Ignore reference palette."
+  },
+  {
+    "family": "siphonophore",
+    "reference": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/siphonophore-anatomy-style-reference.png",
+    "sha256": "a8aa37077e7bb322b6c126f9dbf3b2fc16249f8f9ff309016c3e35a47def69e3",
+    "purpose": "Family silhouette/proportions/view reference only. Ignore reference palette."
+  },
+  {
+    "family": "isopod-host",
+    "reference": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/isopod-host-anatomy-style-reference.png",
+    "sha256": "32a860b7c044f7f5cf4b2247910f9ce16940abb5e58c29e8a60ee9f1ed096ee1",
+    "purpose": "Family silhouette/proportions/view reference only. Ignore reference palette."
+  },
+  {
+    "family": "cookiecutter",
+    "reference": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/cookiecutter-anatomy-style-reference.png",
+    "sha256": "7ec56bf501dba48e21ef8a66004e9ac3f2dd763be3c3cbfbc07c181f99252285",
+    "purpose": "Family silhouette/proportions/view reference only. Ignore reference palette."
+  },
+  {
+    "family": "octopus",
+    "reference": "ocean-style-prototypes/codex-creature-rich-palette-bases/inputs/octopus-anatomy-style-reference.png",
+    "sha256": "601f45952d1f8ece56970653f70ef88c47f3e3979026e92bdc6697501684ad71",
+    "purpose": "Family silhouette/proportions/view reference only. Ignore reference palette."
+  }
+]

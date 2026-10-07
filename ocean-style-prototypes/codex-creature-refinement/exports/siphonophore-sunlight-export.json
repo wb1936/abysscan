@@ -1,0 +1,40 @@
+{
+  "source": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\pilot\\siphonophore-sunlight-candidate.png",
+  "source_sha256": "01f886ca048d959be6601c32b161610d637cc172f2676415e15f3340457ae6cb",
+  "native_dimensions": [
+    1254,
+    1254
+  ],
+  "logical_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-sunlight-128.png",
+  "display_file": "C:\\SyncedProjects\\Websites\\Vultr-Phishing-Sandbox\\ocean-style-prototypes\\codex-creature-refinement\\exports\\siphonophore-sunlight-256.png",
+  "logical_dimensions": [
+    128,
+    128
+  ],
+  "display_dimensions": [
+    256,
+    256
+  ],
+  "visible_colours": 23,
+  "depth_exposure": {
+    "target_mean_srgb_luma": 130,
+    "native_export_mean_before": 121.48,
+    "game_mean_after": 129.74,
+    "brightness_gain": 1.0701
+  },
+  "removed_isolated_speck_pixels": 0,
+  "remaining_alpha_component_sizes": [
+    1510
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "visible_bbox": [
+    29,
+    16,
+    99,
+    112
+  ],
+  "transform": "Crop visible alpha bounds; fit into 96x96 within a 128x128 canvas (12.5% minimum margin); palette limit 24 without dithering; binary alpha; remove detached components of at most two logical pixels; approximate per-depth sRGB exposure normalization applied to each independently generated source; nearest-neighbour 2x display export. Generated native original remains unchanged."
+}

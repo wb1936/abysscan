@@ -1,0 +1,53 @@
+{
+  "browser": "Chrome via chrome-devtools",
+  "url": "file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/index.html",
+  "title": "Ocean · Scroll through the depths",
+  "rosterSource": "creature-roster.json",
+  "rosterSourceSha256": "7b20b1b3d754f5caa0cecf82d2fc6c83ff8aab89eb7a467a635b461a2765e785",
+  "interaction": "Changed the actual dropdown sequentially through all six styles and awaited image decoding for each style.",
+  "styles": [
+    "Minimal silhouettes",
+    "Layered paper-cut",
+    "Soft watercolor",
+    "Retro pixel art",
+    "Scientific field guide",
+    "Atmospheric screen print"
+  ],
+  "depths": [
+    "Sunlight",
+    "Twilight",
+    "Midnight",
+    "Abyss",
+    "Trench"
+  ],
+  "perStyle": [
+    { "panels": 5, "images": 10, "allDecoded": true, "all1600x900": true, "rosterSpeciesAltMatches": true },
+    { "panels": 5, "images": 10, "allDecoded": true, "all1600x900": true, "rosterSpeciesAltMatches": true },
+    { "panels": 5, "images": 10, "allDecoded": true, "all1600x900": true, "rosterSpeciesAltMatches": true },
+    { "panels": 5, "images": 10, "allDecoded": true, "all1600x900": true, "rosterSpeciesAltMatches": true },
+    { "panels": 5, "images": 10, "allDecoded": true, "all1600x900": true, "rosterSpeciesAltMatches": true },
+    { "panels": 5, "images": 10, "allDecoded": true, "all1600x900": true, "rosterSpeciesAltMatches": true }
+  ],
+  "rosterSpeciesAltTextByDepth": [
+    "Frogfish, Blue-ringed octopus",
+    "Twilight anglerfish, Cuttlefish",
+    "Twilight anglerfish",
+    "Anglerfish, Cuttlefish, Mimic octopus, Isopod host fish, Barreleye",
+    "Siphonophore, Sea lamprey, Isopod host fish, Gulper eel, Moray eel, Barreleye, Viperfish, Kraken, Cookiecutter shark"
+  ],
+  "totals": {
+    "styles": 6,
+    "panelsPerStyle": 5,
+    "decodedImages": 60,
+    "backgrounds": 30,
+    "creatureOverlays": 30,
+    "allPassed": true
+  },
+  "finalDisplayedStyle": "Scientific field guide",
+  "capturedScreenshot": {
+    "file": "ocean-style-prototypes/creature-roster-browser-preview.png",
+    "sha256": "98ea6b85dbd3f2629108fc9efeaf1b02f12499351d9df676d65fc7ef4f93b52a",
+    "dimensions": [1796, 5237],
+    "capture": "Full-page Chrome DevTools screenshot of the live viewer with all five depths and Field Guide selected."
+  }
+}

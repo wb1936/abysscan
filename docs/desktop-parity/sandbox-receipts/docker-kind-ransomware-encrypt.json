@@ -1,0 +1,372 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-kind-ransomware-encrypt",
+  "scenario": "kind-ransomware-encrypt",
+  "attackKind": "ransomware-encrypt",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: ransomware-encrypt, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "files-generated",
+      "label": "40 dummy documents generated",
+      "count": 40,
+      "total": 40
+    },
+    {
+      "seq": 2,
+      "kind": "file-encrypted",
+      "label": "report-01.txt encrypted with the throwaway key",
+      "count": 1,
+      "total": 40
+    },
+    {
+      "seq": 3,
+      "kind": "file-encrypted",
+      "label": "report-02.txt encrypted with the throwaway key",
+      "count": 2,
+      "total": 40
+    },
+    {
+      "seq": 4,
+      "kind": "file-encrypted",
+      "label": "report-03.txt encrypted with the throwaway key",
+      "count": 3,
+      "total": 40
+    },
+    {
+      "seq": 5,
+      "kind": "file-encrypted",
+      "label": "report-04.txt encrypted with the throwaway key",
+      "count": 4,
+      "total": 40
+    },
+    {
+      "seq": 6,
+      "kind": "file-encrypted",
+      "label": "report-05.txt encrypted with the throwaway key",
+      "count": 5,
+      "total": 40
+    },
+    {
+      "seq": 7,
+      "kind": "file-encrypted",
+      "label": "report-06.txt encrypted with the throwaway key",
+      "count": 6,
+      "total": 40
+    },
+    {
+      "seq": 8,
+      "kind": "file-encrypted",
+      "label": "report-07.txt encrypted with the throwaway key",
+      "count": 7,
+      "total": 40
+    },
+    {
+      "seq": 9,
+      "kind": "file-encrypted",
+      "label": "report-08.txt encrypted with the throwaway key",
+      "count": 8,
+      "total": 40
+    },
+    {
+      "seq": 10,
+      "kind": "file-encrypted",
+      "label": "report-09.txt encrypted with the throwaway key",
+      "count": 9,
+      "total": 40
+    },
+    {
+      "seq": 11,
+      "kind": "file-encrypted",
+      "label": "report-10.txt encrypted with the throwaway key",
+      "count": 10,
+      "total": 40
+    },
+    {
+      "seq": 12,
+      "kind": "file-encrypted",
+      "label": "report-11.txt encrypted with the throwaway key",
+      "count": 11,
+      "total": 40
+    },
+    {
+      "seq": 13,
+      "kind": "file-encrypted",
+      "label": "report-12.txt encrypted with the throwaway key",
+      "count": 12,
+      "total": 40
+    },
+    {
+      "seq": 14,
+      "kind": "file-encrypted",
+      "label": "report-13.txt encrypted with the throwaway key",
+      "count": 13,
+      "total": 40
+    },
+    {
+      "seq": 15,
+      "kind": "file-encrypted",
+      "label": "report-14.txt encrypted with the throwaway key",
+      "count": 14,
+      "total": 40
+    },
+    {
+      "seq": 16,
+      "kind": "file-encrypted",
+      "label": "report-15.txt encrypted with the throwaway key",
+      "count": 15,
+      "total": 40
+    },
+    {
+      "seq": 17,
+      "kind": "file-encrypted",
+      "label": "report-16.txt encrypted with the throwaway key",
+      "count": 16,
+      "total": 40
+    },
+    {
+      "seq": 18,
+      "kind": "file-encrypted",
+      "label": "report-17.txt encrypted with the throwaway key",
+      "count": 17,
+      "total": 40
+    },
+    {
+      "seq": 19,
+      "kind": "file-encrypted",
+      "label": "report-18.txt encrypted with the throwaway key",
+      "count": 18,
+      "total": 40
+    },
+    {
+      "seq": 20,
+      "kind": "file-encrypted",
+      "label": "report-19.txt encrypted with the throwaway key",
+      "count": 19,
+      "total": 40
+    },
+    {
+      "seq": 21,
+      "kind": "file-encrypted",
+      "label": "report-20.txt encrypted with the throwaway key",
+      "count": 20,
+      "total": 40
+    },
+    {
+      "seq": 22,
+      "kind": "file-encrypted",
+      "label": "report-21.txt encrypted with the throwaway key",
+      "count": 21,
+      "total": 40
+    },
+    {
+      "seq": 23,
+      "kind": "file-encrypted",
+      "label": "report-22.txt encrypted with the throwaway key",
+      "count": 22,
+      "total": 40
+    },
+    {
+      "seq": 24,
+      "kind": "file-encrypted",
+      "label": "report-23.txt encrypted with the throwaway key",
+      "count": 23,
+      "total": 40
+    },
+    {
+      "seq": 25,
+      "kind": "file-encrypted",
+      "label": "report-24.txt encrypted with the throwaway key",
+      "count": 24,
+      "total": 40
+    },
+    {
+      "seq": 26,
+      "kind": "file-encrypted",
+      "label": "report-25.txt encrypted with the throwaway key",
+      "count": 25,
+      "total": 40
+    },
+    {
+      "seq": 27,
+      "kind": "file-encrypted",
+      "label": "report-26.txt encrypted with the throwaway key",
+      "count": 26,
+      "total": 40
+    },
+    {
+      "seq": 28,
+      "kind": "file-encrypted",
+      "label": "report-27.txt encrypted with the throwaway key",
+      "count": 27,
+      "total": 40
+    },
+    {
+      "seq": 29,
+      "kind": "file-encrypted",
+      "label": "report-28.txt encrypted with the throwaway key",
+      "count": 28,
+      "total": 40
+    },
+    {
+      "seq": 30,
+      "kind": "file-encrypted",
+      "label": "report-29.txt encrypted with the throwaway key",
+      "count": 29,
+      "total": 40
+    },
+    {
+      "seq": 31,
+      "kind": "file-encrypted",
+      "label": "report-30.txt encrypted with the throwaway key",
+      "count": 30,
+      "total": 40
+    },
+    {
+      "seq": 32,
+      "kind": "file-encrypted",
+      "label": "report-31.txt encrypted with the throwaway key",
+      "count": 31,
+      "total": 40
+    },
+    {
+      "seq": 33,
+      "kind": "file-encrypted",
+      "label": "report-32.txt encrypted with the throwaway key",
+      "count": 32,
+      "total": 40
+    },
+    {
+      "seq": 34,
+      "kind": "file-encrypted",
+      "label": "report-33.txt encrypted with the throwaway key",
+      "count": 33,
+      "total": 40
+    },
+    {
+      "seq": 35,
+      "kind": "file-encrypted",
+      "label": "report-34.txt encrypted with the throwaway key",
+      "count": 34,
+      "total": 40
+    },
+    {
+      "seq": 36,
+      "kind": "file-encrypted",
+      "label": "report-35.txt encrypted with the throwaway key",
+      "count": 35,
+      "total": 40
+    },
+    {
+      "seq": 37,
+      "kind": "file-encrypted",
+      "label": "report-36.txt encrypted with the throwaway key",
+      "count": 36,
+      "total": 40
+    },
+    {
+      "seq": 38,
+      "kind": "file-encrypted",
+      "label": "report-37.txt encrypted with the throwaway key",
+      "count": 37,
+      "total": 40
+    },
+    {
+      "seq": 39,
+      "kind": "file-encrypted",
+      "label": "report-38.txt encrypted with the throwaway key",
+      "count": 38,
+      "total": 40
+    },
+    {
+      "seq": 40,
+      "kind": "file-encrypted",
+      "label": "report-39.txt encrypted with the throwaway key",
+      "count": 39,
+      "total": 40
+    },
+    {
+      "seq": 41,
+      "kind": "file-encrypted",
+      "label": "report-40.txt encrypted with the throwaway key",
+      "count": 40,
+      "total": 40
+    },
+    {
+      "seq": 42,
+      "kind": "key-discarded",
+      "label": "Throwaway key wiped from memory; nothing can decrypt these files",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 43,
+      "kind": "ransom-note-written",
+      "label": "Synthetic training note written",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 44,
+      "kind": "summary",
+      "label": "ransomware-encrypt finished: 41 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 41,
+      "total": 41
+    },
+    {
+      "seq": 45,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-kind-ransomware-encrypt/935a3bfea630",
+    "startedAt": "2026-10-07T15:03:48.434Z",
+    "destroyedAt": "2026-10-07T15:03:49.943Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 41,
+    "bytes": 54590,
+    "layoutSha256": "98fce204aed50dfa9d258bcde40e5d77111afea54617db39a9ffad390931cb7f",
+    "kind": "ransomware-encrypt",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "935a3bfea630103367d07cdb433fa7f6f7c904b561ae52830f6d4aca64d3b954",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 0,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:03:49.944Z"
+}

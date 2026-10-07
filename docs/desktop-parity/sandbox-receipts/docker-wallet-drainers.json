@@ -1,0 +1,120 @@
+{
+  "ok": true,
+  "error": null,
+  "runId": "sb-wallet-drainers",
+  "scenario": "wallet-drainers",
+  "attackKind": "wallet-drain",
+  "mode": "docker",
+  "status": "destroyed",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "provisioned",
+      "label": "Sandbox ready: wallet-drain, no network, synthetic data"
+    },
+    {
+      "seq": 1,
+      "kind": "wallet-connected",
+      "label": "Synthetic wallet connected to the fake site",
+      "count": 1,
+      "total": 1
+    },
+    {
+      "seq": 2,
+      "kind": "approval-signed",
+      "label": "Unlimited approval 1 signed on the synthetic ledger",
+      "count": 1,
+      "total": 2
+    },
+    {
+      "seq": 3,
+      "kind": "approval-signed",
+      "label": "Unlimited approval 2 signed on the synthetic ledger",
+      "count": 2,
+      "total": 2
+    },
+    {
+      "seq": 4,
+      "kind": "asset-drained",
+      "label": "Ledger entry 1: 100 TESTCOIN moved to the fake drainer",
+      "count": 100,
+      "total": 400
+    },
+    {
+      "seq": 5,
+      "kind": "asset-drained",
+      "label": "Ledger entry 2: 100 TESTCOIN moved to the fake drainer",
+      "count": 200,
+      "total": 400
+    },
+    {
+      "seq": 6,
+      "kind": "asset-drained",
+      "label": "Ledger entry 3: 100 TESTCOIN moved to the fake drainer",
+      "count": 300,
+      "total": 400
+    },
+    {
+      "seq": 7,
+      "kind": "asset-drained",
+      "label": "Ledger entry 4: 100 TESTCOIN moved to the fake drainer",
+      "count": 400,
+      "total": 400
+    },
+    {
+      "seq": 8,
+      "kind": "summary",
+      "label": "wallet-drain finished: 3 synthetic artifacts, 0 bytes left the sandbox",
+      "count": 3,
+      "total": 3
+    },
+    {
+      "seq": 9,
+      "kind": "destroyed",
+      "label": "Container removed; docker inspect confirms it is gone",
+      "count": 1,
+      "total": 1
+    }
+  ],
+  "receipt": {
+    "provider": "docker",
+    "instance": "brz-sandbox-sb-wallet-drainers/333acd7afc27",
+    "startedAt": "2026-10-07T15:07:25.254Z",
+    "destroyedAt": "2026-10-07T15:07:27.134Z",
+    "teardownConfirmed": true,
+    "egress": "none",
+    "dataset": "synthetic"
+  },
+  "evidence": {
+    "artifacts": 3,
+    "bytes": 426,
+    "layoutSha256": "9250f6e2c3042039c6297b30c973df8504178cb35d156bdd8f164ef4015a784f",
+    "kind": "wallet-drain",
+    "interfaces": [
+      "lo"
+    ],
+    "nonLoopbackInterfaces": 0
+  },
+  "isolation": {
+    "containerId": "333acd7afc2702a909d5e9654ec82b0b8b0d7c7654a359f99df122eacbe4d330",
+    "networkMode": "none",
+    "networks": [
+      "none"
+    ],
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "10001:10001",
+    "memoryBytes": 134217728,
+    "pidsLimit": 32,
+    "nanoCpus": 500000000,
+    "exitCode": 0,
+    "imageId": "sha256:6226588a5ae2c95aca853d00901ef188a89d431597e3290b9762f7cc64b87157"
+  },
+  "publish": {
+    "posted": 12,
+    "failures": []
+  },
+  "savedAt": "2026-10-07T15:07:27.139Z"
+}

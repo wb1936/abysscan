@@ -1,0 +1,153 @@
+{
+  "budget": 0.6,
+  "style": "rd_plus__retro",
+  "outputs": [
+    {
+      "file": "images/legend-bec-01.png",
+      "job_id": "legend-bec",
+      "group": "legend-sprite",
+      "title": "Legend sprite: bec",
+      "subject": "bec",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 13515,
+      "sha256": "d3b6d5d33c0bd58dfea5aa88663405b470da7f598010032874f7ebaad1a24e99",
+      "prompt": "One mimic octopus: rounded mantle and eight flowing arms banded in cream and dark brown stripes, two small eyes, side view, compact readable silhouette. Isolated single creature on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, no scenery, no text, no border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/legend-card-fraud-01.png",
+      "job_id": "legend-card-fraud",
+      "group": "legend-sprite",
+      "title": "Legend sprite: card-fraud",
+      "subject": "card-fraud",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 5814,
+      "sha256": "023fbb58e24a601c9c49e63808505de83636f396de37edabacf081739546c4f1",
+      "prompt": "One sea lamprey: long slender eel-like olive teal body with mottled spots, round sucker-disc mouth ringed with many small ivory teeth, small eye, gentle S-curve, side view. Isolated single creature on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, no scenery, no text, no border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/legend-espionage-01.png",
+      "job_id": "legend-espionage",
+      "group": "legend-sprite",
+      "title": "Legend sprite: espionage",
+      "subject": "espionage",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 10766,
+      "sha256": "c9b53816d1f53c94f5664b4f04a7d9d8449032c9705fdff5cc90bc0bac6a6060",
+      "prompt": "One barreleye fish: dark navy teal body, transparent glassy dome head with two upward-pointing green tubular eyes visible inside it, small fins and forked tail, side view. Isolated single creature on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, no scenery, no text, no border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/legend-social-01.png",
+      "job_id": "legend-social",
+      "group": "legend-sprite",
+      "title": "Legend sprite: social",
+      "subject": "social",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 10346,
+      "sha256": "ac85f5e911ab05dc7dd8b804bafd3cbfb1c877a795c9c79c37376e9ef6f3709b",
+      "prompt": "One cuttlefish: oval teal mantle with a wavy fin skirt along both sides, W-shaped pupils, eight short arms and two longer feeding tentacles, bands of colour rolling over its skin, three-quarter view. Isolated single creature on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, no scenery, no text, no border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/legend-vulnerability-01.png",
+      "job_id": "legend-vulnerability",
+      "group": "legend-sprite",
+      "title": "Legend sprite: vulnerability",
+      "subject": "vulnerability",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 5297,
+      "sha256": "42622bd69726012a77898ca08fb573ae7bb55283ac35169772b33d18b5d61b22",
+      "prompt": "One moray eel peeking out of a dark rocky crevice: mottled olive green head and neck with open toothed jaws coming out of the rock hole, side view. Isolated single creature on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, no scenery, no text, no border.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/legend-wiper-01.png",
+      "job_id": "legend-wiper",
+      "group": "legend-sprite",
+      "title": "Legend sprite: wiper",
+      "subject": "wiper",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 10081,
+      "sha256": "fbd05b0ade2652e5d7283f343f0345bbfd98cbc05506aa8a9edebd67022c5e27",
+      "prompt": "One gulper eel: small body with an enormous loose open mouth pouch, thin whip-like tail ending in a glowing pink-white light tip, dark teal, side view. Isolated single creature on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, no scenery, no text, no border.",
+      "seed": 416,
+      "model": "rd_plus"
+    }
+  ],
+  "failures": [],
+  "reserved_cost": 0.36,
+  "actual_success_cost": 0.36
+}

@@ -1,0 +1,16 @@
+Generated and verified all 25 requested native candidates. **No target cells remain.** The parent should still review the exported sprites; file creation does not mean they passed.
+
+The PNGs are in `C:\SyncedProjects\Websites\Vultr-Phishing-Sandbox\ocean-style-prototypes\codex-creature-refinement\remaining\`, named `<family>-<depth>.png`:
+
+- **Anglerfish:** sunlight, midnight, abyss, trench
+- **Viperfish:** sunlight, twilight, abyss, trench
+- **Siphonophore:** twilight, midnight, abyss, trench
+- **Isopod-host:** twilight, midnight, abyss, trench
+- **Cookiecutter:** sunlight, twilight, midnight, abyss, trench
+- **Octopus:** twilight, midnight, abyss, trench
+
+[Generation report](</C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-creature-refinement/remaining/generation-report.json>) records each exact prompt, native source path, references, dimensions, alpha checks, and SHA-256 hashes. Final checks found 25 unique files, all native sources present, matching source/copy hashes, no metadata issues, and an empty remaining-target list.
+
+**Review notes:** The first preview for each family showed the requested defining anatomy. Octopus/Twilight has eight visible tips, but some arms sit close to the canvas edges. All 25 native PNGs have fully transparent corners, but their measured alpha includes partially transparent pixels; the raw images remain unchanged.
+
+There were no image-generation or quota errors. Two report-write errors occurred and were recovered; both are recorded in the report.

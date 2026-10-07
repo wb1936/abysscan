@@ -1,0 +1,127 @@
+{
+  "budget_microdollars": 3500000,
+  "estimated_microdollars": 3160000,
+  "expected_outputs": 32,
+  "jobs": [
+    {
+      "id": "minimal-silhouettes-octopus",
+      "cost_microdollars": 60000,
+      "output_count": 2,
+      "style": "rd_fast__1_bit"
+    },
+    {
+      "id": "minimal-silhouettes-anglerfish",
+      "cost_microdollars": 60000,
+      "output_count": 2,
+      "style": "rd_fast__1_bit"
+    },
+    {
+      "id": "paper-cut-octopus",
+      "cost_microdollars": 360000,
+      "output_count": 2,
+      "style": "rd_pro__simple"
+    },
+    {
+      "id": "paper-cut-anglerfish",
+      "cost_microdollars": 360000,
+      "output_count": 2,
+      "style": "rd_pro__simple"
+    },
+    {
+      "id": "watercolor-octopus",
+      "cost_microdollars": 120000,
+      "output_count": 2,
+      "style": "rd_plus__watercolor"
+    },
+    {
+      "id": "watercolor-anglerfish",
+      "cost_microdollars": 120000,
+      "output_count": 2,
+      "style": "rd_plus__watercolor"
+    },
+    {
+      "id": "pixel-art-octopus",
+      "cost_microdollars": 120000,
+      "output_count": 2,
+      "style": "rd_plus__retro"
+    },
+    {
+      "id": "pixel-art-anglerfish",
+      "cost_microdollars": 120000,
+      "output_count": 2,
+      "style": "rd_plus__retro"
+    },
+    {
+      "id": "field-guide-octopus",
+      "cost_microdollars": 360000,
+      "output_count": 2,
+      "style": "rd_pro__painterly"
+    },
+    {
+      "id": "field-guide-anglerfish",
+      "cost_microdollars": 360000,
+      "output_count": 2,
+      "style": "rd_pro__painterly"
+    },
+    {
+      "id": "screen-print-octopus",
+      "cost_microdollars": 120000,
+      "output_count": 2,
+      "style": "rd_plus__textured"
+    },
+    {
+      "id": "screen-print-anglerfish",
+      "cost_microdollars": 120000,
+      "output_count": 2,
+      "style": "rd_plus__textured"
+    },
+    {
+      "id": "turnaround-octopus",
+      "cost_microdollars": 60000,
+      "output_count": 1,
+      "style": "rd_plus__character_turnaround"
+    },
+    {
+      "id": "turnaround-anglerfish",
+      "cost_microdollars": 60000,
+      "output_count": 1,
+      "style": "rd_plus__character_turnaround"
+    },
+    {
+      "id": "spritesheet-octopus",
+      "cost_microdollars": 180000,
+      "output_count": 1,
+      "style": "rd_pro__spritesheet"
+    },
+    {
+      "id": "spritesheet-anglerfish",
+      "cost_microdollars": 180000,
+      "output_count": 1,
+      "style": "rd_pro__spritesheet"
+    },
+    {
+      "id": "palette-edit-octopus",
+      "cost_microdollars": 60000,
+      "output_count": 1,
+      "style": "rd_plus__default"
+    },
+    {
+      "id": "palette-edit-anglerfish",
+      "cost_microdollars": 60000,
+      "output_count": 1,
+      "style": "rd_plus__default"
+    },
+    {
+      "id": "idle-animation-octopus",
+      "cost_microdollars": 140000,
+      "output_count": 1,
+      "style": "rd_advanced_animation__idle"
+    },
+    {
+      "id": "idle-animation-anglerfish",
+      "cost_microdollars": 140000,
+      "output_count": 1,
+      "style": "rd_advanced_animation__idle"
+    }
+  ]
+}

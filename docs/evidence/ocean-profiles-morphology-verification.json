@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "integrated-candidate-preview; morphology refresh pending",
+  "route": "http://127.0.0.1:4199/ocean-profiles.html",
+  "scope": "The six-family/five-depth profile matrix now maps five depth cells to three morphology forms per family. The standalone six-style/five-depth art viewer and evolution gallery remain separate; original Octopus sources remain unchanged.",
+  "mapping": {
+    "sunlight": "base-rich shared with Twilight",
+    "twilight": "base-rich shared with Sunlight",
+    "midnight": "midnight-abyss shared with Abyss",
+    "abyss": "midnight-abyss shared with Midnight",
+    "trench": "advanced Trench form"
+  },
+  "squid": {
+    "displayLabel": "Squid / Kraken",
+    "sourceTaxonomyLabelPreserved": "Octopus / kraken",
+    "basePreview": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/squid-kraken-v1/app-preview/squid-base-rich-256.png",
+    "midnightAbyssPreview": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/squid-kraken-v1/app-preview/squid-midnight-abyss-256.png",
+    "trenchPreview": "ocean-style-prototypes/codex-creature-depth-evolution/revisions/squid-kraken-v1/app-preview/squid-trench-256.png",
+    "originalOctopusAssetsOverwritten": false
+  },
+  "catalogue": {
+    "profileCells": 30,
+    "scenarioEntries": 60,
+    "scenariosPerDepth": 12,
+    "familyAnchors": 30,
+    "freePicks": 30,
+    "evidenceStatusCounts": {"sourced": 45, "partial": 13, "unsupported": 2},
+    "partialAndUnsupportedNotesShown": true
+  },
+  "validation": {
+    "focusedTests": "node --test tests/ocean-profiles.test.mjs tests/browser-integration.test.mjs — 15 passed, 0 failed",
+    "fullSerialTests": "node --test --test-concurrency=1 tests/*.test.mjs — 253 passed, 0 failed",
+    "api": "30 profiles, 60 scenarios; 18 distinct morphology PNG URLs return HTTP 200, SHA-256 matches, 256x256 RGBA",
+    "browserConsoleErrors": 0,
+    "responsive": "390x844; matrix row bounds stayed within viewport; all five depth groups remain available.",
+    "desktopMatrixScreenshot": ".playwright-mcp/page-2026-10-07T10-41-49-023Z.png",
+    "squidBaseModalScreenshot": ".playwright-mcp/page-2026-10-07T10-46-57-536Z.png",
+    "squidMidnightModalScreenshot": ".playwright-mcp/page-2026-10-07T10-48-18-111Z.png",
+    "squidTrenchModalScreenshot": ".playwright-mcp/page-2026-10-07T10-49-15-096Z.png",
+    "mobileMatrixScreenshot": ".playwright-mcp/page-2026-10-07T10-51-21-525Z.png"
+  },
+  "limitations": [
+    "Midnight/Abyss and Trench art shown in the page are v1 candidate previews, not accepted final evolutions; they are visibly marked redraw pending.",
+    "The separate reviewer returned CONFIRM for the fresh batch of 12 native Codex image-generation requests because quota/usage is unknown. The user gave broad authorization, but an exact confirmation for that account usage is still pending. No new generation requests, purchases, subscriptions, or credit buys were made.",
+    "The training-scene GIFs remain the existing assets; the profile matrix cards and modal display the three-form static morphology images."
+  ]
+}

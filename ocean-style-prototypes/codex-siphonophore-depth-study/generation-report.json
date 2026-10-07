@@ -1,0 +1,102 @@
+{
+  "generated_on": "2026-10-06",
+  "tool": "image_gen.imagegen (built-in Codex image generation)",
+  "call_evidence": "Sunlight generated first and visually inspected in the native tool preview. Four separate reference-guided native generation calls followed, each using 01-sunlight.png as its sole referenced_image_path. Tool output paths are recorded per asset. Native source files were left in the Codex generated_images staging folder.",
+  "transparency": "transparent_background=true was requested for all calls. PNG color type 6 confirms RGBA; the saved output corner sample has alpha 0 and body sample has nonzero alpha.",
+  "copy_verification": "Each project PNG was copied byte-for-byte from its native source. SHA-256 values match source and project copy.",
+  "assets": [
+    {
+      "file": "01-sunlight.png",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a110f5-fe44-7040-9e04-8c4bd8c8fe0d\\exec-3191ecda-a432-4204-896a-68458136b4ed.png",
+      "reference_images": [],
+      "prompt": "Use case: stylized-concept\nAsset type: square transparent pixel-art UI illustration for an ocean-depth prototype\nPrimary request: one original full-body siphonophore colony inspired by a long-stemmed physonect / Apolemia colony, centered and diagonally oriented in a gentle S curve. This is one connected colonial animal, not separate animals.\nSubject and required anatomy: a thin, continuous central stolon is visibly connected from leading end to trailing end through the full gently S-curved diagonal colony. Attach 10–14 repeated SMALL translucent bell-shaped swimming units in clearly visible serial groups along the same stem. Leave small gaps between units so each attachment to the shared stem reads at thumbnail size. Attach several feeding/defensive zooids farther down this SAME stem, plus several fine, delicate filaments attached to the same colony. One SMALL float at the leading end is allowed, no larger than one swimming unit. The dominant structure is the visibly connected modular chain.\nStyle/medium: restrained 16-bit / PC98 retro pixel art, crisp visible square pixel clusters, stepped contours, limited palette, virtual pixel grid around 128x128. This must look like pixel art, not smoothly painted art, glossy 3D, or vector art.\nComposition/framing: full-body centered square composition, generous transparent margins, full connected colony and every filament wholly inside the canvas. Keep a consistent silhouette, framing, zooid layout, and direction suitable as the master design for four depth-color variants.\nLighting/mood: Sunlight tier, clear ambient visibility, very little glow.\nColor palette: turquoise and sea-green zooids, warm cream translucent edges, subtle golden highlights on top-facing edges.\nConstraints: request a true transparent alpha background; no checkerboard. No text, labels, border, scenery, ground shadow, detached body pieces, or extra body parts.\nAvoid: a single jellyfish umbrella with tentacles, separate floating jellyfish, shrimp or exoskeleton, fish head, face, eyes, mouth, monster evolution, giant umbrella, detached fragments, cropped filaments. Keep the thin shared stem and serial modular chain as the unmistakable main silhouette.",
+      "native": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG",
+        "png_color_type": 6,
+        "alpha_channel": true,
+        "transparent_corner_sample": true,
+        "body_sample_alpha": 248,
+        "bytes": 691550,
+        "sha256": "3D3D23368045129714032C11F9128A062033CFBB3BC5F9519ADB759574D3306C"
+      }
+    },
+    {
+      "file": "02-twilight.png",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a110f5-fe44-7040-9e04-8c4bd8c8fe0d\\exec-f3381d33-a39e-475a-99b8-d3006c2038fe.png",
+      "reference_images": [
+        "01-sunlight.png"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: square transparent pixel-art UI illustration, one variant in a five-depth ocean set\nInput images: Image 1 is the Sunlight source image and the sole structure reference.\nPrimary request: create a new native image-generation output as a depth-color treatment of Image 1. Preserve its exact connected siphonophore colony architecture, silhouette, direction, framing, body-part count, swimming-unit count and positions, zooid positions, filaments, and all attachment points. Keep the same full-body gently S-curved diagonal composition and generous transparent margins. Change only colors, local illumination, and depth mood.\nSubject: the same single long-stemmed physonect / Apolemia-inspired colony in Image 1. Keep the same thin continuous central stolon visibly connected from leading to trailing end, the same repeated small translucent bell-shaped swimming units in serial groups attached along that stem, the same smaller feeding/defensive zooids and fine filaments attached to the same colony. Do not add, remove, detach, merge, enlarge, or rearrange body parts. Preserve thumbnail legibility of the connected modular chain.\nStyle/medium: restrained 16-bit / PC98 retro pixel art, crisp square pixel clusters, stepped contours, limited palette, same visual treatment as the reference, not smooth painted art or glossy 3D.\nComposition/framing: square full-body centered; preserve Image 1's complete silhouette and direction; whole colony and every filament inside frame.\nBackground: request true transparent alpha, as in Image 1; no checkerboard, scenery, border, text, labels, or shadow.\nAvoid: any single-jellyfish umbrella interpretation, a giant umbrella, separate animals, detached body fragments, shrimp/exoskeleton, fish head, face, eyes, mouth, monster evolution, crop, or structural redesign. This is the same one connected colony, with color and lighting only.\nDepth-specific palette and light: Twilight tier: cobalt and muted teal body, lavender shadows, several small cyan luminous nodes or bands. Lower ambient light than Sunlight while preserving clear outline and connected stem.",
+      "native": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG",
+        "png_color_type": 6,
+        "alpha_channel": true,
+        "transparent_corner_sample": true,
+        "body_sample_alpha": 252,
+        "bytes": 679398,
+        "sha256": "9E39C28D1F1E897E57739FEB7A5B40B736DD17D4AC9E47AAB0C845C5014E0BA3"
+      }
+    },
+    {
+      "file": "03-midnight.png",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a110f5-fe44-7040-9e04-8c4bd8c8fe0d\\exec-2e5a5618-6b78-4fc6-9930-0ef506ec2b68.png",
+      "reference_images": [
+        "01-sunlight.png"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: square transparent pixel-art UI illustration, one variant in a five-depth ocean set\nInput images: Image 1 is the Sunlight source image and the sole structure reference.\nPrimary request: create a new native image-generation output as a depth-color treatment of Image 1. Preserve its exact connected siphonophore colony architecture, silhouette, direction, framing, body-part count, swimming-unit count and positions, zooid positions, filaments, and all attachment points. Keep the same full-body gently S-curved diagonal composition and generous transparent margins. Change only colors, local illumination, and depth mood.\nSubject: the same single long-stemmed physonect / Apolemia-inspired colony in Image 1. Keep the same thin continuous central stolon visibly connected from leading to trailing end, the same repeated small translucent bell-shaped swimming units in serial groups attached along that stem, the same smaller feeding/defensive zooids and fine filaments attached to the same colony. Do not add, remove, detach, merge, enlarge, or rearrange body parts. Preserve thumbnail legibility of the connected modular chain.\nStyle/medium: restrained 16-bit / PC98 retro pixel art, crisp square pixel clusters, stepped contours, limited palette, same visual treatment as the reference, not smooth painted art or glossy 3D.\nComposition/framing: square full-body centered; preserve Image 1's complete silhouette and direction; whole colony and every filament inside frame.\nBackground: request true transparent alpha, as in Image 1; no checkerboard, scenery, border, text, labels, or shadow.\nAvoid: any single-jellyfish umbrella interpretation, a giant umbrella, separate animals, detached body fragments, shrimp/exoskeleton, fish head, face, eyes, mouth, monster evolution, crop, or structural redesign. This is the same one connected colony, with color and lighting only.\nDepth-specific palette and light: Midnight tier: indigo and violet shadowed body. Add a visibly broken cyan luminous chain that follows the same connected stem, with strong local highlight to dark-body contrast. Preserve the whole colony's legibility.",
+      "native": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG",
+        "png_color_type": 6,
+        "alpha_channel": true,
+        "transparent_corner_sample": true,
+        "body_sample_alpha": 253,
+        "bytes": 690852,
+        "sha256": "089340F8C7948D3E6EABB48AD7249F6853DDC148E784C8D13A335F54430407B9"
+      }
+    },
+    {
+      "file": "04-abyss.png",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a110f5-fe44-7040-9e04-8c4bd8c8fe0d\\exec-0113cb44-2643-42cf-98ed-143fc734af32.png",
+      "reference_images": [
+        "01-sunlight.png"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: square transparent pixel-art UI illustration, one variant in a five-depth ocean set\nInput images: Image 1 is the Sunlight source image and the sole structure reference.\nPrimary request: create a new native image-generation output as a depth-color treatment of Image 1. Preserve its exact connected siphonophore colony architecture, silhouette, direction, framing, body-part count, swimming-unit count and positions, zooid positions, filaments, and all attachment points. Keep the same full-body gently S-curved diagonal composition and generous transparent margins. Change only colors, local illumination, and depth mood.\nSubject: the same single long-stemmed physonect / Apolemia-inspired colony in Image 1. Keep the same thin continuous central stolon visibly connected from leading to trailing end, the same repeated small translucent bell-shaped swimming units in serial groups attached along that stem, the same smaller feeding/defensive zooids and fine filaments attached to the same colony. Do not add, remove, detach, merge, enlarge, or rearrange body parts. Preserve thumbnail legibility of the connected modular chain.\nStyle/medium: restrained 16-bit / PC98 retro pixel art, crisp square pixel clusters, stepped contours, limited palette, same visual treatment as the reference, not smooth painted art or glossy 3D.\nComposition/framing: square full-body centered; preserve Image 1's complete silhouette and direction; whole colony and every filament inside frame.\nBackground: request true transparent alpha, as in Image 1; no checkerboard, scenery, border, text, labels, or shadow.\nAvoid: any single-jellyfish umbrella interpretation, a giant umbrella, separate animals, detached body fragments, shrimp/exoskeleton, fish head, face, eyes, mouth, monster evolution, crop, or structural redesign. This is the same one connected colony, with color and lighting only.\nDepth-specific palette and light: Abyss tier: deep navy and cold teal body, thin pale-blue rim illumination, sparse luminous nodes. Keep the stem and the whole outline readable; avoid black-on-black disappearance.",
+      "native": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG",
+        "png_color_type": 6,
+        "alpha_channel": true,
+        "transparent_corner_sample": true,
+        "body_sample_alpha": 253,
+        "bytes": 660417,
+        "sha256": "53B2C77ADD3ABAF7A3A0E213F227364A4E4E9DDFA4917BCE3A3618B353890216"
+      }
+    },
+    {
+      "file": "05-trench.png",
+      "native_source": "C:\\Users\\warcr\\.codex\\generated_images\\01a110f5-fe44-7040-9e04-8c4bd8c8fe0d\\exec-5a94e724-c414-470e-a7b5-460789f36d5f.png",
+      "reference_images": [
+        "01-sunlight.png"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: square transparent pixel-art UI illustration, one variant in a five-depth ocean set\nInput images: Image 1 is the Sunlight source image and the sole structure reference.\nPrimary request: create a new native image-generation output as a depth-color treatment of Image 1. Preserve its exact connected siphonophore colony architecture, silhouette, direction, framing, body-part count, swimming-unit count and positions, zooid positions, filaments, and all attachment points. Keep the same full-body gently S-curved diagonal composition and generous transparent margins. Change only colors, local illumination, and depth mood.\nSubject: the same single long-stemmed physonect / Apolemia-inspired colony in Image 1. Keep the same thin continuous central stolon visibly connected from leading to trailing end, the same repeated small translucent bell-shaped swimming units in serial groups attached along that stem, the same smaller feeding/defensive zooids and fine filaments attached to the same colony. Do not add, remove, detach, merge, enlarge, or rearrange body parts. Preserve thumbnail legibility of the connected modular chain.\nStyle/medium: restrained 16-bit / PC98 retro pixel art, crisp square pixel clusters, stepped contours, limited palette, same visual treatment as the reference, not smooth painted art or glossy 3D.\nComposition/framing: square full-body centered; preserve Image 1's complete silhouette and direction; whole colony and every filament inside frame.\nBackground: request true transparent alpha, as in Image 1; no checkerboard, scenery, border, text, labels, or shadow.\nAvoid: any single-jellyfish umbrella interpretation, a giant umbrella, separate animals, detached body fragments, shrimp/exoskeleton, fish head, face, eyes, mouth, monster evolution, crop, or structural redesign. This is the same one connected colony, with color and lighting only.\nDepth-specific palette and light: Trench tier: near-black blue body, a few icy-white node lights, restrained violet contour accents. Use the darkest, sparsest treatment while keeping the whole shared-stem structure discernible.",
+      "native": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG",
+        "png_color_type": 6,
+        "alpha_channel": true,
+        "transparent_corner_sample": true,
+        "body_sample_alpha": 253,
+        "bytes": 676784,
+        "sha256": "7F79BCA5279D2410102D55B0AF861402C241E350872FCD11FC3459E1EACC93FD"
+      }
+    }
+  ]
+}
