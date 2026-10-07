@@ -1,0 +1,33 @@
+PASS worm-fell: reached mail 
+PASS worm-fell: reached consent 
+PASS worm-fell: swap to macos keeps windows, mail and step 
+PASS worm-fell: macos shell renders the current revision 10 vs 10
+PASS worm-fell: reached mailbox 
+PASS worm-fell: worm copies in Sent 
+PASS worm-fell: malicious process in the world 
+PASS worm-fell: attack caption over the macos shell 
+PASS worm-fell: swap to windows keeps windows, mail and step 
+PASS worm-fell: windows shell renders the current revision 16 vs 16
+PASS worm-fell: debrief on the fell path fell
+PASS worm-fell: debrief window visible 
+PASS worm-fell: no page errors 
+PASS worm-safe: swap to macos keeps windows, mail and step 
+PASS worm-safe: macos shell renders the current revision 2 vs 2
+PASS worm-safe: debrief on the safe path safe
+PASS worm-safe: debrief window visible 
+PASS worm-safe: lure moved to Junk 
+PASS worm-safe: no attack played 
+PASS worm-safe: no page errors 
+PASS twilight-fell: swap to macos keeps windows, mail and step 
+PASS twilight-fell: macos shell renders the current revision 0 vs 0
+PASS twilight-fell: reached signin 
+PASS twilight-fell: reached mfa 
+PASS twilight-fell: code texted to Messages 
+PASS twilight-fell: swap to windows keeps windows, mail and step 
+PASS twilight-fell: windows shell renders the current revision 13 vs 13
+PASS twilight-fell: malicious process in the world 
+PASS twilight-fell: attack caption over the windows shell 
+PASS twilight-fell: debrief on the fell path fell
+PASS twilight-fell: debrief window visible 
+PASS twilight-fell: no page errors 
+PASS twilight-safe: reached signin 

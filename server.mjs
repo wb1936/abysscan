@@ -24,6 +24,7 @@ import { DesktopEventHub, EVENT_MAX_BYTES, EVENTS_TOKEN_MIN_LENGTH, parseDesktop
 import { computeDesktopBuildId } from './backend/desktop-world-build.mjs';
 import { readAvatar } from './backend/desktop-avatars.mjs';
 import { runScenario, SANDBOX_MODES, vultrGateReport } from './backend/sandbox/controller.mjs';
+import { createDetonationRoutes } from './backend/detonation/routes.mjs';
 import { loadScenarioKinds } from './backend/sandbox/scenarios.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -210,6 +211,7 @@ export function createAppServer({
   desktopSandboxMode = process.env.DESKTOP_SANDBOX_MODE,
   sandboxRunner = runScenario,
   sandboxEnv = process.env,
+  detonation = createDetonationRoutes(),
 } = {}) {
   const publicOrigin = parsePublicOrigin(configuredPublicOrigin);
   const worldSource = createDesktopWorldSource({
@@ -248,6 +250,8 @@ export function createAppServer({
       sendJson(response, 400, { error: 'Invalid request path.' });
       return;
     }
+
+    if (await detonation.handle(request, response, pathname, { publicOrigin, buildId })) return;
 
     if (pathname === HACKATHON_PROOF_PATH) {
       if (!originIsAllowed(request, publicOrigin)) {
@@ -801,6 +805,7 @@ export function createAppServer({
   const closeServer = server.close.bind(server);
   server.close = callback => {
     desktopEvents.close();
+    detonation.stop();
     return closeServer(callback);
   };
   return server;

@@ -304,13 +304,25 @@
     {
       "description": "lock screen: email under the name",
       "expected": 1
+    },
+    {
+      "description": "replay: an encrypted file shows a padlock badge on its icon",
+      "expected": 1
+    },
+    {
+      "description": "replay: a new Safari tab opens the world homepage",
+      "expected": 1
+    },
+    {
+      "description": "replay: Settings opens the Login Items pane",
+      "expected": 1
     }
   ],
   "files": [
     {
       "file": "assets/macos-final.js",
-      "bytes": 2427541,
-      "sha256": "a3cd1613abab4d9681eb3dad6aa20a6be6fdc0c8b9da873b284cebd0dab659a7"
+      "bytes": 2429165,
+      "sha256": "b3273b091a5f0db7b48fd97ae6d287b6b1317d18671aa0b33e1544ceb847a319"
     },
     {
       "file": "index.html",
@@ -324,8 +336,8 @@
     },
     {
       "file": "world-model.js",
-      "bytes": 86559,
-      "sha256": "119381dd36461462bc834255623f0e5a716666bb637261344d86f557a641a677"
+      "bytes": 87896,
+      "sha256": "d6b80dab5e4f93b463081099ade0bcd6a022eed972290ff860c23017cafd2009"
     },
     {
       "file": "assets/index-BqrKPhU7.css",

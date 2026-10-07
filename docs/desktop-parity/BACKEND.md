@@ -105,11 +105,17 @@ DESKTOP_WORLD_URL=http://127.0.0.1:9000 node server.mjs
 DESKTOP_WORLD_URL=https://controller.vultr.example DESKTOP_WORLD_ALLOW_HOSTS=controller.vultr.example node server.mjs
 ```
 
+### Detonation replay
+
+`backend/detonation/replay.mjs` is a controller of this stream (SPEC §9.1). `evidenceToPatches(evidence, {path, label})` returns the patches for one job: a first patch with the seeded user (Dana) and files, then one patch per evidence item that changes the desktop, merged down to at most 30 so the hub's 32-event history keeps the whole replay. `publish(jobId, patches, {hub | baseUrl, token})` posts them in order to `run=<jobId>`. `/desktop.html?job=<jobId>` follows that run (and plays on the flagship profile when `profile` is missing). New world fields: `fs.nodes[].encrypted`, `data.startup`, `data.screenshots`, `data.web.homepage` ([`SYNC-AUDIT.md`](SYNC-AUDIT.md) §4). The replay owns `data.processes`, `data.startup`, `data.screenshots` and the notification lists for its run, so it sends them whole (see Limits).
+
 ## 4. Tests and evidence
 
 ```sh
 node --test tests/desktop-world-backend.test.mjs   # unit + HTTP + the real parent subscribed to a real server
 node tests/desktop-world-stream-e2e.mjs             # headless Chromium, both final shells (ports 4470/4471)
+node --test tests/detonation-replay.test.mjs        # every SPEC §9.1 row as a world patch
+node tools/e2e/desktops-e2e.mjs replay              # invoice.py replay in both shells, with an OS switch
 ```
 
 - `tests/desktop-world-backend.test.mjs`: URL and allowlist rules; `DESKTOP_WORLD_DIR`; an upstream controller (validated world, no forwarded cookie or `Authorization`, invalid, redirecting and oversized answers refused); event validation; hub caps and replay; `/api/health`; POST access rules, size cap and refusals; a dropped stream replaying the missed event once; the token gate; and the real `desktop.js` in a VM, subscribed through HTTP, applying a POSTed patch and replacement, refusing and logging an unchecked event, and reopening a refused stream with `?last=`.

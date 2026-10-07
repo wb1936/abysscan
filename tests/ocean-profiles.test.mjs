@@ -92,11 +92,11 @@ test('catalog builds thirty profiles and maps them to thirty depth-coloured morp
   assert.equal(squid.creature, 'Octopus / kraken', 'source taxonomy label remains unchanged');
 });
 
-test('profile actions use the requested victim-action ladder, not legacy SEV', () => {
+test('profile depths use the harm tiers, not legacy SEV', () => {
   const { profiles } = loadOceanProfiles(root);
-  assert.equal(profiles.find(profile => profile.id === 'deception-sunlight').action, 'Open or run a malicious file');
-  assert.equal(profiles.find(profile => profile.id === 'deception-twilight').action, 'Disclose a factor or approve attacker-induced MFA');
-  assert.equal(profiles.find(profile => profile.id === 'deception-midnight').action, 'Give the attacker a password, without an additional factor');
-  assert.equal(profiles.find(profile => profile.id === 'deception-abyss').action, 'Navigate or authorise without surrendering authentication secrets or running files');
-  assert.equal(profiles.find(profile => profile.id === 'deception-trench').action, 'No fresh response by the displayed victim');
+  assert.equal(profiles.find(profile => profile.id === 'deception-sunlight').action, 'Clean');
+  assert.equal(profiles.find(profile => profile.id === 'deception-twilight').action, 'Risky or inconclusive');
+  assert.equal(profiles.find(profile => profile.id === 'deception-midnight').action, 'Steals');
+  assert.equal(profiles.find(profile => profile.id === 'deception-abyss').action, 'Takes control');
+  assert.equal(profiles.find(profile => profile.id === 'deception-trench').action, 'Destroys');
 });

@@ -49,6 +49,16 @@ const NodeIcon = ({ world, node, size }) => {
     const src = node.id === "trash" ? (trashedItems(world).length ? "win/bin" : "win/bin-em") : FOLDER_ICONS[node.id] || "win/folder";
     return <img className="fx-icon" src={`img/icon/${src}.png`} width={size} height={size} alt="" draggable={false} />;
   }
+  // A file the sandbox replay found encrypted: the document icon with a padlock badge.
+  if (node.encrypted)
+    return (
+      <span className="fx-fileicon fx-encrypted" data-encrypted="true" title="Encrypted" style={{ width: size, height: size }}>
+        <Fa i="faFileLines" reg />
+        <span className="fx-lockbadge" data-lock-badge="true">
+          <Fa i="faLock" />
+        </span>
+      </span>
+    );
   if (isImage(node)) return <img className="fx-thumb" src={imageSrc(world, node)} style={{ width: size, height: size * 0.78 }} alt="" draggable={false} />;
   // Same art as the desktop and Start for text documents.
   if (node.kind === "file" && /^text\//.test(node.mime || "text/")) return <img className="fx-icon" src="img/icon/notepad.png" width={size} height={size} alt="" draggable={false} />;

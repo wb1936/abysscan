@@ -1,0 +1,5 @@
+{
+  "detonation-ocean/detonate": "sha256:02d08d461d952b8c2d0180387af51d76d53fb10f2c04c9ff2e8535c47cf678d2",
+  "detonation-ocean/collect": "sha256:9f271b35bfbed5f154143a5d0bb9ed081bd4573a8224cb24c25dec0eaca06a3c",
+  "detonation-ocean/analyse": "sha256:bfb90ba42c6d0e8a18e436dcf7eb283473278cb8875804921a361de484c0d7c9"
+}

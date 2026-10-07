@@ -1,0 +1,20 @@
+{
+  "status": "succeeded",
+  "task_id": "ae0de05d-7482-4d55-90f3-206a093ca137",
+  "created_at": 1791413777,
+  "updated_at": 1791413796,
+  "result": {
+    "created_at": 1791413796,
+    "credit_cost": 1,
+    "balance_cost": 0.06,
+    "base64_images": [
+      "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFS0lEQVR4nO2Zf0yUZQDHP3f33su9HCdHdyDJQeGc6ExMT2lNRUUd80dW6D+5tf6tVpuarlXkLLWyyTSmc+XcylbTlqUzcairxhKnDh2QazCCCkxBSPA4Du/X0x9wF7+5UHy2ej/bu73vy/O8z/c+9/w6XoMQgv8zRtkBZKMLkB1ANroA2QFkowuQHUA2ugDZAWSjC5AdQDa6ANkBZKMLkB1ANroA2QFkowuQHUA2ugDZAWSjC5AdQDa6gIE3FJvzgb0p0ewuYbKmCsXmkvZ2ZpCAoKfV8KCC+dqbDKpZYemCXMzmRCkSlKFu+tqbDEa7Syx7Mhej3SXiVCu+lhrDeATwtTcZzI5Msf3zYkzWVBHy3hyXdoZFCDHsgZog1OxlYt6eQwI1QYxUdqyHJTFN5G3dJxzuPJG3dZ8wJTjGpZ3hDsNoL0cVm1MYugOcqixh1ayVBAId9+0b0uwu0e3rAsCkxmPo9hBWNcJBPwBGRSUc9GNS4xHhIAD3u4cMOQT6YjZZCE6wAXCqsgSzI1ME2hrGFCIypxhUM+FuH4s3v821OC/JwsItQzfJwoJmTeCPrlYy4p0UpJrYW98crT/jrpW+85IIB3sFGTGoNsaSa9Rl0NfeZBD+ACvmreW1byuYtmljTCuFlpIltJQsYXZkCs3uElpKlqhqa6Dk4lEqb9RSfbsR5dJ5MuKdHN3yUrRe2Svretr1drKmYD0bJk8E4PvNG2lRQ9izsjBrVqraGjh9+RjXPM3sOFjE9v3bUGzOaJtmR6b44Mhnwjl3qdBSssRwmUcdAgAPOR8VPmMcd/1ejCFYtOkNyg8UEwz5CXf7+pVVrYn4vR3sPLQLgDUF6wF4LCUTQyCIwagQ8nf1lg5E6ylhI0FjuPfKPChDZDgo4RDCYqbk4gkKz9Tg83ZS+9VJfv6xmOkZCwl6Wg3QM7w0ReHO3c7ovTELgJ7uu3RBLkteyKe9rRW7w0l7WysAl1sseJI0kkrPARDMmc+MG78yKW8WAHOyp3Clqg6AvfXNHH5m/ohtRT5Y0bNuCs/UkFR6jtmr3VxusVB56ht++HoHi+Y+x5GyL3g43siSdYVcOLsPgOzM5fgDwZjnipgFmKypAmDLh1u4+l3FoL9X3Gpm1qoClk9P6Hd/TvaUfteuKTmYvXWD6qfb0gAoq62m8EwNn778PK/u/ISfjh+no+IYjZ7rpNvSaPRcZ3rGQjpv1zMpNZs/b1YB0Oi5DsA01xKMFg3FpBIM+VFCAXztTffWA7SULJHrdlO58HEA2ooODDnh5K9YP+hhWemp0fNIj1ibn8Ox0kv95FypqmNtfk5Uhk1LJ6xqeDtqSUiazNXqkwDMnvkUnbfrKautJnfqTLZ9fBC7wwnA7t2HAXAn98wbF8rPc6fj9xF7QswCZr75OtXv7cKa4cJbVzOi1b70nfkBFJOKNcOFJ2Bk8aTkaLnZq93Rc7vDyTsvvsWJ8qOsfOJpdhws6vfMyBCMnBdteBdh6Vmpgp7YckWIaR8AFqB38vvo/Zg//D/PcIl4oyl6PdS3Euk9Fbea6WioZ/v+bZz9pZPyA8Xkut0Di0cpPf3lve0LRtspmRLSROSwJE8d8y7Nkjw15vrG+Ili3p5Dwhg/UVgS08Z1ZzhiD5iQ+IjoCoeAf9+1BqLYnGKk5SiC2ZEpFJNKwNc24vJ1vxhWQGTtB8bth9BANLtLBEIwIU7hr9bfHkibMS+D/1X0/wjJDiAbXYDsALLRBcgOIBtdgOwAstEFyA4gG12A7ACy0QXIDiAbXYDsALLRBcgOIBtdgOwAstEFyA4gm78B9uJAU9Wd/rsAAAAASUVORK5CYII="
+    ],
+    "output_urls": [],
+    "model": "rd_plus",
+    "remaining_credits": 0,
+    "remaining_balance": 0.79,
+    "request_id": "ae0de05d-7482-4d55-90f3-206a093ca137",
+    "outputs_retained_until": 1791500177
+  }
+}

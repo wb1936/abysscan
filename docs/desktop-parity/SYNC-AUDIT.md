@@ -94,6 +94,10 @@ Rules for every new store: optional key (old worlds stay valid), **absent means 
 | **App Store** updatesDone, purchasedFictional | `installed` | exists / local | installs are `installed`; the Updates tab is static sample content (software updates are `data.updates`) |
 | **Activity Monitor** simulated processes, speed, tab | `data.processes` (scene) | exists / local | the simulation is decoration |
 | **Authenticator**, **Software Update** | `data.mfa`, `data.updates` | exists | |
+| **Finder / File Explorer** locked icon | `fs.nodes[].encrypted` (replay) | exists | padlock badge on the file icon in both shells |
+| **Login Items** (Settings) / **Startup apps** (Task Manager) | `data.startup` (replay, read-only) | exists | |
+| **Safari / Edge** homepage | `data.web.homepage` (replay) | exists | a new tab and Edge's Home button open it |
+| **"What the program showed"** window | `data.screenshots` (replay, read-only) | exists | parent-drawn above the active shell, like the debrief |
 
 ## 4. New world shapes
 
@@ -154,6 +158,12 @@ data.terminal: { cwd: folderId (a live fs folder), history: [line≤500] }    //
 
 data.stickies: [{ id, text: ≤4000, color: 'yellow'|'pink'|'blue'|'green'|'purple'|'gray',
                   x, y: int 0–2000, w, h: int 60–2000, collapsed: bool }]     // [50], last = on top
+
+// Detonation replay (SPEC §9.1; written by backend/detonation/replay.mjs, read-only in the shells):
+data.startup: [{ id, name: line≤80, command: line≤200 }]                   // Windows Startup apps / macOS Login items
+data.screenshots: [{ id, caption: line≤160, image: same-origin path | data:image URL }]   // [8]; "What the program showed"
+data.web.homepage?: 'scene:<pageId>'                                        // must name a page in data.web.pages
+fs.nodes[].encrypted?: bool                                                 // files only: locked icon
 
 // New optional fields on existing items:
 data.messages.threads[].pinned?: bool

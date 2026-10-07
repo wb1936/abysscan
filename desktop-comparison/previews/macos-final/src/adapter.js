@@ -228,6 +228,7 @@
       const content = item.contentId ? next.data.contents[item.contentId] : undefined;
       const converted = { id: item.id, parentId: item.id === 'home' ? 'users' : item.parentId, name: item.name, kind: item.kind,
         mime: item.mime ?? undefined, created: time, modified: time, trashed: item.trashed };
+      if (item.encrypted) converted.encrypted = true;
       if (content?.text !== undefined) converted.content = content.text;
       if (content?.asset) converted.assetUrl = assetUrl(content.asset) ?? './photo-1.jpg';
       if (item.kind === 'app') {
@@ -899,6 +900,7 @@
     for (const node of Object.values(M.fs.getState().nodes)) {
       if (node.kind === 'app' || ['root', 'applications', 'apps-utilities', 'users'].includes(node.id)) continue;
       nodes[node.id] = { id: node.id, parentId: node.parentId === 'users' ? 'root' : node.parentId, name: node.name, kind: node.kind, trashed: Boolean(node.trashed) };
+      if (node.encrypted) nodes[node.id].encrypted = true;
       if (node.kind === 'file' && typeof node.content === 'string') {
         nodes[node.id].contentId = `c-${node.id}`;
         contents[`c-${node.id}`] = { text: node.content };
@@ -934,7 +936,9 @@
         alarms: M.clock.getState().alarms.map(alarm => ({ id: alarm.id, time: minutes(alarm.minutes), label: alarm.label, enabled: alarm.enabled })),
         updates: world?.data.updates, mfa: world?.data.mfa,
         processes: M.processes().procs.filter(proc => proc.kind === 'scene' && !proc.dead).map(proc => ({ id: proc.sceneId, name: proc.name })),
-        web: { pages: Object.fromEntries(M.safariSites.map(site => [site.url.slice(6), {}])) },
+        // Login Items and Safari's homepage are drawn straight from the world.
+        startup: world?.data.startup,
+        web: { pages: Object.fromEntries(M.safariSites.map(site => [site.url.slice(6), {}])), homepage: world?.data.web?.homepage },
         ...Object.fromEntries(Object.entries(BINDINGS).map(([store, binding]) => [store, binding.fromNative(binding.native().getState())])),
       },
     });
@@ -1435,6 +1439,8 @@
     const app = /^image\//.test(node.mime ?? '') ? 'photos' : 'texteditor';
     if (isInstalledCanonical(app)) emit({ kind: 'open-app', app, payload: { fileId } });
   };
+  // The page a new Safari tab opens (data.web.homepage), else undefined for the start page.
+  window.__oceanHomepage = () => world?.data.web?.homepage;
   // Safari's scene:<id> page: the scene-provided data.web page (brand, display URL, heading, body, choice buttons;
   // no inputs, no frames), else a neutral placeholder. Choice buttons are explicit scene choices.
   window.__oceanScenePage = (url, jsx) => {

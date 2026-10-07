@@ -1,0 +1,12 @@
+{
+  "status": "failed",
+  "task_id": "2bf7feb6-70db-44af-bbee-3b50db69fee5",
+  "created_at": 1791414034,
+  "updated_at": 1791414035,
+  "error": {
+    "status_code": 502,
+    "code": "inference_failed",
+    "message": "Unable to run inference.",
+    "request_id": "2bf7feb6-70db-44af-bbee-3b50db69fee5"
+  }
+}

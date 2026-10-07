@@ -53,7 +53,7 @@
   const CORE_APPS = Object.freeze(['files', 'settings']);
   // Synced app stores (SYNC-AUDIT.md §4): optional, absent means empty.
   const SYNCED_DATA = Object.freeze(['browser', 'media', 'photos', 'whiteboard', 'calculator', 'clock', 'terminal', 'stickies']);
-  const OPTIONAL_DATA = Object.freeze(['alarms', 'updates', 'mfa', 'processes', 'web', ...SYNCED_DATA]);
+  const OPTIONAL_DATA = Object.freeze(['alarms', 'updates', 'mfa', 'processes', 'startup', 'screenshots', 'web', ...SYNCED_DATA]);
   const UPDATE_STATUSES = Object.freeze(['available', 'installed']);
   const WINDOW_ID_INTENTS = Object.freeze(['close-window', 'focus-window', 'minimize', 'restore', 'maximize', 'fullscreen']);
   const DATA_OPS = Object.freeze({
@@ -175,7 +175,8 @@
   }
 
   function nodeProblem(node, id, nodes, installed) {
-    if (!hasKeys(node, ['id', 'parentId', 'name', 'kind', 'mime', 'size', 'modified', 'trashed'], ['appId', 'contentId', 'desktopPos'])) return 'fs-node';
+    if (!hasKeys(node, ['id', 'parentId', 'name', 'kind', 'mime', 'size', 'modified', 'trashed'], ['appId', 'contentId', 'desktopPos', 'encrypted'])) return 'fs-node';
+    if (Object.hasOwn(node, 'encrypted') && !(isBool(node.encrypted) && node.kind === 'file')) return 'fs-node';
     if (node.id !== id || !isId(id) || !NODE_KINDS.includes(node.kind) || !isBool(node.trashed) || !isTime(node.modified) ||
         !isIntIn(node.size, 0, 1e9) || !nullable(node.mime, value => isLine(value, 80))) return 'fs-node';
     if (id === 'root' ? node.parentId !== null || node.name !== '' : !isFileName(node.name) || !isId(node.parentId) || !nodes[node.parentId]) return 'fs-node';
@@ -256,6 +257,10 @@
     (!Object.hasOwn(item, 'mem') || (typeof item.mem === 'number' && item.mem >= 0 && item.mem <= 1e6)) &&
     (!Object.hasOwn(item, 'publisher') || isLine(item.publisher, 80)) && (!Object.hasOwn(item, 'suspicious') || isBool(item.suspicious)) &&
     (!Object.hasOwn(item, 'endChoice') || isId(item.endChoice));
+  // Items the sandbox replay shows (SPEC §9.1): a startup or login item, and a screenshot the program drew under Wine.
+  const startupOk = item => hasExactKeys(item, ['id', 'name', 'command']) && isId(item.id) && isLine(item.name, 80) && isLine(item.command, 200);
+  const screenshotOk = item => hasExactKeys(item, ['id', 'caption', 'image']) && isId(item.id) && isLine(item.caption, 160) &&
+    typeof item.image === 'string' && WALLPAPER_URL_RE.test(item.image) && !item.image.includes('..');
   const webChoiceOk = choice => hasKeys(choice, ['label', 'choiceId'], ['style']) && isLine(choice.label, 60) && isId(choice.choiceId) &&
     (!Object.hasOwn(choice, 'style') || choice.style === 'primary' || choice.style === 'secondary');
   const pageOk = page => hasKeys(page, ['title', 'url', 'body', 'choices'], ['brand', 'heading', 'insecure']) && isLine(page.title, 120) &&
@@ -383,9 +388,13 @@
     if (Object.hasOwn(data, 'mfa') && !(hasExactKeys(data.mfa, ['accounts', 'prompts']) && listOk(data.mfa.accounts, mfaAccountOk) &&
         listOk(data.mfa.prompts, mfaPromptOk))) return 'data-mfa';
     if (Object.hasOwn(data, 'processes') && !listOk(data.processes, processOk)) return 'data-processes';
-    if (Object.hasOwn(data, 'web') && !(hasKeys(data.web, ['pages'], ['favorites']) && isRecord(data.web.pages) &&
+    if (Object.hasOwn(data, 'startup') && !listOk(data.startup, startupOk)) return 'data-startup';
+    if (Object.hasOwn(data, 'screenshots') && !(Array.isArray(data.screenshots) && data.screenshots.length <= 8 && listOk(data.screenshots, screenshotOk))) return 'data-screenshots';
+    if (Object.hasOwn(data, 'web') && !(hasKeys(data.web, ['pages'], ['favorites', 'homepage']) && isRecord(data.web.pages) &&
         Object.keys(data.web.pages).length <= 64 && Object.entries(data.web.pages).every(([id, page]) => isId(id) && pageOk(page)) &&
-        (!Object.hasOwn(data.web, 'favorites') || (Array.isArray(data.web.favorites) && data.web.favorites.length <= 16 && data.web.favorites.every(favoriteOk))))) return 'data-web';
+        (!Object.hasOwn(data.web, 'favorites') || (Array.isArray(data.web.favorites) && data.web.favorites.length <= 16 && data.web.favorites.every(favoriteOk))) &&
+        // The page a new browser tab opens (replay: a hijacked homepage).
+        (!Object.hasOwn(data.web, 'homepage') || (isSceneUrl(data.web.homepage) && Object.hasOwn(data.web.pages, data.web.homepage.slice(6)))))) return 'data-web';
     for (const store of SYNCED_DATA) if (Object.hasOwn(data, store) && !SYNCED_CHECKS[store](data[store])) return `data-${store}`;
     return null;
   }
@@ -1302,7 +1311,7 @@
       fs: Object.values(world.fs?.nodes ?? {}).filter(node => node.kind !== 'app' && node.id !== 'root')
         .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map(node => {
           const text = node.contentId ? contents[node.contentId]?.text : undefined;
-          return { ...pick(node, ['id', 'parentId', 'name', 'kind', 'trashed']), ...(typeof text === 'string' ? { text } : {}) };
+          return { ...pick(node, ['id', 'parentId', 'name', 'kind', 'trashed']), ...(node.encrypted ? { encrypted: true } : {}), ...(typeof text === 'string' ? { text } : {}) };
         }),
       notifications: { banners: (world.notifications?.banners ?? []).map(notification), history: (world.notifications?.history ?? []).map(notification) },
       data: {
@@ -1320,7 +1329,9 @@
         updates: (data.updates ?? []).map(item => pick(item, ['id', 'status'])),
         mfa: { accounts: (data.mfa?.accounts ?? []).map(item => item.id), prompts: (data.mfa?.prompts ?? []).map(item => item.id) },
         processes: (data.processes ?? []).map(item => pick(item, ['id', 'name'])),
+        startup: (data.startup ?? []).map(item => pick(item, ['id', 'name'])),
         web: Object.keys(data.web?.pages ?? {}).sort(),
+        homepage: data.web?.homepage ?? null,
         ...Object.fromEntries(SYNCED_DATA.map(store => [store, normaliseStore(store, data[store])])),
       },
       highlight: world.scene?.highlight ?? null,

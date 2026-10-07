@@ -72,10 +72,12 @@
   };
 
   function spriteFor(e) {
-    const c = e.c, art = ART[e.a.vector];
+    if (e.a.school) return schoolFor(e);
+    const c = e.c, art = e.a.sprite ? { face: -1, k: 1.33 } : ART[e.a.vector];
     if (!art) return null;
-    const url = art.sheet ? `/ui/abyss/pixel/creatures/${art.sheet}-${DEPTH[e.a.sev]}-spritesheet.png` : `/ui/abyss/pixel/creatures/${art.single}.png`;
-    const frames = art.sheet ? FRAMES : 1;
+    // Ocean creatures name their own sprite (data/creatures.json); the legacy records pick one by family and depth.
+    const url = e.a.sprite ? `/${e.a.sprite}` : art.sheet ? `/ui/abyss/pixel/creatures/${art.sheet}-${DEPTH[e.a.sev]}-spritesheet.png` : `/ui/abyss/pixel/creatures/${art.single}.png`;
+    const frames = /spritesheet/.test(url) ? FRAMES : 1;
     const material = new T.SpriteMaterial({ transparent: true, alphaTest: 0.5, depthWrite: true, fog: false, toneMapped: false });
     const sprite = new T.Sprite(material);
     sprite.visible = false; sprite.renderOrder = 2;
@@ -91,12 +93,14 @@
     camera = cam;
     const c = e.c;
     if (c.inner) c.inner.visible = false;
+    if (e.a.ghost) { e.hid = true; return; } // framing placeholder: never drawn, never picked
     let st = e.__sprite;
     if (st === undefined) {
       if (e.out >= 0.985) return;
       st = e.__sprite = spriteFor(e) || null;
     }
     if (!st) return;
+    if (st.school) return school(e, st, cam, dt);
     const { sprite, material, art } = st;
     const visible = st.ready && e.out < 0.985;
     sprite.visible = visible;
@@ -116,12 +120,74 @@
     const toRight = st.flip * art.face * -1 > 0; // art that looks left is drawn as-is when the creature swims left
     st.tex.repeat.x = toRight ? 1 / st.frames : -1 / st.frames;
     st.tex.offset.x = toRight ? frame / st.frames : (frame + 1) / st.frames;
-    sprite.position.y = !art.sheet && !still ? Math.round(Math.sin(performance.now() / 700 + st.phase) * 3) * (c.L / 48) : 0;
+    sprite.position.y = st.frames === 1 && !still ? Math.round(Math.sin(performance.now() / 700 + st.phase) * 3) * (c.L / 48) : 0;
     // Brightness follows the renderer's own light for this creature (torch, hover) with a readable floor.
     const lit = Math.max(0.34, Math.min(1, c.u?.uVis?.value ?? 1));
-    const k = lit * (art.sheet ? 1 : SHADE[e.a.sev]) * (1 + 0.3 * (e.hi || 0));
+    const k = lit * (st.frames > 1 ? 1 : SHADE[e.a.sev]) * (1 + 0.3 * (e.hi || 0));
     material.color.setScalar(Math.min(1.35, k * 1.12));
     material.opacity = 1 - e.out;
+    if (e.halo) e.halo.visible = false;
+    if (e.glints) for (const g of e.glints) g.s.visible = false;
+  }
+
+  // ---- Ocean fish schools --------------------------------------------------------------------------------------
+  // One anchor creature per school (GET /api/ocean). Up to 30 billboarded fish swim around it; the pixel fish is
+  // the stand-in from pixel-fish.js (data/fish.json has no art yet).
+  const SCHOOL_FISH = 30;
+  const schoolArt = new Map();
+  function schoolTexture(species) {
+    let art = schoolArt.get(species);
+    if (art) return art;
+    const cv = window.PixelFish.canvas(species);
+    const make = (flip) => {
+      const t = new T.Texture(cv);
+      t.magFilter = 1003; t.minFilter = 1003; t.generateMipmaps = false; t.colorSpace = 'srgb';
+      if (flip) { t.repeat.set(-1, 1); t.offset.set(1, 0); }
+      t.needsUpdate = true;
+      return t;
+    };
+    art = { right: make(false), left: make(true), aspect: cv.height / cv.width };
+    schoolArt.set(species, art);
+    return art;
+  }
+  function schoolFor(e) {
+    const { species, count } = e.a.school, textures = schoolTexture(species);
+    // Materials are per school: a species can have a Sunlight and a Twilight school, lit differently.
+    const material = (map) => new T.SpriteMaterial({ map, transparent: true, alphaTest: 0.5, depthWrite: true, fog: false, toneMapped: false });
+    const art = { right: material(textures.right), left: material(textures.left), aspect: textures.aspect };
+    let seed = 0;
+    for (const ch of species) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+    const n = Math.min(SCHOOL_FISH, count), radius = e.c.L * (0.55 + 0.02 * n);
+    const fish = Array.from({ length: n }, () => {
+      const sprite = new T.Sprite(art.right);
+      sprite.renderOrder = 2;
+      e.c.group.add(sprite);
+      return { sprite, x: (rnd() - 0.5) * 2 * radius, y: (rnd() - 0.5) * radius, z: (rnd() - 0.5) * radius, phase: rnd() * 6.283, speed: 0.6 + rnd() * 0.6 };
+    });
+    e.r = Math.max(e.r, radius * 1.1); // picking and the hover tag cover the whole school
+    return { school: true, art, fish, radius, flip: 1, v: 0, last: null };
+  }
+  function school(e, st, cam, dt) {
+    const c = e.c, m = cam.matrixWorld.elements, p = c.group.position;
+    if (st.last) {
+      const vx = ((p.x - st.last[0]) * m[0] + (p.y - st.last[1]) * m[1] + (p.z - st.last[2]) * m[2]) / Math.max(dt, 1e-3);
+      st.v += (vx - st.v) * Math.min(1, dt * 4);
+      if (Math.abs(st.v) > 0.03 * c.L) st.flip = st.v > 0 ? 1 : -1;
+    }
+    st.last = [p.x, p.y, p.z];
+    const visible = e.out < 0.985, gs = c.group.scale.x || 1, w = (c.L * 0.5) / gs, now = still ? 0 : performance.now() / 1000;
+    const lit = Math.max(0.34, Math.min(1, c.u?.uVis?.value ?? 1)) * SHADE[e.a.sev] * (1 + 0.3 * (e.hi || 0));
+    for (const f of st.fish) {
+      const { sprite } = f;
+      sprite.visible = visible;
+      if (!visible) continue;
+      sprite.material = st.flip > 0 ? st.art.right : st.art.left;
+      sprite.material.color.setScalar(Math.min(1.35, lit * 1.12));
+      sprite.material.opacity = 1 - e.out;
+      sprite.scale.set(w, w * st.art.aspect, 1);
+      sprite.position.set((f.x + Math.sin(now * f.speed + f.phase) * st.radius * 0.18) / gs, (f.y + Math.sin(now * f.speed * 1.3 + f.phase) * st.radius * 0.1) / gs, f.z / gs);
+    }
     if (e.halo) e.halo.visible = false;
     if (e.glints) for (const g of e.glints) g.s.visible = false;
   }

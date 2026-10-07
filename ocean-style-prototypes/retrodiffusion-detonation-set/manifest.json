@@ -1,0 +1,707 @@
+{
+  "budget": 9.0,
+  "outputs": [
+    {
+      "file": "images/still-snipe-eel-a1-01.png",
+      "job_id": "still-snipe-eel-a1",
+      "group": "still",
+      "title": "snipe-eel still",
+      "subject": "snipe-eel",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 3039,
+      "sha256": "6ab025420a60956de1821326227f7dc3fe9e973cb0eefda2e9347c07cc5e51ed",
+      "prompt": "One snipe eel: extremely thin, long ribbon-like body in a gentle S-curve, dark brown-teal back and pale belly, long narrow beak-like jaws curving apart at the tips, small eye, tapering threadlike tail, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 517,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-vampire-squid-a1-01.png",
+      "job_id": "still-vampire-squid-a1",
+      "group": "still",
+      "title": "vampire-squid still",
+      "subject": "vampire-squid",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 8295,
+      "sha256": "5824ae9e9260c6fa3fb07e5f41e6fb80ff4e015101a8256a973de650fc550482",
+      "prompt": "One vampire squid: deep red-black bell-shaped body, webbed cloak joining eight short arms with small cream spines along the inner edge, two large glossy blue eyes, two small ear-like fins on top, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 518,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-kraken-a1-01.png",
+      "job_id": "still-kraken-a1",
+      "group": "still",
+      "title": "kraken still",
+      "subject": "kraken",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 12618,
+      "sha256": "0be1c5dbc654d3f122b0ba9987adf176a2066cb8feee82ce0840f911195528f9",
+      "prompt": "One kraken: huge dark teal sea monster, domed head with two glowing amber eyes and a sharp ivory beak, eight thick curling tentacles lined with cream suckers, menacing, readable silhouette, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 519,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-jormungandr-a1-01.png",
+      "job_id": "still-jormungandr-a1",
+      "group": "still",
+      "title": "jormungandr still",
+      "subject": "jormungandr",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 16120,
+      "sha256": "5bde5a8328950ad80a4f3afea599560df794dc99eeaabab60c75c528fe5e3cc8",
+      "prompt": "One Jormungandr, the Norse world serpent: gigantic sea serpent forming a ring and biting its own tail, scaled dark green-teal body with cream belly plates, spiked ridge along the back, horned head with a glowing amber eye and fanged jaws, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 520,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-giant-clam-a1-01.png",
+      "job_id": "still-giant-clam-a1",
+      "group": "still",
+      "title": "giant-clam still",
+      "subject": "giant-clam",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 8885,
+      "sha256": "7230aa77b756aa8b1c9dcc3f9d1ac74464fec67f50f77182f71b664798354c20",
+      "prompt": "One giant clam: wide fluted scalloped pale cream shell halves held open, showing a wavy iridescent blue-violet mantle with teal spots between the shell halves, front three-quarter view, hinge at the bottom. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 521,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-pufferfish-a1-01.png",
+      "job_id": "still-pufferfish-a1",
+      "group": "still",
+      "title": "pufferfish still",
+      "subject": "pufferfish",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 3789,
+      "sha256": "2b38cee7a1637c2ec60fa553a8356e5d9362407de5457e2adafba9711f6e6fc8",
+      "prompt": "One pufferfish: round inflated body, cream belly, olive-gold back with dark spots, tiny spines, big eye, small fins and rounded tail, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 522,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-flounder-a1-01.png",
+      "job_id": "still-flounder-a1",
+      "group": "still",
+      "title": "flounder still",
+      "subject": "flounder",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 3003,
+      "sha256": "e2c0debe3ea79f4c4ebe0df80de27d7dccbf5f991ce1ff207e0ab1c60f7b1ae0",
+      "prompt": "One flounder: flat oval sandy-brown mottled body with both eyes on top near the head, frilled fin along the whole edge, small tail, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 523,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-leafy-seadragon-a1-01.png",
+      "job_id": "still-leafy-seadragon-a1",
+      "group": "still",
+      "title": "leafy-seadragon still",
+      "subject": "leafy-seadragon",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 4116,
+      "sha256": "a2d4a6064b3634d50e980c1f7fc4fc9e5501309e44e872250d4901b154ed6952",
+      "prompt": "One leafy seadragon: slender horse-like body with a long snout, many leaf-like green-yellow fronds, curved tail, tiny fins, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 524,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-boxfish-a1-01.png",
+      "job_id": "still-boxfish-a1",
+      "group": "still",
+      "title": "boxfish still",
+      "subject": "boxfish",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 2672,
+      "sha256": "fbebd48fe15aafe4d5f88fccc0aa76b7fcb30a73929f446d1c62f950108abed0",
+      "prompt": "One yellow boxfish: boxy rigid cube-shaped body with a hexagon pattern, yellow with black spots, small fins and tail, pursed mouth, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 525,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-barracuda-a1-01.png",
+      "job_id": "still-barracuda-a1",
+      "group": "still",
+      "title": "barracuda still",
+      "subject": "barracuda",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1412,
+      "sha256": "7ca98c3940d94d145b3878450cf8ad738d021f14dc0f1e7eb12fac211a1ea039",
+      "prompt": "One barracuda: long slender torpedo body, silver with dark bars, large underbite jaw with sharp teeth, forked tail, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 526,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-mandarin-dragonet-a1-01.png",
+      "job_id": "still-mandarin-dragonet-a1",
+      "group": "still",
+      "title": "mandarin-dragonet still",
+      "subject": "mandarin-dragonet",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 3575,
+      "sha256": "d63438e18740bdfe1c47f6d7d72bc29a5addb5e6eec7c597ae9a7fae647a5eff",
+      "prompt": "One mandarin dragonet: small stubby body with psychedelic swirling blue, orange and teal wavy stripes, large fan-like fins, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 527,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-flying-fish-a1-01.png",
+      "job_id": "still-flying-fish-a1",
+      "group": "still",
+      "title": "flying-fish still",
+      "subject": "flying-fish",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 2279,
+      "sha256": "d752226e15d34f46d83190c35cb8dc97084e27b45db5a4ce148fd543d0b4d281",
+      "prompt": "One flying fish: slender silver-blue body with big wing-like pectoral fins, forked tail with a longer lower lobe, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 528,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-pilot-fish-a1-01.png",
+      "job_id": "still-pilot-fish-a1",
+      "group": "still",
+      "title": "pilot-fish still",
+      "subject": "pilot-fish",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 2235,
+      "sha256": "da8a7150645693b95683fb3a0c9654f48092db26d03b5e2b63d2bb44205e87dc",
+      "prompt": "One pilot fish: slim silver-blue body with five dark vertical bars, forked tail, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 529,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-coelacanth-a1-01.png",
+      "job_id": "still-coelacanth-a1",
+      "group": "still",
+      "title": "coelacanth still",
+      "subject": "coelacanth",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1597,
+      "sha256": "ca27ee0164b86a4c427828025f5448bbdf0ae3287908f1566759007a1df669c6",
+      "prompt": "One coelacanth: stout steel-blue body with white speckles, lobed paired fins on short stalks, three-lobed tail, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 530,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-snake-eel-a1-01.png",
+      "job_id": "still-snake-eel-a1",
+      "group": "still",
+      "title": "snake-eel still",
+      "subject": "snake-eel",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1352,
+      "sha256": "51bad5c0034c14ec5ccdc52b5f7bc71084a7095381fbb227b3db4a40e2fad5fe",
+      "prompt": "One snake eel: long thin sandy-tan body with dark spots, pointed snout, small eye, tapering tail, gentle S-curve, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 531,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-jack-a1-01.png",
+      "job_id": "still-jack-a1",
+      "group": "still",
+      "title": "jack still",
+      "subject": "jack",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 2198,
+      "sha256": "a6cf1cbb85d7bd177d1ccf3f09c6bbf08465515f50796065b97d00931de9239b",
+      "prompt": "One jack trevally: deep silver body with a yellow-tinted forked tail, dark spot at the gill cover, steep forehead, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 532,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-torpedo-ray-a1-01.png",
+      "job_id": "still-torpedo-ray-a1",
+      "group": "still",
+      "title": "torpedo-ray still",
+      "subject": "torpedo-ray",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 3481,
+      "sha256": "a1f926a7ce50589ac9ee84645324e02e772a8bb45e367303458e9fce25c38385",
+      "prompt": "One torpedo ray: rounded disc-shaped slate-blue body with pale spots, small eyes, short thick tail with a paddle-shaped fin, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 533,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-leafy-seadragon-a2-01.png",
+      "job_id": "still-leafy-seadragon-a2",
+      "group": "still",
+      "title": "leafy-seadragon still",
+      "subject": "leafy-seadragon",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 2926,
+      "sha256": "868f42092b76d3088f2de06a591008bd2ded1d9f792c2b689e5d8cb76cad7c00",
+      "prompt": "One leafy seadragon: slender horse-like body with a long snout, many leaf-like green-yellow fronds, curved tail, tiny fins, side view. Whole animal visible from snout to curled tail tip, entirely inside the frame. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 625,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-flying-fish-a2-01.png",
+      "job_id": "still-flying-fish-a2",
+      "group": "still",
+      "title": "flying-fish still",
+      "subject": "flying-fish",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 2391,
+      "sha256": "4a04e2ec83b4e88663bd02de3108956e0b2d8062fffc6ce035edb308e95ff61e",
+      "prompt": "One flying fish: slender silver-blue body with big wing-like pectoral fins, forked tail with a longer lower lobe, wings spread wide like a bird, bright and clearly readable silhouette, side view. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 629,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    },
+    {
+      "file": "images/still-leafy-seadragon-a3-01.png",
+      "job_id": "still-leafy-seadragon-a3",
+      "group": "still",
+      "title": "leafy-seadragon still",
+      "subject": "leafy-seadragon",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 3908,
+      "sha256": "37c4f0d2c21afbc72aa6611f3b1dc79c0bfe95998a921f7d6142a3bbc7f81384",
+      "prompt": "One leafy seadragon floating in water like a seahorse: slender curved golden-green body, long tube-shaped snout, many leaf-shaped green and yellow fronds sprouting from the head, back and belly, tail curling down, no legs, side view. Whole animal visible from snout to curled tail tip, entirely inside the frame. Isolated single creature facing left on a transparent background, 16-bit game sprite, crisp square pixel clusters, stepped contours, restrained deep-sea palette of dark teal, navy, cyan and cream with a dark outline, centered with generous empty margin, no scenery, no text, no border.",
+      "seed": 726,
+      "model": "rd_plus",
+      "cost_microdollars": 60000,
+      "date": "2026-10-07"
+    }
+  ],
+  "failures": [
+    {
+      "job_id": "anim-snipe-eel-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "9cd873bb-c450-4010-a171-800d037e0d28"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-vampire-squid-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "a1fb337e-101d-4158-943e-73ab25f1490a"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-kraken-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "0753cf16-2f30-4d1a-8a5a-a3b42714c2cf"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-jormungandr-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "f567f12f-e007-4412-8c75-ed55a6548bbb"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-giant-clam-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "b3efd902-85d1-41a5-bb91-0cebc0764a84"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-pufferfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "06777755-4f80-4510-87e5-b5345bc33b3a"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-flounder-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "5dbc45f3-a884-4300-965a-7b5d50573a71"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-boxfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "e444b687-a7fa-4ee8-b6ae-4055dfff0d84"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-barracuda-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "c5cee20c-34a9-4386-8de8-c2899110f0c3"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-mandarin-dragonet-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "ba786482-1ebb-42c4-b1df-f43508f867b2"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-pilot-fish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "520d31f0-3e40-47ba-aa0f-e87388303565"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-coelacanth-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "2bf7feb6-70db-44af-bbee-3b50db69fee5"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-snake-eel-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "2f1e21ab-7890-4fb5-9214-460d9a21bc72"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-jack-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "ba8267a9-c8e1-4159-84d3-103d6aa2e3e9"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-torpedo-ray-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "2c437f91-e938-4a61-aa69-e0d98f650080"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-flying-fish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "b5703914-ff4e-4a16-9750-22aa15cd2871"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-leafy-seadragon-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "e03e6fcf-4040-4aeb-b2c9-968a0fc54d1e"
+      },
+      "reserved_microdollars": 250000
+    },
+    {
+      "job_id": "anim-kraken-a2",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "3db66038-0805-4c88-8472-b71cf6e74baa"
+      },
+      "reserved_microdollars": 250000
+    }
+  ]
+}

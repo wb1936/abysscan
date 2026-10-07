@@ -1,0 +1,24 @@
+# detonation-ocean/detonate, M1: Python 3, Node 22 and the runner (docs/SPEC.md 6.1, 6.6).
+# Wine, LibreOffice, PowerShell, OpenJDK and the emulators arrive with M4/M4b.
+# Build with deploy/detonation/build-images.sh. Bases are pinned by digest (resolved 2026-10-07):
+#   debian:bookworm-slim   -> Debian 12, python3 3.11 from apt
+#   node:22-bookworm-slim  -> Node v22.23.3 (only the node binary is copied; no npm)
+FROM node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 AS node
+
+FROM debian:bookworm-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 \
+ && rm -rf /var/lib/apt/lists/* /var/cache/apt/* /var/log/apt /var/log/dpkg.log \
+ && groupadd --gid 10001 dana \
+ && useradd --uid 10001 --gid 10001 --no-create-home --home-dir /home/dana --shell /bin/bash dana \
+ && install -d -o 10001 -g 10001 -m 0755 /home/dana
+
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY runner/run.sh /opt/detonation/run.sh
+RUN sed -i 's/\r$//' /opt/detonation/run.sh && chmod 0755 /opt/detonation/run.sh
+
+ENV HOME=/home/dana DETONATION_SANDBOX=1 PYTHONDONTWRITEBYTECODE=1
+USER 10001:10001
+WORKDIR /home/dana
+ENTRYPOINT ["/opt/detonation/run.sh"]

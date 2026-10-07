@@ -1,6 +1,7 @@
 // Task Manager: apps from world.windows, background processes from world.data.processes
 // (scene-provided, read-only: {id, name, cpu?, mem?, publisher?, suspicious?, endChoice?}) plus fixed
-// OS processes. End task closes an app's windows, or emits the process's endChoice scene choice.
+// OS processes. The Startup apps tab lists world.data.startup ({id, name, command}, read-only) first.
+// End task closes an app's windows, or emits the process's endChoice scene choice.
 import React, { useEffect, useRef, useState } from "react";
 import { APP_META, getApp } from "../../../ocean/appRegistry";
 import { emit, useWorld } from "../../../ocean/world-helpers";
@@ -165,6 +166,16 @@ const TaskManagerApp = () => {
               <span>Status</span>
               <span>Startup impact</span>
             </div>
+            {(world.data.startup || []).map((s) => (
+              <div key={s.id} className="tk-row tk-3" data-suspicious="true" data-startup-id={s.id} title={s.command}>
+                <span className="tk-name oc-row">
+                  <Fa i="faTriangleExclamation" className="tk-picon" />
+                  <span className="oc-ellipsis">{s.name}</span>
+                </span>
+                <span>Enabled</span>
+                <span className="oc-faint">High</span>
+              </div>
+            ))}
             {world.dock.pins.map((a) => (
               <div key={a} className="tk-row tk-3">
                 <span className="tk-name oc-row">

@@ -1,0 +1,144 @@
+[
+  {
+    "Id": "3f9a1c0d7b52e8a46c1d09b7e5a2f4c8d6b31e9a07c5d284f1b6a39e0c7d5a82",
+    "Created": "2026-10-07T12:00:00.482913755Z",
+    "Path": "/opt/detonation/run.sh",
+    "Args": [],
+    "State": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-10-07T12:00:00.911204318Z",
+      "FinishedAt": "2026-10-07T12:00:07.350018842Z"
+    },
+    "Image": "sha256:8c1e6a4f0b9d3e27a5c8f1d46b0e93a7c2d5f8e1b4a7096c3d2e5f8a1b4c7d90",
+    "Name": "/do-j-abc123-detonate",
+    "RestartCount": 0,
+    "Driver": "overlay2",
+    "Platform": "linux",
+    "HostnamePath": "/var/lib/docker/containers/3f9a1c0d7b52/hostname",
+    "LogPath": "/var/lib/docker/containers/3f9a1c0d7b52/3f9a1c0d7b52-json.log",
+    "Config": {
+      "Hostname": "3f9a1c0d7b52",
+      "Domainname": "",
+      "User": "10001:10001",
+      "AttachStdin": false,
+      "AttachStdout": true,
+      "AttachStderr": true,
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "HOME=/home/dana",
+        "USER=dana",
+        "PATH=/usr/local/bin:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "DETONATION_SANDBOX=1",
+        "JOB_ITEM=0",
+        "WINEPREFIX=/opt/wine-prefix",
+        "PYTHON_VERSION=3.11.2"
+      ],
+      "Cmd": null,
+      "Image": "detonation-ocean/detonate@sha256:1d4f7a0c3e6b9d2f5a8c1e4b7d0a3f6c9e2b5d8a1c4f7e0b3d6a9c2f5e8b1d40",
+      "Volumes": null,
+      "WorkingDir": "/home/dana",
+      "Entrypoint": ["/opt/detonation/run.sh"],
+      "OnBuild": null,
+      "Labels": {
+        "detonation-ocean.job": "j-abc123",
+        "detonation-ocean.role": "detonate"
+      },
+      "StopTimeout": 1
+    },
+    "NetworkSettings": {
+      "Bridge": "",
+      "SandboxID": "",
+      "Ports": {},
+      "Gateway": "",
+      "IPAddress": "",
+      "IPPrefixLen": 0,
+      "MacAddress": "",
+      "Networks": {
+        "none": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": null,
+          "NetworkID": "9d2e5b8a1c4f7e0b3d6a9c2f5e8b1d4073a6c9f2e5b8a1d4c7f0b3e6a9d2c5f8",
+          "EndpointID": "",
+          "Gateway": "",
+          "IPAddress": "",
+          "IPPrefixLen": 0,
+          "MacAddress": "",
+          "DriverOpts": null
+        }
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/var/lib/detonation-ocean/jobs/j-abc123/sample.bin",
+        "Destination": "/in/sample",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "volume",
+        "Name": "do-j-abc123-home",
+        "Source": "/var/lib/docker/volumes/do-j-abc123-home/_data",
+        "Destination": "/home/dana",
+        "Driver": "local",
+        "Mode": "z",
+        "RW": true,
+        "Propagation": ""
+      }
+    ],
+    "HostConfig": {
+      "Binds": null,
+      "ContainerIDFile": "",
+      "LogConfig": { "Type": "json-file", "Config": {} },
+      "NetworkMode": "none",
+      "PortBindings": {},
+      "RestartPolicy": { "Name": "no", "MaximumRetryCount": 0 },
+      "AutoRemove": false,
+      "CapAdd": null,
+      "CapDrop": ["ALL"],
+      "Dns": [],
+      "GroupAdd": null,
+      "IpcMode": "private",
+      "PidMode": "",
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": true,
+      "SecurityOpt": ["no-new-privileges:true"],
+      "Tmpfs": { "/tmp": "rw,nosuid,nodev,size=64m" },
+      "UTSMode": "",
+      "Runtime": "runsc-trace",
+      "Isolation": "",
+      "CpuShares": 0,
+      "Memory": 536870912,
+      "NanoCpus": 1000000000,
+      "CgroupParent": "",
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Devices": [],
+      "MemoryReservation": 0,
+      "MemorySwap": 536870912,
+      "OomKillDisable": false,
+      "PidsLimit": 128,
+      "Mounts": [
+        { "Type": "bind", "Source": "/var/lib/detonation-ocean/jobs/j-abc123/sample.bin", "Target": "/in/sample", "ReadOnly": true },
+        { "Type": "volume", "Source": "do-j-abc123-home", "Target": "/home/dana" }
+      ],
+      "MaskedPaths": ["/proc/asound", "/proc/acpi", "/proc/kcore"],
+      "ReadonlyPaths": ["/proc/bus", "/proc/fs", "/proc/irq", "/proc/sys", "/proc/sysrq-trigger"]
+    }
+  }
+]

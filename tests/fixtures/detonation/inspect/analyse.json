@@ -1,0 +1,139 @@
+[
+  {
+    "Id": "b72d90e4a1c35f68e0d2a47b9c15f3e8a6d04b72c91e5f3a8d6b02c47e19f5a3",
+    "Created": "2026-10-07T12:00:12.108264431Z",
+    "Path": "python",
+    "Args": ["/in/script.py"],
+    "State": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-10-07T12:00:12.560931207Z",
+      "FinishedAt": "2026-10-07T12:00:14.022877590Z"
+    },
+    "Image": "sha256:5a2c8e1f4b7d0a3c6e9f2b5d8a1c4e7f0b3d6a9c2e5f8b1d4a7c0e3f6b9d2a51",
+    "Name": "/do-j-abc123-analyse",
+    "RestartCount": 0,
+    "Driver": "overlay2",
+    "Platform": "linux",
+    "Config": {
+      "Hostname": "b72d90e4a1c3",
+      "Domainname": "",
+      "User": "10001:10001",
+      "AttachStdin": false,
+      "AttachStdout": true,
+      "AttachStderr": true,
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "HOME=/home/dana",
+        "USER=dana",
+        "PATH=/usr/local/bin:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "DETONATION_SANDBOX=1",
+        "JOB_ITEM=0",
+        "PYTHON_VERSION=3.12.7",
+        "PYTHON_SHA256=7bb7e5a1a6c3f0d2b9e4a8c1d5f7036e2a9b4c8d1e5f7a03b6c9d2e4f8a1b5c7"
+      ],
+      "Cmd": ["python", "/in/script.py"],
+      "Image": "detonation-ocean/analyse@sha256:6e9b2d5a8c1f4e7b0d3a6c9f2e5b8d1a4c7f0e3b6d9a2c5f8e1b4d7a0c3f6e92",
+      "Volumes": null,
+      "WorkingDir": "/out",
+      "Entrypoint": null,
+      "OnBuild": null,
+      "Labels": {
+        "detonation-ocean.job": "j-abc123",
+        "detonation-ocean.role": "analyse"
+      },
+      "StopTimeout": 1
+    },
+    "NetworkSettings": {
+      "Bridge": "",
+      "SandboxID": "",
+      "Ports": {},
+      "Gateway": "",
+      "IPAddress": "",
+      "IPPrefixLen": 0,
+      "MacAddress": "",
+      "Networks": {
+        "none": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": null,
+          "NetworkID": "9d2e5b8a1c4f7e0b3d6a9c2f5e8b1d4073a6c9f2e5b8a1d4c7f0b3e6a9d2c5f8",
+          "EndpointID": "",
+          "Gateway": "",
+          "IPAddress": "",
+          "IPPrefixLen": 0,
+          "MacAddress": "",
+          "DriverOpts": null
+        }
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/var/lib/detonation-ocean/jobs/j-abc123/evidence.json",
+        "Destination": "/in/evidence.json",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/var/lib/detonation-ocean/jobs/j-abc123/diff.json",
+        "Destination": "/in/diff.json",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/var/lib/detonation-ocean/jobs/j-abc123/static.json",
+        "Destination": "/in/static.json",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/var/lib/detonation-ocean/jobs/j-abc123/script.py",
+        "Destination": "/in/script.py",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "HostConfig": {
+      "Binds": null,
+      "NetworkMode": "none",
+      "PortBindings": {},
+      "RestartPolicy": { "Name": "no", "MaximumRetryCount": 0 },
+      "AutoRemove": false,
+      "CapAdd": null,
+      "CapDrop": ["ALL"],
+      "IpcMode": "private",
+      "PidMode": "",
+      "Privileged": false,
+      "ReadonlyRootfs": true,
+      "SecurityOpt": ["no-new-privileges:true"],
+      "Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,size=64m",
+        "/out": "rw,nosuid,nodev,noexec,size=8m"
+      },
+      "Runtime": "runsc",
+      "Memory": 536870912,
+      "NanoCpus": 1000000000,
+      "MemorySwap": 536870912,
+      "PidsLimit": 128,
+      "Devices": []
+    }
+  }
+]

@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Abyss — The Detonation Timeline</title>
-  <meta name="description" content="Fifty real cyberattacks, 1989–2025, as creatures in a dive from the sunlit shallows to the abyss. The deeper the creature, the less the victim could have done.">
+  <title>The Abyss — File detonation sandbox</title>
+  <meta name="description" content="Drop a file. We open it in a sealed box and show you what it really does. The deeper it sinks, the more harm it did.">
+  <!-- The server sets content="production" on the public site. "auto" decides from the host name; "development" forces the local menu (see detonation-menu.js). -->
+  <meta name="do-env" content="auto">
   <meta name="theme-color" content="#01060a">
   <meta name="color-scheme" content="dark">
   <!-- Dark water from the first byte: no white frame before the stylesheet and the loader paint. -->
   <style>html,body{background:#0a3a4a}</style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%2307162a%22 d=%22M2 0h12v1h1v1h1v12h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z%22/%3E%3Cpath fill=%22%236fe0d4%22 d=%22M7 2h2v8H7zM5 10h6v1h1v3h-1v1H5v-1H4v-3h1z%22/%3E%3Cpath fill=%22%23effcf8%22 d=%22M6 11h2v2H6z%22/%3E%3C/svg%3E">
   <!-- Retro pixel theme: sets the render scale before the renderer starts (see retro-pixel.css). -->
+  <script src="/ui/abyss/pixel-fish.js"></script>
   <script src="/ui/abyss/retro-pixel.js"></script>
   <link rel="preload" href="/ui/abyss/fonts/Jersey10-Regular.woff" as="font" type="font/woff" crossorigin>
   <script type="module" src="/ui/abyss/desktop-entry.js"></script>
@@ -37,7 +40,7 @@
     <!-- Title and premise stack in normal flow (the premise can never ride up over the title); the status is one
          quiet line at the foot. -->
     <p class="loader-name" aria-hidden="true">The <i>Abyss</i></p>
-    <p class="loader-premise" aria-hidden="true">Every attack is a creature. The deeper it lives, the less its victim could have done to stop it.</p>
+    <p class="loader-premise" aria-hidden="true">Drop a file. We open it in a sealed box and show you what it really does. The deeper it sinks, the more harm it did.</p>
     <p class="loader-title"><span class="loader-step">Loading the water</span> <span class="loader-pct mono">0%</span><i class="loader-bar" aria-hidden="true"></i></p>
   </div>
   <script>
@@ -95,11 +98,15 @@
   </script>
 
   <header class="bar">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span><span class="brand-pre">The Detonation Timeline <i>·</i> </span><b>The Abyss</b></span></a>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span><span class="brand-pre">Detonation Ocean <i>·</i> </span><b>The Abyss</b></span></a>
     <nav aria-label="Page">
+      <a class="nav-upload" href="#upload">Upload</a>
+      <a href="/bestiary">Bestiary</a>
+      <a href="/about">How it works</a>
       <button class="snd" type="button" aria-pressed="false"><svg class="snd-ico" viewBox="0 0 18 14" aria-hidden="true"><path class="spk" d="M1.5 4.8h3l4-3.3v11l-4-3.3h-3z"/><path class="wav" d="M11.5 4.5q1.6 2.5 0 5M13.8 2.6q3 4.4 0 8.8"/><path class="mute" d="M11.6 4.6l4.8 4.8M16.4 4.6l-4.8 4.8"/></svg><span class="snd-txt">Sound off</span></button>
-      <a href="#legend">Legend</a>
-      <a href="#index">All 50</a><a href="/chamber.html">Chamber</a>
+      <!-- Removed in production until open item 8 is decided. The server adds "Creature matrix" before the Legend link, inside this span. -->
+      <span class="nav-dev" data-dev-only><a href="#legend">Legend</a>
+      <a href="#index">All 50</a><a href="/chamber.html">Chamber</a></span>
     </nav>
   </header>
 
@@ -127,10 +134,24 @@
 
   <main id="top">
     <section class="stage hero" data-st="0">
-      <p class="eyebrow mono">50 real cyberattacks · 1989–2025</p>
+      <p class="eyebrow mono">File detonation sandbox · on Vultr</p>
       <h1><span class="l"><span>The</span></span> <span class="l"><span>Abyss</span></span></h1>
-      <p class="premise">Every attack is a creature. The deeper it lives, the less its victim could have done to stop it.</p>
-      <p class="hint mono"><span class="hint-dot" aria-hidden="true"></span><span class="hint-text">Scroll to dive. Point at a creature to name it; click it to enter its attack demo. Use the list for historical details. Below 1,000 m your pointer is a torch.</span></p>
+      <p class="premise">Drop a file. We open it in a sealed box and show you what it really does. The deeper it sinks, the more harm it did.</p>
+      <form class="drop glass" id="upload" aria-labelledby="drop-h" novalidate>
+        <h2 class="drop-title" id="drop-h">Drop a file</h2>
+        <label class="drop-zone" for="drop-file">
+          <input class="drop-file" type="file" id="drop-file" name="file">
+          <span class="drop-prompt">Drag a file here, or choose one</span>
+          <span class="drop-name mono" aria-live="polite">No file chosen</span>
+        </label>
+        <div class="drop-side">
+          <label class="drop-consent"><input type="checkbox" id="drop-consent" name="consent" value="true"><span>I own this file or have permission to analyse it, and I understand it will be executed in a sandbox</span></label>
+          <button class="drop-go" type="submit">Upload</button>
+        </div>
+        <p class="drop-note mono">Up to 100 MB. Files over 10 MB get static analysis only.</p>
+        <p class="drop-msg mono" role="status" aria-live="polite"></p>
+      </form>
+      <p class="hint mono"><span class="hint-dot" aria-hidden="true"></span><span class="hint-text">Scroll to dive. Point at a creature to name it; click it to open its Bestiary card. Below 1,000 m your pointer is a torch.</span></p>
     </section>
 
     <section class="stage zone" data-st="1" data-sev="5"></section>
@@ -146,12 +167,12 @@
         <div class="end-text">
           <p class="end-line" id="end-line"></p>
           <p class="end-sub mono"></p>
-          <p class="end-actions"><a class="end-btn" href="#index">Explore all 50 <span aria-hidden="true">→</span></a><a class="end-btn ghost" href="#top">Return to the surface <span aria-hidden="true">↑</span></a></p>
+          <p class="end-actions"><a class="end-btn" href="/bestiary">Open the Bestiary <span aria-hidden="true">→</span></a><a class="end-btn ghost" href="#top">Return to the surface <span aria-hidden="true">↑</span></a></p>
         </div>
       </div>
     </section>
 
-    <section class="stage legend" id="legend" data-st="9" aria-labelledby="legend-h">
+    <section class="stage legend" id="legend" data-st="9" aria-labelledby="legend-h" data-dev-only>
       <div class="glass">
         <p class="eyebrow mono">Legend</p>
         <h2 id="legend-h">Read the water</h2>
@@ -162,7 +183,7 @@
       </div>
     </section>
 
-    <section class="stage index" id="index" data-st="10" aria-labelledby="index-h">
+    <section class="stage index" id="index" data-st="10" aria-labelledby="index-h" data-dev-only>
       <div class="glass list-wrap">
         <p class="eyebrow mono">The accessible path</p>
         <h2 id="index-h">All fifty, shallow to deep</h2>
@@ -174,7 +195,7 @@
   </main>
 
   <footer class="foot">
-    <p class="foot-line">Reconstructed from published reporting. Nothing here is executed.</p>
+    <p class="foot-line">Files you drop here run only inside a sealed sandbox that is destroyed afterwards. The ocean shows anonymous counts, in batches.</p>
     <p class="foot-credits mono">Anglerfish: 3D model from the Dioramas project, CC BY 4.0 · Every other animal sculpted in code (signed distance fields), the hydrothermal chimneys built from noise · Skin, rock and sediment textures: ambientCG Leather037, Rock035 and Ground054, CC0 · Sound synthesised in the browser, off unless you turn it on · Flocking model inspired by wasm-boids by tokachi269 (MIT) · Built with the Dioramas engine (MIT) · Pixel theme: Jersey 10 typeface (SIL OFL 1.1), creature sprites from the project’s RetroDiffusion studies (provider terms apply, no CC0 claim) · Part of the Detonation Chamber</p>
   </footer>
 
@@ -192,6 +213,8 @@
     <ul class="panel-sources"></ul>
   </dialog>
 
-
+  <!-- Classic scripts at the end of <body> run before the deferred renderer module, so window.__menu exists when it starts. -->
+  <script src="/ui/abyss/detonation-menu.js"></script>
+  <script src="/ui/abyss/drop-panel.js"></script>
 </body>
 </html>

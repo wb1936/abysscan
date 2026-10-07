@@ -6,7 +6,7 @@ This is the main vulnerability list: 12 scenarios per depth, six forced family a
 
 ## Rules
 
-- **12 per depth, 60 in total.** Depth is the victim-action ladder, not historical severity.
+- **12 per depth, 60 in total.** Depth is the harm tier the attack reached, not historical severity.
 - **30 anchors.** Each depth has one forced anchor per vulnerability family. Each anchor is the scenario its creature profile shows (6 families × 5 depths = 30 creature variants).
 - **30 free picks.** Six per depth, chosen as the most iconic or well-known for that depth, with no family requirement.
 - Entries are incidents, malware families and documented technique variants, not 60 separate CVEs. Family placement of an anchor is an editorial browsing choice; sources establish the victim action.
@@ -19,7 +19,7 @@ This is the main vulnerability list: 12 scenarios per depth, six forced family a
 - **unsupported** — research found no evidence for this depth or placement (see note). Not yet reclassified.
 - **needs-sources** / **provisional** — named but not yet evaluated.
 
-## Sunlight — open or run a malicious file
+## Sunlight — Clean
 
 ### Anchors
 
@@ -43,7 +43,7 @@ This is the main vulnerability list: 12 scenarios per depth, six forced family a
 | CryptoLocker (email-attachment route) (2013) | Open a zipped email attachment and run the executable inside | partial | [1](https://www.cisa.gov/news-events/alerts/2013/11/05/cryptolocker-ransomware-infections) [2](https://www.sophos.com/research/cryptolocker-ransomware) | Email-attachment delivery is established; neither source states the user-opening step explicitly (CISA only advises 'use caution when opening email attachments'). SecureWorks says Gameover Zeus (Upatre ZIP attachment), not direct spam, became the primary distribution route from Oct 2013. The 'email-attachment route' label is fair for early versions. |
 | Locky (macro-document route) (2016) | Open a macro-enabled document | sourced | [1](https://www.proofpoint.com/us/threat-insight/post/Dridex-Actors-Get-In-the-Ransomware-Game-With-Locky) [2](https://arstechnica.com/information-technology/2016/02/locky-crypto-ransomware-rides-in-on-malicious-word-document-macro/) | — |
 
-## Twilight — disclose a factor or approve attacker-induced MFA
+## Twilight — Risky or inconclusive
 
 ### Anchors
 
@@ -67,7 +67,7 @@ This is the main vulnerability list: 12 scenarios per depth, six forced family a
 | EvilProxy (MFA-phishing campaigns) (2022) | Sign in (including MFA) on a reverse-proxy phishing page that relays to the real login | sourced | [1](https://www.proofpoint.com/us/blog/email-and-cloud-threats/cloud-account-takeover-campaign-leveraging-evilproxy-targets-top-level) [2](https://www.resecurity.com/blog/article/evilproxy-phishing-as-a-service-with-mfa-bypass-emerged-in-dark-web) | — |
 | Midnight Blizzard (Teams-induced MFA approvals) (2023) | Enter an attacker-supplied number-matching code into Microsoft Authenticator after a Teams lure | partial | [1](https://www.microsoft.com/en-us/security/blog/2023/08/02/midnight-blizzard-conducts-targeted-social-engineering-over-microsoft-teams/) | Occurred and Teams lure confirmed. But the detailed flow is code-entry (number matching), not a plain approve-tap: the attacker shows a code, the user types it into Authenticator. Microsoft's summary line says 'approval of MFA prompts', so the original string is loosely supported; the corrected string is more precise. Campaign affected fewer than 40 organisations. |
 
-## Midnight — give the attacker a password, without an additional factor
+## Midnight — Steals
 
 ### Anchors
 
@@ -91,7 +91,7 @@ This is the main vulnerability list: 12 scenarios per depth, six forced family a
 | Password-only smishing | Submit a password after a text-message lure | unsupported | — | Documented real smishing campaigns (Smishing Triad toll/USPS lures) harvest card data plus an OTP, i.e. an extra factor, so they belong at Twilight, not Midnight. I found no read-and-confirmed campaign where a victim gave only a password after a text lure. A McAfee 2017 US banking-smishing post surfaced in search but its page timed out and was not read, so it is an unverified lead only. Recommend reclassifying to Twilight or dropping. |
 | Password-only quishing | Submit a password after a QR-code lure (no attachment) | unsupported | — | Real quishing campaigns I could read (Sophos incident, Cyble Scanception) are adversary-in-the-middle and capture MFA, so they are Twilight. No documented password-only quishing case found. Recommend reclassifying to Twilight or dropping. The AT&T SOC quishing post returned HTTP 503 and was not read. |
 
-## Abyss — navigate or authorise, without surrendering authentication secrets or running files
+## Abyss — Takes control
 
 ### Anchors
 
@@ -115,7 +115,7 @@ This is the main vulnerability list: 12 scenarios per depth, six forced family a
 | Facebook likejacking (2010) | Click a disguised like button | sourced | [1](https://web.archive.org/web/20130202061513/http://nakedsecurity.sophos.com/2011/03/30/facebook-adds-speed-bump-to-slow-down-likejackers/) [2](https://isc.sans.edu/diary/8893) | — |
 | LockBit 3.0 (drive-by-compromise variant) (2022) | Visit a compromised website (technique-level only; no named LockBit 3.0 incident is documented) | partial | [1](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a) | CISA lists drive-by compromise (T1189) as one affiliate initial-access technique among RDP, phishing, valid accounts and exploitation. This is a generic technique table: no incident, no detail on whether the drive-by needed further user interaction. Year 2022 is not stated in the page I read. Thin evidence for a main-list entry. |
 
-## Trench — no fresh response by the displayed victim
+## Trench — Destroys
 
 ### Anchors
 

@@ -46,8 +46,8 @@
     },
     {
       "path": "ui/abyss/index.html",
-      "sha256": "0ae55662bd46c40a26f1a4e5380e901c137bfff10b1e4e9c4fd37f863ad0ef94",
-      "bytes": 12144,
+      "sha256": "d4b254939ea5459259fbbc3e38b83cdd7fe29e8a96ae5f3e85c63c75d8b3bda8",
+      "bytes": 13954,
       "mime": "text/html; charset=utf-8",
       "owner": "renderer"
     },
@@ -355,15 +355,15 @@
     {
       "path": "ui/abyss/retro-pixel.css",
       "owner": "retro-theme",
-      "sha256": "c139b8cbc513835e1dd02670a0e71a0148e8fb59c40569cef1811af4e6029a97",
-      "bytes": 26480,
+      "sha256": "7c097f53ed54f9d38ac81136c264e9b3ccc1ffa904b7d63c50707405cb1c9c06",
+      "bytes": 35577,
       "mime": "text/css; charset=utf-8"
     },
     {
       "path": "ui/abyss/retro-pixel.js",
       "owner": "retro-theme",
-      "sha256": "b4434584338a3a2876d9bf4dd3ae1d22b7bce8592fa52b7006425df00a7798ec",
-      "bytes": 16014,
+      "sha256": "3d230670b4f05af349e0b3daf50af3749a73e978056a43b07af2ea2ffeb27a8e",
+      "bytes": 19884,
       "mime": "text/javascript; charset=utf-8"
     },
     {
@@ -481,8 +481,8 @@
     {
       "path": "ui/abyss/pixel/provenance.json",
       "owner": "retro-theme",
-      "sha256": "fef17c66049a04acd18da2fb6b8530902778dda89ea99071ff90739ab0a93e8c",
-      "bytes": 22708,
+      "sha256": "60c24755a32fcf5a6f29858e2a876e4b2557fd8c032a8ff4718b0248ec42d052",
+      "bytes": 54793,
       "mime": "application/json; charset=utf-8"
     },
     {
@@ -740,8 +740,148 @@
     {
       "path": "ui/abyss/assets/index-retro.js",
       "owner": "retro-theme",
-      "sha256": "ba3fb541bd7e5376ab4a19402a4be72818583990f13c24fcb45c46328463d358",
-      "bytes": 1374621,
+      "sha256": "7c32cd030d7388004e69e720ded4cf82ba9e9b1deb3a1df0343fbd5738d850d9",
+      "bytes": 1375060,
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/giant-clam-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "81bf6ab422d3b17674eb780e4a42994305f469d98e7e3d4e9129d3ff865197c0",
+      "bytes": 25088,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/jormungandr-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "92e27087d2a41d2e43001c53617407b80e1a509191fb1b3f19465915348c6e31",
+      "bytes": 64682,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/kraken-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "4cdada31b4330bc8a94d1b1ae46ecd476fa00c057579b3ba3c74e4047b9bd87f",
+      "bytes": 30981,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/snipe-eel-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "325ee60ec71e26a95dfa147cea8e53028526d11e84953fc1d5ee4a87067737bd",
+      "bytes": 12407,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/creatures/vampire-squid-spritesheet.png",
+      "owner": "retro-theme",
+      "sha256": "4281828ec9b2f149dfee70bf91b8b713a9e7f4e18038303e69076b03317f26dd",
+      "bytes": 18786,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/barracuda-swim.png",
+      "owner": "retro-theme",
+      "sha256": "74649a748aab164ed838dc3a5433f73378f7a393604a9a1a5f1fa3d951988710",
+      "bytes": 3616,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/boxfish-swim.png",
+      "owner": "retro-theme",
+      "sha256": "1a3c5b3d9ceae47604edd73713a87a8df7bb1c1fe4d55f7b95609e1116c6116d",
+      "bytes": 5835,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/coelacanth-swim.png",
+      "owner": "retro-theme",
+      "sha256": "ee1ba2ca0d655fd07266341bf7b14d8f5ec7cc1853f51746935f9aace17b0417",
+      "bytes": 5376,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/flounder-swim.png",
+      "owner": "retro-theme",
+      "sha256": "df98e528a5946fb6fe61af036abb2854c8fa5a57ec63bba39e39c2db5f3bac2f",
+      "bytes": 5921,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/flying-fish-swim.png",
+      "owner": "retro-theme",
+      "sha256": "de7fec0d0c0b6a62784f23f33114e070b589c8870bdf6fc19aeba42702749fde",
+      "bytes": 4650,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/jack-swim.png",
+      "owner": "retro-theme",
+      "sha256": "b5cc6df9767b51b1805338ee113f08a1772cb2f22618c32490e134704364344e",
+      "bytes": 6538,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/leafy-seadragon-swim.png",
+      "owner": "retro-theme",
+      "sha256": "3a530ff1005d936d9ed97e6436d8447fada829f20f6027ceb2568d001140026a",
+      "bytes": 7725,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/mandarin-dragonet-swim.png",
+      "owner": "retro-theme",
+      "sha256": "de666c9a4631705dbce6f9ec6a7f31fefba62a219a44c0bec10a85cf39d25dc3",
+      "bytes": 7532,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/pilot-fish-swim.png",
+      "owner": "retro-theme",
+      "sha256": "6990d76d4ea6fc72850c5f710162c8f5de2587e6a0fc74d6b59519583dfd1310",
+      "bytes": 6379,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/pufferfish-swim.png",
+      "owner": "retro-theme",
+      "sha256": "dab61b81d9a818def8db5e4938f3ffe14ae40e31cfafdeb8b782a5119f941202",
+      "bytes": 8789,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/snake-eel-swim.png",
+      "owner": "retro-theme",
+      "sha256": "38689d32dac4e5648efcbb362847e9f316682ab9d89d83700590516abdb813e4",
+      "bytes": 4768,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel/fish/torpedo-ray-swim.png",
+      "owner": "retro-theme",
+      "sha256": "cfaef3f3c353cd5e089a775e5aed60a220869b4202db285bb1b9facdf121a934",
+      "bytes": 9514,
+      "mime": "image/png"
+    },
+    {
+      "path": "ui/abyss/pixel-fish.js",
+      "owner": "retro-theme",
+      "sha256": "8379a5b893ff76a8ff4689209ddaabce72d34e3221e0f788dc6b5c09fa1a39a9",
+      "bytes": 1025,
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "ui/abyss/detonation-menu.js",
+      "owner": "retro-theme",
+      "sha256": "89e732a393f8beac6dcc3ae71999a8135ec07c43589938a267f7582e62cab210",
+      "bytes": 11458,
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "ui/abyss/drop-panel.js",
+      "owner": "retro-theme",
+      "sha256": "ae100f5fa840c7cc31b687dc139efa075a0f6c550e245be582fee8cee171864c",
+      "bytes": 3963,
       "mime": "text/javascript; charset=utf-8"
     }
   ]

@@ -11,6 +11,8 @@ import "./ocean/browser.scss";
 const SCENE = /^scene:([a-z0-9-]{1,40})$/;
 const pagesOf = (world) => (world.data.web && world.data.web.pages) || {};
 const favoritesOf = (world) => (world.data.web && world.data.web.favorites) || [];
+// The page a new tab and the Home button open: the world homepage (replay: a hijacked one), else the start page.
+const homeOf = (world) => (world.data.web && world.data.web.homepage) || "start:";
 
 const pageFor = (world, url, typed) => {
   const m = SCENE.exec(url);
@@ -152,7 +154,7 @@ const BrowserApp = ({ win }) => {
     } else if (!tabs.length && !started.current) {
       started.current = true;
       const id = newId("tab");
-      syncedOp("browser", "set-tabs", { tabs: [{ id, url: "start:", title: "New tab" }], activeTabId: id });
+      syncedOp("browser", "set-tabs", { tabs: [{ id, url: homeOf(world), title: tabTitle(pageFor(world, homeOf(world))) }], activeTabId: id });
     }
   }, [tabs.length, payloadUrl]);
   useEffect(() => {
@@ -189,7 +191,7 @@ const BrowserApp = ({ win }) => {
     const i = st.i + d;
     if (i >= 0 && i < st.list.length) show(tab, st.list[i], { ...st, i });
   };
-  const addTab = (url = "start:") => {
+  const addTab = (url = homeOf(world)) => {
     const t = { id: newId("tab"), url, title: tabTitle(pageFor(world, url)) };
     setTabs([...tabs, t], t.id);
   };
@@ -197,7 +199,7 @@ const BrowserApp = ({ win }) => {
     const closing = tabs.find((t) => t.id === id);
     if (!chosen && closing && SCENE.test(closing.url)) sceneChoice(world, "browser", undefined, "close-tab");
     const rest = tabs.filter((t) => t.id !== id);
-    if (!rest.length) return win ? emit({ kind: "close-window", id: win.id }) : setTabs([{ id: newId("tab"), url: "start:", title: "New tab" }]);
+    if (!rest.length) return win ? emit({ kind: "close-window", id: win.id }) : setTabs([{ id: newId("tab"), url: homeOf(world), title: tabTitle(pageFor(world, homeOf(world))) }]);
     const at = tabs.findIndex((t) => t.id === id);
     setTabs(rest, id === (tab && tab.id) ? rest[Math.max(0, at - 1)].id : tab.id);
   };
@@ -236,7 +238,7 @@ const BrowserApp = ({ win }) => {
           <Btn subtle icon="faArrowLeft" disabled={st.i === 0} onClick={() => step(-1)} title="Back" />
           <Btn subtle icon="faArrowRight" disabled={st.i >= st.list.length - 1} onClick={() => step(1)} title="Forward" />
           <Btn subtle icon={loading ? "faXmark" : "faRotateRight"} onClick={() => setLoading(!loading)} title="Refresh" />
-          <Btn subtle icon="faHouse" onClick={() => go("start:")} title="Home" />
+          <Btn subtle icon="faHouse" onClick={() => go(homeOf(world))} title="Home" />
           <div className="br-address oc-row oc-grow">
             {page.kind === "start" ? <Fa i="faMagnifyingGlass" className="oc-faint" /> : <Fa i={secure ? "faLock" : "faCircleExclamation"} className={secure ? "oc-faint" : "br-insecure"} title={secure ? "Connection is secure" : "Not secure"} />}
             {!secure ? <span className="br-insecure-text">Not secure</span> : null}

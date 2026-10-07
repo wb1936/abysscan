@@ -13,7 +13,7 @@ const walk = (dir) => readdirSync(join(root, dir)).flatMap((name) => {
   const path = `${dir}/${name}`;
   return statSync(join(root, path)).isDirectory() ? walk(path) : [path];
 });
-const theme = ['ui/abyss/retro-pixel.css', 'ui/abyss/retro-pixel.js', 'ui/abyss/assets/index-retro.js', ...walk('ui/abyss/fonts'), ...walk('ui/abyss/pixel')];
+const theme = ['ui/abyss/retro-pixel.css', 'ui/abyss/retro-pixel.js', 'ui/abyss/pixel-fish.js', 'ui/abyss/detonation-menu.js', 'ui/abyss/drop-panel.js', 'ui/abyss/assets/index-retro.js', ...walk('ui/abyss/fonts'), ...walk('ui/abyss/pixel')];
 
 manifest.files = manifest.files.filter((file) => file.owner !== 'retro-theme' || existsSync(join(root, file.path)));
 const byPath = new Map(manifest.files.map((file) => [file.path, file]));

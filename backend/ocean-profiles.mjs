@@ -31,12 +31,12 @@ const FAMILY_LABELS = Object.freeze({
   'theft-surveillance': { label: 'Theft / surveillance', creature: 'Cookiecutter shark', displayCreature: 'Cookiecutter shark', asset: 'cookiecutter', morphology: 'cookiecutter' },
   'extortion-destruction': { label: 'Extortion / destruction', creature: 'Octopus / kraken', displayCreature: 'Squid / Kraken', asset: 'octopus', morphology: 'squid' },
 });
-const DEPTH_ACTIONS = Object.freeze({
-  sunlight: 'Open or run a malicious file',
-  twilight: 'Disclose a factor or approve attacker-induced MFA',
-  midnight: 'Give the attacker a password, without an additional factor',
-  abyss: 'Navigate or authorise without surrendering authentication secrets or running files',
-  trench: 'No fresh response by the displayed victim',
+const DEPTH_TIERS = Object.freeze({
+  sunlight: 'Clean',
+  twilight: 'Risky or inconclusive',
+  midnight: 'Steals',
+  abyss: 'Takes control',
+  trench: 'Destroys',
 });
 const DEPTH_IDS = Object.freeze(['sunlight', 'twilight', 'midnight', 'abyss', 'trench']);
 const SELECTION_STATUSES = new Set(['sourced', 'partial', 'unsupported', 'needs-sources', 'provisional']);
@@ -222,7 +222,7 @@ export function loadOceanProfiles(root) {
         displayCreature: family.displayCreature ?? taxonomyFamily.creature,
         depthId,
         depth: depths.get(depthId).name,
-        action: DEPTH_ACTIONS[depthId],
+        action: DEPTH_TIERS[depthId],
         assetUrl,
         assetSha256: sha256,
         frameCount: derivative.frames,

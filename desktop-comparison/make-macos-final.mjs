@@ -165,6 +165,13 @@ const PATCHES = [
   ['lock screen: email under the name',
     'children:s}),e.jsx("div",{"code-path":"src/os/components/LockScreen.tsx:88:9"',
     'children:s}),e.jsx("div",{"code-path":"src/os/components/LockScreen.tsx:87:9",className:"mt-0.5 text-white/80 text-[12px]",style:{textShadow:"0 1px 4px rgba(0,0,0,0.4)"},children:__oceanUser.email}),e.jsx("div",{"code-path":"src/os/components/LockScreen.tsx:88:9"', 1],
+  // Sandbox replay (SPEC §9.1): an encrypted file shows a padlock, a new Safari tab opens the world homepage, and Settings lists the
+  // world's login items (the pane itself is registered in src/bundle-hook.js).
+  ['replay: an encrypted file shows a padlock badge on its icon',
+    'function Rs({node:t,size:a=48}){const s=xn(t.name);',
+    'function Rs(q){const a=q.size??48;return q.node.encrypted?e.jsxs("div",{"data-encrypted":"true",title:"Encrypted",className:"relative",style:{display:"inline-block"},children:[e.jsx(Rs0,{...q}),e.jsx("span",{"data-lock-badge":"true",className:"absolute grid place-items-center",style:{right:-4,bottom:-4,width:Math.round(a*.4),height:Math.round(a*.4),borderRadius:"50%",background:"#FF453A",boxShadow:"0 1px 3px rgba(0,0,0,0.4)"},children:e.jsx(Ni("Lock"),{size:Math.round(a*.24),color:"#fff",strokeWidth:2.4})})]}):e.jsx(Rs0,{...q})}function Rs0({node:t,size:a=48}){const s=xn(t.name);', 1],
+  ['replay: a new Safari tab opens the world homepage', 'function HO(t){const a=tF(t??"start:");', 'function HO(t){const a=tF(t??window.__oceanHomepage?.()??"start:");', 1],
+  ['replay: Settings opens the Login Items pane', 'z=S=>{const[$,G]=S.split("/");switch($){case"account":', 'z=S=>{const[$,G]=S.split("/");switch($){case"loginitems":return e.jsx(window.__oceanLoginItems,{});case"account":', 1],
 ];
 
 function applyPatches(text) {

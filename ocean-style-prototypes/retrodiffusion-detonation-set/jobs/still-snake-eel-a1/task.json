@@ -1,0 +1,20 @@
+{
+  "status": "succeeded",
+  "task_id": "60f6a708-61d2-4dba-a31e-38ecc5f3d106",
+  "created_at": 1791413850,
+  "updated_at": 1791413859,
+  "result": {
+    "created_at": 1791413859,
+    "credit_cost": 1,
+    "balance_cost": 0.06,
+    "base64_images": [
+      "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFD0lEQVR4nO2aXWxTVQDHf7e9pbRd27WwbqwjbmNuydgyAoNNiWyKRhA0YuIC8ePR8GLUxBiVRCU+EHwhvPhkeFFmQoJRkYyQTKfhAZhBxsJ0HxkFVrbuo1vX9XZbb+/xoezCVBJJxKPp/T2159x7zv/8zjk9vclVhBDkMzbZAWRjCZAdQDaWANkBZGMJkB1ANpYA2QFkYwmQHUA2lgDZAWRjCZAdQDaWANkBZGMJkB1ANpYA2QFkYwmQHUA2lgDZAWRjCZAdQDaWANkBZGMJkB1ANpYA2QFkYwmQHUA2quwAS1Q2tglvOok/McpISTVlYwMAJPxrAOi52qE8iH7VhspW4V+cMTsrzQzSMTD0QDqrbGwTZWMDjJRUm2UP3ThHdkWIGvcc35x8Edhwu2YdSiyGpmnEu4cxRo4LAOPMYQAmJ8KEXnmZ7G+dKKEauHgcgE1HwvgTo/w0cvlvjUE5um+X2H/kMZTefmzBEJn+AfZ8eIV+30bzorKxAXMmSKeXt+ByYehuAGyZKXC58CdGl11iXxzn68+24XbnrlNCNdiCZeiOERifQQ3U5QYS+dm8JxWqxZlaZMGzAldFBWqgDgAx3otQA9iCZdwtBIAtL6Ho0wg1wKZ9XRi6m5TXTs3spXtOqtJatEZ0HG1GTQ3x1PuTnG3fYVbagiG6O64AUG4TPHrSyy8f2Pj+9HV2tuaEqKkhJifCBHdvwJ4RKKF6xj//glWbc/WiuDjXlihEjOckAwg1gH71AjORNFemBMmZLM/tXYumaXjG+wDQPVXY6mqInujE5V5FWpsCINy2nUvf9gDQWDxiCvNufBbjzGGMpl3YMwIjPm6OpebdObzxcXqGu5aJUIQQNFS2imQwxJvVGtGUzlvNChFDYXbaoHMQtj8MxYUZ2rsdHNzrvjOzRYXm53OnhnikefWfypcExL+7bEoBmOoe5USvHYCW2juravimhpEtwFtoxxew4RILALR3O1A9RbSUTuAL2IheywAQW8wQ1dfyev0kX/2a5rVtcUR5I33nr5NWnDQWj2A07cpNwoXT6J4qmg7ETRHK3S9KVja2mV/a98zhEgukFSejN6apXOtmKJI7NKKak7B7gXCFA4DZacNsw5HRKPfNM5gOkpzJEtWcxAhw8IkeJifC5izOOr20d+fuf8g/j64XECNAW+0thiI2opqTLesNTl1dRUvpBMmZbG4Q9jmzr/NjfppLEgC41dzEanpuCKNpJwC6XkDYvcDWdSrB3RtQYjGUUA2bnu+gZ7hLUe73TdGzb+8QjoxG74TPLFPVXKit1XZO9JXSUjpB5+DtOk8RAGH1JrpeQEttmh/7XOa9W9YbRK9lsNnnMLIFRDUn9UWzy/pc1HVzYHdjZAtMIW5V4Z0uP5+0JlBcPrN/gLBHpa0+S9HTDWTDAeLHuigsd7H5I4X7FvBX/PDGNrORjCO3RRwZDYBy3zwAkdmVZBxuc1n7FpLEVq6m3CYoee+fPeI+fbVVVIVWApBKJkyxLbVp6p7ZTNahoMRiOJ48dv8r4P/K2KGdImIoJG7N8Pj+FgBW1B/KHwFLzH/5gpiJpElrU1R8fFHJu7/CTQfi9IwkiMzmtkjerQCAndVVAqBjYCj/tsDSM8fSs8V/5mHo36CysU14kll6+u+cOnnzG9BQ2So8ySwpr31Zed5tgT+SNyvgXlgCZAeQjSVAdgDZWAJkB5CNJUB2ANlYAmQHkE3eC/gdNO3mxFOeHscAAAAASUVORK5CYII="
+    ],
+    "output_urls": [],
+    "model": "rd_plus",
+    "remaining_credits": 0,
+    "remaining_balance": 0.49,
+    "request_id": "60f6a708-61d2-4dba-a31e-38ecc5f3d106",
+    "outputs_retained_until": 1791500250
+  }
+}

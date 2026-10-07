@@ -13,11 +13,11 @@ const FAMILIES = {
   'extortion-destruction': 'Extortion / destruction · Octopus / kraken',
 };
 const DEPTHS = {
-  sunlight: 'Sunlight — open or run a malicious file',
-  twilight: 'Twilight — disclose a factor or approve attacker-induced MFA',
-  midnight: 'Midnight — give the attacker a password, without an additional factor',
-  abyss: 'Abyss — navigate or authorise, without surrendering authentication secrets or running files',
-  trench: 'Trench — no fresh response by the displayed victim',
+  sunlight: 'Sunlight — Clean',
+  twilight: 'Twilight — Risky or inconclusive',
+  midnight: 'Midnight — Steals',
+  abyss: 'Abyss — Takes control',
+  trench: 'Trench — Destroys',
 };
 const label = entry => (entry.year ? `${entry.name} (${entry.year})` : entry.name);
 const sources = entry => (entry.sources.length ? entry.sources.map((url, index) => `[${index + 1}](${url})`).join(' ') : '—');
@@ -31,7 +31,7 @@ const lines = [
   '',
   '## Rules',
   '',
-  '- **12 per depth, 60 in total.** Depth is the victim-action ladder, not historical severity.',
+  '- **12 per depth, 60 in total.** Depth is the harm tier the attack reached, not historical severity.',
   '- **30 anchors.** Each depth has one forced anchor per vulnerability family. Each anchor is the scenario its creature profile shows (6 families × 5 depths = 30 creature variants).',
   '- **30 free picks.** Six per depth, chosen as the most iconic or well-known for that depth, with no family requirement.',
   '- Entries are incidents, malware families and documented technique variants, not 60 separate CVEs. Family placement of an anchor is an editorial browsing choice; sources establish the victim action.',

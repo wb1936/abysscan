@@ -21,6 +21,7 @@
   const SANDBOX_RUN_PATH = '/api/desktop/sandbox/run';
   const ATTACK_FX_TIMEOUT_MS = 26000;
   const OPT_IN_STORAGE_KEY = 'ocean-opt-in';
+  const REPLAY_PROFILE = 'network-abuse-abyss';
   const PROOF_URL = '/chamber.html?demo=oauth-2023&profile=deception-abyss';
   const state = {
     profile: null,
@@ -43,6 +44,8 @@
     pushQueued: false,
     tickTimer: null,
     debriefKey: null,
+    showedKey: null,
+    showedClosed: null,
     fx: { id: null, run: null, startedIds: new Set(), unsubscribers: new Set() },
     eraStart: null,
     sandboxRun: 'none',
@@ -51,7 +54,7 @@
   };
   const dom = Object.fromEntries([
     'ocean-stage', 'template-shell-host', 'windows-shell-frame', 'macos-shell-frame', 'ocean-status',
-    'ocean-fx-layer', 'ocean-fx-caption', 'ocean-hint', 'ocean-debrief', 'ocean-intro', 'intro-title', 'intro-line', 'intro-next',
+    'ocean-fx-layer', 'ocean-fx-caption', 'ocean-hint', 'ocean-debrief', 'ocean-showed', 'ocean-intro', 'intro-title', 'intro-line', 'intro-next',
     'intro-dismiss', 'ocean-brief',
     'ocean-unavailable', 'unavailable-title', 'unavailable-detail', 'unavailable-proof',
     'ocean-gate', 'gate-title', 'gate-summary', 'gate-mode', 'gate-opt-in', 'gate-enter',
@@ -334,6 +337,7 @@
     writeOptIn(state.profile.id);
     dom['ocean-gate'].hidden = true;
     dom['template-shell-host'].inert = false;
+    renderShowed();
     if (state.shellsReady) {
       dom['ocean-chrome'].hidden = false;
       dom['os-' + state.osMode].focus({ preventScroll: true });
@@ -372,6 +376,7 @@
   function setWorld(world) {
     state.world = world;
     notifySandbox();
+    renderShowed();
     if (!state.shellsReady || state.pushQueued) return;
     state.pushQueued = true;
     queueMicrotask(() => {
@@ -552,6 +557,36 @@
     const nodes = [element('h3', '', 'Stages'), list, element('p', 'ocean-fine', `Attack modelled: ${journey.attack}.`), element('p', 'ocean-fine', journey.consentNote)];
     if (containment) nodes.push(element('p', 'ocean-fine', `Containment. ${containment.detail}`));
     return nodes;
+  }
+
+  // "What the program showed" (sandbox replay, SPEC §9.1): the screenshots in world.data.screenshots, drawn above the active shell
+  // like the debrief, so both desktops show them and an OS switch keeps them. Closing hides the current set; a new screenshot reopens it.
+  function renderShowed() {
+    const panel = dom['ocean-showed'];
+    const shots = state.world?.data.screenshots ?? [];
+    const ids = shots.map(item => item.id).join(',');
+    const visible = state.optedIn && state.world?.phase === 'desktop' && shots.length > 0 && ids !== state.showedClosed;
+    panel.hidden = !visible;
+    const key = visible ? JSON.stringify(shots) : null;
+    if (key === state.showedKey) return;
+    state.showedKey = key;
+    panel.replaceChildren();
+    if (!visible) return;
+    const title = element('h2', '', 'What the program showed');
+    title.id = 'showed-title';
+    const close = element('button', 'ocean-button ghost', 'Close');
+    close.type = 'button';
+    close.addEventListener('click', () => { state.showedClosed = ids; renderShowed(); });
+    panel.append(title, element('p', 'ocean-fine', 'Screenshots taken while the program ran under Wine in the sandbox.'));
+    for (const shot of shots) {
+      const figure = element('figure', 'ocean-shot');
+      const image = element('img');
+      image.src = shot.image;
+      image.alt = shot.caption;
+      figure.append(image, element('figcaption', '', shot.caption));
+      panel.append(figure);
+    }
+    panel.append(close);
   }
 
   function renderDebrief() {
@@ -829,9 +864,10 @@
   // Live world events from the backend (GET /api/desktop/events, Server-Sent Events) for the page's ?run= (default
   // `local`). Each event goes through patchWorld / replaceWorld; a refused one is logged and never applied.
   const STREAM_REOPEN_MS = 5000;
+  // `?run=<id>`, or `?job=<jobId>` from a detonation job page (the replay publishes to run=<jobId>).
   function pageRunId() {
-    const run = new URLSearchParams(window.location.search).get('run');
-    return /^[a-z0-9-]{1,40}$/.test(run ?? '') ? run : 'local';
+    const params = new URLSearchParams(window.location.search);
+    return [params.get('run'), params.get('job')].find(value => /^[a-z0-9-]{1,40}$/.test(value ?? '')) ?? 'local';
   }
 
   function subscribeWorldEvents() {
@@ -879,7 +915,9 @@
   dom['gate-opt-in'].addEventListener('change', () => { dom['gate-enter'].disabled = !dom['gate-opt-in'].checked; });
   dom['gate-enter'].addEventListener('click', acceptGate);
 
-  const requestedProfile = new URLSearchParams(window.location.search).get('profile');
+  // A replay link carries only ?job=<jobId>: it plays on the flagship profile, and the job's events fill its world.
+  const query = new URLSearchParams(window.location.search);
+  const requestedProfile = query.get('profile') ?? (query.has('job') ? REPLAY_PROFILE : null);
   if (/^[a-z0-9-]{3,64}$/.test(requestedProfile ?? '')) loadProfile(requestedProfile);
   else window.location.replace('/ocean-profiles.html');
 })();

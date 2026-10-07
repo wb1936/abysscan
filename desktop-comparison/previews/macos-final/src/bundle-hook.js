@@ -152,6 +152,22 @@
     });
   }
 
+  // Settings > Login Items: the world's startup items (data.startup), read-only. Zt, ft, We and tt are the Settings pane builders.
+  function OceanLoginItems() {
+    const world = oceanUseWorld();
+    const items = world?.data.startup ?? [];
+    return e.jsxs('div', { 'data-testid': 'login-items', children: [
+      e.jsx(Zt, { children: 'Login Items' }),
+      e.jsx(ft, { children: 'OPEN AT LOGIN' }),
+      e.jsx(We, { children: items.length
+        ? items.map((item, index) => e.jsx(tt, { label: item.name, sub: item.command, last: index === items.length - 1, icon: oceanGlyph('LogIn', 16, 'var(--accent)') }, item.id))
+        : e.jsx(tt, { label: 'No login items', last: !0 }) }),
+    ] });
+  }
+  window.__oceanLoginItems = OceanLoginItems;
+  _h.splice(_h.findIndex(pane => pane.id === 'general') + 1, 0, { id: 'loginitems', title: 'Login Items', from: '#8E8E93', to: '#48484A',
+    icon: e.jsx(Ni('LogIn'), { size: 13 }), keywords: ['login', 'startup', 'open at login', 'startup items'] });
+
   for (const entry of [
     { id: 'authenticator', name: 'Authenticator', icon: { from: '#34C759', to: '#1E8E3E', glyph: 'ShieldCheck' }, component: OceanAuthenticator,
       defaultSize: { w: 380, h: 520 }, minSize: { w: 320, h: 420 }, category: 'Utilities', keywords: ['mfa', '2fa', 'code', 'verification', 'authenticator'], allowMultiple: !1 },

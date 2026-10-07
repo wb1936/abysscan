@@ -1,7 +1,9 @@
 // Desktops E2E: three scenes (flagship OAuth worm, one deception, one sunlight run-file) on both shells with a
 // mid-scene OS swap, on the attack path and on the safe path. Real clicks inside the shells; every non-loopback
 // request is aborted and counted. Screenshots: docs/desktop-parity/screens/final-integrate-*.png. See README.md.
-import { start, openScene, OUT, FAIL_DIR } from './desktops-e2e-lib.mjs';
+import { readFileSync } from 'node:fs';
+import { start, openScene, OUT, FAIL_DIR, PARENT } from './desktops-e2e-lib.mjs';
+import { evidenceToPatches, publish } from '../../backend/detonation/replay.mjs';
 
 const only = process.argv[2] || 'all';
 const results = [];
@@ -242,6 +244,115 @@ await run('deception-midnight', 'config', async s => {
     world.data.mail.messages.find(item => item.id === 'sc-mail')?.to === 'dana.okafor@northwind.example');
   await shot(s, 'config-05-replaced-windows');
 });
+
+// ---- 5. Detonation replay (AT-17, AT-29): invoice.py evidence published to run=<jobId>, both shells, OS switch ----
+const invoice = JSON.parse(readFileSync(new URL('../../tests/fixtures/detonation/evidence/invoice.py.json', import.meta.url), 'utf8'));
+const SHOT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
+// invoice.py plus a Run key, a browser settings write and a Wine screenshot, so every replay capability is on screen.
+const replayEvidence = [...invoice.evidence,
+  { id: 'ev-19', source: 'registry', kind: 'key-added', detail: 'Run key', at: '2026-01-01T00:00:18.000Z', hive: 'HKCU', key: 'Software\\Microsoft\\Windows\\CurrentVersion\\Run', value: 'Updater', data: 'C:\\Users\\Dana\\Downloads\\updater.exe' },
+  { id: 'ev-20', source: 'trace', kind: 'file-write', detail: 'browser settings', at: '2026-01-01T00:00:19.000Z', path: '/home/dana/.config/chromium/Default/Preferences' },
+  { id: 'ev-21', source: 'wine', kind: 'screenshot', detail: 'screenshot', at: '2026-01-01T00:00:20.000Z', image: SHOT, caption: 'At 2 s' },
+];
+
+async function expectLockedFiles(s, os) {
+  const names = ['Q3-report.docx.locked', 'budget.xlsx.locked', 'notes.txt.locked', 'photos-list.csv.locked'];
+  const world = await s.world();
+  const ids = names.map(name => Object.values(world.fs.nodes).find(node => node.name === name)?.id);
+  check(`${s.label}: locked files in the world`, ids.every(Boolean) && ids.every(id => world.fs.nodes[id].encrypted === true));
+  if (os === 'windows') {
+    const win = s.frame('windows');
+    await win.locator('[data-node]').first().waitFor({ timeout: 8000 });
+    const locked = await win.locator('[data-node] [data-encrypted=true]').count();
+    check(`${s.label}: File Explorer shows ${names.length} locked files`, locked === names.length, String(locked));
+  } else {
+    const win = macWindow(s, 'Documents');
+    await win.locator('[data-item]').first().waitFor({ timeout: 8000 });
+    const locked = await win.locator('[data-item] [data-lock-badge]').count();
+    check(`${s.label}: Finder shows ${names.length} locked files`, locked === names.length, String(locked));
+    for (const name of names) check(`${s.label}: Finder lists ${name}`, await win.getByText(name, { exact: true }).count() > 0);
+  }
+}
+
+async function openDocuments(s, os) {
+  await s.emit(os, { kind: 'open-app', app: 'files', payload: { folderId: 'documents' } });
+  await s.page.waitForTimeout(1500);
+}
+
+await run('network-abuse-abyss', 'replay-windows-first', async s => {
+  await signIn(s, 'windows');
+  const patches = evidenceToPatches(replayEvidence, { path: 'run' });
+  const sent = await publish('replay-e2e-1', patches, { baseUrl: PARENT });
+  check('replay-windows-first: every patch accepted', sent.length === patches.length, `${sent.length}/${patches.length}`);
+  // The page follows run=replay-e2e-1 when opened that way; this page follows `local`, so publish there too.
+  await publish('local', patches, { baseUrl: PARENT });
+  await s.page.waitForTimeout(1500);
+  let world = await s.world();
+  const titles = world.notifications.history.map(note => note.title);
+  for (const title of ['Executed on Linux', 'Credential file read', 'Connection blocked: 203.0.113.9']) check(`replay-windows-first: banner "${title}" in the world`, titles.includes(title));
+  const toasts = await s.frame('windows').locator('[data-testid=toast]').allInnerTexts();
+  check('replay-windows-first: Windows shows the Connection blocked banner', toasts.some(text => text.includes('Connection blocked: 203.0.113.9')), toasts.join(' | '));
+  await shot(s, 'replay-01-banners-windows');
+  check('replay-windows-first: ransom note open in Notepad', await s.frame('windows').locator('.oceanWin[data-app=texteditor]').count() > 0);
+  await openDocuments(s, 'windows');
+  await expectLockedFiles(s, 'windows');
+  await shot(s, 'replay-02-locked-windows');
+  check('replay-windows-first: "What the program showed" window', await s.page.locator('#ocean-showed').isVisible() && (await s.page.locator('#ocean-showed h2').innerText()) === 'What the program showed');
+  await shot(s, 'replay-03-showed-windows');
+  await s.emit('windows', { kind: 'open-app', app: 'taskmanager' });
+  await s.page.waitForTimeout(1200);
+  await s.frame('windows').getByText('Startup apps', { exact: true }).first().click();
+  check('replay-windows-first: Startup apps lists the sample\'s Run entry', await s.frame('windows').locator('[data-startup-id]').count() === 1);
+  await s.frame('windows').getByText('Processes', { exact: true }).first().click();
+  check('replay-windows-first: Task Manager lists python3', await s.frame('windows').locator('.tk-row', { hasText: 'python3' }).count() > 0);
+  await shot(s, 'replay-04-taskmanager-windows');
+  const before = await s.world();
+  await swap(s, 'macos', 'replay-05-after-swap-macos');
+  const after = await s.world();
+  check('replay-windows-first: swap keeps the replay state', JSON.stringify(after.fs) === JSON.stringify(before.fs) &&
+    JSON.stringify(after.data.startup) === JSON.stringify(before.data.startup) && after.data.web.homepage === 'scene:replay-homepage');
+  await expectLockedFiles(s, 'macos');
+  check('replay-windows-first: Finder window keeps the Documents folder open', await macWindow(s, 'Documents').count() > 0);
+  check('replay-windows-first: TextEdit has the ransom note', await s.frame('macos').locator('[role=dialog][aria-label="README_DECRYPT.txt"], [role=dialog][aria-label*="TextEdit"], [role=dialog][aria-label*="README"]').count() > 0);
+  check('replay-windows-first: "What the program showed" survives the swap', await s.page.locator('#ocean-showed').isVisible());
+  const snapshot = await s.frame('macos').evaluate(() => window.OceanWorldAdapter.snapshot().data);
+  check('replay-windows-first: macOS Login items and process from the world', snapshot.startup.length === 1 && snapshot.processes.some(item => item.name === 'python3') && snapshot.homepage === 'scene:replay-homepage', JSON.stringify([snapshot.startup, snapshot.homepage]));
+  await shot(s, 'replay-06-locked-macos');
+});
+
+await run('network-abuse-abyss', 'replay-macos-first', async s => {
+  await swap(s, 'macos');
+  await signIn(s, 'macos');
+  await publish('local', evidenceToPatches(replayEvidence, { path: 'wine' }), { baseUrl: PARENT });
+  await s.page.waitForTimeout(1500);
+  const banners = await s.frame('macos').evaluate(() => [...document.querySelectorAll('[code-path="src/os/components/NotificationCenter.tsx:143:5"] > div')].map(node => node.textContent));
+  check('replay-macos-first: macOS shows the Connection blocked notification', banners.some(text => text.includes('Connection blocked: 203.0.113.9')), banners.join(' | '));
+  await shot(s, 'replay-07-banners-macos');
+  await swap(s, 'windows');
+  await openDocuments(s, 'windows');
+  await expectLockedFiles(s, 'windows');
+  check('replay-windows-first: label "Ran under Wine"', (await s.world()).notifications.history.some(note => note.title === 'Ran under Wine'));
+  await shot(s, 'replay-08-locked-windows-after-swap');
+});
+
+// `?job=<jobId>` follows run=<jobId>.
+await (async () => {
+  if (only !== 'all' && !'replay-job'.startsWith(only)) return;
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(`${PARENT}/desktop.html?job=replay-e2e-2`);
+  await page.locator('#gate-opt-in').check({ timeout: 20000 });
+  await page.locator('#gate-enter').click();
+  await page.waitForSelector('body[data-session-state="profile-scene"]', { timeout: 30000 });
+  await page.waitForFunction(() => document.body.dataset.worldStream === 'open', null, { timeout: 10000 });
+  await publish('replay-e2e-2', evidenceToPatches(invoice.evidence, { path: 'run' }), { baseUrl: PARENT });
+  await page.waitForTimeout(1500);
+  const world = await page.evaluate(() => window.OceanDesktop.getWorld());
+  check('replay-job: /desktop.html?job=<jobId> follows run=<jobId>', world.user.short === 'dana' && world.notifications.history.some(note => note.title === 'Executed on Linux'));
+  check('replay-job: no page errors', errors.length === 0, errors.join(' | '));
+  await page.close();
+})();
 
 check('zero non-loopback requests', external.length === 0, external.slice(0, 5).join(' '));
 await stop();
