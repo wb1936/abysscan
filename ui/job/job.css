@@ -71,16 +71,15 @@
 
 .jv-pod { position: absolute; z-index: 2; left: max(34%, calc(44 * var(--u))); width: calc(56 * var(--u)); height: calc(58 * var(--u)); top: calc((100% - 58 * var(--u)) * var(--pod-y)); transition: top calc(1.2s * var(--k)) steps(10, end); }
 .jv-scene[data-ready="false"] .jv-pod { visibility: hidden; }
-.jv-pocket { position: absolute; left: calc(16 * var(--u)); top: calc(23 * var(--u)); width: calc(24 * var(--u)); height: calc(12 * var(--u)); }
-.jv-fish, .jv-shell, .jv-silhouette { display: block; image-rendering: pixelated; }
+.jv-pocket { position: absolute; z-index: 2; left: calc(16 * var(--u)); top: calc(23 * var(--u)); width: calc(24 * var(--u)); height: calc(12 * var(--u)); }
+.jv-fish, .jv-clam, .jv-silhouette { display: block; image-rendering: pixelated; }
 .jv-fish { width: 100%; height: 100%; }
-.jv-shell { position: absolute; left: 0; z-index: 2; width: calc(56 * var(--u)); height: calc(16 * var(--u)); transition: transform calc(.6s * var(--k)) steps(4, end); }
-.jv-lid { top: 0; }
-.jv-base { bottom: 0; }
-.jv-scene[data-clam="closed"] .jv-lid { transform: translateY(calc(6 * var(--u))); }
-.jv-scene[data-clam="closed"] .jv-base { transform: translateY(calc(-6 * var(--u))); }
-.jv-scene[data-clam="shut"] .jv-lid, .jv-scene[data-clam="sunk"] .jv-lid { transform: translateY(calc(13 * var(--u))); }
-.jv-scene[data-clam="shut"] .jv-base, .jv-scene[data-clam="sunk"] .jv-base { transform: translateY(calc(-13 * var(--u))); }
+.jv-swim { position: absolute; left: calc(-9 * var(--u)); top: calc(-1 * var(--u)); width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
+.jv-clam { position: absolute; z-index: 1; left: 0; top: var(--u); width: calc(56 * var(--u)); height: calc(56 * var(--u)); background: url(/ui/abyss/pixel/creatures/giant-clam-spritesheet.png) no-repeat 0 0 / calc(14 * 56 * var(--u)) calc(56 * var(--u)); }
+/* Frame 0 is open, frame 7 closed. The animation holds frame 7 through shut and sunk; reduced motion removes it, leaving frame 0. */
+.jv-scene[data-clam="closed"] .jv-clam, .jv-scene[data-clam="shut"] .jv-clam, .jv-scene[data-clam="sunk"] .jv-clam { animation: jv-clam-close calc(.6s * var(--k)) steps(7) forwards; }
+.jv-scene[data-clam="shut"] .jv-fish, .jv-scene[data-clam="sunk"] .jv-fish { visibility: hidden; }
+@keyframes jv-clam-close { to { background-position-x: calc(-7 * 56 * var(--u)); } }
 .jv-scene[data-clam="sunk"] .jv-pod { top: calc(100% + 4 * var(--u)); transition: top calc(1s * var(--k)) steps(8, end); }
 .jv-fish-tag { position: absolute; z-index: 3; right: calc(100% + var(--u) * 2); top: calc(19 * var(--u)); width: calc(40 * var(--u)); padding: var(--u) calc(var(--u) * 2); font-size: calc(var(--t) * .85); line-height: 1.1; text-align: right; background: var(--p0); }
 .jv-fish-tag b { display: block; font-weight: 400; font-size: var(--t); color: var(--gold); }

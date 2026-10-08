@@ -16,8 +16,11 @@ daemon_json="$here/../vultr-vm/daemon.json"
 [ -r "$daemon_json" ] || { echo "missing $daemon_json" >&2; exit 1; }
 export DEBIAN_FRONTEND=noninteractive
 
-apt-get update -qq
-apt-get install -y -qq ca-certificates curl gnupg >/dev/null
+# Wait for another apt/dpkg process instead of failing on the lock.
+apt=(apt-get -o DPkg::Lock::Timeout=600)
+
+"${apt[@]}" update -qq
+"${apt[@]}" install -y -qq ca-certificates curl gnupg >/dev/null
 install -m 0755 -d /etc/apt/keyrings
 
 # Docker Engine apt repo
@@ -31,10 +34,10 @@ curl -fsSL https://gvisor.dev/archive.key | gpg --dearmor --yes -o /etc/apt/keyr
 echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" \
   > /etc/apt/sources.list.d/gvisor.list
 
-apt-get update -qq
+"${apt[@]}" update -qq
 
 # Pinned versions (override with DOCKER_VERSION / RUNSC_VERSION); install is a no-op when already satisfied.
-apt-get install -y -qq --allow-downgrades \
+"${apt[@]}" install -y -qq --allow-downgrades \
   "docker-ce=$DOCKER_VERSION" "docker-ce-cli=$DOCKER_VERSION" \
   containerd.io docker-buildx-plugin docker-compose-plugin \
   "runsc=$RUNSC_VERSION"

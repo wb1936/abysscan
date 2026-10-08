@@ -31,6 +31,10 @@ export const FINDINGS = {
 
 export const FINDING_ORDER = Object.keys(FINDINGS);
 
+// Species with swim-cycle art (`sprite` in data/fish.json); every other species keeps the code-drawn fish.
+const SWIMMERS = ['pufferfish', 'flounder', 'leafy-seadragon', 'boxfish', 'barracuda', 'mandarin-dragonet', 'flying-fish', 'pilot-fish', 'torpedo-ray', 'snake-eel', 'jack', 'coelacanth'];
+export const fishSprite = species => (SWIMMERS.includes(species) ? `/ui/abyss/pixel/fish/${species}-swim.png` : null);
+
 export const OCTOPUS_SPRITE = `${SHEETS}octopus-sunlight-spritesheet.png`;
 
 // The octopus sheet is drawn facing right; every other sheet faces left.

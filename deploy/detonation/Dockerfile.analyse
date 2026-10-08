@@ -5,7 +5,8 @@ RUN pip install --no-cache-dir pandas==2.3.3 matplotlib==3.10.7
 
 COPY analyse/harness.py /opt/detonation/harness.py
 
-ENV MPLBACKEND=Agg MPLCONFIGDIR=/tmp PYTHONDONTWRITEBYTECODE=1
+# The python base image sets GPG_KEY (its release-signing fingerprint); blank it so no *KEY variable carries a value.
+ENV GPG_KEY= MPLBACKEND=Agg MPLCONFIGDIR=/tmp PYTHONDONTWRITEBYTECODE=1
 USER 10001:10001
 WORKDIR /out
 ENTRYPOINT ["python", "/opt/detonation/harness.py"]

@@ -96,11 +96,25 @@ test('steal-credentials also fires on an emulator LSASS access', () => {
   assert.deepEqual(findingIds(run({ evidence, path: 'emulate', complete: true })), ['steal-credentials']);
 });
 
-test('resource-hijack: mining pool text suffices, fewer than 100 EAGAIN does not', () => {
-  const eagain = (count) => [{ id: 'ev-1', source: 'trace', kind: 'clone-eagain', detail: '', at: 'x', count }];
+test('resource-hijack: mining pool text suffices; a few failures after few successes do not', () => {
+  const eagain = (count, created) => [{ id: 'ev-1', source: 'trace', kind: 'clone-eagain', detail: '', at: 'x', count, ...(created === undefined ? {} : { created }) }];
   assert.deepEqual(run({ evidence: eagain(99), path: 'run', complete: true }).findings, []);
+  assert.deepEqual(run({ evidence: eagain(99, 99), path: 'run', complete: true }).findings, []);
+  assert.deepEqual(findingIds(run({ evidence: eagain(100), path: 'run', complete: true })), ['resource-hijack']);
+  assert.deepEqual(findingIds(run({ evidence: eagain(1, 100), path: 'run', complete: true })), ['resource-hijack']);
+  assert.deepEqual(run({ evidence: eagain(1, 99), path: 'run', complete: true }).findings, [], 'one failure after 99 successes is below the cap');
+  assert.deepEqual(run({ evidence: eagain(0, 500), path: 'run', complete: true }).findings, [], 'successes alone are not a finding');
   const pool = [{ id: 'ev-1', source: 'trace', kind: 'connect', detail: '', at: 'x', host: '203.0.113.5', port: 3333, payloadPreview: '{"method":"mining.subscribe"}' }];
   assert.deepEqual(findingIds(run({ evidence: pool, path: 'run', complete: true })), ['resource-hijack']);
+});
+
+test('resource-hijack: a sandbox crash on process creation counts; the informational pids item and the time or memory cap alone do not', () => {
+  const pids = (crash) => [{ id: 'ev-1', source: 'limits', kind: 'pids', detail: '', at: 'x', crash }];
+  assert.deepEqual(findingIds(run({ evidence: pids(true), path: 'run', complete: true })), ['resource-hijack']);
+  assert.deepEqual(run({ evidence: pids(false), path: 'run', complete: true }).findings, []);
+  assert.deepEqual(run({ evidence: [{ id: 'ev-1', source: 'limits', kind: 'pids', detail: '', at: 'x' }], path: 'run', complete: true }).findings, []);
+  const fewFailures = run(load('resource-few-clone-failures'));
+  assert.deepEqual([fewFailures.findings, fewFailures.signals, fewFailures.complete], [[], ['incomplete'], false]);
 });
 
 test('AT-4: memory cap alone is incomplete, not resource-hijack', () => {

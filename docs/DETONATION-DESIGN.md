@@ -1,6 +1,6 @@
 # Detonation Ocean: upload design
 
-**Status: agreed design, not built.** How to build it, with acceptance tests: [`SPEC.md`](SPEC.md). The code still uses the old victim-action depth ladder (`backend/ocean-profiles.mjs`, `tests/ocean-profiles.test.mjs`, `tools/generate-ocean-selection-doc.mjs`, `docs/ocean-selection.md`). Safety rules in [`safety.md`](safety.md) still forbid running uploads; they need a separate amendment before any of this is built.
+**Status: in progress.** The detonation pipeline is partly built, not complete. Depth labels in the code now use the harm tiers in §3. How to build it, with acceptance tests: [`SPEC.md`](SPEC.md). Uploads stay blocked until [`safety.md`](safety.md) is amended (§8, decision 1); it does not allow them yet.
 
 ## 1. Product
 

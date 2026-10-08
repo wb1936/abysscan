@@ -33,7 +33,7 @@ Absolute. The engine maps `C:\Users\Dana\…` to `/home/dana/…` and `\` to `/`
 | `rmdir` | `path` | system-wipe |
 | `rename` | `from`, `to` | persistence, traffic-redirect, browser-hijack (by `to`) |
 | `execve` | `path`, `argv[]` | persistence, defence-tamper, destroy-files (backup or shadow-copy deletion), second-stage |
-| `clone-eagain` | `count` | resource-hijack (sum ≥ 100) |
+| `clone-eagain` | `count` (clone, clone3, fork or vfork calls that failed with errno 11 or 12), `created` (successful calls of the same family, threads included, before the first failure) | resource-hijack (`count` sum ≥ 100, or `count` ≥ 1 with `created` sum ≥ 100) |
 | `connect` | `host`, `port`, `payloadPreview`, `download?` (true for a fetch such as HTTP GET) | exfil-attempt, remote-control, resource-hijack (mining pool), second-stage, unknown-hosts |
 | `sendto` | `host`, `port`, `payloadPreview` | exfil-attempt, remote-control, resource-hijack, unknown-hosts |
 | `mail-send` | `host`, `recipients` | spread (sum ≥ 5) |
@@ -120,7 +120,7 @@ All have `indicator` (or `technique` / `tool`) text. Static evidence adds Twilig
 |---|---|---|
 | `oom` | none | `incomplete`; never `resource-hijack` |
 | `time` | none | `incomplete`; never `resource-hijack` |
-| `pids` | none | Informational. `resource-hijack` needs `clone-eagain` ≥ 100 |
+| `pids` | `crash?` (true when the runsc sandbox itself crashed on process creation: `createSysmsgThread: failed to get clone`) | Informational unless `crash` is true; then `resource-hijack`. Without a crash, `resource-hijack` needs `clone-eagain` as above |
 
 ## Rule to evidence map
 
@@ -140,7 +140,7 @@ All have `indicator` (or `technique` / `tool`) text. Static evidence adds Twilig
 | `remote-control` | ≥ 3 `connect` to one host and port; `listen`; ≥ 10 distinct hosts in `connect`/`sendto` |
 | `injection` | emulator write-memory plus remote-thread `api-call`; `dll-hijack` |
 | `second-stage` | `added` with `executable` followed by `execve` of that path; or a download (`connect` with `download`, `download`, download `api-call`) followed by `execve` or a run `api-call` |
-| `resource-hijack` | `clone-eagain` `count` sum ≥ 100; mining-pool text (`stratum+`, `mining.subscribe`, `mining.authorize`) in `connect`/`sendto` `payloadPreview` |
+| `resource-hijack` | `clone-eagain` with `count` sum ≥ 100 (a bomb that keeps retrying) or with `count` ≥ 1 and `created` sum ≥ 100 (the sandbox reached its process cap and the program stopped at the first error); a `limits` `pids` item with `crash` true; mining-pool text (`stratum+`, `mining.subscribe`, `mining.authorize`) in `connect`/`sendto` `payloadPreview` |
 | `system-wipe` | `unlink` or `rmdir` on a system path |
 | `encrypt` | ≥ 3 seeded `changed` with `entropyAfter` ≥ 7.5 or seeded `renamed` with a new extension; or an `added` ransom-note file (name contains ransom, decrypt, recover/restore your files, how to decrypt/recover/restore) |
 | `destroy-files` | ≥ 3 seeded `deleted` or truncated (`changed` with `sizeAfter` 0); `execve` of `vssadmin`, `wbadmin`, `wmic shadowcopy`, `bcdedit` deletion forms |

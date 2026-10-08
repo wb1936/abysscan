@@ -2,7 +2,7 @@
 
 Date: 2026-10-08. Host: WSL2 distro `Ubuntu-24.04` (Ubuntu 24.04.4, kernel 6.18.33.1-microsoft-standard-WSL2, cgroup v2, systemd, 32 CPUs, 16 GB). Docker Desktop was not used or reconfigured.
 
-Status: install, runsc, runsc-trace, trace format, trace volume, OOM and pids-limit are measured. The Wine section is at the end.
+Status: all steps done. Headline: runsc and runsc-trace work with the full SPEC 6.3 flags; the trace needs a syscall filter to stay under the 20 MB cap; `--pids-limit` does not give `EAGAIN` under gVisor; **Wine does not run under gVisor** (details in section 8, recommendation for SPEC open item 11 at the end).
 
 ## Versions
 
@@ -207,10 +207,70 @@ W1007 23:59:05.062038       1 task_image.go:145] Failed to create new memory man
 and the guest saw `ENOMEM`. Consequences:
 
 - The container's guest process count is not limited to 128. Threads are not limited at all by `--pids-limit` under runsc. What is limited is how many *processes* (address spaces) the sandbox can create: about 49 at `--pids-limit 128`, after which it either returns `ENOMEM` (vfork/exec) or crashes (plain `fork`, exit code 2 and a Go panic in `boot.txt`).
-- A fork bomb is contained: the crash is inside the sandbox (container exit 2, `OOMKilled=false`) and the host is not affected. With `--pids-limit 1024` the same fork test ended in exit 137 (the 512 MB memory limit / wall-clock kill) instead of crashing.
-- The controller should treat these as "resource limit hit" signals: (a) exit code 2 with `panic: ... createSysmsgThread: failed to get clone` in `boot.txt`; (b) `errno=12 (cannot allocate memory)` on `vfork`/`clone`/`execve` X lines in the trace if those syscalls are traced (the `vfork`/`clone` X line itself may not show it; the failing call in the `spawn` run was seen by the guest as ENOMEM from `execve`/`vfork` inside Python, and the filtered trace showed no `errno` for them); (c) `Failed to create new memory manager` lines in `boot.txt`.
+- A fork bomb is contained: the crash is inside the sandbox (container exit 2, `OOMKilled=false`) and the host is not affected. With `--pids-limit 1024` the same fork test did not crash and ended in exit 137 (not inspected for `OOMKilled`; most likely the 512 MB memory limit).
+- The controller should treat these as "resource limit hit" signals: (a) exit code 2 with `panic: ... createSysmsgThread: failed to get clone` in `boot.txt`; (b) `Failed to create new memory manager: createSysmsgThread: failed to get clone` lines (a non-strace `task_image.go` line) in `boot.txt`. The `spawn` trace shows **no** `errno` on the `vfork` or `execve` lines (the 50th `vfork` returned a pid and the `execve` exit line says `= 0`); the `ENOMEM` is only visible to the guest and in (b). The `clone` syscall in the trace therefore never shows `EAGAIN`.
 - SPEC 6.4/7.3 should say "process creation failure: `ENOMEM`/sandbox crash", not `EAGAIN`, for runsc. `--pids-limit` is still worth keeping (it caps the sandbox's host threads and protects the host).
 
-## Open items from this report
+### 8. Wine inside gVisor (SPEC open item 11): does not work
 
-- Wine in gVisor: see the next section (to be completed).
+Image: `debian:bookworm-slim` + Debian `wine`, `wine64`, `wine32:i386`, `libwine` (all `8.0~repack-4`), `xvfb 2:21.1.7-3+deb12u13`, `xauth`, `fonts-wine` (`tests/Dockerfile.wine`; image 2.47 GB on disk). Test scripts: `tests/wine-tests.sh`, `tests/wine-inner.sh`. Each step ran in its own container with the full SPEC 6.3 flags, `--network none`, a persistent 64-bit prefix volume (`WINEARCH=win64`), a 1280x800 Xvfb. Only Wine's own built-ins ran (`cmd`, `reg`, `notepad`, `wineboot`). No other Windows binary was run.
+
+| Step | runc (control, same flags) | runsc (and runsc with `--platform=kvm`) |
+|---|---|---|
+| `/usr/lib/wine/wine64 --version` | `wine-8.0 (Debian 8.0~repack-4)` | same, works (it does not start ntdll) |
+| `/usr/lib/wine/wine --version` (the 32-bit loader that Debian's `wine` command runs) | works | **fails**: `exec: /usr/lib/wine/wine: Exec format error`, exit 126 |
+| `wineboot --init` (create prefix) under Xvfb | prefix created, `wineboot_exit=0` | **fails**, `wineboot_exit=1` |
+| `wine cmd /c echo hi` | prints `hi`, `cmd_exit=0` | **fails**, `cmd_exit=1`, no output |
+| `wine reg query HKCU\Software\Wine` | lists the keys, exit 0 | not reached |
+| `xvfb-run wine notepad` for 5 s, then kill | `notepad.exe` is running at +5 s (with `wineserver64`, two `winedevice.exe`, `Xvfb`) | **fails**: no `notepad.exe` process; only `xvfb-run` and `Xvfb` exist at +5 s |
+
+`wine` on Debian bookworm without X also fails under runc (`err:winediag:nodrv_CreateWindow ... The explorer process failed to start`, exit 53), so every step that starts Wine proper runs under `xvfb-run`.
+
+Error text under runsc (`WINEDEBUG=err+all`; identical on `--platform=systrap` and `--platform=kvm`):
+
+```
+wine: created the configuration directory '/home/dana/.wine'
+002c:err:seh:segv_handler Got unexpected trap 0          <- repeated about 1,870 times
+002c:err:virtual:virtual_setup_exception stack overflow 1808 bytes addr 0x170057657 stack 0x708f0 (0x70000-0x71000-0x270000)
+wineboot_exit=1
+```
+
+The wineserver starts and the first Wine process dies in its SIGSEGV handler, which loops on its own stack until it overflows. `--platform=ptrace` is worse: the container exits with code 2 and prints only the first line.
+
+**Root cause (from the strace of the failing run):** gVisor logs
+
+```
+compat.go:130] Unsupported syscall arch_prctl(0x1001,0x67fe0000,0x0,0x0,0x0,0x0). It is likely that you can safely ignore this message ...
+```
+
+`0x1001` is `ARCH_SET_GS`. Wine's 64-bit `ntdll` sets the `%gs` base to the Windows TEB (here `0x67fe0000`) so Windows code can read `gs:[0x30]`. gVisor supports `ARCH_SET_FS` (`0x1002`, seen with `= 0` for every Linux process) but not `ARCH_SET_GS`. The first Windows-side access through `%gs` then faults, and Wine reports it as `unexpected trap 0`. The same `Unsupported syscall` line appears once for `rseq`, which is harmless.
+
+A second, independent limit: gVisor cannot run 32-bit x86 ELF binaries (`Exec format error` for `/usr/lib/wine/wine` and `wineserver32`; `od` shows ELF class 1). That rules out Wine's 32-bit side (`wow64`, 32-bit Windows programs) even if the `%gs` problem were fixed. 64-bit-only prefixes are the only possible configuration.
+
+This is a platform limit of gVisor release-20260928.0 with Wine 8.0, not a configuration error: it was tried on `systrap` (default), `kvm` (works in this WSL2 distro: `/dev/kvm` exists) and `ptrace`. Newer Wine builds (WineHQ 9/10) were not tried; they use the same `arch_prctl(ARCH_SET_GS)` path on x86_64 as far as this test shows, but that was not verified.
+
+### 9. Recommendation for SPEC open item 11
+
+**Drop the Wine step from the hackathon build** (option b), keep the "Windows files" path on emulation (Speakeasy, capa, static) and say so in the README and the coverage table of 6.6.
+
+Why not option (a), Wine under `runc`:
+
+- It works technically with all the 6.3 flags (control column above: `cmd`, `reg`, `notepad` all ran as user 10001, read-only root, caps dropped, `no-new-privileges`, Docker's default seccomp profile, `--network none`).
+- But it runs unknown Windows code against the host kernel with only a seccomp filter between them. That breaks the project's central claim (SPEC 7.1: "gVisor runtime for every container") and the receipt would have to carry a weaker statement for exactly the riskiest file family.
+- It also loses the gVisor syscall trace (6.4): the evidence for Wine runs would be `WINEDEBUG` logs and the file/registry diff only, and those are produced inside the sample's container.
+
+If Windows execution is wanted later: run it on the stretch-goal second VM (7.1) with a throwaway VM per job, not as a weaker mode on the main VM.
+
+SPEC sections that need the change: 6.6 "Run under Wine" (mark as not built; remove the Wine rows from the coverage table), 7.1 (second bullet), 14 item 11 (close with this result), 14 item 12 (Wine licence check no longer blocks).
+
+## Leftovers in the WSL distro (throwaway)
+
+Images `do-test-py` (216 MB) and `do-test-wine` (2.47 GB); volumes `do-wine-home-*` (6); stopped test containers; `/root/gv` (test inputs); `/var/log/runsc/` (23 container dirs, about 240 MB). A background `wsl ... sleep 14400` session kept the distro alive during the work. None of these are in the repo. Docker Desktop was untouched.
+
+Note: another process in the distro (`apt-get install -y -qq nodejs`) held the dpkg lock during the final `setup.sh` run, so `setup.sh` now passes `-o DPkg::Lock::Timeout=600` to apt.
+
+## Files
+
+- `deploy/local-wsl/setup.sh`, `deploy/vultr-vm/daemon.json`
+- `docs/evidence/gvisor-wsl/REPORT.md`, `trace-samples.txt`
+- `docs/evidence/gvisor-wsl/tests/`: `exercise.py`, `limits.py`, `Dockerfile.wine`, `wine-tests.sh`, `wine-inner.sh`

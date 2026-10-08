@@ -75,7 +75,7 @@ test('cloud and controller modes show a local-simulation notice and never offer 
 
 const FAKE_PROFILE = Object.freeze({
   id: 'deception-abyss', familyId: 'deception', family: 'Deception', creature: 'Anglerfish',
-  depthId: 'abyss', depth: 'Abyss', action: 'Navigate or authorise without surrendering secrets',
+  depthId: 'abyss', depth: 'Abyss', action: 'Takes control',
   assetUrl: '/ocean-creatures/anglerfish/abyss.gif',
   anchor: { id: 'bec-2024', name: 'Business email compromise', year: 2024, victimAction: 'Authorise a fraudulent payment', status: 'sourced' },
 });

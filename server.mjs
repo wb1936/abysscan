@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -29,7 +30,6 @@ import { loadScenarioKinds } from './backend/sandbox/scenarios.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const LOOPBACK_PEERS = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
-const INDEX_FILE = join(root, 'index.html');
 const MAX_JSON_BYTES = 2048;
 const TRAINING_ROUTES = new Set([
   '/api/training/scenarios', '/api/training/start', '/api/training/view',
@@ -39,6 +39,25 @@ const HACKATHON_PROOF_PATH = '/api/hackathon/proof';
 const OCEAN_PROFILE_SESSION_ROUTES = new Set([
   '/api/ocean/session/start', '/api/ocean/session/action', '/api/ocean/session/view', '/api/ocean/session/close',
 ]);
+// Old training, OAuth, hackathon-proof and ocean-session routes: answered 404 when the production flag is set (SPEC 4.2).
+const PRODUCTION_DISABLED_ROUTES = new Set([
+  ...TRAINING_ROUTES, ...OCEAN_PROFILE_SESSION_ROUTES, HACKATHON_PROOF_PATH,
+  '/api/scenarios/oauth/plan', '/api/scenarios/oauth/execute', '/api/desktop/sandbox/run',
+]);
+// Detonation pages (SPEC 4.1). `/upload` is the main menu: the Drop a file panel is on it.
+const PAGE_FILES = new Map([
+  ['/', 'index.html'], ['/index.html', 'index.html'], ['/upload', 'index.html'],
+  ['/bestiary', 'bestiary.html'], ['/about', 'about.html'],
+]);
+const JOB_PAGE_RE = /^\/job\/[A-Za-z0-9_-]{1,64}\/?$/;
+const PAGE_STATIC_RE = /^\/ui\/(job|bestiary)\/([A-Za-z0-9][A-Za-z0-9._-]*)$/;
+const MOCK_EVENTS_RE = /^\/tests\/fixtures\/detonation\/events\/([a-z0-9-]{1,40})\.json$/;
+const DATA_FILES = new Set(['/data/creatures.json', '/data/fish.json']);
+const STATIC_MIME = {
+  '.mjs': 'text/javascript; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.woff': 'font/woff',
+};
+const DO_ENV_META_RE = /<meta name="do-env" content="[^"]*">/;
 const MAX_HACKATHON_PROOF_RUNS = 10;
 // Page-started sandbox runs (POST /api/desktop/sandbox/run): at most this many at once across all run ids.
 const MAX_ACTIVE_SANDBOX_RUNS = 4;
@@ -93,6 +112,40 @@ function assertTrainingRequestKeys(input, allowed, label) {
   }
   for (const key of Object.keys(input)) {
     if (!allowed.has(key)) throw new TrainingSessionError('INVALID_INPUT', `Unexpected ${label} field.`);
+  }
+}
+
+// NODE_ENV=production or DETONATION_PRODUCTION=true marks the public site.
+const productionFlag = env => env.NODE_ENV === 'production' || env.DETONATION_PRODUCTION === 'true';
+
+// Page CSP (SPEC 15.4): scripts come from this origin; an inline script runs only when its SHA-256 is listed.
+function pageCsp(html, base) {
+  const hashes = [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(([, code]) => ` 'sha256-${createHash('sha256').update(code).digest('base64')}'`).join('');
+  return base.replace("script-src 'self' 'unsafe-inline'", `script-src 'self'${hashes}`);
+}
+
+function sendBody(response, body, mime, csp) {
+  response.writeHead(200, {
+    'Content-Type': mime,
+    'Content-Length': body.length,
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': csp,
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'Referrer-Policy': 'no-referrer',
+  });
+  response.end(body);
+}
+
+// A regular file under `root` by an already validated relative path, or null.
+function readRegularFile(relativePath) {
+  try {
+    const full = join(root, relativePath);
+    const stat = lstatSync(full);
+    return stat.isFile() ? readFileSync(full) : null;
+  } catch {
+    return null;
   }
 }
 
@@ -211,7 +264,9 @@ export function createAppServer({
   desktopSandboxMode = process.env.DESKTOP_SANDBOX_MODE,
   sandboxRunner = runScenario,
   sandboxEnv = process.env,
-  detonation = createDetonationRoutes(),
+  desktopEvents = new DesktopEventHub(),
+  detonation = createDetonationRoutes({ desktopHub: desktopEvents }),
+  production = productionFlag(process.env),
 } = {}) {
   const publicOrigin = parsePublicOrigin(configuredPublicOrigin);
   const worldSource = createDesktopWorldSource({
@@ -225,9 +280,8 @@ export function createAppServer({
   const sandboxMode = desktopSandboxMode || 'simulated';
   if (!SANDBOX_MODES.includes(sandboxMode)) throw new TypeError(`DESKTOP_SANDBOX_MODE must be one of: ${SANDBOX_MODES.join(', ')}.`);
   const activeSandboxRuns = new Map();
-  const desktopEvents = new DesktopEventHub();
   const buildId = computeDesktopBuildId(root);
-  const templateShellsEnabled = requestedTemplateShells === true && !hackathonControllerMode && process.env.VULTR_SANDBOX_MODE !== 'vultr';
+  const templateShellsEnabled = requestedTemplateShells === true && !hackathonControllerMode && !production && process.env.VULTR_SANDBOX_MODE !== 'vultr';
   if (!SHELL_ORIGIN_RE.test(shellOrigin)) throw new TypeError('shellOrigin must be an http://127.0.0.1:<port> origin.');
   const desktopCsp = `${DESKTOP_CSP}; frame-src 'self'${templateShellsEnabled ? ` ${shellOrigin}` : ''}`;
   const vultrMode = !hackathonControllerMode && process.env.VULTR_SANDBOX_MODE === 'vultr';
@@ -252,6 +306,39 @@ export function createAppServer({
     }
 
     if (await detonation.handle(request, response, pathname, { publicOrigin, buildId })) return;
+
+    if (production && PRODUCTION_DISABLED_ROUTES.has(pathname)) {
+      sendJson(response, 404, { error: 'Not found.' });
+      return;
+    }
+
+    if (request.method === 'GET') {
+      // Detonation pages. The public site marks itself production in the page, so the menu never shows development controls.
+      const pageFile = PAGE_FILES.get(pathname) ?? (JOB_PAGE_RE.test(pathname) ? 'job.html' : undefined);
+      if (pageFile) {
+        const pageSource = readRegularFile(pageFile)?.toString('utf8');
+        if (pageSource === undefined) {
+          sendJson(response, 500, { error: 'Run `node build.mjs` to generate the local page first.' });
+          return;
+        }
+        const html = production ? pageSource.replace(DO_ENV_META_RE, '<meta name="do-env" content="production">')
+          : pageFile !== 'index.html' ? pageSource
+          : pageSource.replace('<a href="#legend">Legend</a>', '<a href="/ocean-profiles.html">Creature matrix</a><a href="#legend">Legend</a>');
+        sendBody(response, Buffer.from(html), 'text/html; charset=utf-8', pageCsp(html, pageFile === 'index.html' ? RENDER_CSP : CSP));
+        return;
+      }
+      // Read-only files for those pages; fixture events only on a loopback socket outside production.
+      const pageStatic = PAGE_STATIC_RE.exec(pathname);
+      const mockName = MOCK_EVENTS_RE.exec(pathname)?.[1];
+      const staticPath = pageStatic ? `ui/${pageStatic[1]}/${pageStatic[2]}` : DATA_FILES.has(pathname) ? pathname.slice(1)
+        : mockName && !production && LOOPBACK_PEERS.has(request.socket.localAddress) ? `tests/fixtures/detonation/events/${mockName}.json` : undefined;
+      const mime = staticPath && STATIC_MIME[staticPath.slice(staticPath.lastIndexOf('.'))];
+      const body = mime && readRegularFile(staticPath);
+      if (body) {
+        sendBody(response, body, mime, CSP);
+        return;
+      }
+    }
 
     if (pathname === HACKATHON_PROOF_PATH) {
       if (!originIsAllowed(request, publicOrigin)) {
@@ -764,25 +851,9 @@ export function createAppServer({
       return;
     }
 
-    if (request.method === 'GET' && (pathname === '/' || pathname === '/index.html' || pathname === '/chamber.html')) {
+    if (request.method === 'GET' && pathname === '/chamber.html') {
       try {
-        const legacy = pathname === '/chamber.html';
-        const source = readFileSync(legacy ? join(root, 'chamber.html') : INDEX_FILE, 'utf8');
-        const html = legacy ? source : source.replace(
-          '<a href="#legend">Legend</a>',
-          '<a href="/ocean-profiles.html">Creature matrix</a><a href="#legend">Legend</a>',
-        );
-        const body = Buffer.from(html);
-        response.writeHead(200, {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Content-Length': body.length,
-          'Cache-Control': 'no-store',
-          'X-Content-Type-Options': 'nosniff',
-          'Content-Security-Policy': legacy ? CSP : RENDER_CSP,
-          'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-          'Referrer-Policy': 'no-referrer',
-        });
-        response.end(body);
+        sendBody(response, readFileSync(join(root, 'chamber.html')), 'text/html; charset=utf-8', CSP);
       } catch {
         sendJson(response, 500, { error: 'Run `node build.mjs` to generate the local page first.' });
       }
@@ -824,7 +895,7 @@ async function templatePreviewServerReady() {
 
 async function startLocalTemplatePreviewServer() {
   if (process.env.VULTR_HACKATHON_MODE === 'true' || process.env.VULTR_SANDBOX_MODE === 'vultr' ||
-      process.env.ENABLE_TEMPLATE_DESKTOPS === 'false') {
+      process.env.ENABLE_TEMPLATE_DESKTOPS === 'false' || productionFlag(process.env)) {
     return { enabled: false, server: null };
   }
   if (await templatePreviewServerReady()) return { enabled: true, server: null };

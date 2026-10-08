@@ -193,9 +193,14 @@ const FINDING_RULES = {
   },
 
   'resource-hijack': (c) => {
+    // Process-cap hit (PIDS-AND-WINE.md A.6): >= 100 failed creations (a bomb that retries), or >= 1 failure after >= 100 successes
+    // (the sandbox reached its cap), or a sandbox crash on clone. Time and memory caps alone are not this.
     const forks = c.ev.filter((e) => e.kind === 'clone-eagain');
+    const failed = forks.reduce((n, e) => n + e.count, 0);
+    const created = forks.reduce((n, e) => n + (e.created ?? 0), 0);
+    const crashes = c.ev.filter((e) => e.kind === 'pids' && e.crash === true);
     const mining = c.ev.filter((e) => ['connect', 'sendto'].includes(e.kind) && MINING_POOL.test(e.payloadPreview ?? ''));
-    return ids([...(forks.reduce((n, e) => n + e.count, 0) >= 100 ? forks : []), ...mining]);
+    return ids([...(failed >= 100 || (failed >= 1 && created >= 100) ? forks : []), ...crashes, ...mining]);
   },
 
   'system-wipe': (c) => ids(c.ev.filter((e) => (e.kind === 'unlink' || e.kind === 'rmdir') && SYSTEM_PATH.test(norm(e.path)))),

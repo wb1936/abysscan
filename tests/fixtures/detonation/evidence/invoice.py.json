@@ -91,9 +91,10 @@
       "id": "ev-9",
       "source": "trace",
       "kind": "clone-eagain",
-      "detail": "clone-eagain",
+      "detail": "1874 process creations failed after 126 succeeded",
       "at": "2026-01-01T00:00:08.000Z",
-      "count": 140
+      "count": 1874,
+      "created": 126
     },
     {
       "id": "ev-10",

@@ -38,3 +38,12 @@ The Detonation Ocean app accepts one file per job from a visitor and runs, emula
 - Keeping uploads after the job. Serving an upload back to anyone.
 - Publishing file names, hashes or job details. The public ocean shows only batched counts.
 - Weakening a containment flag to make a sample work. If a tool (for example Wine) cannot run under gVisor, the fallback in SPEC §6.6 needs a separate user decision and is stated in the receipt.
+
+## Decision needed with this approval: Wine (SPEC §14 item 11)
+
+Tested on 2026-10-08 ([`evidence/gvisor-wsl/REPORT.md`](evidence/gvisor-wsl/REPORT.md)): Debian Wine 8.0 does not run under gVisor (`arch_prctl(ARCH_SET_GS)` unsupported; no 32-bit ELF). A newer WineHQ build is being tested. If it also fails, choose one:
+
+- **(a) Wine step under `runc`** with every other §6.3 flag, a tight seccomp profile, no network and the synthetic profile. The receipt says "Ran under Wine without gVisor". Weaker: no gVisor kernel boundary and no gVisor syscall trace for that step. Needed for AT-22–AT-24.
+- **(b) Drop the Wine step.** Windows files are emulated or inspected only. AT-22–AT-24 cannot pass.
+
+Until you choose, the build keeps (a) behind `DETONATION_WINE_RUNC=true`, off by default.

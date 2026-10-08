@@ -346,6 +346,23 @@ await (async () => {
   await page.locator('#gate-enter').click();
   await page.waitForSelector('body[data-session-state="profile-scene"]', { timeout: 30000 });
   await page.waitForFunction(() => document.body.dataset.worldStream === 'open', null, { timeout: 10000 });
+  // Neutral desktop: signed in as Dana with the seeded folders, and no scene content however long it runs.
+  const windows = page.frames().find(item => item.url().includes('/win11-final/'));
+  await windows.locator('[data-testid=lock-screen]').waitFor({ timeout: 20000 });
+  await page.waitForTimeout(1200);
+  await page.mouse.click(720, 450);
+  await page.waitForTimeout(800);
+  await windows.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForFunction(() => window.OceanDesktop.getScene().auth === 'desktop', null, { timeout: 15000 });
+  await page.waitForTimeout(4000);
+  const neutral = await page.evaluate(() => ({ world: window.OceanDesktop.getWorld(), desk: window.OceanDesktop.getScene() }));
+  const namesIn = folder => Object.values(neutral.world.fs.nodes).filter(node => node.parentId === folder).map(node => node.name).sort();
+  check('replay-job: neutral profile is Dana with the seeded folders',
+    neutral.world.user.short === 'dana' && namesIn('documents').join() === 'Q3-report.docx,budget.xlsx,notes.txt,photos-list.csv' &&
+    namesIn('desktop').join() === 'todo.txt' && namesIn('pictures').join() === 'holiday-01.png,holiday-02.png' && namesIn('downloads').length === 0, JSON.stringify(neutral.world.user));
+  check('replay-job: no scene mail, processes or windows, and the scene does not advance',
+    !neutral.world.data.mail.messages.some(item => item.id.startsWith('sc-')) && !(neutral.world.data.processes ?? []).length &&
+    neutral.world.windows.length === 0 && neutral.desk.scene.phase === 'boot' && neutral.world.scene.phase === 'boot', neutral.desk.scene.phase);
   await publish('replay-e2e-2', evidenceToPatches(invoice.evidence, { path: 'run' }), { baseUrl: PARENT });
   await page.waitForTimeout(1500);
   const world = await page.evaluate(() => window.OceanDesktop.getWorld());

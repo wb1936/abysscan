@@ -1,0 +1,21 @@
+# WineHQ stable, new WoW64, 64-bit Unix side only: no i386 multiarch, no wine-stable-i386.
+# Tested 2026-10-08 in WSL distro detonation-ocean (PIDS-AND-WINE.md section B).
+# build: docker build -t do-inv-wine -f Dockerfile.winehq --build-arg WINE_VERSION=11.0.0.0~bookworm-1 .
+#   alternate in the WineHQ bookworm repo: 10.0.0.0~bookworm-1 (check with: apt-cache policy wine-stable-amd64)
+# Packaging trap: wine-stable-amd64 holds only the libraries. bin/wine and bin/wineserver are in wine-stable, whose
+# Depends on wine-stable-i386 cannot be met without i386 multiarch. A new-WoW64 build does not use it, so wine-stable
+# is downloaded and unpacked with dpkg -x (dependencies ignored; the real dependencies are installed below).
+FROM debian:bookworm-slim
+ARG WINE_VERSION=11.0.0.0~bookworm-1
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates curl \
+ && mkdir -pm755 /etc/apt/keyrings \
+ && curl -fsSL -o /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key \
+ && printf 'Types: deb\nURIs: https://dl.winehq.org/wine-builds/debian\nSuites: bookworm\nComponents: main\nArchitectures: amd64\nSigned-By: /etc/apt/keyrings/winehq-archive.key\n' > /etc/apt/sources.list.d/winehq.sources \
+ && apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends "wine-stable-amd64=${WINE_VERSION}" \
+    xvfb xauth procps fonts-wine libfreetype6 libfontconfig1 libpng16-16 libgnutls30 libxcursor1 libxi6 libxrandr2 \
+    libxrender1 libxcomposite1 libxfixes3 libxinerama1 libxxf86vm1 libxslt1.1 \
+ && cd /tmp && apt-get download "wine-stable=${WINE_VERSION}" && dpkg -x wine-stable_*.deb / && rm -f wine-stable_*.deb \
+ && rm -rf /var/lib/apt/lists/*
+RUN useradd -u 10001 -m -d /home/dana -s /bin/sh dana

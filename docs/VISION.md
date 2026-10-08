@@ -2,25 +2,25 @@
 
 This file is the single statement of intent. If another document disagrees with it, this one wins.
 
-> **Product change.** The product is now a file detonation sandbox: users upload a file, the Vultr sandbox runs or emulates it, and the result becomes a creature at a depth. Depth now means **how harmful the file proved to be**, not how much the victim had to do. [`DETONATION-DESIGN.md`](DETONATION-DESIGN.md) holds the agreed design (file types, depth tiers, families, creatures, per-upload fish, containment) and wins over sections 1 to 4 below, which describe the scripted-scene build. Safety rules in [`safety.md`](safety.md) apply to everything below and are not relaxed by it.
+> **Product change.** The product is now a file detonation sandbox: users upload a file, the Vultr sandbox runs or emulates it, and the result becomes a creature at a depth. Depth now means **how harmful the file proved to be**. [`DETONATION-DESIGN.md`](DETONATION-DESIGN.md) holds the agreed design (file types, depth tiers, families, creatures, per-upload fish, containment) and wins over sections 1 to 4 below, which describe the scripted-scene build. Safety rules in [`safety.md`](safety.md) apply to everything below and are not relaxed by it.
 
-**One sentence:** an ocean of creatures where each creature is a class of cyberattack and each depth is how much the victim had to do. Pick one, and the creature swallows the camera and drops you at a fake Windows or macOS desktop. There the attack plays out live, run for real by an AI agent inside a throwaway sandbox on Vultr.
+**One sentence:** an ocean of creatures where each creature is a class of cyberattack and each depth is how harmful it proved to be. Pick one, and the creature swallows the camera and drops you at a fake Windows or macOS desktop. There the attack plays out live, run for real by an AI agent inside a throwaway sandbox on Vultr.
 
 Entry for the **Vultr: Agent Rush Hackathon, "Blast Radius Zero: Safe Agent Execution on Vultr"** (online build 3 to 8 November 2026).
 
 ## 1. The ocean: 5 depths × 6 creatures = 30 scenes
 
-### Depth tiers (how much the victim had to do)
+### Depth tiers (harm proven; [design §3](DETONATION-DESIGN.md#3-depth-tiers-how-harmful-the-file-proved-to-be))
 
-| Tier | Victim action |
+| Tier | Harm proven |
 |---|---|
-| 1. Sunlight | Open or run a malicious file |
-| 2. Twilight | Disclose a factor or approve attacker-induced MFA |
-| 3. Midnight | Give the attacker a password, without an additional factor |
-| 4. Abyss | Navigate or authorise, without surrendering authentication secrets or running files |
-| 5. Trench | No fresh response by the displayed victim |
+| 1. Sunlight | Clean |
+| 2. Twilight | Risky or inconclusive |
+| 3. Midnight | Steals |
+| 4. Abyss | Takes control |
+| 5. Trench | Destroys |
 
-Depth is the victim's required action. It is not historical severity.
+Depth is the worst harm proven. It is not historical severity.
 
 ### Vulnerability families and their creatures
 

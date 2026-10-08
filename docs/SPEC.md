@@ -210,7 +210,8 @@ Every container runs with:
 --cap-drop ALL
 --security-opt no-new-privileges:true
 --user 10001:10001
---pids-limit 128
+--ulimit nproc=128:128
+--pids-limit 512
 --memory 512m --memory-swap 512m
 --cpus 1
 --tmpfs /tmp:rw,nosuid,nodev,size=64m
@@ -219,6 +220,8 @@ Every container runs with:
 --pull never
 --stop-timeout 1
 ```
+
+Process cap: gVisor ignores `--pids-limit` for processes inside the sandbox and crashes when it is tight, but enforces `nproc` there (`EAGAIN` on `clone`); `--pids-limit 512` only guards the sandbox's host threads and stays at least 4 × nproc ([measurements](evidence/gvisor-wsl/PIDS-AND-WINE.md)).
 
 | Role | Mounts |
 |---|---|
@@ -444,7 +447,7 @@ The one thing Wine and emulation cannot match is a real run. After the hackathon
 | Upload size | 100 MB; full chain only up to 10 MB (section 6.6) | Controller, before writing to disk |
 | Memory | 512 MB, no swap | Docker |
 | CPU | 1 | Docker |
-| Processes | 128 | Docker |
+| Processes | 128 tasks (processes and threads) | `--ulimit nproc=128:128`, enforced by gVisor; `--pids-limit 512` guards host threads ([why](evidence/gvisor-wsl/PIDS-AND-WINE.md)) |
 | Writable temp | 64 MB tmpfs; home volume quota 128 MB | Docker |
 | Wall clock | Section 5.1 | Controller timer, then `docker kill` |
 | Output | 64 KB stdout/stderr per container; trace 20 MB; artifacts 8 MB | Controller stream caps |

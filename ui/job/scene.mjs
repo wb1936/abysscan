@@ -3,8 +3,8 @@
 // With reduced motion the scene only changes state (data attributes); creatures and the overlay are never created.
 import { append, el } from './dom.mjs';
 import { DEPTHS, DEPTH_INFO } from './state.mjs';
-import { spriteFacesRight } from './creatures.mjs';
-import { biteFish, clearFish, drawFish, drawShell, drawSilhouette } from './pixel.mjs';
+import { fishSprite, spriteFacesRight } from './creatures.mjs';
+import { createFish, drawSilhouette } from './pixel.mjs';
 
 const POD_Y = { sunlight: 0.1, twilight: 0.3, midnight: 0.5, abyss: 0.7, trench: 0.9 };
 
@@ -35,18 +35,15 @@ export function createScene(root, { doc, reduced, sleep }) {
   const tagType = el(doc, 'span', 'jv-tag-type');
   const tagPath = el(doc, 'span', 'jv-tag-path');
   append(tag, tagName, tagType, tagPath);
-  const lid = drawShell(doc, true);
-  lid.className = 'jv-shell jv-lid';
-  const base = drawShell(doc, false);
-  base.className = 'jv-shell jv-base';
+  const clam = el(doc, 'div', 'jv-clam'); // giant-clam sheet: open on frame 0, closing to frame 7 (job.css)
   const pod = el(doc, 'div', 'jv-pod');
-  append(pod, pocket, lid, base, tag);
+  append(pod, clam, pocket, tag);
 
   const caption = el(doc, 'p', 'jv-caption');
   caption.setAttribute('role', 'status');
   append(root, water, gauge, pod, caption);
 
-  let fishCanvas = null;
+  let fish = null;
   let receiptCard = null;
   let creature = null;
 
@@ -81,11 +78,12 @@ export function createScene(root, { doc, reduced, sleep }) {
     setFish(typed, pathLine) {
       if (!typed) return;
       if (root.dataset.ready !== 'true') {
-        fishCanvas = drawFish(doc, typed.species);
-        fishCanvas.className = 'jv-fish';
-        fishCanvas.setAttribute('role', 'img');
-        fishCanvas.setAttribute('aria-label', 'Your file, shown as a fish');
-        pocket.append(fishCanvas);
+        const sprite = fishSprite(typed.species);
+        fish = createFish(doc, typed.species, sprite, !reduced);
+        fish.canvas.className = sprite ? 'jv-fish jv-swim' : 'jv-fish';
+        fish.canvas.setAttribute('role', 'img');
+        fish.canvas.setAttribute('aria-label', 'Your file, shown as a fish');
+        pocket.append(fish.canvas);
         root.dataset.ready = 'true';
         root.dataset.species = String(typed.species);
       }
@@ -103,12 +101,12 @@ export function createScene(root, { doc, reduced, sleep }) {
     },
 
     async bite(facts, count) {
-      if (reduced || !fishCanvas || root.dataset.eatenBy) return;
+      if (reduced || !fish || root.dataset.eatenBy) return;
       const node = spawn(facts);
       say(`${facts.creature} rises: ${facts.label}`);
       await phase(node, 'near', 700);
       root.dataset.bites = String(count);
-      biteFish(fishCanvas, count);
+      fish.bite(count);
       await phase(node, 'bite', 350);
       await phase(node, 'far', 500);
       node.remove();
@@ -117,12 +115,12 @@ export function createScene(root, { doc, reduced, sleep }) {
     },
 
     async eat(facts) {
-      if (reduced || !fishCanvas || root.dataset.eatenBy) return;
+      if (reduced || !fish || root.dataset.eatenBy) return;
       const node = spawn(facts);
       say(`${facts.creature} rises: ${facts.label}`);
       await phase(node, 'near', 800);
       await phase(node, 'eat', 600);
-      clearFish(fishCanvas);
+      fish.clear();
       root.dataset.eatenBy = facts.id;
       say(`${facts.creature} ate your file.`);
       await sleep(600);

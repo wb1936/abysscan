@@ -18,18 +18,22 @@ const OLD_LADDER_PHRASES = [
   'the less the victim could have done',
   'open or run content',
   'supply a factor',
-  'supply a password to the attacker',
+  'supply a password',
   'visit or authorize without giving',
   'no attack-specific victim response required',
+  'depth is defined by the victim',
+  'depth is the victim',
+  'how far its victim would have to go',
+  'how much the victim had to do',
+  'no fresh victim response',
+  'open / run a file',
+  'visit / authorize',
 ];
 
 const CHECKED_SOURCES = [
   'backend/ocean-profiles.mjs',
   'tools/generate-ocean-selection-doc.mjs',
   'docs/ocean-selection.md',
-];
-
-const PENDING_SOURCES = [
   'index.html',
   'ui/abyss/index.html',
   'ui/desktop/ocean-profiles.html',
@@ -53,8 +57,4 @@ function assertNoOldLadderWording(path) {
 
 for (const path of CHECKED_SOURCES) {
   test(`${path} has no old victim-action ladder wording`, () => assertNoOldLadderWording(path));
-}
-
-for (const path of PENDING_SOURCES) {
-  test(`${path} old victim-action wording awaits the harm-tier migration`, { todo: 'R-L1: migrate this path to the harm tiers' }, () => assertNoOldLadderWording(path));
 }

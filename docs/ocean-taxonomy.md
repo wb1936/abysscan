@@ -46,7 +46,7 @@ Depth is not impact or attacker sophistication. The original 50 records and hist
 
 ## Complete sorted catalogue
 
-### Sunlight — Open or run content (7)
+### Sunlight — Clean (7)
 
 #### Melissa (1999)
 
@@ -118,11 +118,11 @@ Depth is not impact or attacker sophistication. The original 50 records and hist
 - **Legacy:** ransomware, SEV5; retained, not used as proof of this placement.
 - **Sources:** [1](https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/aids-trojan)
 
-### Twilight — Supply a factor or approve attacker-induced MFA (0)
+### Twilight — Risky or inconclusive (0)
 
 No current entry has a verified placement in this tier under these rules.
 
-### Midnight — Supply a password to the attacker (2)
+### Midnight — Steals (2)
 
 #### Smishing / parcel lure (2010s) (2016)
 
@@ -144,7 +144,7 @@ No current entry has a verified placement in this tier under these rules.
 - **Legacy:** phishing, SEV2; retained, not used as proof of this placement.
 - **Sources:** [1](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information)
 
-### Abyss — Visit or authorize without giving authentication secrets or running files (4)
+### Abyss — Takes control (4)
 
 #### Crypto drainer kits (wallet-approval phishing) (2022)
 
@@ -186,7 +186,7 @@ No current entry has a verified placement in this tier under these rules.
 - **Legacy:** social, SEV2; retained, not used as proof of this placement.
 - **Sources:** [1](https://cloud.google.com/blog/topics/threat-intelligence/voice-phishing-data-extortion)
 
-### Trench — No attack-specific victim response required (18)
+### Trench — Destroys (18)
 
 #### SIM swap / SMS OTP interception (2020)
 

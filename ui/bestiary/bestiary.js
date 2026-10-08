@@ -13,7 +13,7 @@
   function markFocus() {
     const target = decodeURIComponent(location.hash.slice(1));
     const card = target && document.getElementById(target);
-    if (!card?.classList.contains('card')) return;
+    if (!card?.classList?.contains('card')) return;
     card.classList.add('picked');
     card.focus({ preventScroll: true });
     card.scrollIntoView({ block: 'center' });

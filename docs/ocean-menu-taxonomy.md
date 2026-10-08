@@ -37,7 +37,7 @@ Depth is interaction, not damage. Credential acquisition can remain unresolved w
 
 ## All 50, sorted by depth and family
 
-### Sunlight — Open or run content (9)
+### Sunlight — Clean (9)
 
 #### Melissa (1999)
 
@@ -140,7 +140,7 @@ Depth is interaction, not damage. Credential acquisition can remain unresolved w
 - **Historical confidence:** high · **Original label:** phishing, SEV2
 - **Sources:** [1](https://attack.mitre.org/campaigns/C0028/) · [2](https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01) · [3](https://cdn.selinc.com/assets/Literature/Publications/Technical%20Papers/6774_UkraineCyber_DEW_20170130_Web7.pdf?v=20181015-210831)
 
-### Twilight — Supply a factor or approve attacker-induced MFA (1)
+### Twilight — Risky or inconclusive (1)
 
 #### LAPSUS$ (Okta / Microsoft / T-Mobile / Uber) (2022)
 
@@ -154,7 +154,7 @@ Depth is interaction, not damage. Credential acquisition can remain unresolved w
 - **Historical confidence:** high · **Original label:** social, SEV2
 - **Sources:** [1](https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/)
 
-### Midnight — Supply a password to the attacker (4)
+### Midnight — Steals (4)
 
 #### Smishing / parcel lure (2010s) (2016)
 
@@ -202,7 +202,7 @@ Depth is interaction, not damage. Credential acquisition can remain unresolved w
 - **Historical confidence:** high · **Original label:** theft, SEV1
 - **Sources:** [1](https://www.troyhunt.com/the-773-million-record-collection-1-data-reach/)
 
-### Abyss — Visit or authorize without giving authentication secrets or running files (5)
+### Abyss — Takes control (5)
 
 #### Lookalike / IDN homograph domains (2005)
 
@@ -260,7 +260,7 @@ Depth is interaction, not damage. Credential acquisition can remain unresolved w
 - **Historical confidence:** high · **Original label:** social, SEV2
 - **Sources:** [1](https://cloud.google.com/blog/topics/threat-intelligence/voice-phishing-data-extortion)
 
-### Trench — No attack-specific victim response required (31)
+### Trench — Destroys (31)
 
 #### SIM swap / SMS OTP interception (2020)
 

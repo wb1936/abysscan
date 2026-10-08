@@ -13,6 +13,8 @@ import { evaluate } from './findings.mjs';
 import { createInferenceClient } from './inference.mjs';
 import { addResult, applyBatch, loadState, publicView, saveState } from './ocean-state.mjs';
 import { buildReceipt, compareCanary, hashFile, receiptAllowsDone, validateReceipt } from './receipts.mjs';
+import * as replay from './replay.mjs';
+import { createStages } from './stages.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const SEED_SOURCE = join(root, 'deploy/detonation/seed/home/dana');
@@ -27,6 +29,8 @@ const ARTIFACT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.(?:png|svg|json|txt|csv)$
 const SECRET_NAME_RE = /KEY|TOKEN|SECRET/;
 const PATH_LABELS = { run: 'Executed on Linux', wine: 'Ran under Wine', emulate: 'Emulated', inspect: 'Inspected' };
 const STAGE_EVENTS = new Set(['coverage', 'parser-attempt']);
+// The detonating cap (CAPS_MS.detonate) is the container's wall clock; create, inspect and a confirmed kill happen around it.
+const DETONATE_GRACE_MS = 5_000;
 
 /** Whole-job and per-stage caps (5.1). The analysing cap is three attempts of 30 s run + 30 s model call. */
 export const CAPS_MS = Object.freeze({ job: 180_000, prep: 15_000, detonate: 30_000, collect: 10_000, analyse: 180_000, explain: 30_000 });
@@ -39,7 +43,6 @@ export class JobError extends Error {
   }
 }
 
-const notImplemented = name => async () => { throw new Error(`${name} is not implemented`); };
 const sha256 = data => createHash('sha256').update(data);
 
 /** Replaces every value of an env var whose name contains KEY, TOKEN or SECRET (7.2). */
@@ -106,17 +109,15 @@ function normaliseEvidence(items) {
  *   detonate(ctx)   -> {containers}                              ctx.paths.sample is the decrypted upload
  *   collect(ctx)    -> {containers, evidence, diffSummary?, staticResults?}
  *   parseTrace(ctx) -> evidence[]
- *   analyse(ctx)    -> runAnalysis result (attempts, artifacts, explanation, modelAvailable)
+ *   analyse(ctx)    -> runAnalysis result (attempts, artifacts, explanation, modelAvailable) plus {containers}
  *   explain(ctx)    -> {text, modelAvailable}
  *   runScript(code) -> {exitCode, stderr, artifacts}             used by the default analyse
- * `containers` are verifyIsolation records plus `exit` (receipts.mjs).
+ * `containers` are verifyIsolation records plus `exit` (receipts.mjs). detonate, collect, parseTrace and runScript default to
+ * the Docker and gVisor stages of stages.mjs.
  */
-export function defaultStages() {
+export function defaultStages(env = process.env) {
   return {
-    detonate: notImplemented('detonate'),
-    collect: notImplemented('collect'),
-    parseTrace: notImplemented('parseTrace'),
-    runScript: notImplemented('runScript'),
+    ...createStages({ env }),
     analyse: ctx => runAnalysis({ verdict: ctx.verdict, evidenceSummary: ctx.evidence, diffSummary: ctx.diffSummary, staticResults: ctx.staticResults, model: ctx.model, runScript: ctx.runScript, emit: ctx.emitAttempt }),
     explain: ctx => ({ text: ctx.analysis.explanation, modelAvailable: ctx.analysis.modelAvailable }),
   };
@@ -129,6 +130,7 @@ export function createJobController({
   clock = () => new Date(),
   logger = console.log,
   stages: stageOverrides = {},
+  desktopHub, // the server's in-process DesktopEventHub: the evidence replay (9.1) is published to it under the job id; without it there is no replay
   inference = createInferenceClient({ env }),
   caps: capOverrides = {},
   limits: limitOverrides = {},
@@ -136,7 +138,7 @@ export function createJobController({
   reaperIntervalMs = MINUTE_MS,
   batchIntervalMs = 5 * MINUTE_MS,
 } = {}) {
-  const stages = { ...defaultStages(), ...Object.fromEntries(Object.entries(stageOverrides).filter(([, stage]) => stage)) };
+  const stages = { ...defaultStages(env), ...Object.fromEntries(Object.entries(stageOverrides).filter(([, stage]) => stage)) };
   const caps = { ...CAPS_MS, ...capOverrides };
   const limits = { ...LIMITS_DEFAULT, ...limitOverrides };
   const enabled = env.DETONATION_ENABLED === 'true';
@@ -194,12 +196,12 @@ export function createJobController({
   const release = () => { const next = waiters.shift(); if (next) next(); else running -= 1; };
 
   async function seedHome(ctx) {
-    const { seedDir, manifest } = await materialiseSeed({ jobDir: ctx.jobDir, token: ctx.canaryToken, source: seedSource });
+    const { manifest } = await materialiseSeed({ jobDir: ctx.jobDir, token: ctx.canaryToken, source: seedSource });
     ctx.seedManifest = manifest;
     await writeFile(ctx.paths.sample, open(key, await readFile(join(ctx.jobDir, 'upload.enc'))), { mode: 0o644 });
     const created = await docker(homeVolumeCreateArgs(ctx.jobId), { timeoutMs: caps.prep });
     if (created.code !== 0) throw new JobError(500, 'The sandbox volume could not be created.');
-    const seeded = await docker(buildSeedArgs({ jobId: ctx.jobId, image: seedImage, seedDir }), { timeoutMs: caps.prep });
+    const seeded = await docker(buildSeedArgs({ jobId: ctx.jobId, image: seedImage, jobDir: ctx.jobDir }), { timeoutMs: caps.prep });
     if (seeded.code !== 0) throw new JobError(500, 'The sandbox profile could not be seeded.');
   }
 
@@ -209,7 +211,7 @@ export function createJobController({
     const abort = new AbortController();
     const model = { available: () => inference.available(), complete: (messages, options) => { ctx.inferenceCalls += 1; return inference.complete(messages, options); } };
     const ctx = {
-      jobId, jobDir, docker, clock, signal: abort.signal, containers: [], evidence: [], inferenceCalls: 0, itemIndex: 0,
+      jobId, jobDir, docker, clock, caps, signal: abort.signal, containers: [], evidence: [], inferenceCalls: 0, itemIndex: 0,
       paths: { sample: join(jobDir, 'sample.bin'), manifest: join(jobDir, 'seed-manifest.json') },
       canaryToken: newCanaryToken(), model, runScript: code => stages.runScript(code, ctx),
       emit: (event, data) => { if (STAGE_EVENTS.has(event)) emit(job, event, data); },
@@ -257,7 +259,7 @@ export function createJobController({
 
       setStage(job, 'detonating');
       await guard(() => seedHome(ctx), caps.prep, 'detonating');
-      keepContainers(await guard(() => stages.detonate(ctx), caps.detonate, 'detonating'));
+      keepContainers(await guard(() => stages.detonate(ctx), caps.detonate + DETONATE_GRACE_MS, 'detonating'));
 
       setStage(job, 'collecting');
       const gathered = await guard(async () => {
@@ -278,9 +280,17 @@ export function createJobController({
       ctx.verdict = evaluate({ evidence, path, complete: !truncated, seedManifest: ctx.seedManifest, canaryTokens: [ctx.canaryToken] });
       for (const id of ctx.verdict.signals) emit(job, 'signal', { id, evidenceIds: [] });
       for (const { id, depth, family, evidenceIds } of ctx.verdict.findings) emit(job, 'finding', { id, depth, family, creature: creatureName(id), evidenceIds });
+      if (desktopHub) {
+        try {
+          await replay.publish(jobId, replay.evidenceToPatches(evidence, { path, label: PATH_LABELS[path] }), { hub: desktopHub });
+        } catch (error) {
+          log({ job: jobId, error: `replay: ${error?.name ?? 'Error'}` });
+        }
+      }
 
       setStage(job, 'analysing', { attempt: 1 });
       ctx.analysis = await guard(() => stages.analyse(ctx), caps.analyse, 'analysing');
+      keepContainers(ctx.analysis);
       let stored = 0;
       for (const [name, data] of Object.entries(ctx.analysis.artifacts ?? {})) {
         if (!ARTIFACT_RE.test(name) || !Buffer.isBuffer(data) || stored + data.length > MAX_ARTIFACT_BYTES) continue;
@@ -318,7 +328,7 @@ export function createJobController({
       });
       if (validateReceipt(receipt).ok) emit(job, 'receipt', receipt);
       log({ job: jobId, limitsHit: receipt.limitsHit, teardownConfirmed: removed.confirmed, uploadDeleted, hostCanary });
-      if (!failure && !(receiptAllowsDone(receipt) && uploadDeleted)) fail(new JobError(500, 'Teardown or the receipt check failed.'));
+      if (!failure && !receiptAllowsDone(receipt)) fail(new JobError(500, 'Teardown or the receipt check failed.'));
 
       if (failure) {
         job.state = 'failed';
@@ -369,8 +379,8 @@ export function createJobController({
   }
 
   async function housekeeping() {
-    const result = await reap(REAP_MAX_AGE_MS, { docker, clock }).catch(error => ({ removed: { containers: [], volumes: [] }, errors: [error?.name ?? 'Error'] }));
-    log({ reaper: true, containers: result.removed.containers.length, volumes: result.removed.volumes.length, errors: result.errors.length });
+    const result = await reap(REAP_MAX_AGE_MS, { docker, clock }).catch(error => ({ removed: { containers: [], volumes: [], logs: [] }, errors: [error?.name ?? 'Error'] }));
+    log({ reaper: true, containers: result.removed.containers.length, volumes: result.removed.volumes.length, logs: result.removed.logs.length, errors: result.errors.length });
     const at = now();
     for (const [id, job] of jobs) if (job.finished && at - job.finishedAt > JOB_TTL_MS) jobs.delete(id);
     for (const [ip, list] of hits) {

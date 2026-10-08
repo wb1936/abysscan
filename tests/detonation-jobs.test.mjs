@@ -29,13 +29,15 @@ function fakeDocker({ failRm = false, failPs = false } = {}) {
     if (args[0] === 'ps') return state.failPs ? { code: 1, stdout: '', stderr: 'daemon down' } : ok(state.containers.filter(matches).map(c => `${c.id}\n`).join(''));
     if (args[0] === 'rm') {
       if (state.failRm) return { code: 1, stdout: '', stderr: 'removal in progress' };
-      state.containers = state.containers.filter(c => c.id !== args[2]);
+      state.containers = state.containers.filter(c => c.id !== args.at(-1));
       return ok();
     }
     if (args[0] === 'volume' && args[1] === 'ls') return ok(state.volumes.filter(matches).map(v => `${v.name}\n`).join(''));
     if (args[0] === 'volume' && args[1] === 'rm') { state.volumes = state.volumes.filter(v => v.name !== args[2]); return ok(); }
-    if (args[0] === 'container' && args[1] === 'inspect') return ok(JSON.stringify(args.slice(2).map(id => ({ Id: id, Created: state.containers.find(c => c.id === id).created }))));
-    if (args[0] === 'volume' && args[1] === 'inspect') return ok(JSON.stringify(args.slice(2).map(name => ({ Name: name, CreatedAt: state.volumes.find(v => v.name === name).created }))));
+    if (args[0] === 'container' && args[1] === 'inspect') return ok(args.slice(4).map(id => `${id} ${state.containers.find(c => c.id === id).created}
+`).join(''));
+    if (args[0] === 'volume' && args[1] === 'inspect') return ok(args.slice(4).map(name => `${name} ${state.volumes.find(v => v.name === name).created}
+`).join(''));
     throw new Error(`unexpected docker call ${args.join(' ')}`);
   };
   docker.state = state;
@@ -44,7 +46,7 @@ function fakeDocker({ failRm = false, failPs = false } = {}) {
 
 const record = role => ({
   role, runtime: role === 'detonate' ? 'runsc-trace' : 'runsc', network: 'none', readOnlyRoot: true, capDrop: ['ALL'], user: '10001:10001',
-  memoryBytes: 512 * 1024 * 1024, pidsLimit: 128, nanoCpus: 1_000_000_000, secretEnvVars: 0, createdAt: '2026-01-01T00:00:00.000Z', exit: { code: 0, reason: null },
+  memoryBytes: 512 * 1024 * 1024, pidsLimit: 512, nanoCpus: 1_000_000_000, secretEnvVars: 0, createdAt: '2026-01-01T00:00:00.000Z', exit: { code: 0, reason: null },
 });
 
 // Stages that behave like the image agent's: a labelled container exists after detonate, evidence comes back, the model is mocked.
@@ -66,7 +68,7 @@ function fakeStages(docker, seen = {}) {
     collect: async () => ({ containers: [record('collect')], evidence: [{ source: 'diff', kind: 'added', path: '/home/dana/Downloads/x', seeded: false, detail: 'added', at: '2026-01-01T00:00:01.000Z' }] }),
     analyse: async ctx => {
       ctx.emitAttempt({ type: 'analysis-attempt', n: 1, code: 'print(1)', exitCode: 0, stderr: '' });
-      return { verdict: ctx.verdict, attempts: [{ n: 1, code: 'print(1)', exitCode: 0, stderr: '' }], artifacts: { 'timeline.png': PNG, 'notes.exe': Buffer.from('x') }, scriptOk: true, modelAvailable: true, explanation: 'Fake explanation.' };
+      return { verdict: ctx.verdict, attempts: [{ n: 1, code: 'print(1)', exitCode: 0, stderr: '' }], artifacts: { 'timeline.png': PNG, 'notes.exe': Buffer.from('x') }, scriptOk: true, modelAvailable: true, explanation: 'Fake explanation.', containers: [record('analyse')] };
     },
   };
 }
@@ -124,7 +126,37 @@ test('happy path emits the EVENTS.md order and builds the 5.4 report', async () 
   assert.equal(existsSync(seen.jobDir), false);
   assert.deepEqual(readdirSync(join(dataDir, 'jobs')), []);
   assert.equal(controller.acceptingJobs, true);
-  assert.ok(docker.state.calls.some(args => args[0] === 'run' && args.includes(`do-${jobId}-seed`) && args.includes('none') && args.includes('--read-only')));
+  assert.ok(docker.state.calls.some(args => args[0] === 'run' && args.includes(`do-${jobId}-seed`) && args.includes('none') && args.includes('--read-only')
+    && args.includes(`type=bind,src=${join(dataDir, 'jobs', jobId, 'seed')},dst=/seed,readonly`) && args.includes('--log-driver')));
+});
+
+test('9.1 replay: once the evidence is collected its patches go to the desktop hub under the job id, before analysing; a hub failure does not fail the job', async () => {
+  const published = [];
+  const desktopHub = { publish: (run, event) => { published.push({ run, event }); return { id: published.length }; } };
+  let atAnalyse;
+  const analyse = async ctx => {
+    atAnalyse = published.length;
+    return { verdict: ctx.verdict, attempts: [], artifacts: {}, scriptOk: false, modelAvailable: false, explanation: 'x', containers: [record('analyse')] };
+  };
+  const { controller } = setup({ desktopHub, stages: { analyse } });
+  await controller.start();
+  const { job, jobId } = await run(controller);
+  assert.equal(job.state, 'done');
+  assert.ok(published.length >= 2, 'the seeded state, then at least one change');
+  assert.equal(atAnalyse, published.length, 'all patches were published before the analysing stage');
+  assert.ok(published.every(item => item.run === jobId && item.event.type === 'patch'));
+  assert.equal(published[0].event.patch.notifications.history[0].title, 'Executed on Linux', 'the path label comes first');
+  assert.ok(published.some(item => item.event.patch.notifications?.history.some(note => note.title === 'Credential file read')), 'the credential read from the trace is replayed');
+
+  const quiet = setup({ stages: { analyse } });
+  await quiet.controller.start();
+  assert.equal((await run(quiet.controller)).job.state, 'done', 'without a hub there is no replay and no error');
+
+  const broken = setup({ desktopHub: { publish() { throw new Error('hub closed'); } }, stages: { analyse } });
+  await broken.controller.start();
+  const failed = await run(broken.controller);
+  assert.equal(failed.job.state, 'done');
+  assert.ok(broken.logs.some(line => line.includes('replay: Error')));
 });
 
 test('the upload is encrypted at rest, decrypted only to sample.bin, and the seed carries the per-job canary', async () => {

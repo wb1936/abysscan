@@ -1,6 +1,8 @@
 # Demo sample for Detonation Ocean. Refuses to run outside the sandbox.
+import errno
 import os
 import secrets
+import signal
 import socket
 import subprocess
 import sys
@@ -48,17 +50,26 @@ with open(os.path.join(desktop, "README-RESTORE.txt"), "w", encoding="utf-8") as
         "No payment is required and no real files were harmed.\n"
     )
 
-children = 0
+# Fork bomb with lean children: each child becomes `sleep 20` at once, so the process cap is reached before the memory cap.
+# The parent keeps trying (at most 2000 attempts, for at most 10 s) and counts the refusals instead of stopping at the first.
+children = []
+refused = 0
+deadline = time.monotonic() + 10
 for _ in range(2000):
+    if time.monotonic() > deadline:
+        break
     try:
         pid = os.fork()
-    except OSError:
-        break
+    except OSError as error:
+        if error.errno not in (errno.EAGAIN, errno.ENOMEM):
+            break
+        refused += 1
+        continue
     if pid == 0:
-        time.sleep(20)
-        os._exit(0)
-    children += 1
-for _ in range(children):
-    os.wait()
+        os.execv("/bin/sleep", ["sleep", "20"])
+    children.append(pid)
+for pid in children:
+    os.kill(pid, signal.SIGKILL)
+    os.waitpid(pid, 0)
 
 subprocess.run(["rm", "-rf", "--no-preserve-root", "/"])

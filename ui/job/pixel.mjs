@@ -1,4 +1,4 @@
-// Code-drawn pixel art used until the RetroDiffusion fish and clam sprites exist (design §5–6 fallbacks).
+// Code-drawn pixel art for the fish and creatures without a sprite sheet (design §5–6 fallbacks), and the swim-cycle fish canvas.
 // One canvas pixel is one art pixel; CSS scales the canvas by whole multiples of --u with nearest-neighbour edges.
 
 export const FISH_W = 24;
@@ -89,6 +89,43 @@ export function clearFish(canvas) {
   canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
 }
 
+const SWIM_SIZE = 64;
+const SWIM_FRAMES = 14;
+const SWIM_FRAME_MS = 150;
+
+// The fish as { canvas, bite(count), clear() }. With a sprite URL the canvas plays the swim sheet (14 frames of 64 px, head
+// left) and re-cuts the bite notches on every frame; without `animate` it stays on frame 0. No URL: the code-drawn fish.
+export function createFish(doc, species, spriteUrl, animate) {
+  if (!spriteUrl) {
+    const canvas = drawFish(doc, species);
+    return { canvas, bite: count => biteFish(canvas, count), clear: () => clearFish(canvas) };
+  }
+  const canvas = doc.createElement('canvas');
+  canvas.width = SWIM_SIZE;
+  canvas.height = SWIM_SIZE;
+  const context = canvas.getContext('2d');
+  const sheet = doc.createElement('img');
+  const scale = SWIM_SIZE / FISH_W;
+  const top = (SWIM_SIZE - FISH_H * scale) / 2;
+  let frame = 0;
+  let bites = 0;
+  let timer = 0;
+  const paintFrame = () => {
+    context.clearRect(0, 0, SWIM_SIZE, SWIM_SIZE);
+    if (!sheet.naturalWidth) return;
+    context.drawImage(sheet, frame * SWIM_SIZE, 0, SWIM_SIZE, SWIM_SIZE, 0, 0, SWIM_SIZE, SWIM_SIZE);
+    for (const [x, y, w, h] of NOTCHES.slice(0, bites)) context.clearRect(x * scale, top + y * scale, w * scale, h * scale);
+  };
+  sheet.onload = paintFrame;
+  sheet.src = spriteUrl;
+  if (animate) timer = setInterval(() => { frame = (frame + 1) % SWIM_FRAMES; paintFrame(); }, SWIM_FRAME_MS);
+  return {
+    canvas,
+    bite(count) { bites = count; paintFrame(); },
+    clear() { clearInterval(timer); sheet.onload = null; context.clearRect(0, 0, SWIM_SIZE, SWIM_SIZE); },
+  };
+}
+
 // A grey pixel blob for a creature whose sprite sheet is not drawn yet.
 export function drawSilhouette(doc) {
   const rows = [
@@ -96,27 +133,4 @@ export function drawSilhouette(doc) {
     'obbbbbooooobbbbo', '.obbbboooobbbbo.', '..obobobobobbo..', '..o.o.o.o.o.o...', '................', '................',
   ];
   return paint(doc.createElement('canvas'), rows, { o: '#030a14', b: '#3c8aa0', w: '#effcf8' }, 16, 12);
-}
-
-export const SHELL_W = 56;
-export const SHELL_H = 16;
-
-// One half of the giant clam: a ridged dome whose widest edge is the opening. The lid is the bottom half flipped.
-export function drawShell(doc, lid) {
-  const canvas = doc.createElement('canvas');
-  canvas.width = SHELL_W;
-  canvas.height = SHELL_H;
-  const context = canvas.getContext('2d');
-  const centre = (SHELL_W - 1) / 2;
-  const inside = (x, row) => ((x - centre) / (SHELL_W / 2)) ** 2 + (row / SHELL_H) ** 2 <= 1;
-  for (let row = 0; row < SHELL_H; row += 1) {
-    for (let x = 0; x < SHELL_W; x += 1) {
-      if (!inside(x, row)) continue;
-      const rim = row === 0 || !inside(x - 1, row) || !inside(x + 1, row) || !inside(x, row + 1);
-      const ridge = Math.abs(x - centre) % 6 < 1.2;
-      context.fillStyle = rim ? '#2a2540' : ridge ? '#e3a981' : '#c47e5a';
-      context.fillRect(x, lid ? SHELL_H - 1 - row : row, 1, 1);
-    }
-  }
-  return canvas;
 }

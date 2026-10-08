@@ -186,3 +186,24 @@ test('publish sends the patches in order to run=<jobId> through the hub or HTTP'
   await assert.rejects(publish('Bad Id', patches), /job id/);
   await assert.rejects(publish('job-1', patches, { fetchImpl: async () => ({ status: 422 }) }), /refused \(422\)/);
 });
+
+test('detonation-replay profile is the neutral desktop the replay seeds: Dana, the same files and ids, no scene content', () => {
+  const profile = JSON.parse(readFileSync(new URL('../data/desktop-profiles/detonation-replay.json', import.meta.url), 'utf8'));
+  const world = WorldModel.createWorld(seed, profile);
+  assert.deepEqual(WorldModel.validate(world), { ok: true, error: null });
+  const [seedPatch] = evidenceToPatches([], { path: 'run' });
+  assert.deepEqual(world.user, seedPatch.user);
+  for (const [id, node] of Object.entries(seedPatch.fs.nodes)) assert.deepEqual(world.fs.nodes[id], node, id);
+  for (const [id, entry] of Object.entries(seedPatch.data.contents)) assert.deepEqual(world.data.contents[id], entry, id);
+  const filesIn = folder => Object.values(world.fs.nodes).filter(node => node.parentId === folder && node.kind === 'file').map(node => node.name).sort();
+  assert.deepEqual(filesIn('documents'), ['Q3-report.docx', 'budget.xlsx', 'notes.txt', 'photos-list.csv']);
+  assert.deepEqual(filesIn('desktop'), ['todo.txt']);
+  assert.deepEqual(filesIn('pictures'), ['holiday-01.png', 'holiday-02.png']);
+  assert.deepEqual(filesIn('downloads'), []);
+  assert.ok(!JSON.stringify(world).includes('Alex'), 'the plain seed user does not remain');
+  assert.ok(!world.data.mail.messages.some(message => message.id.startsWith('sc-')), 'no scene mail');
+  assert.equal(world.data.processes, undefined);
+  // The replay's own seed patch lands on the profile without adding a second copy of any file.
+  const live = WorldModel.createWorld(world, seedPatch);
+  assert.equal(Object.keys(live.fs.nodes).length, Object.keys(world.fs.nodes).length);
+});

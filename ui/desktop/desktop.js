@@ -21,10 +21,14 @@
   const SANDBOX_RUN_PATH = '/api/desktop/sandbox/run';
   const ATTACK_FX_TIMEOUT_MS = 26000;
   const OPT_IN_STORAGE_KEY = 'ocean-opt-in';
-  const REPLAY_PROFILE = 'network-abuse-abyss';
+  // A job replay (?job=<jobId>) plays a neutral desktop: the world is data/desktop-profiles/detonation-replay.json and the
+  // scene never advances, so no lure, process or attack appears. The state machine still needs a catalog entry to start on.
+  const REPLAY_PROFILE = 'detonation-replay';
+  const REPLAY_CATALOG_ENTRY = 'network-abuse-abyss';
   const PROOF_URL = '/chamber.html?demo=oauth-2023&profile=deception-abyss';
   const state = {
     profile: null,
+    replay: false,
     profileExecutionMode: 'unknown',
     profileSimulationEnabled: false,
     hackathonProofAvailable: false,
@@ -191,7 +195,7 @@
   // GET /api/desktop/world: the seed plus the profile overlay. A broken overlay falls back to the plain seed.
   // Without an overlay the wallpaper follows the scene depth.
   async function loadWorld(profile) {
-    for (const endpoint of [`/api/desktop/world?profile=${encodeURIComponent(profile.id)}`, '/api/desktop/world']) {
+    for (const endpoint of [`/api/desktop/world?profile=${encodeURIComponent(state.replay ? REPLAY_PROFILE : profile.id)}`, '/api/desktop/world']) {
       try {
         const response = await fetch(endpoint, { ...FETCH_OPTIONS, headers: { Accept: 'application/json' } });
         if (!response.ok) continue;
@@ -222,13 +226,15 @@
       state.profileSimulationEnabled = health.mode === 'local-synthetic';
       state.hackathonProofAvailable = health.mode === 'vultr-hackathon-ready' && health.inferenceConfigured === true;
       // One of the 30 creature profiles, or one of the 60 scenarios (it plays on the profile of its family and depth).
-      const entry = catalog.profiles.find(item => isRecord(item) && item.id === profileId) ??
-        window.OceanScenarioProfile?.resolve(catalog, profileId);
+      state.replay = profileId === REPLAY_PROFILE;
+      const catalogId = state.replay ? REPLAY_CATALOG_ENTRY : profileId;
+      const entry = catalog.profiles.find(item => isRecord(item) && item.id === catalogId) ??
+        window.OceanScenarioProfile?.resolve(catalog, catalogId);
       if (!entry) {
         window.location.replace('/ocean-profiles.html');
         return;
       }
-      state.profile = validateProfile(entry, profileId);
+      state.profile = validateProfile(entry, catalogId);
       templates = status;
       state.templatesEnabled = isRecord(templates) && templates.enabled === true;
       if (state.templatesEnabled && typeof templates.shellOrigin === 'string' && SHELL_ORIGIN_RE.test(templates.shellOrigin)) state.shellOrigin = templates.shellOrigin;
@@ -302,11 +308,12 @@
 
   function renderChrome(profile) {
     const mode = state.profileSimulationEnabled ? 'Local simulation' : `Local simulation only (mode ${state.profileExecutionMode})`;
-    const detail = `${profile.creature} · ${profile.depth} · ${anchorLabel(profile)}`;
+    const detail = state.replay ? 'Detonation replay' : `${profile.creature} · ${profile.depth} · ${anchorLabel(profile)}`;
     dom['ocean-chip'].title = `${mode}. Fictional, scripted and local; no camera, real accounts or files. ${detail}.`;
     dom['ocean-chip'].setAttribute('aria-label', `Training only. ${detail}. ${mode}.`);
     dom['ocean-chip-detail'].textContent = detail;
     dom['ocean-chip-creature'].src = profile.assetUrl;
+    dom['ocean-chip-creature'].hidden = state.replay;
     dom['ocean-proof-link'].hidden = !proofIsAvailable();
     dom['ocean-proof-link'].textContent = state.profileSimulationEnabled ? 'OAuth exercise' : 'Gated proof';
     dom['ocean-proof-link'].title = state.profileSimulationEnabled
@@ -317,8 +324,10 @@
 
   function openGate(profile) {
     const gate = dom['ocean-gate'];
-    dom['gate-title'].textContent = `Enter the ${profile.creature} desktop`;
-    dom['gate-summary'].textContent = `${profile.family} · ${profile.depth}. Inspired by ${anchorLabel(profile)}: ${profile.anchor.victimAction}.`;
+    dom['gate-title'].textContent = state.replay ? 'Enter the replay desktop' : `Enter the ${profile.creature} desktop`;
+    dom['gate-summary'].textContent = state.replay
+      ? 'A fictional desktop that replays what the uploaded file did in the sandbox. Nothing on it is real.'
+      : `${profile.family} · ${profile.depth}. Inspired by ${anchorLabel(profile)}: ${profile.anchor.victimAction}.`;
     dom['gate-mode'].textContent = state.profileSimulationEnabled
       ? 'Runs entirely in this browser tab against the local server.'
       : `Local simulation only: this server is in ${state.profileExecutionMode} mode and no in-process session or cloud worker is used.`;
@@ -455,7 +464,7 @@
     clearTimeout(state.tickTimer);
     state.tickTimer = null;
     const { auth, scene } = state.desk;
-    if (auth !== 'desktop' || scene.deadlineMs === null) return;
+    if (state.replay || auth !== 'desktop' || scene.deadlineMs === null) return;
     state.tickTimer = setTimeout(runTick, Math.max(0, scene.deadlineMs - Date.now()));
   }
 
@@ -915,7 +924,7 @@
   dom['gate-opt-in'].addEventListener('change', () => { dom['gate-enter'].disabled = !dom['gate-opt-in'].checked; });
   dom['gate-enter'].addEventListener('click', acceptGate);
 
-  // A replay link carries only ?job=<jobId>: it plays on the flagship profile, and the job's events fill its world.
+  // A replay link carries only ?job=<jobId>: it plays the neutral replay profile, and the job's events fill its world.
   const query = new URLSearchParams(window.location.search);
   const requestedProfile = query.get('profile') ?? (query.has('job') ? REPLAY_PROFILE : null);
   if (/^[a-z0-9-]{3,64}$/.test(requestedProfile ?? '')) loadProfile(requestedProfile);

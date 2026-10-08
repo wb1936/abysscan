@@ -13,11 +13,11 @@ export const FAMILIES = [
   { id: 'extortion-destruction', name: 'Extortion & Destruction', creature: 'Octopus / kraken' },
 ];
 export const DEPTHS = [
-  { id: 'sunlight', name: 'Sunlight', action: 'Open or run content', legacySev: 5 },
-  { id: 'twilight', name: 'Twilight', action: 'Supply a factor or approve attacker-induced MFA', legacySev: 4 },
-  { id: 'midnight', name: 'Midnight', action: 'Supply a password to the attacker', legacySev: 3 },
-  { id: 'abyss', name: 'Abyss', action: 'Visit or authorize without giving authentication secrets or running files', legacySev: 2 },
-  { id: 'trench', name: 'Trench', action: 'No attack-specific victim response required', legacySev: 1 },
+  { id: 'sunlight', name: 'Sunlight', action: 'Clean', legacySev: 5 },
+  { id: 'twilight', name: 'Twilight', action: 'Risky or inconclusive', legacySev: 4 },
+  { id: 'midnight', name: 'Midnight', action: 'Steals', legacySev: 3 },
+  { id: 'abyss', name: 'Abyss', action: 'Takes control', legacySev: 2 },
+  { id: 'trench', name: 'Trench', action: 'Destroys', legacySev: 1 },
 ];
 
 // Every decision is deliberate, rather than an automatic vector/SEV conversion.

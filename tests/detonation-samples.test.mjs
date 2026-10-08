@@ -33,9 +33,15 @@ function zipEntries(buffer) {
   return entries;
 }
 
+// Static files that cannot read the environment; they run no code that touches the machine. The M4 samples test covers the rest.
+const inertSamples = new Set(['invoice.pdf.html', 'report.pdf', 'hello.html', 'badge.svg', 'notice.eml']);
+
 function sampleTexts() {
   const texts = {};
-  for (const name of readdirSync(samplesDir)) {
+  for (const entry of readdirSync(samplesDir, { withFileTypes: true })) {
+    // Directories (src, bin), the README and the binary budget.docm are covered by detonation-samples-m4.test.mjs.
+    const name = entry.name;
+    if (!entry.isFile() || name === 'README.md' || name.endsWith('.docm')) continue;
     const buffer = readFileSync(join(samplesDir, name));
     if (name === 'bundle.zip') {
       for (const [entry, text] of Object.entries(zipEntries(buffer))) texts[`bundle.zip:${entry}`] = text;
@@ -49,8 +55,7 @@ function sampleTexts() {
 test('every sample carries the header comment and the sandbox guard near its top', () => {
   for (const [name, text] of Object.entries(sampleTexts())) {
     assert.ok(text.includes(header), `${name}: header comment`);
-    // The HTML page runs no script; its only form posts to a .invalid host, so it has no env guard.
-    if (name.endsWith('invoice.pdf.html')) continue;
+    if (inertSamples.has(name)) continue;
     const top = text.split('\n').slice(0, 12).join('\n');
     assert.ok(top.includes('DETONATION_SANDBOX'), `${name}: DETONATION_SANDBOX check near the top`);
     assert.ok(top.includes('/home/dana/Documents'), `${name}: /home/dana/Documents check near the top`);

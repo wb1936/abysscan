@@ -16,7 +16,7 @@ const readJson = path => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
 const fixture = name => readJson(`tests/fixtures/detonation/events/${name}.json`);
 
 const { applyEvent, createJobState, deepestFinding, depthMetres, pathText, receiptView, reportFromJobResponse, stageRows } = await modules('state.mjs');
-const { FINDINGS, FINDING_ORDER, FAMILIES, familyName } = await modules('creatures.mjs');
+const { FINDINGS, FINDING_ORDER, FAMILIES, familyName, fishSprite } = await modules('creatures.mjs');
 const { SseParser, followEvents, createNetworkSource } = await modules('sse.mjs');
 const { isLocalHost } = await modules('mock.mjs');
 const { parseCsv } = await modules('report.mjs');
@@ -166,6 +166,15 @@ test('creature table matches data/creatures.json', () => {
     if (mine.sprite) assert.ok(existsSync(join(ROOT, mine.sprite)), `${mine.sprite} exists`);
   }
   for (const item of withFinding) if (item.family !== 'variable') assert.ok(FAMILIES[item.family], `family ${item.family}`);
+});
+
+test('fish sprites match data/fish.json and the files exist; other species keep the code-drawn fish', () => {
+  for (const { species, sprite } of readJson('data/fish.json').fish) {
+    assert.equal(fishSprite(species), sprite ? `/${sprite}` : null, species);
+    if (sprite) assert.ok(existsSync(join(ROOT, sprite)), `${sprite} exists`);
+  }
+  assert.equal(fishSprite('unlisted-species'), null);
+  assert.ok(existsSync(join(ROOT, 'ui/abyss/pixel/creatures/giant-clam-spritesheet.png')));
 });
 
 // ---- SSE client ---------------------------------------------------------------------------------------------
@@ -396,6 +405,8 @@ browserTest('AT-26: invoice job shows the clam, two octopus attempts, the eat, t
     assert.equal(await page.locator('.jv-log-row').count() >= 9, true, 'evidence log');
     assert.match(await page.textContent('#jv-receipt'), /Sandbox destroyed · Host untouched/);
     assert.equal(await page.getAttribute('#jv-scene', 'data-species'), 'snake-eel');
+    assert.equal(await page.$eval('.jv-clam', clam => getComputedStyle(clam).animationName), 'jv-clam-close', 'clam plays frames 0 to 7');
+    assert.equal(await page.locator('.jv-fish.jv-swim').count(), 1, 'snake-eel has swim art');
 
     assert.match(await page.textContent('#jv-depth-badge'), /Trench/);
     assert.match(await page.textContent('#jv-verdict'), /Harmful behaviour proven/);
@@ -452,6 +463,8 @@ for (const [label, path, options] of [
       assert.equal(await page.locator('.jv-finding').count(), 5);
       assert.match(await page.textContent('#jv-receipt'), /Sandbox destroyed · Host untouched/);
       assert.equal(await page.getAttribute('#jv-scene', 'data-clam'), 'sunk');
+      assert.equal(await page.$eval('.jv-clam', clam => getComputedStyle(clam).backgroundPositionX), '0px', 'clam stays on frame 0');
+      assert.equal(await page.$eval('.jv-swim', canvas => canvas.getContext('2d').getImageData(0, 0, 64, 64).data.some((value, index) => index % 4 === 3 && value > 0)), true, 'fish frame 0 painted');
       assert.equal(await page.$eval('.jv-pod', pod => getComputedStyle(pod).transitionDuration), '0s', 'transitions are off');
       assert.deepEqual(problems, []);
     } finally { await context.close(); }

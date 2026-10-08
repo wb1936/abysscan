@@ -1189,7 +1189,7 @@ function openDrawer(a, opener){
     `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Open source ${i+1} for ${esc(a.name)}">Reference ${i+1} ↗</a>`
   ).join('');
   const profileContext = a.id === OAUTH_ATTACK_ID && new URLSearchParams(window.location.search).get('profile') === 'deception-abyss'
-    ? '<p class="date-note">Selected profile: Deception · Abyss. This victim-action depth is separate from the historical SEV2 label above.</p>'
+    ? '<p class="date-note">Selected profile: Deception · Abyss. This harm tier is separate from the historical SEV2 label above.</p>'
     : '';
 
   $('#d-body').innerHTML = `

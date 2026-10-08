@@ -2,7 +2,7 @@
 // A job is `done` only if teardownConfirmed and the host canary is unchanged.
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { EXIT_REASONS, LIMITS, ROLES } from './containers.mjs';
+import { EXIT_REASONS, LIMITS, ROLES, ROLE_RUNTIME } from './containers.mjs';
 
 export const hashFile = async path => createHash('sha256').update(await readFile(path)).digest('hex');
 
@@ -36,7 +36,7 @@ export function validateReceipt(receipt) {
   (Array.isArray(receipt?.containers) ? receipt.containers : []).forEach((c, index) => {
     const at = field => bad(`containers[${index}].${field}`);
     if (!ROLES.includes(c?.role)) at('role');
-    if (!['runsc', 'runsc-trace'].includes(c?.runtime)) at('runtime');
+    if (c?.runtime !== ROLE_RUNTIME[c?.role]) at('runtime');
     if (c?.network !== 'none') at('network');
     if (c?.readOnlyRoot !== true) at('readOnlyRoot');
     if (!Array.isArray(c?.capDrop) || !c.capDrop.includes('ALL')) at('capDrop');
@@ -58,5 +58,9 @@ export function validateReceipt(receipt) {
   return { ok: problems.length === 0, problems };
 }
 
-/** True only for a valid receipt with confirmed teardown and an unchanged host canary. */
-export const receiptAllowsDone = receipt => validateReceipt(receipt).ok && receipt.teardownConfirmed === true && receipt.hostCanary === 'unchanged';
+/**
+ * True only for a valid receipt with confirmed teardown, a deleted upload and an unchanged host canary. A finished job
+ * always ran detonate and collect, so both must appear (analyse runs a container only when the model wrote a script).
+ */
+export const receiptAllowsDone = receipt => validateReceipt(receipt).ok && receipt.teardownConfirmed === true && receipt.uploadDeleted === true
+  && receipt.hostCanary === 'unchanged' && ['detonate', 'collect'].every(role => receipt.containers.some(c => c.role === role));
