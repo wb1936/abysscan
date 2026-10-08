@@ -34,8 +34,8 @@ def tail(text):
 
 def finish(args, started=True, exit_code=0, **fields):
     """Prints the one status line the controller parses (the last line of stdout) and exits."""
-    ext = args.file.rsplit(".", 1)[-1]
-    status = {"detonationRunner": 1, "kind": args.kind, "started": started, "file": f"Downloads/sample.{ext}", "exitCode": exit_code, **fields}
+    shown = args.file.removeprefix("/home/dana/").lstrip("/")
+    status = {"detonationRunner": 1, "kind": args.kind, "started": started, "file": shown, "exitCode": exit_code, **fields}
     sys.stdout.write("\n" + json.dumps(status, separators=(",", ":")) + "\n")
     sys.stdout.flush()
     sys.exit(exit_code)

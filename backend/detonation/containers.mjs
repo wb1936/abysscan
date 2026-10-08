@@ -241,6 +241,10 @@ export function dockerExec(args, { timeoutMs = 15_000, maxOutput = OUTPUT_CAP_BY
 }
 
 const tryDocker = (docker, args, options) => docker(args, options).catch(error => ({ code: 1, stdout: '', stderr: error.message }));
+/** Throws once the job's `signal` has aborted: its teardown has run or is about to, so nothing may be created for it any more. */
+export const assertOpen = signal => {
+  if (signal?.aborted) throw new Error('The job is closed.');
+};
 const lines = result => result.stdout.split('\n').map(line => line.trim()).filter(Boolean);
 const brief = result => result.stderr.trim().slice(0, 200);
 
@@ -266,9 +270,11 @@ async function stopContainer(docker, name) {
 
 /**
  * `docker create` → inspect → `verifyIsolation`. A container that fails creation, inspection or verification is removed and the
- * call throws. The container id goes into `ledger` as soon as inspect shows it, before anything can start it.
+ * call throws. The container id goes into `ledger` as soon as inspect shows it, before anything can start it. A `signal` that
+ * is aborted before or during creation removes the container too: the job's teardown may already have listed its containers.
  */
-async function createVerified({ docker, secrets = [], ledger = sharedLedger(), imageLock: lock, ...spec }) {
+async function createVerified({ docker, secrets = [], ledger = sharedLedger(), imageLock: lock, signal, ...spec }) {
+  assertOpen(signal);
   const name = containerName(spec.jobId, spec.role, spec.itemIndex, spec.attempt);
   const discard = async reason => {
     const { removed } = await removeContainer(spec.jobId, name, { docker });
@@ -278,12 +284,15 @@ async function createVerified({ docker, secrets = [], ledger = sharedLedger(), i
   if (created.code !== 0) await discard(`docker create failed: ${brief(created)}`);
   const before = await tryDocker(docker, ['container', 'inspect', name]);
   if (before.code !== 0) await discard(`docker inspect failed: ${brief(before)}`);
+  let isolation;
   try {
     ledger.add(JSON.parse(before.stdout)?.[0]?.Id);
-    return { name, isolation: verifyIsolation(before.stdout, { ...spec, secrets, imageLock: lock }) };
+    isolation = verifyIsolation(before.stdout, { ...spec, secrets, imageLock: lock });
   } catch (error) {
     return discard(error.message);
   }
+  if (signal?.aborted) return discard('The job closed before the container started.');
+  return { name, isolation };
 }
 
 /**
@@ -292,21 +301,25 @@ async function createVerified({ docker, secrets = [], ledger = sharedLedger(), i
  * `docker kill` (then `rm -f -v`) and a confirmed stop, or throws. Output is capped at 64 KB. The container is left in
  * place for `classifyExit`; `teardown` removes it. `secrets` are values that must not appear in its environment.
  * `outputCapBytes` raises the 64 KB stdout cap for a container whose stdout is a result channel (the analyse harness).
- * `imageLock` and `ledger` default to images.lock.json and the process ledger; tests inject both.
+ * `imageLock` and `ledger` default to images.lock.json and the process ledger; tests inject both. A `signal` that is already
+ * aborted (the job is closed) refuses to create or start anything; one that aborts during the run stops the container.
  */
-export async function runContainer({ docker = dockerExec, wallClockMs, outputCapBytes = OUTPUT_CAP_BYTES, ...spec }) {
+export async function runContainer({ docker = dockerExec, wallClockMs, outputCapBytes = OUTPUT_CAP_BYTES, signal, ...spec }) {
   if (!(wallClockMs > 0)) throw new Error('wallClockMs must be positive.');
-  const { name, isolation } = await createVerified({ docker, ...spec });
+  const { name, isolation } = await createVerified({ docker, signal, ...spec });
 
   let timedOut = false;
   let stopping;
   const stop = () => (stopping ??= stopContainer(docker, name));
   const timer = setTimeout(() => { timedOut = true; stop().catch(() => {}); }, wallClockMs);
+  const onAbort = () => { stop().catch(() => {}); };
+  signal?.addEventListener('abort', onAbort, { once: true });
   let result;
   try {
     result = await docker(['start', '-a', name], { timeoutMs: wallClockMs + KILL_GRACE_MS, maxOutput: outputCapBytes });
   } finally {
     clearTimeout(timer);
+    signal?.removeEventListener('abort', onAbort);
   }
   if (timedOut || result.timedOut) { timedOut = true; await stop(); }
   const stdout = capBytes(result.stdout, outputCapBytes);
@@ -495,15 +508,18 @@ export async function reap(maxAgeMs = REAP_MAX_AGE_MS, { docker = dockerExec, cl
  * unmounts a tmpfs volume once no container uses it, which would lose the seeded files. The holder sleeps HOLDER_SLEEP_SECONDS,
  * longer than a job; `teardown` removes it first. Throws if the volume or the holder cannot be made. Returns the holder's isolation record.
  */
-export async function startHome({ docker = dockerExec, timeoutMs = 15_000, ...spec }) {
+export async function startHome({ docker = dockerExec, timeoutMs = 15_000, signal, ...spec }) {
+  assertOpen(signal);
   const created = await tryDocker(docker, quotaHomeVolumeCreateArgs(spec.jobId), { timeoutMs });
   if (created.code !== 0) throw new Error(`docker volume create failed: ${brief(created)}`);
+  if (signal?.aborted) await tryDocker(docker, ['volume', 'rm', homeVolumeName(spec.jobId)]); // teardown may have listed the volumes already
+  assertOpen(signal);
   const holder = { ...spec, role: 'holder', entrypoint: 'sleep', command: [String(HOLDER_SLEEP_SECONDS)] };
-  const { name, isolation } = await createVerified({ docker, ...holder });
+  const { name, isolation } = await createVerified({ docker, signal, ...holder });
   const started = await tryDocker(docker, ['start', name], { timeoutMs });
-  if (started.code !== 0) {
+  if (started.code !== 0 || signal?.aborted) {
     await removeContainer(spec.jobId, name, { docker });
-    throw new Error(`docker start failed: ${brief(started)}`);
+    throw new Error(started.code !== 0 ? `docker start failed: ${brief(started)}` : 'The job closed while the holder started.');
   }
   return isolation;
 }

@@ -2,12 +2,14 @@
 // State machine, queue, rate limits, encrypted upload, canary seed, teardown and the reaper. Time, docker, stages,
 // inference and the data directory are injectable so tests need no Docker, network or clock.
 import { createCipheriv, createDecipheriv, createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createReadStream, createWriteStream, existsSync, readFileSync } from 'node:fs';
+import { mkdir, open as openFile, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { runAnalysis } from './analysis-loop.mjs';
-import { REAP_MAX_AGE_MS, buildSeedArgs, dockerExec, homeVolumeCreateArgs, reap, teardown } from './containers.mjs';
+import { REAP_MAX_AGE_MS, dockerExec, reap, runSeed, startHome, teardown } from './containers.mjs';
 import { detectType, sizeTier } from './filetype.mjs';
 import { evaluate } from './findings.mjs';
 import { createInferenceClient } from './inference.mjs';
@@ -26,6 +28,11 @@ const DAY_MS = 24 * HOUR_MS;
 const JOB_TTL_MS = HOUR_MS;
 const MAX_EVIDENCE = 500;
 const MAX_ARTIFACT_BYTES = 8 * 1024 * 1024;
+const WHOLE_FILE_BYTES = 10 * 1024 * 1024; // the full size tier: the type detector reads all of such a file, and only the ends of a larger one
+const FILE_EDGE_BYTES = 1024 * 1024;
+const SEALED_HEADER_BYTES = 28; // 12-byte IV, 16-byte tag
+const REPLAY_ID_BYTES = 25;
+const BASE32 = 'abcdefghijklmnopqrstuvwxyz234567';
 const ARTIFACT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.(?:png|svg|json|txt|csv)$/;
 const SECRET_NAME_RE = /KEY|TOKEN|SECRET/;
 const PATH_LABELS = { run: 'Executed on Linux', wine: 'Ran under Wine', emulate: 'Emulated', inspect: 'Inspected' };
@@ -57,10 +64,29 @@ function pathFor(found, tier) {
 const safeExtension = name => (/^[a-z0-9_+-]{0,12}$/.test(name) ? name : '');
 const tagged = (list, index) => (index === 0 || !Array.isArray(list) ? list : list.map(item => ({ ...item, item: index })));
 
+const secretValues = env => Object.entries(env).filter(([name, value]) => SECRET_NAME_RE.test(name.toUpperCase()) && typeof value === 'string' && value.length >= 4).map(([, value]) => value);
+
 /** Replaces every value of an env var whose name contains KEY, TOKEN or SECRET (7.2). */
 export function createRedactor(env) {
-  const secrets = Object.entries(env).filter(([name, value]) => SECRET_NAME_RE.test(name.toUpperCase()) && typeof value === 'string' && value.length >= 4).map(([, value]) => value);
+  const secrets = secretValues(env);
   return text => secrets.reduce((out, secret) => out.split(secret).join('[redacted]'), text);
+}
+
+/**
+ * The id the evidence replay (9.1) is published under: 40 characters of a-z2-7 from 25 random bytes (200 bits). It fits the desktop
+ * run id `^[a-z0-9-]{1,40}$`, and unlike the job id it is sent only on the job's token-checked event stream.
+ */
+export function newReplayId() {
+  let id = '';
+  let bits = 0;
+  let buffer = 0;
+  for (const byte of randomBytes(REPLAY_ID_BYTES)) {
+    buffer = (buffer << 8) | byte;
+    bits += 8;
+    for (; bits >= 5; bits -= 5) id += BASE32[(buffer >> (bits - 5)) & 31];
+    buffer &= (1 << bits) - 1;
+  }
+  return id;
 }
 
 function parseKey(value) {
@@ -70,18 +96,57 @@ function parseKey(value) {
   return key;
 }
 
-// AES-256-GCM file layout: 12-byte IV, 16-byte tag, ciphertext.
-function seal(key, plain) {
+// AES-256-GCM file layout: 12-byte IV, 16-byte tag, ciphertext. Both directions stream, so a 100 MB upload is never one buffer.
+// The tag is only known at the end, so the header is written last.
+// `upload` is `{buffer}` or `{path, start, end}` (the byte range of the file in a temp file). Returns the size, the SHA-256 and the
+// bytes the type detector reads: the whole file up to 10 MB, else its first and last megabyte.
+async function sealUpload(key, upload, sealedPath) {
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', key, iv);
-  const body = Buffer.concat([cipher.update(plain), cipher.final()]);
-  return Buffer.concat([iv, cipher.getAuthTag(), body]);
+  const hash = createHash('sha256');
+  const input = upload.buffer ? Readable.from([upload.buffer]) : createReadStream(upload.path, { start: upload.start, end: upload.end - 1 });
+  const out = await openFile(sealedPath, 'w', 0o600);
+  let size = 0;
+  let whole = [];
+  let tail = Buffer.alloc(0);
+  let head;
+  try {
+    await out.write(Buffer.alloc(SEALED_HEADER_BYTES));
+    for await (const chunk of input) {
+      size += chunk.length;
+      hash.update(chunk);
+      await out.write(cipher.update(chunk));
+      if (whole) {
+        whole.push(chunk);
+        if (size > WHOLE_FILE_BYTES) {
+          const all = Buffer.concat(whole);
+          head = Buffer.from(all.subarray(0, FILE_EDGE_BYTES));
+          tail = Buffer.from(all.subarray(-FILE_EDGE_BYTES));
+          whole = null;
+        }
+      } else {
+        tail = Buffer.from(Buffer.concat([tail, chunk]).subarray(-FILE_EDGE_BYTES));
+      }
+    }
+    await out.write(cipher.final());
+    await out.write(Buffer.concat([iv, cipher.getAuthTag()]), 0, SEALED_HEADER_BYTES, 0);
+  } finally {
+    await out.close();
+  }
+  return { size, sha256: hash.digest('hex'), detectable: whole ? Buffer.concat(whole) : Buffer.concat([head, tail]) };
 }
 
-function open(key, blob) {
-  const decipher = createDecipheriv('aes-256-gcm', key, blob.subarray(0, 12));
-  decipher.setAuthTag(blob.subarray(12, 28));
-  return Buffer.concat([decipher.update(blob.subarray(28)), decipher.final()]);
+async function openSealed(key, sealedPath, samplePath) {
+  const handle = await openFile(sealedPath, 'r');
+  const header = Buffer.alloc(SEALED_HEADER_BYTES);
+  try {
+    await handle.read(header, 0, SEALED_HEADER_BYTES, 0);
+  } finally {
+    await handle.close();
+  }
+  const decipher = createDecipheriv('aes-256-gcm', key, header.subarray(0, 12));
+  decipher.setAuthTag(header.subarray(12, SEALED_HEADER_BYTES));
+  await pipeline(createReadStream(sealedPath, { start: SEALED_HEADER_BYTES }), decipher, createWriteStream(samplePath, { mode: 0o644 }));
 }
 
 /** 10 characters of A-Z0-9 (deploy/detonation/seed/README.md). */
@@ -142,7 +207,7 @@ export function createJobController({
   clock = () => new Date(),
   logger = console.log,
   stages: stageOverrides = {},
-  desktopHub, // the server's in-process DesktopEventHub: the evidence replay (9.1) is published to it under the job id; without it there is no replay
+  desktopHub, // the server's in-process DesktopEventHub: the evidence replay (9.1) is published to it under a random replay id; without it there is no replay
   inference = createInferenceClient({ env }),
   caps: capOverrides = {},
   limits: limitOverrides = {},
@@ -207,17 +272,25 @@ export function createJobController({
   const acquire = () => (running < limits.concurrency ? (running += 1, Promise.resolve()) : new Promise(resolve => waiters.push(resolve)));
   const release = () => { const next = waiters.shift(); if (next) next(); else running -= 1; };
 
+  // The quota volume and its holder (7.3), then the seed container (6.2); both are verified like every other container.
   async function seedHome(ctx) {
     const { manifest } = await materialiseSeed({ jobDir: ctx.jobDir, token: ctx.canaryToken, source: seedSource });
     ctx.seedManifest = manifest;
-    await writeFile(ctx.paths.sample, open(key, await readFile(join(ctx.jobDir, 'upload.enc'))), { mode: 0o644 });
-    const created = await docker(homeVolumeCreateArgs(ctx.jobId), { timeoutMs: caps.prep });
-    if (created.code !== 0) throw new JobError(500, 'The sandbox volume could not be created.');
-    const seeded = await docker(buildSeedArgs({ jobId: ctx.jobId, image: seedImage, jobDir: ctx.jobDir }), { timeoutMs: caps.prep });
-    if (seeded.code !== 0) throw new JobError(500, 'The sandbox profile could not be seeded.');
+    await openSealed(key, join(ctx.jobDir, 'upload.enc'), ctx.paths.sample);
+    const spec = { docker, jobId: ctx.jobId, image: seedImage, jobDir: ctx.jobDir, secrets: secretValues(env), signal: ctx.signal };
+    const step = async (action, message) => {
+      try {
+        return await action();
+      } catch (error) {
+        log({ job: ctx.jobId, error: `seed: ${error?.name ?? 'Error'}` });
+        throw new JobError(500, message);
+      }
+    };
+    await step(() => startHome({ ...spec, timeoutMs: caps.prep }), 'The sandbox volume could not be created.');
+    await step(() => runSeed({ ...spec, wallClockMs: caps.prep }), 'The sandbox profile could not be seeded.');
   }
 
-  async function processJob(job, file, claimedName) {
+  async function processJob(job, upload, claimedName) {
     const jobId = job.id;
     const jobDir = join(jobsDir, jobId);
     const abort = new AbortController();
@@ -229,6 +302,7 @@ export function createJobController({
       emit: (event, data) => { if (STAGE_EVENTS.has(event)) emit(job, event, data); },
       emitAttempt: ({ type, ...data }) => emit(job, type, data),
     };
+    const replayId = desktopHub ? newReplayId() : null; // not the job id: the job id is not a secret, a replay must not be readable with it
     let failure = null;
     let failedEmitted = false;
     let hostBefore = null;
@@ -247,23 +321,30 @@ export function createJobController({
     };
 
     try {
-      const found = detectType(file, claimedName);
-      const tier = sizeTier(file.length);
+      await mkdir(jobDir, { recursive: true, mode: 0o755 });
+      let sealed;
+      try {
+        sealed = await sealUpload(key, upload, join(jobDir, 'upload.enc'));
+      } finally {
+        if (upload.path) await rm(upload.path, { force: true }); // the route's temp file is ours once the job is accepted
+      }
+      const found = detectType(sealed.detectable, claimedName);
+      const tier = sizeTier(sealed.size);
       const path = pathFor(found, tier);
       const extension = safeExtension(found.claimedExtension);
       ctx.typed = { detectedType: found.detectedType, claimedExtension: extension, path, mismatch: found.mismatch, sizeTier: tier };
-      ctx.sizeBytes = file.length;
-      ctx.sampleSha256 = sha256(file).digest('hex'); // memory only: dedup within the job (5.4)
+      ctx.sizeBytes = sealed.size;
+      ctx.sampleSha256 = sealed.sha256; // memory only: dedup within the job (5.4)
       setStage(job, 'typed');
       emit(job, 'typed', {
-        ...ctx.typed, species: addResult([], { detectedType: found.detectedType, depth: 'sunlight' })[0].species, label: PATH_LABELS[path],
+        ...ctx.typed, species: addResult([], { detectedType: found.detectedType, depth: 'sunlight' })[0].species, label: PATH_LABELS[path], ...(replayId ? { replayId } : {}),
       });
-      await mkdir(jobDir, { recursive: true, mode: 0o755 });
-      await writeFile(join(jobDir, 'upload.enc'), seal(key, file), { mode: 0o600 });
-      file = null;
+      sealed = null;
       setStage(job, 'queued');
       await acquire();
       slot = true;
+      // A job that waited in the queue must not start once an earlier teardown has closed the gate (7.4).
+      if (!acceptingJobs) throw new JobError(503, 'Uploads are not being accepted right now.');
       jobTimer = setTimeout(() => abort.abort(), caps.job);
       expired = new Promise((_, reject) => abort.signal.addEventListener('abort', () => reject(new JobError(500, `The job exceeded ${caps.job / 1000} seconds.`))));
       expired.catch(() => {});
@@ -296,8 +377,9 @@ export function createJobController({
         item.detonation = refused ? undefined : itemCtx.detonation;
         produced.push(...tagged(result?.evidence ?? [], item.index));
         const label = container ? 'Unpacked' : kind ? PATH_LABELS[item.typed.path] : PATH_LABELS.inspect;
-        const steps = [{ step: 'identify', status: 'done', detail: `Identified as ${item.typed.detectedType}: ${label}.` }, ...(refused ? [refused] : result?.coverage ?? [])];
-        if (refused || Array.isArray(result?.coverage)) emit(job, 'coverage', { item: item.index, parent: item.parent, steps });
+        const inspectedOnly = { step: 'run', status: 'skipped', detail: 'Inspected only: this type is not run.' };
+        const steps = [{ step: 'identify', status: 'done', detail: `Identified as ${item.typed.detectedType}: ${label}.` }, ...(refused ? [refused] : result?.coverage ?? (item.index > 0 ? [inspectedOnly] : []))];
+        if (refused || Array.isArray(result?.coverage) || item.index > 0) emit(job, 'coverage', { item: item.index, parent: item.parent, steps });
         if (!Array.isArray(result?.children)) continue;
         unpacked.entries += result.children.length;
         unpacked.bytes += result.children.reduce((sum, child) => sum + child.size, 0);
@@ -341,7 +423,7 @@ export function createJobController({
       for (const { id, depth, family, evidenceIds } of ctx.verdict.findings) emit(job, 'finding', { id, depth, family, creature: creatureName(id), evidenceIds });
       if (desktopHub) {
         try {
-          await replay.publish(jobId, replay.evidenceToPatches(evidence, { path, label: PATH_LABELS[path] }), { hub: desktopHub });
+          await replay.publish(replayId, replay.evidenceToPatches(evidence, { path, label: PATH_LABELS[path] }), { hub: desktopHub });
         } catch (error) {
           log({ job: jobId, error: `replay: ${error?.name ?? 'Error'}` });
         }
@@ -386,7 +468,7 @@ export function createJobController({
         inference: { provider: 'vultr-serverless-inference', calls: ctx.inferenceCalls, model: env.VULTR_INFERENCE_CODE_MODEL ?? null },
       });
       if (validateReceipt(receipt).ok) emit(job, 'receipt', receipt);
-      log({ job: jobId, limitsHit: receipt.limitsHit, teardownConfirmed: removed.confirmed, uploadDeleted, hostCanary });
+      log({ job: jobId, limitsHit: receipt.limitsHit, teardownConfirmed: removed.confirmed, teardownErrors: removed.errors.length, uploadDeleted, hostCanary });
       if (!failure && !receiptAllowsDone(receipt)) fail(new JobError(500, 'Teardown or the receipt check failed.'));
 
       if (failure) {
@@ -406,6 +488,7 @@ export function createJobController({
         emit(job, 'report', job.report);
       }
     } finally {
+      if (upload.path) await rm(upload.path, { force: true });
       job.finished = true;
       job.finishedAt = now();
       for (const listener of job.listeners) listener(null);
@@ -415,12 +498,20 @@ export function createJobController({
     }
   }
 
-  /** Accepts one upload (already size-capped by the caller). Returns `{jobId, token}`; throws JobError 503, 429, 413 or 400. */
-  function submit({ file, claimedName = '', ip = '' }) {
+  /**
+   * Accepts one upload (already size-capped by the caller): `file` is its bytes, or `source` is `{path, start, end}`, the byte range
+   * of the file inside a temp file, which is then streamed to the encrypted copy and never held whole in memory. The job owns
+   * `source.path` once this returns and deletes it after sealing; when this throws the caller still owns it.
+   * Returns `{jobId, token}`; throws JobError 503, 429, 413 or 400.
+   */
+  function submit({ file, source, claimedName = '', ip = '' }) {
     const refusal = admit(ip);
     if (refusal) throw new JobError(refusal.status, refusal.message);
-    if (!Buffer.isBuffer(file) || file.length === 0) throw new JobError(400, 'A non-empty file is required.');
-    if (sizeTier(file.length) === 'reject') throw new JobError(413, 'The file is over 100 MB.');
+    const upload = source ? { path: source.path, start: source.start, end: source.end } : { buffer: file };
+    const size = source ? source.end - source.start : file?.length;
+    const valid = source ? typeof source.path === 'string' && Number.isSafeInteger(source.start) && source.start >= 0 && Number.isSafeInteger(size) : Buffer.isBuffer(file);
+    if (!valid || !(size > 0)) throw new JobError(400, 'A non-empty file is required.');
+    if (sizeTier(size) === 'reject') throw new JobError(413, 'The file is over 100 MB.');
     const at = now();
     hits.set(ip, [...recent(hits.get(ip) ?? [], HOUR_MS, at), at]);
     dayHits.push(at);
@@ -432,13 +523,14 @@ export function createJobController({
     jobs.set(job.id, job);
     inFlight += 1;
     setStage(job, 'received');
-    const run = processJob(job, file, claimedName).catch(error => log({ job: job.id, error: error?.name ?? 'Error' })).finally(() => active.delete(run));
+    const run = processJob(job, upload, claimedName).catch(error => log({ job: job.id, error: error?.name ?? 'Error' })).finally(() => active.delete(run));
     active.add(run);
     return { jobId: job.id, token };
   }
 
-  async function housekeeping() {
-    const result = await reap(REAP_MAX_AGE_MS, { docker, clock }).catch(error => ({ removed: { containers: [], volumes: [], logs: [] }, errors: [error?.name ?? 'Error'] }));
+  // `maxAgeMs` 0 sweeps every labelled leftover: at start nothing of a previous process may stay.
+  async function housekeeping(maxAgeMs = REAP_MAX_AGE_MS) {
+    const result = await reap(maxAgeMs, { docker, clock }).catch(error => ({ removed: { containers: [], volumes: [], logs: [] }, errors: [error?.name ?? 'Error'] }));
     log({ reaper: true, containers: result.removed.containers.length, volumes: result.removed.volumes.length, logs: result.removed.logs.length, errors: result.errors.length });
     const at = now();
     for (const [id, job] of jobs) if (job.finished && at - job.finishedAt > JOB_TTL_MS) jobs.delete(id);
@@ -481,14 +573,14 @@ export function createJobController({
       return () => job.listeners.delete(listener);
     },
     idle: async () => { while (active.size) await Promise.all([...active]); },
-    /** Reaper pass at start; uploads open only if it was clean (7.4). Then the reaper and the ocean batch run on timers. */
+    /** Clean-slate reaper pass at start (every labelled leftover, any age); uploads open only if it was clean (7.4). Then the reaper and the ocean batch run on timers. */
     async start() {
       await rm(jobsDir, { recursive: true, force: true });
       await mkdir(jobsDir, { recursive: true, mode: 0o755 });
       if (!existsSync(canaryFile)) await writeFile(canaryFile, randomBytes(32), { mode: 0o600 });
-      const first = await housekeeping();
+      const first = await housekeeping(0);
       acceptingJobs = first.errors.length === 0;
-      timers = [setInterval(housekeeping, reaperIntervalMs), setInterval(applyPending, batchIntervalMs)];
+      timers = [setInterval(() => housekeeping(), reaperIntervalMs), setInterval(applyPending, batchIntervalMs)];
       for (const timer of timers) timer.unref();
       log({ started: true, acceptingJobs });
     },

@@ -97,7 +97,8 @@ export function emulationCoverage(emulation) {
   const run = isObject(emulation) ? emulation : {};
   const stopped = list(run.entryPoints, 50).find(entry => isObject(entry.error));
   if (run.failure) return { status: 'failed', detail: 'The emulator could not load or run the file.' };
-  if (stopped) return { status: 'stopped', detail: `Stopped at ${stopPoint(stopped.error)} after ${Number(run.instructions) || 0} instructions.` };
+  // Speakeasy counts instructions only for some runs; without a count the run time says how far it got.
+  if (stopped) return { status: 'stopped', detail: `Stopped at ${stopPoint(stopped.error)} after ${Number(run.instructions) > 0 ? `${Number(run.instructions)} instructions` : `${Number(run.seconds) || 0} s`}.` };
   if (Number(run.seconds) >= Number(run.timeoutSeconds)) return { status: 'stopped', detail: `Stopped at the ${Number(run.timeoutSeconds)} s limit.` };
   return { status: 'done', detail: `Emulated ${list(run.entryPoints, 50).length} entry point(s) in ${Number(run.seconds) || 0} s.` };
 }

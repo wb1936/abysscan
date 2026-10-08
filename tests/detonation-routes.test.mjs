@@ -5,9 +5,11 @@ import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createJobController } from '../backend/detonation/jobs.mjs';
+import { JobError, createJobController } from '../backend/detonation/jobs.mjs';
 import { createAppServer } from '../server.mjs';
 import { createDetonationRoutes, parseMultipartFile } from '../backend/detonation/routes.mjs';
+import { DesktopEventHub } from '../backend/desktop-world-events.mjs';
+import { answerContainerCall } from './fixtures/detonation/fake-container-calls.mjs';
 
 const ORIGIN = 'https://ocean.example';
 const SAMPLE = Buffer.from('#!/usr/bin/env python3\nprint("hello from the fake sample")\n');
@@ -20,16 +22,18 @@ function fakeDocker({ failRm = false } = {}) {
   const state = { containers: [], volumes: [], failRm };
   const ok = (stdout = '') => ({ code: 0, stdout, stderr: '' });
   const docker = async args => {
+    // The holder and seed containers are created for real by the controller; with rm forced to fail teardown cannot remove them.
+    const answered = answerContainerCall(args, state);
+    if (answered) return answered;
     const filter = args[args.indexOf('--filter') + 1];
     const matches = item => { const [, key, value] = /^label=([^=]+)(?:=(.*))?$/.exec(filter); return item.labels[key] !== undefined && (value === undefined || item.labels[key] === value); };
     if (args[0] === 'volume' && args[1] === 'create') { state.volumes.push({ name: args.at(-1), labels: { 'detonation-ocean.job': args[3].split('=')[1] } }); return ok(); }
-    if (args[0] === 'run') {
-      // With rm forced to fail, the run leaves a labelled container that teardown cannot remove.
-      if (state.failRm) state.containers.push({ id: 'stuck', labels: { 'detonation-ocean.job': args[args.indexOf('--label') + 1].split('=')[1] } });
+    if (args[0] === 'ps') return ok(state.containers.filter(matches).map(c => `${c.id}\n`).join(''));
+    if (args[0] === 'rm') {
+      if (state.failRm) return { code: 1, stdout: '', stderr: 'removal in progress' };
+      state.containers = state.containers.filter(c => c.id !== args.at(-1));
       return ok();
     }
-    if (args[0] === 'ps') return ok(state.containers.filter(matches).map(c => `${c.id}\n`).join(''));
-    if (args[0] === 'rm') return state.failRm ? { code: 1, stdout: '', stderr: 'removal in progress' } : ok();
     if (args[0] === 'volume' && args[1] === 'ls') return ok(state.volumes.filter(matches).map(v => `${v.name}\n`).join(''));
     if (args[0] === 'volume' && args[1] === 'rm') { state.volumes = state.volumes.filter(v => v.name !== args[2]); return ok(); }
     throw new Error(`unexpected docker call ${args.join(' ')}`);
@@ -446,7 +450,84 @@ test('P1-2: the body is stored on disk under the cap and the temp file is gone a
     assert.equal(streamed.status, 413);
     assert.deepEqual(stagedFiles(uploadDir), []);
     assert.equal((await post(port, multipart([{ name: 'file', filename: 'a.bin', data: Buffer.alloc(1024, 1) }, { name: 'consent', data: 'true' }]))).status, 202);
+    await controller.idle(); // the job deletes the temp file once it has sealed the upload
     assert.deepEqual(stagedFiles(uploadDir), []);
-    await controller.idle();
   } finally { await stop(); }
+});
+
+test('uploads reach the controller as a byte range of the temp file, never as a buffer; a refused submit deletes the temp file', async () => {
+  const { port, uploadDir, controller, stop } = await start();
+  try {
+    const submit = controller.submit;
+    const seen = [];
+    controller.submit = args => { seen.push(args); return submit(args); };
+    const accepted = await post(port);
+    assert.equal(accepted.status, 202);
+    assert.equal(seen.length, 1);
+    assert.equal(seen[0].file, undefined, 'no Buffer of the upload');
+    assert.deepEqual([typeof seen[0].source.path, seen[0].source.end - seen[0].source.start], ['string', SAMPLE.length]);
+    assert.equal(seen[0].claimedName, SAMPLE_NAME);
+    await controller.idle();
+    assert.deepEqual(stagedFiles(uploadDir), []);
+    assert.equal(controller.getJob(json(accepted).jobId).state, 'done');
+
+    controller.submit = () => { throw new JobError(503, 'Uploads are not being accepted right now.'); };
+    const refused = await post(port, upload(), { 'X-Forwarded-For': '198.51.100.77' });
+    assert.equal(refused.status, 503);
+    assert.deepEqual(stagedFiles(uploadDir), [], 'the route removes the file the controller did not take');
+  } finally { await stop(); }
+});
+
+// GET /api/desktop/events for `run`, read for `ms` milliseconds: the raw event-stream text.
+function readEvents(port, run, { headers = {}, ms = 250 } = {}) {
+  return new Promise((resolve, reject) => {
+    const req = httpRequest({ host: '127.0.0.1', port, path: `/api/desktop/events?run=${run}`, headers }, res => {
+      let text = '';
+      res.setEncoding('utf8');
+      res.on('data', chunk => { text += chunk; });
+      setTimeout(() => { req.destroy(); resolve({ status: res.statusCode, text }); }, ms);
+    });
+    req.on('error', error => { if (error.code !== 'ECONNRESET') reject(error); });
+    req.end();
+  });
+}
+
+test('replay privacy: the job id opens nothing on the desktop events route, the replay id comes only from the token-checked stream, and runs cannot be listed', async () => {
+  const hub = new DesktopEventHub();
+  const { controller, port, stop } = await start({ controllerOptions: { desktopHub: hub } });
+  const app = createAppServer({ desktopEvents: hub, detonation: { handle: async () => false, stop() {} } });
+  await new Promise(resolve => app.listen(0, '127.0.0.1', resolve));
+  const appPort = app.address().port;
+  try {
+    const { jobId, token } = json(await post(port));
+    await controller.idle();
+    // Without the token there is no way to learn the replay id; with it, the typed event carries it.
+    assert.equal((await call(port, { path: `/api/jobs/${jobId}/events` })).status, 401);
+    const events = sse((await call(port, { path: `/api/jobs/${jobId}/events`, headers: bearer(token) })).body.toString('utf8'));
+    const replayId = JSON.parse(events.find(item => item.event === 'typed').data).replayId;
+    assert.match(replayId, /^[a-z2-7]{40}$/);
+    assert.ok(events.filter(item => item.event !== 'typed').every(item => !item.data.includes(replayId)));
+    assert.ok(!JSON.stringify(json(await call(port, { path: `/api/jobs/${jobId}`, headers: bearer(token) }))).includes(replayId), 'not in the report');
+
+    // The hub keeps the replay under the replay id only. Event ids are `<boot>-<seq>`; a probe event shows this hub's boot id.
+    const probe = await call(appPort, { method: 'POST', path: '/api/desktop/events?run=probe', headers: { 'Content-Type': 'application/json' }, body: Buffer.from(JSON.stringify({ type: 'patch', patch: { notifications: { banners: [], history: [] } } })) });
+    assert.equal(probe.status, 202, probe.body.toString());
+    const boot = json(probe).id.split('-')[0];
+    const history = id => readEvents(appPort, id, { headers: { 'Last-Event-ID': `${boot}-0` } });
+    assert.match((await history(replayId)).text, /\ndata: \{"type":"patch"/, 'the replay id has the patches');
+    const byJobId = await history(jobId);
+    assert.equal(byJobId.status, 200);
+    assert.doesNotMatch(byJobId.text, /data:/, 'the job id has none');
+
+    // No run id means no stream, and no route lists runs or their ids.
+    assert.equal((await call(appPort, { path: '/api/desktop/events' })).status, 400);
+    for (const path of ['/api/desktop/runs', '/api/desktop/events/', '/api/desktop/events/list', '/api/runs', '/api/desktop/events?run=*', '/api/desktop/events?run=', '/api/desktop/events?run=..']) {
+      const answer = await call(appPort, { path });
+      assert.ok(answer.status >= 400 && !answer.body.toString().includes(replayId), `${path} answered ${answer.status}`);
+    }
+  } finally {
+    await new Promise(resolve => app.close(resolve));
+    hub.close();
+    await stop();
+  }
 });

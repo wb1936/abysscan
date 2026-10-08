@@ -9,7 +9,7 @@ export const MAX_DEPTH = 3; // SPEC 5.3: archives nested up to 3 levels are unpa
 export const MAX_ENTRIES = 50;
 export const MAX_UNPACKED_BYTES = 50 * 1024 * 1024;
 const MAX_HEAD_BYTES = 32 * 1024;
-const CHILD_PATH = /^\/home\/dana\/Downloads\/\.unpacked\/\d+\/\d+\.[a-z0-9]{0,8}$/;
+const CHILD_PATH = /^\/home\/dana\/Downloads\/\.unpacked\/\d+\/\d+\.dat$/;
 const BASE64 = /^[A-Za-z0-9+/]*={0,2}$/;
 const STOP_REASONS = { entries: 'more than 50 entries', bytes: 'more than 50 MB unpacked', ratio: 'a compression ratio above 100:1', encrypted: 'an encrypted entry', error: 'an unreadable archive' };
 const HOST_URL = /^[a-z][a-z0-9+.-]*:\/\/(?:[^/@\s]*@)?(\[[^\]]+\]|[^/:?#\s]+)/i;

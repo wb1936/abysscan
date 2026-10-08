@@ -3,7 +3,7 @@
 // Run where `docker` and the runsc debug logs (/var/log/runsc/<container id>/) are both reachable: Linux or WSL.
 import { rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { RUNSC_LOG_ROOT, classifyExit, runContainer } from './containers.mjs';
+import { RUNSC_LOG_ROOT, assertOpen, classifyExit, runContainer } from './containers.mjs';
 import { MAX_ENTRIES, MAX_UNPACKED_BYTES, mapRunnerLine, parseRunnerLine } from './runner-result.mjs';
 import { parseTraceDir } from './trace.mjs';
 
@@ -14,6 +14,7 @@ const KIND_BY_TYPE = {
   py: 'py', sh: 'sh', 'js-node': 'node', ps1: 'ps1', html: 'html', svg: 'svg', pdf: 'pdf', exe: 'exe', zip: 'zip', eml: 'eml',
   docx: 'office', docm: 'office', xlsx: 'office', xlsm: 'office', doc: 'office', xls: 'office', pptx: 'office',
 };
+const EXTENSION_BY_KIND = { node: 'js' }; // every other kind's extension is its name; Office uses the detected type
 const CONTAINER_KINDS = new Set(['zip', 'eml']); // unpacked even when the upload is in the static size tier
 const BROWSER_KINDS = new Set(['html', 'svg', 'pdf']);
 const NATIVE_KINDS = new Set(['py', 'sh', 'node']); // their runner line carries nothing but the exit code
@@ -69,7 +70,11 @@ function receiptRecord(result, flags) {
 export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT } = {}) {
   const secrets = secretValues(env);
   const imageOf = role => env[`DETONATION_${role.toUpperCase()}_IMAGE`] || `detonation-ocean/${role}`;
-  const run = (ctx, role, spec) => runContainer({ docker: ctx.docker, jobId: ctx.jobId, role, image: imageOf(role), jobDir: ctx.jobDir, itemIndex: ctx.itemIndex, secrets, ...spec });
+  // A stage can outlive its job's guard (a timeout or the whole-job cap); once ctx.signal aborts the job is being torn down and no container may start.
+  const run = (ctx, role, spec) => {
+    assertOpen(ctx.signal);
+    return runContainer({ docker: ctx.docker, jobId: ctx.jobId, role, image: imageOf(role), jobDir: ctx.jobDir, itemIndex: ctx.itemIndex, secrets, signal: ctx.signal, ...spec });
+  };
 
   return {
     /**
@@ -81,7 +86,8 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
     async detonate(ctx) {
       const kind = runnerKind(ctx.typed);
       const command = [kind ?? 'inspect'];
-      if (kind === 'office') command.push('--ext', ctx.typed.detectedType);
+      // A child's file is stored without its name, so the runner is told the extension to give its copy; the root keeps the default.
+      if (kind === 'office' || (kind && ctx.item?.from)) command.push('--ext', kind === 'office' ? ctx.typed.detectedType : EXTENSION_BY_KIND[kind] ?? kind);
       if (BROWSER_KINDS.has(kind)) command.push('--canary', ctx.canaryToken);
       if (kind && ctx.item?.from) command.push('--from', ctx.item.from);
       if (CONTAINER_KINDS.has(kind)) command.push('--max-entries', String(ctx.budget?.entries ?? MAX_ENTRIES), '--max-bytes', String(ctx.budget?.bytes ?? MAX_UNPACKED_BYTES));
@@ -91,7 +97,7 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
       if (kind === undefined) return { containers: [record] };
       const at = ctx.clock().toISOString();
       const line = parseRunnerLine(result.stdout);
-      const mapped = mapRunnerLine(kind, line, { at, sampleUrl: `file:///home/dana/Downloads/sample.${kind}` });
+      const mapped = mapRunnerLine(kind, line, { at, sampleUrl: `file://${ctx.item?.from ? '/tmp/dt' : '/home/dana/Downloads'}/sample.${kind}` });
       // A tool that printed nothing and was not stopped by the time or memory cap did not finish: the run is incomplete.
       const silent = !line && !NATIVE_KINDS.has(kind) && record.exit.reason === null;
       const evidence = [...mapped.evidence, ...(silent ? [{ source: 'static', kind: 'emulation-stopped', detail: 'The runner printed no result.', at, reason: 'runner-no-result' }] : [])];
@@ -104,6 +110,7 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
      * must not read as a clean run).
      */
     async parseTrace(ctx) {
+      assertOpen(ctx.signal);
       const { id, record, runnable } = ctx.detonation;
       if (!CONTAINER_ID.test(id)) throw new Error('The detonate container id is not a 64-hex id.');
       const dir = join(runscLogRoot, id);
@@ -147,6 +154,7 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
      * fixed names. /out is a tmpfs that is unreadable after the stop, so the harness returns the files it holds on stdout.
      */
     async runScript(code, ctx) {
+      assertOpen(ctx.signal);
       const files = { 'evidence.json': JSON.stringify(ctx.evidence), 'diff.json': JSON.stringify(ctx.diff ?? { items: [] }), 'static.json': JSON.stringify(ctx.staticResults ?? {}), 'script.py': code };
       for (const [name, data] of Object.entries(files)) await writeFile(join(ctx.jobDir, name), data, { mode: 0o644 });
       ctx.analyseAttempts = (ctx.analyseAttempts ?? 0) + 1;

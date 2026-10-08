@@ -131,8 +131,8 @@ sudo sed -i 's/^DETONATION_ENABLED=.*/DETONATION_ENABLED=false/' /etc/detonation
 sudo systemctl restart detonation-ocean
 ```
 
-Uploads then answer 503 and `/api/health` answers 404 (the health route exists only while uploads are enabled). Set the value back to
-`true` and restart to resume. For a harder stop: `sudo systemctl stop detonation-ocean caddy`, or delete the 80 and 443 rules in the
+Uploads then answer 503 and `/api/health` loses its `acceptingJobs` and `queueDepth` fields (it answers only `{"ok":true,"buildId":"…"}`).
+Set the value back to `true` and restart to resume. For a harder stop: `sudo systemctl stop detonation-ocean caddy`, or delete the 80 and 443 rules in the
 Vultr firewall group.
 
 If `acceptingJobs` turns `false` by itself, the controller could not confirm that a job's containers and volumes were removed (or a

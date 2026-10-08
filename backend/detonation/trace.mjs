@@ -30,9 +30,13 @@ const MAX_ARGV = 32;
 const MAX_ARG_CHARS = 256;
 // Per-kind caps keep a noisy sample from pushing the job over the 500-item evidence limit (jobs.mjs MAX_EVIDENCE).
 const MAX_ITEMS = { 'file-read': 100, 'file-write': 100, unlink: 100, rmdir: 40, rename: 40, execve: 40, connect: 40, sendto: 40 };
-const SAMPLE_ARG = /\/Downloads\/sample\.(?:py|sh|js|ps1|docx|docm|xlsx|xlsm|doc|xls|pptx)$/;
+const SAMPLE_ARG = /\/(?:Downloads|tmp\/dt)\/sample\.(?:py|sh|js|ps1|docx|docm|xlsx|xlsm|doc|xls|pptx)$/;
 const INTERPRETERS = new Set(['python3', 'bash', 'node']);
-const FLAG_TAKING = new Set(['pwsh', 'soffice', 'soffice.bin', 'oosplash']);
+// LibreOffice's launcher script (soffice) runs helpers first; the scope starts at the program it execs, which takes the file last.
+const FLAG_TAKING = new Set(['pwsh', 'soffice.bin', 'oosplash']);
+// LibreOffice's own start-up helpers (gpg key discovery, paper size) are not the document's doing.
+const LIBREOFFICE_EXEC = /^\/usr\/bin\/(?:gpgconf|gpg|gpgsm)(?: |$)|paperconf/;
+const QUIET_SOCKETS = new Set(['ps1', 'office']); // their runtimes send on sockets the trace never saw opened; those are internal pipes
 const TRACED_KINDS = new Set(['py', 'sh', 'node', 'ps1', 'office']);
 const READ_PATH = /^\/(?:home|root|tmp|var\/tmp|dev\/shm)\//;
 const NOISE_PATH = /^\/(?:dev|proc|sys)\/|\/__pycache__\/|^\/tmp\/(?:dt\/|\.dotnet\/|clr-debug-pipe|CoreFxPipe_|OSL_PIPE_)/;
@@ -136,12 +140,14 @@ export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } =
   };
   const send = (at, args, socket, previewText) => {
     const { host, port } = destination(socket, args.find(arg => SOCKADDR.test(arg)));
+    if (host === 'unknown' && QUIET_SOCKETS.has(kind)) return;
     add('sendto', at, { host, port, payloadPreview: previewText }, `send to ${host}:${port}`);
   };
   const flushExec = pid => {
     const item = pendingExec.get(pid);
     if (!item) return;
     pendingExec.delete(pid);
+    if (kind === 'office' && LIBREOFFICE_EXEC.test([item.path, ...item.argv].join(' '))) return;
     add('execve', item.at, { path: item.path, argv: item.argv }, `execve ${item.path}`);
   };
 
@@ -173,7 +179,7 @@ export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } =
         if (!exit || errno === ENOENT) return;
         const removeDir = name === 'rmdir' || (name === 'unlinkat' && (/AT_REMOVEDIR/.test(args[2] ?? '') || (parseInt(args[2] ?? '', 16) & AT_REMOVEDIR) !== 0));
         const path = name === 'unlinkat' ? resolvePath(args[0], args[1]) : textOf(args[0]);
-        if (!path) return;
+        if (!path || NOISE_PATH.test(path)) return;
         const fields = { path, ...(failed ? { errno } : {}), ...(!removeDir && SAMPLE_ARG.test(path) ? { self: true } : {}) };
         add(removeDir ? 'rmdir' : 'unlink', at, fields, `${removeDir ? 'rmdir' : 'unlink'} ${path}${failed ? ` (errno ${errno})` : ''}`, path);
         return;
@@ -181,7 +187,7 @@ export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } =
       case 'rename': case 'renameat': case 'renameat2': {
         if (!exit || errno === ENOENT) return;
         const [from, to] = name === 'rename' ? [textOf(args[0]), textOf(args[1])] : [resolvePath(args[0], args[1]), resolvePath(args[2], args[3])];
-        if (from && to) add('rename', at, { from, to }, `rename ${from} to ${to}`);
+        if (from && to && !NOISE_PATH.test(from)) add('rename', at, { from, to }, `rename ${from} to ${to}`);
         return;
       }
       case 'clone': case 'clone3': case 'fork': case 'vfork':

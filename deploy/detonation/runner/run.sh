@@ -11,8 +11,12 @@
 #   exe              Speakeasy emulation, 30 s and 5 M instructions (emulate.py); the file never runs natively
 #   zip eml          unpack with 7zz or python email under the SPEC 5.3 caps (unpack.py)
 #
-# --from names a file this job's earlier unpack wrote under ~/Downloads/.unpacked (a child item); the default is /in/sample.
-# Scratch for the tools is /tmp/dt, never the home volume, so a tool's own files stay out of the file diff.
+# --from names a gzip file this job's earlier unpack wrote under ~/Downloads/.unpacked (a child item); the default is /in/sample.
+# Scratch for the tools is /tmp/dt, never the home volume, so a tool's own files stay out of the file diff. The same holds for
+# the copy of the file: scripts, Office files, html, svg and pdf from /in/sample are copied to ~/Downloads/sample.<ext> (the
+# collector skips the copy of py, sh and js), but exe, zip and eml, and every child, stay in /tmp/dt/sample.<ext>. Unpacked children
+# are stored gzipped as <n>.dat so that neither they nor the copy look like an executable or an archive to the file diff, which
+# would read as a second stage or a staged archive.
 set -u
 
 kind="${1:-${JOB_KIND:-}}"
@@ -48,20 +52,31 @@ esac
 [[ "$ext" =~ ^[a-z0-9]{1,8}$ ]] || invalid
 [[ "$canary" =~ ^[A-Z0-9]{0,16}$ ]] || invalid
 [[ "$max_entries" =~ ^[0-9]{1,4}$ && "$max_bytes" =~ ^[0-9]{1,10}$ ]] || invalid
-[ "$from" = /in/sample ] || [[ "$from" =~ ^/home/dana/Downloads/\.unpacked/[0-9]+/[0-9]+\.[a-z0-9]{0,8}$ ]] || invalid
+[ "$from" = /in/sample ] || [[ "$from" =~ ^/home/dana/Downloads/\.unpacked/[0-9]+/[0-9]+\.dat$ ]] || invalid
 
 home="${HOME:-/home/dana}"
 downloads="$home/Downloads"
-target="$downloads/sample.$ext"
-status() { printf '{"detonationRunner":1,"kind":"%s","started":%s,"file":"Downloads/sample.%s"%s}\n' "$kind" "$1" "$ext" "${2:-}"; }
+scratch=/tmp/dt
+if [ "$from" = /in/sample ] && [ "$kind" != exe ] && [ "$kind" != zip ] && [ "$kind" != eml ]; then
+  target="$downloads/sample.$ext"
+  shown="Downloads/sample.$ext"
+else
+  target="$scratch/sample.$ext"
+  shown="tmp/dt/sample.$ext"
+fi
+status() { printf '{"detonationRunner":1,"kind":"%s","started":%s,"file":"%s"%s}\n' "$kind" "$1" "$shown" "${2:-}"; }
 
-if [ ! -f "$from" ] || ! cp "$from" "$target" || ! chmod 0644 "$target"; then
+mkdir -p "$scratch/tmp" "$scratch/xdg/config" "$scratch/xdg/cache" "$scratch/xdg/data"
+copied=no
+if [ ! -f "$from" ]; then :
+elif [ "$from" = /in/sample ]; then cp "$from" "$target" && copied=yes
+else (ulimit -f 65536; gzip -dc "$from" > "$target") && copied=yes
+fi
+if [ "$copied" != yes ] || ! chmod 0644 "$target"; then
   status false
   exit 65
 fi
 
-scratch=/tmp/dt
-mkdir -p "$scratch/tmp" "$scratch/xdg/config" "$scratch/xdg/cache" "$scratch/xdg/data"
 cd "$downloads" || exit 65
 
 tool_env() {

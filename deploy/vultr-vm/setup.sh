@@ -52,7 +52,8 @@ done
 [ "${VERSION_CODENAME:-}" = noble ] || die "expected Ubuntu 24.04 (noble)"
 [ "$(dpkg --print-architecture)" = amd64 ] || die "expected amd64"
 [ -n "$checkout" ] || die "--checkout PATH is required"
-checkout="$(cd "$checkout" && pwd)" || die "cannot read checkout $checkout"
+resolved_checkout="$(cd "$checkout" && pwd)" || die "cannot read checkout $checkout"
+checkout="$resolved_checkout"
 for file in server.mjs deploy/local-wsl/setup.sh deploy/vultr-vm/daemon.json deploy/vultr-vm/Caddyfile \
             deploy/vultr-vm/detonation-ocean.service deploy/vultr-vm/env.example deploy/detonation/build-images.sh; do
   [ -r "$checkout/$file" ] || die "$checkout is not a Detonation Ocean checkout (missing $file)"
@@ -113,8 +114,9 @@ install -d -m 0755 /var/log/runsc
 
 step "Application in $APP_DIR (root-owned, read-only to the service)"
 install -d -m 0755 -o root -g root "$APP_DIR"
-# images.lock.json is rewritten by build-images.sh, so it is neither copied over nor deleted.
-synced="$(rsync -a --delete --itemize-changes --chown=root:root --chmod=Dgo-w,Fgo-w \
+# images.lock.json is rewritten by build-images.sh, so it is neither copied over nor deleted. -O keeps that from showing up
+# as a changed directory time on every run.
+synced="$(rsync -aO --delete --itemize-changes --chown=root:root --chmod=Dgo-w,Fgo-w \
   --exclude=/.git --exclude=/.planning --exclude=/.cache --exclude=/.pi --exclude=/.codex --exclude=/.playwright-mcp \
   --exclude=/.ruff_cache --exclude=node_modules --exclude=__pycache__ --exclude=/deploy/detonation/images.lock.json \
   "$checkout"/ "$APP_DIR"/)"
@@ -152,10 +154,10 @@ printf '[Journal]\nStorage=persistent\nMaxRetentionSec=7day\n' > "$journald_conf
 if install_if_different "$journald_conf" /etc/systemd/journald.conf.d/detonation-ocean.conf 0644; then systemctl restart systemd-journald; fi
 tls_directive=""
 [ "$tls_internal" = 0 ] || tls_directive="tls internal"
-global_options=""
-[ "$no_http_redirect" = 0 ] || global_options=$'{\n\tauto_https disable_redirects\n}'
+global_option=""
+[ "$no_http_redirect" = 0 ] || global_option="auto_https disable_redirects"
 caddyfile="$(mktemp)"
-sed -e "s|__PUBLIC_HOST__|$host|" -e "s|__TLS__|$tls_directive|" -e "s|__GLOBAL__|${global_options//$'\n'/\\n}|" "$vm/Caddyfile" > "$caddyfile"
+sed -e "s|__PUBLIC_HOST__|$host|" -e "s|__TLS__|$tls_directive|" -e "s|__GLOBAL_OPTION__|$global_option|" "$vm/Caddyfile" > "$caddyfile"
 caddy validate --adapter caddyfile --config "$caddyfile" >/dev/null 2>&1 || { caddy validate --adapter caddyfile --config "$caddyfile"; die "rendered Caddyfile is invalid"; }
 caddy_changed=0
 install_if_different "$caddyfile" /etc/caddy/Caddyfile 0644 && caddy_changed=1

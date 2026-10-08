@@ -1,7 +1,8 @@
 // Detonation HTTP routes (docs/SPEC.md 4.2, 15.4). `handle` returns true when it answered the request, so server.mjs can
 // dispatch to it before its own routes. An upload reserves a slot (global and per-address caps) before its body is read, is
 // streamed to a temp file under a deadline with the size cap enforced as it arrives, and is parsed from that file without
-// dependencies; only the file part is read back into memory for the job controller.
+// dependencies; the job controller gets the byte range of the file part and streams it into its encrypted copy, so the upload
+// is never one buffer. The controller deletes the temp file once the job is accepted.
 import { randomBytes } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
 import { mkdir, open, rm } from 'node:fs/promises';
@@ -168,12 +169,14 @@ export function createDetonationRoutes({
     return () => { uploadsActive -= 1; uploadingIps.delete(ip); };
   }
 
-  // Receives, stores and parses one upload, then deletes the temp file. Returns `{file, claimedName}` or `{status, message, early}`
-  // (`early`: the body was not fully read, so close the connection); status 0 means the client is gone and nothing is sent.
+  // Receives, stores and parses one upload. Returns `{source: {path, start, end}, claimedName}` (the temp file stays for the job
+  // controller to take over) or `{status, message, early}` with the temp file deleted (`early`: the body was not fully read, so
+  // close the connection); status 0 means the client is gone and nothing is sent.
   async function receiveUpload(request, boundary) {
     uploadDirReady ??= rm(uploadDir, { recursive: true, force: true }).then(() => mkdir(uploadDir, { recursive: true, mode: 0o700 }));
     await uploadDirReady;
     const path = join(uploadDir, `upload-${randomBytes(8).toString('hex')}.part`);
+    let kept = false;
     try {
       const { outcome, size } = await receiveBody(request, path, maxUploadBytes + MULTIPART_SLACK_BYTES, bodyDeadlineMs);
       if (outcome === 'aborted') return { status: 0 };
@@ -190,12 +193,13 @@ export function createDetonationRoutes({
           return { status: 400, message: 'Consent is required.' };
         }
         if (file.end - file.start > maxUploadBytes) return { status: 413, message: 'The file is over 100 MB.' };
-        return { file: await readRange(handle, file.start, file.end), claimedName: file.filename };
+        kept = true;
+        return { source: { path, start: file.start, end: file.end }, claimedName: file.filename };
       } finally {
         await handle.close();
       }
     } finally {
-      await rm(path, { force: true });
+      if (!kept) await rm(path, { force: true });
     }
   }
 
@@ -218,12 +222,16 @@ export function createDetonationRoutes({
     if (upload.status === 0) return;
     if (upload.early) { sendEarly(response, upload.status, upload.message); return; }
     if (upload.message) { sendJson(response, upload.status, { error: upload.message }); return; }
+    let created;
     try {
-      sendJson(response, 202, jobs.submit({ file: upload.file, claimedName: upload.claimedName, ip }));
+      created = jobs.submit({ source: upload.source, claimedName: upload.claimedName, ip });
     } catch (error) {
+      await rm(upload.source.path, { force: true }); // a refused job never owns the temp file
       if (!(error instanceof JobError)) throw error;
       sendJson(response, error.status, { error: error.message });
+      return;
     }
+    sendJson(response, 202, created);
   }
 
   function streamEvents(request, response, job) {

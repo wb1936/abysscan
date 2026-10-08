@@ -15,6 +15,7 @@ The one input to the rule engine ([`backend/detonation/findings.mjs`](../../back
 | `kind` | One of the kinds below. Rules match on `kind`, not `source`, so an emulator may emit `file-read` or `connect` exactly like the trace |
 | `detail` | Human text for the report. **Never read by the engine** |
 | `at` | ISO 8601 UTC. The list is sorted by `at`; order-dependent rules (clipboard swap, download then run) use list order |
+| `item` | Optional. Index of the child item (a file unpacked from an archive or an email) that produced the item; absent for the uploaded file itself ([below](#child-items-and-coverage-m4)) |
 | other fields | The structured fields of the kind. Unknown fields are ignored |
 
 ## Paths
@@ -65,6 +66,8 @@ Kinds `added`, `changed`, `deleted`, `renamed`.
 | `dll-hijack` | `dll`, `path` | injection (DLL search-order hijack) |
 | `emulation-stopped` | `reason` | incomplete |
 
+Speakeasy items (`backend/detonation/emulator.mjs`): one `api-call` per API name, at its first call, with `count` and `args` as `arg0`, `arg1`, … plus the named arguments the rules read (`idHook`, `hidden`, `type`). File events map to `file-write` (create, write) and `file-read` (open, read); network events to `connect` (`download` when the request is a GET); `create_key` to `key-added`. Speakeasy 1.6.1 does not log registry value writes, so a value written to an existing key is an `api-call` only.
+
 ### `registry` (Wine `system.reg`/`user.reg` diff; the emulator emits the same kinds)
 
 | Kind | Fields | Used by |
@@ -75,10 +78,11 @@ Kinds `added`, `changed`, `deleted`, `renamed`.
 
 | Kind | Fields | Used by |
 |---|---|---|
-| `form-submit` | `url`, `fields` (name to value), `typedCredential` (true when the harness typed the synthetic credential) | fake-login |
-| `request-blocked` | `url`, `body` | exfil-attempt (canary), unknown-hosts |
-| `download` | `url`, `filename` | second-stage (download then run) |
-| `phishing-indicator` | `indicator` | phishing-unproven |
+| `form-submit` | `url`, `fields` (name to value), `typedCredential` (true when the harness typed the synthetic credential). Emitted only when the typed credential left the page in a recorded request, so a password form that posts nowhere is not a fake login | fake-login |
+| `request-blocked` | `url`, `body` (every request except `file:` and `data:` is aborted; the body of a POST is kept to 1 KB) | exfil-attempt (canary), unknown-hosts |
+| `download` | `url`, `filename` (the sample itself is not a download) | second-stage (download then run) |
+| `phishing-indicator` | `indicator` (a password field whose typed credential went nowhere) | phishing-unproven |
+| `dialog` | `dialogType`, `message` (`alert`, `confirm`, `prompt`, `beforeunload`; the harness dismisses it) | none (informational) |
 
 ### `wine` (`WINEDEBUG` log and prefix checks)
 
@@ -162,3 +166,21 @@ All have `indicator` (or `technique` / `tool`) text. Static evidence adds Twilig
 | `unsigned` | `unsigned` |
 | `incomplete` | engine input `complete` false, inspect-only path, `limits` `oom`/`time`, `emulation-stopped`, `unsupported-type` |
 | `other-suspicious` | `suspicious` |
+
+## Child items and coverage (M4)
+
+Every upload is an **item**; an archive or an email adds one **child item** per entry or attachment (SPEC 5.3), and each child goes through its own detonate container. Caps over the whole job: 50 entries, 50 MB unpacked, ratio ≤ 100:1 per entry, archives nested at most 3 levels (the uploaded archive is level 1), 180 s. Evidence of a child carries `item` (its index; the upload is 0 and untagged). The verdict is one `evaluate` over every item's evidence, so its depth is the deepest finding of any child and its signals are the union. A cap that stops unpacking or running an item adds an `emulation-stopped` item, which gives the `incomplete` signal.
+
+`emulation-stopped` `reason` values the controller adds: `unpack-entries`, `unpack-bytes`, `unpack-ratio`, `unpack-encrypted`, `unpack-error` (the unpacker, from the runner), `unpack-depth`, `unpack-limit`, `job-budget` (the pipeline refused to run a child), `browser-failed`, `browser-timeout`, `libreoffice-failed`, `libreoffice-timeout`, `olevba-failed`, `pdfid-failed`, `emulator-failed`, `emulator-timeout`, `emulator-error <where>` and `runner-no-result`.
+
+Static items added by the M4 runners (all `source` `static`): pdfid names `/JS /JavaScript /OpenAction /AA /Launch /EmbeddedFile /RichMedia /XFA` give `exploit-indicator`; olevba `AutoExec` rows give `exploit-indicator`, `Suspicious` and `IOC` rows `suspicious`, encoded-string rows `obfuscation`; PowerShell text hits give `obfuscation` (base64 decoding, encoded command, character-code strings), `hidden-command` (hidden window, execution-policy bypass) and `suspicious` (download cradle); an email link whose text names another host than its target, or that points at a bare address, gives `phishing-indicator`.
+
+### Coverage events
+
+`coverage` ([`EVENTS.md`](EVENTS.md)) is sent once per item that a runner handled, with the item's place in the tree:
+
+```json
+{"item": 2, "parent": 0, "steps": [{"step": "identify", "status": "done", "detail": "Identified as html: Executed on Linux."}, {"step": "run", "status": "done", "detail": "Rendered in headless Chromium with no network; screenshots taken."}]}
+```
+
+`step` is `identify`, `unwrap`, `run`, `emulate` or `static`; `status` is `done`, `stopped` (ran, then hit a limit: "Stopped at NtQuerySystemInformation after 1200000 instructions"), `skipped` (refused by a cap) or `failed`. `detail` is plain text without a file name or a hash.

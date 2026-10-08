@@ -12,7 +12,7 @@ import { chromium } from '/opt/playwright/node_modules/playwright-core/index.mjs
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => (index % 2 ? pairs : [...pairs, [value.replace(/^--/, ''), all[index + 1]]]), []));
 const TOTAL_MS = 25_000;
 const LOAD_MS = 10_000;
-const SHOT_AT_MS = [2_000, 10_000];
+const SHOT_AT_MS = [2_000, 10_000]; // screenshots at 2 s and 10 s, then one at exit
 const MAX_LIST = 60;
 const CHARS = 300;
 const BODY_CHARS = 1_024;
@@ -30,7 +30,7 @@ const elapsed = () => Date.now() - started;
 function emit(status) {
   let staticReport = {};
   try { staticReport = JSON.parse(readFileSync(args.static, 'utf8')); } catch { /* an absent or cut file is no static report */ }
-  const line = { detonationRunner: 1, kind: args.kind, started: true, file: `Downloads/sample.${args.kind}`, exitCode: status, browser: result, static: staticReport };
+  const line = { detonationRunner: 1, kind: args.kind, started: true, file: args.file.replace(/^\/home\/dana\//, '').replace(/^\//, ''), exitCode: status, browser: result, static: staticReport };
   process.stdout.write(`\n${JSON.stringify(line)}\n`);
 }
 
@@ -65,11 +65,14 @@ async function typeCredential(page) {
     if (room(result.forms)) result.forms.push({ url: clip(form.action || page.url(), 500), method: clip(form.method, 10), fields: Object.fromEntries(Object.entries(form.fields).slice(0, 20).map(([name, value]) => [clip(name, 60), clip(value, 120)])), typedCredential: true });
   }
   if (info.length) {
-    await page.evaluate(() => {
+    // A form is submitted once through the page's own submit path; Enter is for a password field that sits in no form.
+    const submitted = await page.evaluate(() => {
       const field = document.querySelector('input[type=password]');
-      if (field?.form) { if (field.form.requestSubmit) field.form.requestSubmit(); else field.form.submit(); }
-    }).catch(() => {});
-    await page.keyboard.press('Enter').catch(() => {});
+      if (!field?.form) return false;
+      if (field.form.requestSubmit) field.form.requestSubmit(); else field.form.submit();
+      return true;
+    }).catch(() => false);
+    if (!submitted) await page.keyboard.press('Enter').catch(() => {});
   }
 }
 
@@ -95,12 +98,6 @@ async function main() {
     page.on('download', download => { if (room(result.downloads)) result.downloads.push({ url: clip(download.url(), 500), filename: clip(download.suggestedFilename(), 120) }); download.cancel().catch(() => {}); });
     context.on('page', popup => { if (popup !== page) { result.popups += 1; popup.close().catch(() => {}); } });
 
-    const shots = (async () => {
-      for (const [index, at] of SHOT_AT_MS.entries()) {
-        await new Promise(resolve => setTimeout(resolve, Math.max(0, at - elapsed())));
-        await shoot(page, `${at / 1000}s`);
-      }
-    })();
     try {
       await page.goto(`file://${args.file}`, { waitUntil: 'load', timeout: LOAD_MS });
       result.loaded = true;
@@ -109,8 +106,13 @@ async function main() {
       result.loaded = result.downloads.length > 0 || /download is starting/i.test(String(error?.message));
       if (!result.loaded) result.error = clip(error?.message, 160);
     }
+    // Marks are measured from the start of the harness; a slow launch (the trace runtime is slow) makes them immediate.
+    const until = async at => { await new Promise(resolve => setTimeout(resolve, Math.max(0, at - elapsed()))); };
+    await until(SHOT_AT_MS[0]);
+    await shoot(page, '2s');
     await typeCredential(page);
-    await shots;
+    await until(SHOT_AT_MS[1]);
+    await shoot(page, '10s');
     await shoot(page, 'exit');
     // A credential counts as captured only when it left the page in a (blocked) request: its URL or body carries the typed password.
     for (const form of result.forms) form.captured = result.requests.some(request => `${request.url}${request.body}`.includes(password));

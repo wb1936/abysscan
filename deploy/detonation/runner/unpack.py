@@ -1,14 +1,16 @@
 """Unpacks a zip (7zz) or an email (python email) inside the container under the SPEC 5.3 caps, then lists the children.
 
 Caps: at most --max-entries files, --max-bytes unpacked bytes, ratio <= 100:1 per entry. The first entry that breaks a cap stops
-unpacking ("stopped" names the cap); the entries before it are kept. Each kept file becomes ~/Downloads/.unpacked/<item>/<n>.<ext>
-(neutral names: archive entry names stay out of paths) and is listed with its original name, size and its first bytes, so the
-controller can type it. The depth cap (3) is the controller's: it knows how deep each archive is.
+unpacking ("stopped" names the cap); the entries before it are kept. Each kept file becomes ~/Downloads/.unpacked/<item>/<n>.dat,
+gzipped: neutral names keep archive entry names out of paths, and gzip keeps the file from looking like an executable or an
+archive to the file diff (a PE, an ELF, a shebang script or a .zip added to the home volume reads as a second stage or a staged
+archive). Each is listed with its original name, size and first bytes so the controller can type it. The depth cap (3) is the
+controller's: it knows how deep each archive is.
 """
 import base64
 import email
 import email.policy
-import json
+import gzip
 import os
 import re
 import shutil
@@ -20,43 +22,42 @@ HEAD_BYTES = 32 * 1024
 NAME_CHARS = 200
 PASSWORD = "infected"
 SEVENZIP = "/usr/local/bin/7zz"
+UNPACKED = "/home/dana/Downloads/.unpacked"
 
 
 def destination():
-    path = f"/home/dana/Downloads/.unpacked/{int(os.environ.get('JOB_ITEM', '0'))}"
+    path = f"{UNPACKED}/{int(os.environ.get('JOB_ITEM', '0'))}"
     shutil.rmtree(path, ignore_errors=True)
     os.makedirs(path)
     return path
 
 
-def extension(name):
-    last = name.rsplit(".", 1)[-1].lower() if "." in name else ""
-    return last if re.fullmatch(r"[a-z0-9]{1,8}", last) else ""
-
-
-def listed(index, name, size, path):
-    with open(path, "rb") as handle:
-        head = handle.read(HEAD_BYTES)
-    return {"index": index, "name": name[:NAME_CHARS], "size": size, "path": path, "head": base64.b64encode(head).decode("ascii")}
+def store(dest, index, name, data):
+    """Writes `data` as <index>.dat (gzip) and returns its listing: original name, size, first bytes."""
+    path = os.path.join(dest, f"{index}.dat")
+    with gzip.open(path, "wb", compresslevel=1) as handle:
+        handle.write(data)
+    return {"index": index, "name": name[:NAME_CHARS], "size": len(data), "path": path, "head": base64.b64encode(data[:HEAD_BYTES]).decode("ascii")}
 
 
 def seven_zip_listing(path):
-    """`7zz l -slt` blocks as dicts; the first block (the archive itself) is dropped."""
+    """`7zz l -slt` blocks as dicts, or None when 7zz cannot read the archive."""
     done = run([SEVENZIP, "l", "-slt", "-ba", "-scsUTF-8", f"-p{PASSWORD}", path], 20)
     if done["code"] not in (0, 1):
-        return None, done
+        return None
     blocks = [dict(line.split(" = ", 1) for line in block.splitlines() if " = " in line) for block in done["stdout"].split("\n\n")]
-    return [block for block in blocks if block.get("Path")], done
+    return [block for block in blocks if block.get("Path")]
 
 
 def unpack_zip(path, dest, max_entries, max_bytes):
-    entries, _ = seven_zip_listing(path)
+    entries = seven_zip_listing(path)
     if entries is None:
-        return {"format": "zip", "entries": [], "stopped": "error"}
+        return {"format": "zip", "entries": [], "stopped": "error", "listed": 0}
     archive_size = max(os.path.getsize(path), 1)
     accepted, total, stopped = [], 0, None
     for entry in entries:
-        if entry.get("Folder") == "+" or entry.get("Attributes", "").startswith("l") or "D" in entry.get("Attributes", "").split(" ")[0]:
+        mode = entry.get("Attributes", "").split(" ")[-1]
+        if entry.get("Folder") == "+" or mode.startswith(("l", "d")):
             continue
         size, packed = int(entry.get("Size") or 0), int(entry.get("Packed Size") or 0)
         if len(accepted) >= max_entries:
@@ -71,24 +72,26 @@ def unpack_zip(path, dest, max_entries, max_bytes):
         total += size
     children = []
     if accepted:
-        names = os.path.join(dest, ".names")
+        raw = os.path.join(dest, "raw")
+        names = os.path.join(dest, "names.txt")
         with open(names, "w", encoding="utf-8") as handle:
             handle.write("\n".join(name for name, _, _ in accepted))
-        run([SEVENZIP, "x", "-y", "-bd", "-aoa", "-scsUTF-8", f"-p{PASSWORD}", f"-o{dest}", path, f"-i@{names}"], 25)
+        run([SEVENZIP, "x", "-y", "-bd", "-aoa", "-scsUTF-8", f"-p{PASSWORD}", f"-o{raw}", path, f"-i@{names}"], 25)
         os.remove(names)
         for name, size, encrypted in accepted:
-            source = os.path.realpath(os.path.join(dest, name))
-            if not source.startswith(dest + os.sep) or os.path.islink(os.path.join(dest, name)) or not os.path.isfile(source):
+            source = os.path.join(raw, name)
+            if not os.path.realpath(source).startswith(raw + os.sep) or os.path.islink(source) or not os.path.isfile(source):
                 stopped = stopped or ("encrypted" if encrypted else "error")
                 continue
-            actual = os.path.getsize(source)
-            if actual > size or actual > max_bytes:
+            if os.path.getsize(source) > size or os.path.getsize(source) > max_bytes:
                 stopped = stopped or "bytes"
+                os.remove(source)
                 break
-            index = len(children)
-            target = os.path.join(dest, f"{index}.{extension(name)}".rstrip("."))
-            os.replace(source, target)
-            children.append(listed(index, name, actual, target))
+            with open(source, "rb") as handle:
+                data = handle.read()
+            os.remove(source)
+            children.append(store(dest, len(children), name, data))
+        shutil.rmtree(raw, ignore_errors=True)
     return {"format": "zip", "entries": children, "stopped": stopped, "listed": len(entries)}
 
 
@@ -119,13 +122,8 @@ def unpack_eml(path, dest, max_entries, max_bytes):
             stopped = "bytes"
         if stopped:
             break
-        name = part.get_filename() or f"part-{seen}"
-        index = len(children)
-        target = os.path.join(dest, f"{index}.{extension(name)}".rstrip("."))
-        with open(target, "wb") as handle:
-            handle.write(data)
         total += len(data)
-        children.append(listed(index, name, len(data), target))
+        children.append(store(dest, len(children), part.get_filename() or f"part-{seen}", data))
     return {"format": "eml", "entries": children, "stopped": stopped, "listed": seen, "links": [{"href": href[:300], "text": text[:300]} for href, text in links[:50]]}
 
 

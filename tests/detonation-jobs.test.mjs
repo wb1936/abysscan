@@ -4,7 +4,10 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { CAPS_MS, JobError, LIMITS_DEFAULT, createJobController, createRedactor, materialiseSeed, newCanaryToken } from '../backend/detonation/jobs.mjs';
+import { CAPS_MS, JobError, LIMITS_DEFAULT, createJobController, createRedactor, materialiseSeed, newCanaryToken, newReplayId } from '../backend/detonation/jobs.mjs';
+import { HOLDER_SLEEP_SECONDS, quotaHomeVolumeCreateArgs } from '../backend/detonation/containers.mjs';
+import { createStages } from '../backend/detonation/stages.mjs';
+import { answerContainerCall } from './fixtures/detonation/fake-container-calls.mjs';
 
 const SAMPLE = Buffer.from('#!/usr/bin/env python3\nprint("hello from the fake sample")\n');
 const SAMPLE_NAME = 'invoice-private-name.py';
@@ -22,11 +25,12 @@ function fakeDocker({ failRm = false, failPs = false } = {}) {
   const ok = (stdout = '') => ({ code: 0, stdout, stderr: '' });
   const docker = async args => {
     state.calls.push(args);
+    const answered = answerContainerCall(args, state);
+    if (answered) return answered;
     const filter = args[args.indexOf('--filter') + 1];
     const matches = item => { const [, key, value] = /^label=([^=]+)(?:=(.*))?$/.exec(filter); return item.labels[key] !== undefined && (value === undefined || item.labels[key] === value); };
     if (args[0] === 'volume' && args[1] === 'create') { state.volumes.push({ name: args.at(-1), labels: labelsOf(args), created: '2000-01-01T00:00:00Z' }); return ok(); }
-    if (args[0] === 'run') return ok();
-    if (args[0] === 'ps') return state.failPs ? { code: 1, stdout: '', stderr: 'daemon down' } : ok(state.containers.filter(matches).map(c => `${c.id}\n`).join(''));
+    if (args[0] === 'ps') return state.failPs ? { code: 1, stdout: '', stderr: 'daemon down' } : ok(state.containers.filter(matches).map(c => (args.includes('--format') ? `${c.id} ${c.labels['detonation-ocean.role'] ?? ''}\n` : `${c.id}\n`)).join(''));
     if (args[0] === 'rm') {
       if (state.failRm) return { code: 1, stdout: '', stderr: 'removal in progress' };
       state.containers = state.containers.filter(c => c.id !== args.at(-1));
@@ -126,11 +130,22 @@ test('happy path emits the EVENTS.md order and builds the 5.4 report', async () 
   assert.equal(existsSync(seen.jobDir), false);
   assert.deepEqual(readdirSync(join(dataDir, 'jobs')), []);
   assert.equal(controller.acceptingJobs, true);
-  assert.ok(docker.state.calls.some(args => args[0] === 'run' && args.includes(`do-${jobId}-seed`) && args.includes('none') && args.includes('--read-only')
-    && args.includes(`type=bind,src=${join(dataDir, 'jobs', jobId, 'seed')},dst=/seed,readonly`) && args.includes('--log-driver')));
+  // 7.3 and 6.2: the quota volume, the verified holder, then the verified seed container (create -> inspect -> start), nothing started unverified.
+  const verbs = docker.state.calls.map(args => args.slice(0, args[0] === 'container' || args[0] === 'volume' ? 2 : 1).join(' ')).filter(verb => /^(volume create|create|container inspect|start)$/.test(verb));
+  assert.deepEqual(verbs.slice(0, 8), ['volume create', 'create', 'container inspect', 'start', 'create', 'container inspect', 'start', 'container inspect']);
+  const calls = docker.state.calls;
+  assert.deepEqual(calls.find(args => args[0] === 'volume' && args[1] === 'create'), quotaHomeVolumeCreateArgs(jobId));
+  const created = calls.filter(args => args[0] === 'create');
+  assert.deepEqual(created.map(args => args[args.indexOf('--name') + 1]), [`do-${jobId}-holder`, `do-${jobId}-seed`]);
+  assert.ok(created[0].includes('sleep') && created[0].at(-1) === String(HOLDER_SLEEP_SECONDS));
+  assert.ok(created[1].includes('none') && created[1].includes('--read-only') && created[1].includes('--log-driver')
+    && created[1].includes(`type=bind,src=${join(dataDir, 'jobs', jobId, 'seed')},dst=/seed,readonly`));
+  assert.ok(!calls.some(args => args[0] === 'run'), 'no unverified docker run');
+  const idOf = name => createHash('sha256').update(name).digest('hex');
+  assert.equal(calls.find(args => args[0] === 'rm').at(-1), idOf(`do-${jobId}-holder`), 'teardown removes the holder first');
 });
 
-test('9.1 replay: once the evidence is collected its patches go to the desktop hub under the job id, before analysing; a hub failure does not fail the job', async () => {
+test('9.1 replay: once the evidence is collected its patches go to the desktop hub under the replay id, before analysing; a hub failure does not fail the job', async () => {
   const published = [];
   const desktopHub = { publish: (run, event) => { published.push({ run, event }); return { id: published.length }; } };
   let atAnalyse;
@@ -144,7 +159,10 @@ test('9.1 replay: once the evidence is collected its patches go to the desktop h
   assert.equal(job.state, 'done');
   assert.ok(published.length >= 2, 'the seeded state, then at least one change');
   assert.equal(atAnalyse, published.length, 'all patches were published before the analysing stage');
-  assert.ok(published.every(item => item.run === jobId && item.event.type === 'patch'));
+  const replayId = job.events.find(item => item.event === 'typed').data.replayId;
+  assert.match(replayId, /^[a-z2-7]{40}$/);
+  assert.ok(published.every(item => item.run === replayId && item.event.type === 'patch'));
+  assert.notEqual(replayId, jobId);
   assert.equal(published[0].event.patch.notifications.history[0].title, 'Executed on Linux', 'the path label comes first');
   assert.ok(published.some(item => item.event.patch.notifications?.history.some(note => note.title === 'Credential file read')), 'the credential read from the trace is replayed');
 
@@ -304,11 +322,18 @@ test('uploads stay closed when the start-up reaper pass is not clean, or the fea
   off.controller.stop();
 });
 
-test('the reaper removes labelled leftovers older than five minutes and keeps newer ones', async () => {
+test('the start-up reaper pass is a clean slate (age 0); later passes remove labelled leftovers older than five minutes and keep newer ones', async () => {
   const { controller, docker, time } = setup();
-  docker.state.containers.push({ id: 'old', labels: { 'detonation-ocean.job': 'j-old' }, created: '2025-12-31T00:00:00Z' }, { id: 'fresh', labels: { 'detonation-ocean.job': 'j-new' }, created: '2026-01-01T00:00:00Z' });
+  const leftover = (id, created) => ({ id, labels: { 'detonation-ocean.job': `j-${id}` }, created });
+  docker.state.containers.push(leftover('old', '2025-12-31T00:00:00Z'), leftover('fresh', '2026-01-01T00:00:00Z'));
+  assert.equal(controller.acceptingJobs, false);
   await controller.start();
-  assert.deepEqual(docker.state.containers.map(item => item.id), ['fresh']);
+  assert.deepEqual(docker.state.containers, [], 'a container from a moment ago is removed at start too');
+  assert.equal(controller.acceptingJobs, true);
+
+  docker.state.containers.push(leftover('new', '2026-01-01T00:00:00Z'));
+  await controller.reapOnce();
+  assert.deepEqual(docker.state.containers.map(item => item.id), ['new'], 'a later pass keeps what is under five minutes old');
   time.now += 10 * 60_000;
   await controller.reapOnce();
   assert.deepEqual(docker.state.containers, []);
@@ -401,4 +426,125 @@ test('AT-15: the ocean shows nothing of a job until the batch applies, and logs 
 test('the redactor hides values of KEY, TOKEN and SECRET variables', () => {
   const redact = createRedactor({ VULTR_INFERENCE_API_KEY: 'k-12345678', GITHUB_TOKEN: 'ghp_abcdef', MY_SECRET: 'shh-secret', PATH: '/usr/bin', EMPTY_KEY: '' });
   assert.equal(redact('call k-12345678 with ghp_abcdef and shh-secret at /usr/bin'), 'call [redacted] with [redacted] and [redacted] at /usr/bin');
+});
+
+test('7.4: queued jobs re-check the gate after acquire(); a teardown failure ahead of them fails them with the 503 reason and nothing launches', async () => {
+  let detonations = 0;
+  const { controller } = setup({
+    dockerOptions: { failRm: true }, limits: { concurrency: 1 },
+    stages: { detonate: async ctx => { detonations += 1; return { containers: [record('detonate')] }; } },
+  });
+  await controller.start();
+  const first = submit(controller, { ip: '198.51.100.1' });
+  const second = submit(controller, { ip: '198.51.100.2' });
+  await controller.idle();
+  assert.equal(controller.getJob(first.jobId).state, 'failed');
+  assert.equal(controller.acceptingJobs, false);
+  const queued = controller.getJob(second.jobId);
+  assert.equal(queued.state, 'failed');
+  assert.equal(queued.error, 'Uploads are not being accepted right now.');
+  assert.equal(detonations, 1, 'the queued job never reached detonate');
+  assert.ok(!queued.events.some(item => item.event === 'stage' && item.data.stage === 'detonating'));
+});
+
+test('teardown logs its error count and nothing else about the errors', async () => {
+  const { controller, logs } = setup({ dockerOptions: { failRm: true } });
+  await controller.start();
+  const { job } = await run(controller);
+  const line = logs.map(text => JSON.parse(text)).find(entry => entry.job === job.id && 'teardownErrors' in entry);
+  assert.ok(line.teardownErrors >= 1);
+  assert.equal(line.teardownConfirmed, false);
+  assert.ok(!logs.join('\n').includes('removal in progress'), 'docker stderr stays out of the log');
+});
+
+test('stages cannot create containers once the job is closed: the signal is aborted before teardown', async () => {
+  let saved;
+  const { controller, docker } = setup({ stages: { detonate: async ctx => { saved = ctx; return { containers: [record('detonate')] }; } } });
+  await controller.start();
+  const { job } = await run(controller);
+  assert.equal(job.state, 'done');
+  assert.equal(saved.signal.aborted, true);
+  const before = docker.state.calls.length;
+  const stages = createStages({ env: ENV });
+  for (const call of [() => stages.detonate(saved), () => stages.collect(saved), () => stages.runScript('print(1)', saved), () => stages.parseTrace(saved)]) {
+    await assert.rejects(call(), /job is closed/);
+  }
+  assert.equal(docker.state.calls.length, before, 'no docker call after close');
+});
+
+test('a seed step that outlives its guard creates nothing after teardown and removes the volume it made late', async () => {
+  const { controller, docker } = setup({ caps: { prep: 60 } });
+  const inner = docker;
+  const slow = async (args, options) => {
+    if (args[0] === 'volume' && args[1] === 'create') await new Promise(resolve => setTimeout(resolve, 400));
+    return inner(args, options);
+  };
+  slow.state = inner.state;
+  const slowController = createJobController({ env: ENV, dataDir: mkdtempSync(join(tmpdir(), 'do-jobs-')), docker: slow, logger() {}, inference: NO_MODEL, caps: { prep: 60 }, stages: fakeStages(inner) });
+  await slowController.start();
+  const { job } = await run(slowController);
+  assert.equal(job.error, 'The detonating stage timed out.');
+  await new Promise(resolve => setTimeout(resolve, 700));
+  assert.ok(!inner.state.calls.some(args => args[0] === 'create'), 'no container was created after the job closed');
+  assert.deepEqual(inner.state.volumes, [], 'the volume made after teardown is removed');
+  controller.stop();
+  slowController.stop();
+});
+
+test('replay privacy: the replay id is random, differs from the job id and appears only in the token-checked typed event', async () => {
+  const published = [];
+  const desktopHub = { publish: (runId, event) => { published.push(runId); return { id: published.length }; } };
+  const { controller, logs } = setup({ desktopHub });
+  await controller.start();
+  const one = await run(controller, { ip: '198.51.100.1' });
+  const two = await run(controller, { ip: '198.51.100.2' });
+  const idOf = job => job.events.find(item => item.event === 'typed').data.replayId;
+  assert.match(idOf(one.job), /^[a-z2-7]{40}$/);
+  assert.notEqual(idOf(one.job), idOf(two.job));
+  assert.ok(published.includes(idOf(one.job)) && !published.includes(one.jobId) && !published.includes(two.jobId));
+  const elsewhere = JSON.stringify([one.job.events.filter(item => item.event !== 'typed'), one.job.report, controller.status(one.job), controller.oceanView(), logs]);
+  assert.ok(!elsewhere.includes(idOf(one.job)), 'not in any other event, the report, the status, the ocean view or the logs');
+  assert.equal(new Set(Array.from({ length: 200 }, newReplayId)).size, 200);
+  assert.ok(Array.from({ length: 50 }, newReplayId).every(id => /^[a-z2-7]{40}$/.test(id)));
+  const without = setup();
+  await without.controller.start();
+  assert.equal('replayId' in (await run(without.controller)).job.events.find(item => item.event === 'typed').data, false, 'no hub, no replay id');
+});
+
+test('submit takes a byte range of a temp file: it is streamed into the encrypted copy and the temp file is deleted', async () => {
+  const { controller, seen, dataDir } = setup();
+  await controller.start();
+  const envelope = join(mkdtempSync(join(tmpdir(), 'do-source-')), 'upload.part');
+  const before = Buffer.from('--B\r\nContent-Disposition: form-data; name="file"\r\n\r\n');
+  writeFileSync(envelope, Buffer.concat([before, SAMPLE, Buffer.from('\r\n--B--\r\n')]));
+  const { jobId } = controller.submit({ source: { path: envelope, start: before.length, end: before.length + SAMPLE.length }, claimedName: SAMPLE_NAME, ip: '203.0.113.7' });
+  await controller.idle();
+  const job = controller.getJob(jobId);
+  assert.equal(job.state, 'done');
+  assert.deepEqual(seen.sample, SAMPLE);
+  assert.equal(seen.sha, SAMPLE_SHA);
+  assert.ok(!seen.upload.includes('hello from the fake sample'), 'encrypted at rest');
+  assert.equal(job.report.file.sizeBytes, SAMPLE.length);
+  assert.equal(existsSync(envelope), false, 'the job removed the temp file');
+  assert.deepEqual(readdirSync(join(dataDir, 'jobs')), []);
+
+  const refused = join(mkdtempSync(join(tmpdir(), 'do-source-')), 'kept.part');
+  writeFileSync(refused, 'x');
+  for (const source of [{ path: refused, start: 1, end: 1 }, { path: refused, start: 2, end: 1 }, { path: refused, start: 0, end: 101 * 1024 * 1024 }, { path: 7, start: 0, end: 1 }]) {
+    assert.throws(() => controller.submit({ source, ip: '203.0.113.9' }), error => error instanceof JobError && [400, 413].includes(error.status));
+  }
+  assert.equal(existsSync(refused), true, 'a refused submit leaves the file to its caller');
+});
+
+test('a file over 10 MB is streamed, hashed and decrypted whole without being typed from its whole body', async () => {
+  const { controller, seen } = setup();
+  await controller.start();
+  const big = Buffer.alloc(11 * 1024 * 1024 + 123, 0x41);
+  for (let at = 0; at < big.length; at += 4099) big[at] = at % 251;
+  const { job } = await run(controller, { file: big, claimedName: 'big.bin' });
+  assert.equal(job.state, 'done');
+  assert.equal(seen.sha, createHash('sha256').update(big).digest('hex'));
+  assert.ok(seen.sample.equals(big), 'the decrypted sample is byte for byte the upload');
+  assert.equal(job.report.file.sizeBytes, big.length);
+  assert.equal(job.events.find(item => item.event === 'typed').data.sizeTier, 'static');
 });

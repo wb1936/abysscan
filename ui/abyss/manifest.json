@@ -355,15 +355,15 @@
     {
       "path": "ui/abyss/retro-pixel.css",
       "owner": "retro-theme",
-      "sha256": "7c097f53ed54f9d38ac81136c264e9b3ccc1ffa904b7d63c50707405cb1c9c06",
-      "bytes": 35577,
+      "sha256": "e8040f14aa3dc971df13926f81788f3b218e7601545bc5c5563fb918cc1740e0",
+      "bytes": 35200,
       "mime": "text/css; charset=utf-8"
     },
     {
       "path": "ui/abyss/retro-pixel.js",
       "owner": "retro-theme",
-      "sha256": "3d230670b4f05af349e0b3daf50af3749a73e978056a43b07af2ea2ffeb27a8e",
-      "bytes": 19884,
+      "sha256": "181edba85ffcf102c8084320be98c3604df557f66931ae028b8ba5b7ae093527",
+      "bytes": 19515,
       "mime": "text/javascript; charset=utf-8"
     },
     {
@@ -481,8 +481,8 @@
     {
       "path": "ui/abyss/pixel/provenance.json",
       "owner": "retro-theme",
-      "sha256": "60c24755a32fcf5a6f29858e2a876e4b2557fd8c032a8ff4718b0248ec42d052",
-      "bytes": 54793,
+      "sha256": "0b94a37e51e9b0ea6f6cc9798a1e0563c38b9d76053c10bbe379219584b351d2",
+      "bytes": 54207,
       "mime": "application/json; charset=utf-8"
     },
     {

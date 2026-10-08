@@ -72,7 +72,7 @@ function mountReplay() {
   frame.id = 'jv-replay-frame';
   frame.title = 'Desktop replay of the file\'s effects';
   frame.referrerPolicy = 'no-referrer';
-  frame.src = `/desktop.html?job=${encodeURIComponent(source.jobId)}`;
+  frame.src = `/desktop.html?job=${encodeURIComponent(state.typed?.replayId ?? source.jobId)}`;
   $('jv-replay-body').append(frame);
 }
 
