@@ -1,28 +1,114 @@
 #!/bin/bash
-# Detonation runner (docs/SPEC.md 6.6 "Run, for real"): copies /in/sample to ~/Downloads/sample.<ext>,
-# runs it with the interpreter for JOB_KIND (argument 1, else env) and prints one JSON status line.
-# The controller owns the 30 s wall clock and the container flags; this script only picks and runs.
+# Detonation runner (docs/SPEC.md 6.6, DETONATION-DESIGN.md 2): copies the sample to ~/Downloads/sample.<ext> and runs the
+# tool for JOB_KIND (argument 1, else env). The last stdout line is always one JSON status line; the tools below print it
+# themselves. The controller owns the 30 s wall clock and the container flags; this script only picks and runs.
+#
+#   run.sh <kind> [--ext EXT] [--canary TOKEN] [--from PATH] [--max-entries N] [--max-bytes N]
+#
+#   py sh node ps1   run the file for real with python3, bash, node or pwsh (ps1 gets a static scan first)
+#   html svg pdf     Playwright Chromium harness (browser.mjs); pdf also gets pdfid and pdf-parser (pdf_static.py)
+#   office           olevba, then LibreOffice headless with macros enabled (office.py); --ext is the Office extension
+#   exe              Speakeasy emulation, 30 s and 5 M instructions (emulate.py); the file never runs natively
+#   zip eml          unpack with 7zz or python email under the SPEC 5.3 caps (unpack.py)
+#
+# --from names a file this job's earlier unpack wrote under ~/Downloads/.unpacked (a child item); the default is /in/sample.
+# Scratch for the tools is /tmp/dt, never the home volume, so a tool's own files stay out of the file diff.
 set -u
 
 kind="${1:-${JOB_KIND:-}}"
+[ $# -gt 0 ] && shift
+from=/in/sample
+ext=""
+canary=""
+max_entries=50
+max_bytes=52428800
+
+invalid() { printf '{"detonationRunner":1,"kind":"invalid","started":false}\n'; exit 64; }
+while [ $# -gt 0 ]; do
+  [ $# -ge 2 ] || invalid
+  case "$1" in
+    --from) from="$2" ;;
+    --ext) ext="$2" ;;
+    --canary) canary="$2" ;;
+    --max-entries) max_entries="$2" ;;
+    --max-bytes) max_bytes="$2" ;;
+    *) invalid ;;
+  esac
+  shift 2
+done
+
 case "$kind" in
-  py)   ext=py;  interpreter=(python3) ;;
-  sh)   ext=sh;  interpreter=(bash) ;;
-  node) ext=js;  interpreter=(node) ;;
-  *)    printf '{"detonationRunner":1,"kind":"invalid","started":false}\n'; exit 64 ;;
+  py)   ext=${ext:-py} ;;
+  sh)   ext=${ext:-sh} ;;
+  node) ext=${ext:-js} ;;
+  ps1|html|svg|pdf|exe|zip|eml) ext=${ext:-$kind} ;;
+  office) case "$ext" in docx|docm|xlsx|xlsm|doc|xls|pptx) ;; *) invalid ;; esac ;;
+  *) invalid ;;
 esac
+[[ "$ext" =~ ^[a-z0-9]{1,8}$ ]] || invalid
+[[ "$canary" =~ ^[A-Z0-9]{0,16}$ ]] || invalid
+[[ "$max_entries" =~ ^[0-9]{1,4}$ && "$max_bytes" =~ ^[0-9]{1,10}$ ]] || invalid
+[ "$from" = /in/sample ] || [[ "$from" =~ ^/home/dana/Downloads/\.unpacked/[0-9]+/[0-9]+\.[a-z0-9]{0,8}$ ]] || invalid
 
-downloads="${HOME:-/home/dana}/Downloads"
+home="${HOME:-/home/dana}"
+downloads="$home/Downloads"
 target="$downloads/sample.$ext"
+status() { printf '{"detonationRunner":1,"kind":"%s","started":%s,"file":"Downloads/sample.%s"%s}\n' "$kind" "$1" "$ext" "${2:-}"; }
 
-if [ ! -f /in/sample ] || ! cp /in/sample "$target" || ! chmod 0644 "$target"; then
-  printf '{"detonationRunner":1,"kind":"%s","started":false}\n' "$kind"
+if [ ! -f "$from" ] || ! cp "$from" "$target" || ! chmod 0644 "$target"; then
+  status false
   exit 65
 fi
 
+scratch=/tmp/dt
+mkdir -p "$scratch/tmp" "$scratch/xdg/config" "$scratch/xdg/cache" "$scratch/xdg/data"
 cd "$downloads" || exit 65
-"${interpreter[@]}" "$target"
-code=$?
 
-printf '{"detonationRunner":1,"kind":"%s","started":true,"file":"Downloads/sample.%s","exitCode":%d}\n' "$kind" "$ext" "$code"
-exit "$code"
+tool_env() {
+  export TMPDIR="$scratch/tmp" XDG_CONFIG_HOME="$scratch/xdg/config" XDG_CACHE_HOME="$scratch/xdg/cache" XDG_DATA_HOME="$scratch/xdg/data"
+  export PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
+}
+
+case "$kind" in
+  py|sh|node)
+    case "$kind" in py) interpreter=(python3) ;; sh) interpreter=(bash) ;; node) interpreter=(node) ;; esac
+    "${interpreter[@]}" "$target"
+    code=$?
+    status true ",\"exitCode\":$code"
+    exit "$code"
+    ;;
+  ps1)
+    tool_env
+    export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 DOTNET_EnableDiagnostics=0 DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 \
+      POWERSHELL_TELEMETRY_OPTOUT=1 POWERSHELL_UPDATECHECK=Off DOTNET_BUNDLE_EXTRACT_BASE_DIR="$scratch/tmp"
+    static="$(/opt/venv/bin/python /opt/detonation/ps1_static.py "$target" 2>/dev/null)"
+    [ -n "$static" ] || static='{}'
+    pwsh -NoLogo -NoProfile -NonInteractive -File "$target"
+    code=$?
+    status true ",\"exitCode\":$code,\"static\":$static"
+    exit "$code"
+    ;;
+  html|svg|pdf)
+    tool_env
+    static='{}'
+    if [ "$kind" = pdf ]; then
+      static="$(/opt/venv/bin/python /opt/detonation/pdf_static.py "$target" 2>/dev/null)"
+      [ -n "$static" ] || static='{}'
+    fi
+    printf '%s' "$static" > "$scratch/static.json"
+    exec node /opt/detonation/browser.mjs --kind "$kind" --file "$target" --canary "$canary" --static "$scratch/static.json"
+    ;;
+  office)
+    tool_env
+    exec /opt/venv/bin/python /opt/detonation/office.py --kind "$kind" --file "$target" --ext "$ext"
+    ;;
+  exe)
+    tool_env
+    exec /opt/venv/bin/python /opt/detonation/emulate.py --kind "$kind" --file "$target"
+    ;;
+  zip|eml)
+    tool_env
+    ulimit -f 65536
+    exec /opt/venv/bin/python /opt/detonation/unpack.py --kind "$kind" --file "$target" --ext "$ext" --max-entries "$max_entries" --max-bytes "$max_bytes"
+    ;;
+esac

@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { request as httpRequest, createServer } from 'node:http';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
+import { open } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createJobController } from '../backend/detonation/jobs.mjs';
-import { createDetonationRoutes, parseMultipart } from '../backend/detonation/routes.mjs';
+import { createAppServer } from '../server.mjs';
+import { createDetonationRoutes, parseMultipartFile } from '../backend/detonation/routes.mjs';
 
 const ORIGIN = 'https://ocean.example';
 const SAMPLE = Buffer.from('#!/usr/bin/env python3\nprint("hello from the fake sample")\n');
@@ -48,13 +50,14 @@ const baseStages = {
   analyse: async ctx => ({ verdict: ctx.verdict, attempts: [{ n: 1, code: 'x', exitCode: 0, stderr: '' }], artifacts: { 'timeline.png': PNG, 'diff.csv': Buffer.from('a,b\n'), 'sample.bin': Buffer.from('nope') }, scriptOk: true, modelAvailable: true, explanation: 'Fake.' }),
 };
 
-async function start({ dockerOptions, stages, maxUploadBytes, controllerOptions, env = ENV, begin = true } = {}) {
+async function start({ dockerOptions, stages, maxUploadBytes, controllerOptions, routesOptions, env = ENV, begin = true } = {}) {
   const docker = fakeDocker(dockerOptions);
   const controller = createJobController({
     env, dataDir: mkdtempSync(join(tmpdir(), 'do-routes-')), docker, inference: NO_MODEL, logger() {}, stages: { ...baseStages, ...stages }, ...controllerOptions,
   });
   if (begin) await controller.start();
-  const routes = createDetonationRoutes({ env, controller, publicOrigin: ORIGIN, maxUploadBytes });
+  const uploadDir = join(mkdtempSync(join(tmpdir(), 'do-routes-uploads-')), 'uploads');
+  const routes = createDetonationRoutes({ env, controller, publicOrigin: ORIGIN, maxUploadBytes, uploadDir, ...routesOptions });
   const server = createServer(async (req, res) => {
     const handled = await routes.handle(req, res, new URL(req.url, 'http://127.0.0.1').pathname, { buildId: 'abcd1234abcd1234' });
     if (!handled) { res.writeHead(404); res.end('fallthrough'); }
@@ -62,7 +65,7 @@ async function start({ dockerOptions, stages, maxUploadBytes, controllerOptions,
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const port = server.address().port;
   const stop = async () => { routes.stop(); controller.stop(); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); };
-  return { controller, docker, port, stop };
+  return { controller, docker, port, stop, uploadDir };
 }
 
 // node:http client: fetch hides some headers, and the 413 tests need an upload with no Content-Length.
@@ -304,13 +307,146 @@ test('unrelated paths fall through to the caller', async () => {
   } finally { await stop(); }
 });
 
-test('parseMultipart reads fields and files and rejects malformed bodies', () => {
+test('parseMultipartFile reads fields and files from a file and rejects malformed bodies', async () => {
+  const parse = async (body, boundary = 'XBOUNDARYX') => {
+    const path = join(mkdtempSync(join(tmpdir(), 'do-multipart-')), 'body');
+    writeFileSync(path, body);
+    const handle = await open(path, 'r');
+    try { return { parts: await parseMultipartFile(handle, body.length, boundary), body }; } finally { await handle.close(); }
+  };
   const { body } = multipart([{ name: 'file', filename: 'a.bin', data: Buffer.from([0, 13, 10, 45, 45, 255]) }, { name: 'consent', data: 'true' }]);
-  const parts = parseMultipart(body, 'XBOUNDARYX');
+  const { parts } = await parse(body);
   assert.deepEqual(parts.map(part => [part.name, part.filename]), [['file', 'a.bin'], ['consent', undefined]]);
-  assert.deepEqual(parts[0].data, Buffer.from([0, 13, 10, 45, 45, 255]));
-  assert.equal(parts[1].data.toString(), 'true');
-  assert.equal(parseMultipart(Buffer.from('nothing'), 'XBOUNDARYX')?.length ?? 0, 0);
-  assert.equal(parseMultipart(Buffer.from('--XBOUNDARYX\r\nContent-Disposition: form-data; name="a"\r\n\r\nno end'), 'XBOUNDARYX'), null);
-  assert.equal(parseMultipart(Buffer.from('--XBOUNDARYXjunk'), 'XBOUNDARYX'), null);
+  assert.deepEqual(body.subarray(parts[0].start, parts[0].end), Buffer.from([0, 13, 10, 45, 45, 255]));
+  assert.equal(body.subarray(parts[1].start, parts[1].end).toString(), 'true');
+  assert.equal((await parse(Buffer.from('nothing'))).parts?.length ?? 0, 0);
+  assert.equal((await parse(Buffer.from('--XBOUNDARYX\r\nContent-Disposition: form-data; name="a"\r\n\r\nno end'))).parts, null);
+  assert.equal((await parse(Buffer.from('--XBOUNDARYXjunk'))).parts, null);
+});
+
+// An upload that sends its headers and a few body bytes, then stalls. The returned promise resolves with the reply, if any.
+function stalledUpload(port, ip, { declared = 4096, sent = 16, headers = {} } = {}) {
+  const req = httpRequest({
+    host: '127.0.0.1', port, method: 'POST', path: '/api/jobs',
+    headers: { 'Content-Type': 'multipart/form-data; boundary=XBOUNDARYX', Origin: ORIGIN, 'X-Forwarded-For': ip, 'Content-Length': declared, ...headers },
+  });
+  const reply = new Promise(resolve => {
+    req.on('response', res => {
+      const chunks = [];
+      res.on('data', chunk => chunks.push(chunk));
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
+    });
+    req.on('error', () => resolve(null));
+  });
+  req.write(Buffer.alloc(sent, 0x2d));
+  return { req, reply };
+}
+
+const stagedFiles = dir => { try { return readdirSync(dir); } catch { return []; } };
+async function until(check, what) {
+  for (let i = 0; i < 200; i += 1) {
+    if (check()) return;
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+  assert.fail(`timed out waiting for ${what}`);
+}
+
+test('P1-1: a client that aborts mid-body leaves the server up, the slot free and no temp file behind', async () => {
+  const { port, uploadDir, controller, stop } = await start();
+  try {
+    const { req, reply } = stalledUpload(port, '198.51.100.20');
+    await until(() => stagedFiles(uploadDir).length === 1, 'the temp file');
+    req.destroy();
+    assert.equal(await reply, null);
+    await until(() => stagedFiles(uploadDir).length === 0, 'the temp file to be removed');
+    assert.equal((await post(port, upload(), { 'X-Forwarded-For': '198.51.100.20' })).status, 202);
+    await controller.idle();
+  } finally { await stop(); }
+});
+
+test('P1-1: a route that throws answers 500 and the server keeps serving', async t => {
+  t.mock.method(console, 'error', () => {});
+  const routes = createDetonationRoutes({ env: ENV, publicOrigin: ORIGIN, controller: { admit() { throw new Error('boom with a secret detail'); }, oceanView: () => ({ ok: true }) } });
+  const server = createServer(async (req, res) => {
+    if (!await routes.handle(req, res, new URL(req.url, 'http://127.0.0.1').pathname)) { res.writeHead(404); res.end(); }
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  try {
+    for (let i = 0; i < 2; i += 1) {
+      const failed = await post(port);
+      assert.equal(failed.status, 500);
+      assert.deepEqual(json(failed), { error: 'Something went wrong.' });
+    }
+    assert.equal((await call(port, { path: '/api/ocean' })).status, 200);
+  } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('P1-1: the app server answers 500 when a detonation handler rejects', async t => {
+  t.mock.method(console, 'error', () => {});
+  const server = createAppServer({ detonation: { handle: async () => { throw new Error('boom'); }, stop() {} } });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  try {
+    const failed = await call(port, { path: '/api/ocean' });
+    assert.equal(failed.status, 500);
+    assert.deepEqual(json(failed), { error: 'Internal error.' });
+    assert.equal((await call(port, { path: '/api/ocean' })).status, 500, 'still serving');
+  } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('P1-2: with four uploads in flight the fifth is refused before its body is read; one address gets one slot', async () => {
+  const { port, uploadDir, controller, stop } = await start();
+  try {
+    const stalled = ['198.51.100.31', '198.51.100.32', '198.51.100.33', '198.51.100.34'].map(ip => stalledUpload(port, ip));
+    await until(() => stagedFiles(uploadDir).length === 4, 'four temp files');
+    const big = multipart([{ name: 'file', filename: 'a.bin', data: Buffer.alloc(1024 * 1024, 1) }, { name: 'consent', data: 'true' }]);
+    const fifth = await post(port, big, { 'X-Forwarded-For': '198.51.100.35' });
+    assert.equal(fifth.status, 503);
+    assert.equal(fifth.headers.connection, 'close');
+    assert.equal(stagedFiles(uploadDir).length, 4, 'no temp file for the refused upload');
+    for (const { req } of stalled) req.destroy();
+    await Promise.all(stalled.map(({ reply }) => reply));
+    await until(() => stagedFiles(uploadDir).length === 0, 'the temp files to be removed');
+
+    const first = stalledUpload(port, '198.51.100.40');
+    await until(() => stagedFiles(uploadDir).length === 1, 'the first temp file');
+    const second = await post(port, upload(), { 'X-Forwarded-For': '198.51.100.40' });
+    assert.equal(second.status, 429);
+    assert.match(json(second).error, /upload in progress/);
+    first.req.destroy();
+    await first.reply;
+    await until(() => stagedFiles(uploadDir).length === 0, 'the temp file to be removed');
+    assert.equal((await post(port, upload(), { 'X-Forwarded-For': '198.51.100.40' })).status, 202);
+    await controller.idle();
+  } finally { await stop(); }
+});
+
+test('P1-2: a slow body hits the deadline with 408 and frees its slot and temp file', async () => {
+  const { port, uploadDir, controller, stop } = await start({ routesOptions: { bodyDeadlineMs: 250 } });
+  try {
+    const began = Date.now();
+    const { req, reply } = stalledUpload(port, '198.51.100.50');
+    const answer = await reply;
+    assert.equal(answer.status, 408);
+    assert.equal(answer.headers.connection, 'close');
+    assert.ok(Date.now() - began >= 240, 'not before the deadline');
+    req.destroy();
+    assert.deepEqual(stagedFiles(uploadDir), []);
+    assert.equal((await post(port, upload(), { 'X-Forwarded-For': '198.51.100.50' })).status, 202);
+    await controller.idle();
+  } finally { await stop(); }
+});
+
+test('P1-2: the body is stored on disk under the cap and the temp file is gone after the reply', async () => {
+  const { port, uploadDir, controller, stop } = await start({ maxUploadBytes: 1024 });
+  try {
+    const big = multipart([{ name: 'file', filename: 'a.bin', data: Buffer.alloc(70 * 1024, 1) }, { name: 'consent', data: 'true' }]);
+    const streamed = await call(port, { method: 'POST', path: '/api/jobs', headers: big.headers, body: big.body, chunked: true });
+    assert.equal(streamed.status, 413);
+    assert.deepEqual(stagedFiles(uploadDir), []);
+    assert.equal((await post(port, multipart([{ name: 'file', filename: 'a.bin', data: Buffer.alloc(1024, 1) }, { name: 'consent', data: 'true' }]))).status, 202);
+    assert.deepEqual(stagedFiles(uploadDir), []);
+    await controller.idle();
+  } finally { await stop(); }
 });

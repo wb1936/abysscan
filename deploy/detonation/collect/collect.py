@@ -63,7 +63,8 @@ def read_regular(path):
 
 
 def relative_path(raw):
-    """Manifest or walk path to a clean path relative to the home directory, or None if it escapes it."""
+    """Manifest path to a clean path relative to the home directory, or None if it escapes it. Backslashes are separators
+    here only: a manifest is written by the controller, whereas a name on disk is taken literally (see walk_relative)."""
     if not isinstance(raw, str):
         return None
     text = raw.replace("\\", "/")
@@ -73,6 +74,13 @@ def relative_path(raw):
         return None
     clean = os.path.normpath(text).replace(os.sep, "/")
     return None if clean in (".", "") or clean == ".." or clean.startswith("../") else clean
+
+
+def walk_relative(directory, name, root):
+    """Path of a file found by the walk, relative to the home, with every name kept literally: a backslash, or a directory
+    named dot-dot-backslash-x, is part of the name. None only when a component is exactly dot-dot, which the walk cannot produce."""
+    rel = os.path.relpath(os.path.join(directory, name), root).replace(os.sep, "/")
+    return None if ".." in rel.split("/") else rel
 
 
 class Home:
@@ -92,11 +100,13 @@ class Home:
         return self.parents[directory]
 
     def lstat(self, rel):
+        """lstat of rel, or None when it is gone or its parent directory escapes the home. Other errors (an unreadable
+        directory) propagate, so they are never mistaken for a deletion."""
         if not self.inside(rel):
             return None
         try:
             return os.lstat(self.full(rel))
-        except OSError:
+        except (FileNotFoundError, NotADirectoryError):
             return None
 
 
@@ -128,12 +138,22 @@ def stem_matches(old, new):
     return new_name.startswith(old_name + ".") or os.path.splitext(old_name)[0] == os.path.splitext(new_name)[0]
 
 
+def add_reason(truncation, reason):
+    if reason not in truncation:
+        truncation.append(reason)
+
+
 def scan(home, manifest):
     """Returns (changed, deleted, added, truncation reasons). Seeded files are stat-ed directly, so a flood of
     new files cannot hide a deletion; only the walk for added files is capped."""
     changed, deleted, added, truncation = [], [], [], []
     for rel in sorted(manifest):
-        entry, st = manifest[rel], home.lstat(rel)
+        entry = manifest[rel]
+        try:
+            st = home.lstat(rel)
+        except OSError:
+            add_reason(truncation, "unreadable-dir")
+            continue
         before = entry.get("entropy") if isinstance(entry.get("entropy"), (int, float)) else None
         size_before = entry.get("size") if isinstance(entry.get("size"), int) else None
         if st is None:
@@ -146,21 +166,24 @@ def scan(home, manifest):
         elif read[0] != size_before or read[1] != entry.get("sha256"):
             changed.append(item("changed", rel, f"seeded file {rel} changed", seeded=True, entropyBefore=before,
                                 entropyAfter=read[2], sizeBefore=size_before, sizeAfter=read[0]))
-    for directory, directories, names in os.walk(home.root, followlinks=False):
+    for directory, directories, names in os.walk(home.root, followlinks=False, onerror=lambda _: add_reason(truncation, "unreadable-dir")):
         directories.sort()
         for name in sorted(names + [d for d in directories if os.path.islink(os.path.join(directory, d))]):
-            rel = relative_path(os.path.relpath(os.path.join(directory, name), home.root).replace(os.sep, "/"))
+            rel = walk_relative(directory, name, home.root)
             if rel is None or rel in manifest:
                 continue
             if len(added) >= MAX_ADDED_FILES:
-                truncation.append("files")
+                add_reason(truncation, "files")
                 return changed, deleted, added, truncation
             added.append(rel)
     return changed, deleted, added, truncation
 
 
 def build_added(home, rel, sample_sha256):
-    st = home.lstat(rel)
+    try:
+        st = home.lstat(rel)
+    except OSError:
+        st = None
     size = st.st_size if st else None
     read = read_regular(home.full(rel)) if st and stat.S_ISREG(st.st_mode) else None
     head = read[3] if read else b""

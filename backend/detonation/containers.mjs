@@ -2,12 +2,24 @@
 // exit classification, teardown-and-confirm and the reaper. Every docker call goes through an injectable
 // `docker(args, {timeoutMs, maxOutput}) -> {code, stdout, stderr, timedOut, truncated}` so tests need no Docker.
 import { spawn } from 'node:child_process';
-import { readdir, rm, stat } from 'node:fs/promises';
-import { posix, win32 } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { rm, stat } from 'node:fs/promises';
+import { join, posix, win32 } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const ROLES = Object.freeze(['detonate', 'collect', 'analyse']);
+// Containers the controller starts around the analysed ones. They get the same 6.3 flags and the same isolation check but are
+// not receipt roles: `seed` copies the profile into the home volume, `holder` keeps that volume mounted (see `startHome`).
+export const SUPPORT_ROLES = Object.freeze(['seed', 'holder']);
+const ALL_ROLES = [...ROLES, ...SUPPORT_ROLES];
 export const OUTPUT_CAP_BYTES = 64 * 1024;
 export const REAP_MAX_AGE_MS = 5 * 60_000;
+// The home volume is a size-capped tmpfs (7.3). A tmpfs volume is unmounted when no container uses it, so `holder` runs for the job's life.
+export const HOME_QUOTA = '128m';
+export const HOLDER_SLEEP_SECONDS = 200;
+const VOLUME_RM_ATTEMPTS = 4;
+const VOLUME_RM_RETRY_MS = 500;
+const LOCK_FILE = fileURLToPath(new URL('../../deploy/detonation/images.lock.json', import.meta.url));
 // Where `runsc-trace` writes one debug-log directory per container, named by the full container id (daemon.json, docs/SPEC.md 6.4).
 export const RUNSC_LOG_ROOT = '/var/log/runsc';
 const CONTAINER_ID = /^[0-9a-f]{64}$/;
@@ -17,7 +29,12 @@ export const LIMITS = Object.freeze({ memoryBytes: 512 * 1024 * 1024, pidsLimit:
 // `--pids-limit` guards the sentry's host threads and stays at least 4 x nproc (docs/evidence/gvisor-wsl/PIDS-AND-WINE.md A).
 export const JOB_LABEL = 'detonation-ocean.job';
 export const ROLE_LABEL = 'detonation-ocean.role';
-export const ROLE_RUNTIME = Object.freeze({ detonate: 'runsc-trace', collect: 'runsc', analyse: 'runsc' });
+export const ROLE_RUNTIME = Object.freeze({ detonate: 'runsc-trace', collect: 'runsc', analyse: 'runsc', seed: 'runsc', holder: 'runsc' });
+// Image name in images.lock.json that each role must run. The seed and holder run the same image as the job's detonate step.
+const ROLE_IMAGE = Object.freeze({
+  detonate: 'detonation-ocean/detonate', collect: 'detonation-ocean/collect', analyse: 'detonation-ocean/analyse',
+  seed: 'detonation-ocean/detonate', holder: 'detonation-ocean/detonate',
+});
 const KILL_GRACE_MS = 10_000;
 const JOB_ID_RE = /^[a-z0-9-]{1,48}$/;
 const SECRET_NAME_RE = /VULTR_|KEY|TOKEN|SECRET/;
@@ -26,8 +43,10 @@ const SECRET_NAME_RE = /VULTR_|KEY|TOKEN|SECRET/;
 const PUBLIC_IMAGE_VARS = [(name, value) => name === 'GPG_KEY' && /^(?:[0-9A-F]{40})?$/.test(value)];
 const NO_NEW_PRIVILEGES = ['no-new-privileges:true', 'no-new-privileges=true', 'no-new-privileges'];
 // The only host files a container may see, always `<jobDir>/<name>` (6.3).
-const JOB_FILES = { sample: 'sample.bin', manifest: 'seed-manifest.json', evidence: 'evidence.json', diff: 'diff.json', static: 'static.json', script: 'script.py' };
+const JOB_FILES = { seed: 'seed', sample: 'sample.bin', manifest: 'seed-manifest.json', evidence: 'evidence.json', diff: 'diff.json', static: 'static.json', script: 'script.py' };
 const ROLE_BINDS = {
+  seed: [['seed', '/seed']],
+  holder: [],
   detonate: [['sample', '/in/sample']],
   collect: [['manifest', '/in/seed-manifest.json']],
   analyse: [['evidence', '/in/evidence.json'], ['diff', '/in/diff.json'], ['static', '/in/static.json'], ['script', '/in/script.py']],
@@ -37,8 +56,8 @@ const checkJobId = jobId => {
   if (!JOB_ID_RE.test(jobId ?? '')) throw new Error('jobId must match [a-z0-9-]{1,48}.');
   return jobId;
 };
-const checkRole = role => {
-  if (!ROLES.includes(role)) throw new Error(`role must be one of: ${ROLES.join(', ')}.`);
+const checkRole = (role, allowed = ROLES) => {
+  if (!allowed.includes(role)) throw new Error(`role must be one of: ${allowed.join(', ')}.`);
   return role;
 };
 const checkCounter = (name, value, min) => {
@@ -60,9 +79,10 @@ function checkJobDir(jobDir, jobId) {
   return fs;
 }
 
-/** `do-<jobId>-<role>-i<item>-a<attempt>`: unique per child item and retry. */
-export const containerName = (jobId, role, itemIndex = 0, attempt = 1) =>
-  `do-${checkJobId(jobId)}-${checkRole(role)}-i${checkCounter('itemIndex', itemIndex, 0)}-a${checkCounter('attempt', attempt, 1)}`;
+/** `do-<jobId>-<role>-i<item>-a<attempt>`: unique per child item and retry. The seed and holder (one each per job) are `do-<jobId>-<role>`. */
+export const containerName = (jobId, role, itemIndex = 0, attempt = 1) => (SUPPORT_ROLES.includes(role)
+  ? `do-${checkJobId(jobId)}-${role}`
+  : `do-${checkJobId(jobId)}-${checkRole(role)}-i${checkCounter('itemIndex', itemIndex, 0)}-a${checkCounter('attempt', attempt, 1)}`);
 export const homeVolumeName = jobId => `do-${checkJobId(jobId)}-home`;
 
 /** Environment a container may see: nothing but this allowlist (7.2). */
@@ -72,24 +92,35 @@ export const allowedEnv = (itemIndex = 0) => ({
 
 export const tmpfsFor = role => ({
   '/tmp': 'rw,nosuid,nodev,size=64m',
-  ...(checkRole(role) === 'detonate' ? {} : { '/out': 'rw,nosuid,nodev,noexec,size=8m' }),
+  ...(checkRole(role, ALL_ROLES) === 'detonate' || SUPPORT_ROLES.includes(role) ? {} : { '/out': 'rw,nosuid,nodev,noexec,size=8m' }),
 });
 
 /** Bind and volume mounts per role (6.3). Every bind source is `<jobDir>/<fixed name>`; callers cannot name a host path. */
 export function mountsFor(jobId, role, jobDir) {
   const fs = checkJobDir(jobDir, jobId);
   const home = homeVolumeName(jobId);
-  const binds = ROLE_BINDS[checkRole(role)].map(([key, target]) => ({ type: 'bind', source: fs.join(jobDir, JOB_FILES[key]), target, readOnly: true }));
-  if (role === 'detonate') return [...binds, { type: 'volume', source: home, target: '/home/dana', readOnly: false }];
-  if (role === 'collect') return [{ type: 'volume', source: home, target: '/home/dana', readOnly: true }, ...binds];
+  const binds = ROLE_BINDS[checkRole(role, ALL_ROLES)].map(([key, target]) => ({ type: 'bind', source: fs.join(jobDir, JOB_FILES[key]), target, readOnly: true }));
+  if (role === 'detonate' || role === 'seed') return [...binds, { type: 'volume', source: home, target: '/home/dana', readOnly: false }];
+  if (role === 'collect' || role === 'holder') return [{ type: 'volume', source: home, target: '/home/dana', readOnly: true }, ...binds];
   return binds;
 }
 
-/** `docker volume create` arguments: the label lets teardown and the reaper find the home volume. */
+/**
+ * `docker volume create` arguments for a plain home volume: the label lets teardown and the reaper find it. It has no size cap and
+ * nothing keeps it alive between containers; `startHome` creates the capped volume the pipeline needs.
+ */
 export const homeVolumeCreateArgs = jobId => ['volume', 'create', '--label', `${JOB_LABEL}=${checkJobId(jobId)}`, homeVolumeName(jobId)];
 
+/** Home volume of 7.3: a tmpfs capped at HOME_QUOTA, owned by the sandbox user. Writes past the cap fail with ENOSPC. */
+export const quotaHomeVolumeCreateArgs = jobId => [
+  ...homeVolumeCreateArgs(jobId).slice(0, -1),
+  '--driver', 'local', '--opt', 'type=tmpfs', '--opt', 'device=tmpfs',
+  '--opt', `o=size=${HOME_QUOTA},uid=${LIMITS.user.split(':')[0]},gid=${LIMITS.user.split(':')[1]},mode=0700`,
+  homeVolumeName(jobId),
+];
+
 /** `docker create` arguments for one container. Every isolation flag of 6.3 lives here so a test can pin them. */
-export function buildContainerArgs({ jobId, role, image, jobDir, itemIndex = 0, attempt = 1, command = [] }) {
+export function buildContainerArgs({ jobId, role, image, jobDir, itemIndex = 0, attempt = 1, entrypoint, command = [] }) {
   if (typeof image !== 'string' || !image || image.startsWith('-')) throw new Error('image must be a non-empty image reference.');
   const mounts = mountsFor(jobId, role, jobDir).flatMap(({ type, source, target, readOnly }) =>
     ['--mount', `type=${type},src=${source},dst=${target}${readOnly ? ',readonly' : ''}`]);
@@ -111,9 +142,57 @@ export function buildContainerArgs({ jobId, role, image, jobDir, itemIndex = 0, 
     ...Object.entries(allowedEnv(itemIndex)).flatMap(([name, value]) => ['--env', `${name}=${value}`]),
     '--label', `${JOB_LABEL}=${jobId}`, '--label', `${ROLE_LABEL}=${role}`,
     '--stop-timeout', '1',
+    ...(entrypoint ? ['--entrypoint', entrypoint] : []), // the detonate image's entrypoint is the runner, which would reject `cp` or `sleep` as a job kind
     ...mounts,
     image, ...command,
   ];
+}
+
+const DEFAULT_DATA_DIR = '/var/lib/detonation-ocean';
+const LEDGER_MAX_IDS = 5000;
+
+/**
+ * Ids of the containers this controller created, kept in `file` (when given) so a restart still knows them. The reaper deletes a
+ * runsc log directory only if its name is in here. Unreadable or unwritable storage leaves the ledger in memory; that is safe,
+ * because the reaper then deletes less.
+ */
+export function createContainerLedger(file) {
+  const ids = new Set();
+  if (file) {
+    try {
+      for (const id of JSON.parse(readFileSync(file, 'utf8'))) if (CONTAINER_ID.test(id)) ids.add(id);
+    } catch { /* no ledger yet */ }
+  }
+  const save = () => {
+    if (!file) return;
+    try { writeFileSync(file, JSON.stringify([...ids]), { mode: 0o600 }); } catch { /* kept in memory */ }
+  };
+  return {
+    add(id) {
+      if (typeof id !== 'string' || !CONTAINER_ID.test(id) || ids.has(id)) return;
+      ids.add(id);
+      if (ids.size > LEDGER_MAX_IDS) ids.delete(ids.values().next().value);
+      save();
+    },
+    has: id => ids.has(id),
+    forget(id) { if (ids.delete(id)) save(); },
+    ids: () => [...ids],
+  };
+}
+
+let defaultLedger;
+// One ledger per process, stored beside the job data (the same directory the job controller defaults to).
+const sharedLedger = () => (defaultLedger ??= createContainerLedger(join(process.env.DETONATION_DATA_DIR || DEFAULT_DATA_DIR, 'container-ledger.json')));
+
+let imageLock;
+/** Image ids from images.lock.json (`{image: "sha256:..."}`), read once. An unreadable lock is empty, so no image verifies. */
+export function loadImageLock(file = LOCK_FILE) {
+  if (file !== LOCK_FILE) return JSON.parse(readFileSync(file, 'utf8'));
+  try {
+    return (imageLock ??= JSON.parse(readFileSync(LOCK_FILE, 'utf8')));
+  } catch {
+    return {};
+  }
 }
 
 /** The only environment the Docker child process gets (7.2). */
@@ -186,14 +265,10 @@ async function stopContainer(docker, name) {
 }
 
 /**
- * Run one container: `docker create` → inspect → `verifyIsolation` → `docker start -a` under a wall-clock timer.
- * A container that fails creation or verification is removed and never started. When the timer fires the run waits for
- * `docker kill` (then `rm -f -v`) and a confirmed stop, or throws. Output is capped at 64 KB. The container is left in
- * place for `classifyExit`; `teardown` removes it. `secrets` are values that must not appear in its environment.
- * `outputCapBytes` raises the 64 KB stdout cap for a container whose stdout is a result channel (the analyse harness).
+ * `docker create` → inspect → `verifyIsolation`. A container that fails creation, inspection or verification is removed and the
+ * call throws. The container id goes into `ledger` as soon as inspect shows it, before anything can start it.
  */
-export async function runContainer({ docker = dockerExec, wallClockMs, secrets = [], outputCapBytes = OUTPUT_CAP_BYTES, ...spec }) {
-  if (!(wallClockMs > 0)) throw new Error('wallClockMs must be positive.');
+async function createVerified({ docker, secrets = [], ledger = sharedLedger(), imageLock: lock, ...spec }) {
   const name = containerName(spec.jobId, spec.role, spec.itemIndex, spec.attempt);
   const discard = async reason => {
     const { removed } = await removeContainer(spec.jobId, name, { docker });
@@ -203,12 +278,25 @@ export async function runContainer({ docker = dockerExec, wallClockMs, secrets =
   if (created.code !== 0) await discard(`docker create failed: ${brief(created)}`);
   const before = await tryDocker(docker, ['container', 'inspect', name]);
   if (before.code !== 0) await discard(`docker inspect failed: ${brief(before)}`);
-  let isolation;
   try {
-    isolation = verifyIsolation(before.stdout, { ...spec, secrets });
+    ledger.add(JSON.parse(before.stdout)?.[0]?.Id);
+    return { name, isolation: verifyIsolation(before.stdout, { ...spec, secrets, imageLock: lock }) };
   } catch (error) {
-    await discard(error.message);
+    return discard(error.message);
   }
+}
+
+/**
+ * Run one container: `docker create` → inspect → `verifyIsolation` → `docker start -a` under a wall-clock timer.
+ * A container that fails creation or verification is removed and never started. When the timer fires the run waits for
+ * `docker kill` (then `rm -f -v`) and a confirmed stop, or throws. Output is capped at 64 KB. The container is left in
+ * place for `classifyExit`; `teardown` removes it. `secrets` are values that must not appear in its environment.
+ * `outputCapBytes` raises the 64 KB stdout cap for a container whose stdout is a result channel (the analyse harness).
+ * `imageLock` and `ledger` default to images.lock.json and the process ledger; tests inject both.
+ */
+export async function runContainer({ docker = dockerExec, wallClockMs, outputCapBytes = OUTPUT_CAP_BYTES, ...spec }) {
+  if (!(wallClockMs > 0)) throw new Error('wallClockMs must be positive.');
+  const { name, isolation } = await createVerified({ docker, ...spec });
 
   let timedOut = false;
   let stopping;
@@ -240,10 +328,10 @@ const joinsOtherNamespace = mode => /^(host|container:)/.test(mode ?? '');
 /**
  * Throws unless the container shows every flag of 6.3, the role's runtime and mount list (derived from `jobDir`, never
  * from the caller), nothing extra (devices, binds, host namespaces, other security options) and no secret in its
- * environment. `secrets` are values that must not appear in any variable. The exit code is not checked: a killed
- * sample is classified by `classifyExit`.
+ * environment. `secrets` are values that must not appear in any variable. The image must be the one pinned for the role in
+ * `imageLock` (images.lock.json; tests inject it). The exit code is not checked: a killed sample is classified by `classifyExit`.
  */
-export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 0, attempt = 1, secrets = [] }) {
+export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 0, attempt = 1, secrets = [], imageLock: lock = loadImageLock() }) {
   const container = JSON.parse(inspectJson)?.[0];
   const host = container?.HostConfig ?? {};
   const networks = Object.keys(container?.NetworkSettings?.Networks ?? {});
@@ -260,7 +348,9 @@ export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 
     const [name, ...rest] = entry.split('=');
     return (SECRET_NAME_RE.test(name.toUpperCase()) && !PUBLIC_IMAGE_VARS.some(known => known(name, rest.join('=')))) || secretValues.some(secret => entry.includes(secret));
   });
+  const pinned = lock?.[ROLE_IMAGE[role]];
   const problems = [];
+  if (typeof pinned !== 'string' || container?.Image !== pinned) problems.push('image');
   if (container?.Name !== `/${containerName(jobId, role, itemIndex, attempt)}`) problems.push('name');
   if (host.Runtime !== ROLE_RUNTIME[role]) problems.push('runtime');
   if (host.NetworkMode !== 'none') problems.push('network-mode');
@@ -309,10 +399,10 @@ const removeRunscLog = (root, id) => (CONTAINER_ID.test(id)
 /**
  * `tearing_down` container and volume part (7.4): `rm -f -v` each container, delete its runsc log directory (whether or not
  * the trace was parsed), remove each volume, then confirm that `docker ps -a` and `docker volume ls` filtered by the job label
- * are both empty. A log directory that cannot be deleted is reported in `errors` but does not unconfirm the teardown; the
- * reaper retries it.
+ * are both empty. The holder container is removed before the job's other containers. A log directory that cannot be deleted is
+ * reported in `errors` but does not unconfirm the teardown; the reaper retries it.
  */
-export async function teardown(jobId, { docker = dockerExec, clock = () => new Date(), runscLogRoot = RUNSC_LOG_ROOT } = {}) {
+export async function teardown(jobId, { docker = dockerExec, clock = () => new Date(), runscLogRoot = RUNSC_LOG_ROOT, ledger = sharedLedger() } = {}) {
   const filter = `label=${JOB_LABEL}=${checkJobId(jobId)}`;
   const errors = [];
   const run = async args => {
@@ -320,12 +410,24 @@ export async function teardown(jobId, { docker = dockerExec, clock = () => new D
     if (result.code !== 0) errors.push(`docker ${args.slice(0, 2).join(' ')} failed: ${brief(result)}`);
     return result;
   };
-  for (const id of lines(await run(['ps', '-a', '-q', '--no-trunc', '--filter', filter]))) {
+  const listed = lines(await run(['ps', '-a', '--no-trunc', '--format', `{{.ID}} {{.Label "${ROLE_LABEL}"}}`, '--filter', filter])).map(line => line.split(' '));
+  // The holder goes first: nothing else of the job may outlive it, and its removal ends the home tmpfs.
+  for (const [id] of [...listed.filter(([, role]) => role === 'holder'), ...listed.filter(([, role]) => role !== 'holder')]) {
     if ((await run(['rm', '-f', '-v', id])).code !== 0) continue;
     const problem = await removeRunscLog(runscLogRoot, id);
     if (problem) errors.push(problem);
+    else ledger.forget(id);
   }
-  for (const name of lines(await run(['volume', 'ls', '-q', '--filter', filter]))) await run(['volume', 'rm', name]);
+  for (const name of lines(await run(['volume', 'ls', '-q', '--filter', filter]))) {
+    // A container removed a moment ago can still hold the volume for a few hundred milliseconds on a loaded host.
+    let result;
+    for (let attempt = 0; attempt < VOLUME_RM_ATTEMPTS; attempt += 1) {
+      if (attempt) await new Promise(resolve => setTimeout(resolve, VOLUME_RM_RETRY_MS));
+      result = await tryDocker(docker, ['volume', 'rm', name]);
+      if (result.code === 0 || !/in use/i.test(result.stderr)) break;
+    }
+    if (result.code !== 0) errors.push(`docker volume rm failed: ${brief(result)}`);
+  }
   const left = [await run(['ps', '-a', '-q', '--filter', filter]), await run(['volume', 'ls', '-q', '--filter', filter])];
   const confirmed = left.every(result => result.code === 0 && result.stdout.trim() === '');
   return { confirmed, removedAt: confirmed ? clock().toISOString() : null, errors };
@@ -336,12 +438,12 @@ export async function teardown(jobId, { docker = dockerExec, clock = () => new D
  * listings (`<id> <created>`); output that hit the 64 KB cap is never trusted, so that sweep removes nothing and reports an
  * error. Items with an unreadable age are kept.
  *
- * Log directories are named by container id. The id lists map them to jobs: a directory is kept while its container still
- * exists WITHOUT the job label (another workload's log), and removed once it is older than `maxAgeMs` otherwise (the
- * container is labelled, or docker no longer knows it, as after a crash between create and teardown). When either id list is
- * unavailable the mapping is gone and every directory older than `maxAgeMs` under the log root is removed.
+ * Log directories are named by container id. Only ids in `ledger` (the containers this controller created) are candidates, and
+ * only while docker no longer lists that container: another workload's directories under the log root are never touched. When
+ * `docker ps -a` fails or is truncated the sweep is skipped and an error is reported. An id whose directory is already gone
+ * leaves the ledger.
  */
-export async function reap(maxAgeMs = REAP_MAX_AGE_MS, { docker = dockerExec, clock = () => new Date(), runscLogRoot = RUNSC_LOG_ROOT } = {}) {
+export async function reap(maxAgeMs = REAP_MAX_AGE_MS, { docker = dockerExec, clock = () => new Date(), runscLogRoot = RUNSC_LOG_ROOT, ledger = sharedLedger() } = {}) {
   const cutoff = clock().getTime() - maxAgeMs;
   const errors = [];
   const removed = { containers: [], volumes: [], logs: [] };
@@ -367,28 +469,59 @@ export async function reap(maxAgeMs = REAP_MAX_AGE_MS, { docker = dockerExec, cl
   await sweep(['volume', 'ls', '-q'], ['volume', 'inspect', '--format', '{{.Name}} {{.CreatedAt}}'], ['volume', 'rm'], 'volumes');
 
   const every = await tryDocker(docker, ['ps', '-a', '-q', '--no-trunc']);
-  const labelled = await tryDocker(docker, ['ps', '-a', '-q', '--no-trunc', '--filter', `label=${JOB_LABEL}`]);
-  const mapped = [every, labelled].every(result => result.code === 0 && !result.truncated);
-  const own = new Set(lines(labelled));
-  const foreign = mapped ? new Set(lines(every).filter(id => !own.has(id))) : new Set();
-  const entries = await readdir(runscLogRoot, { withFileTypes: true }).catch(() => []);
-  for (const entry of entries) {
-    if (!entry.isDirectory() || foreign.has(entry.name)) continue;
-    const dir = posix.join(runscLogRoot, entry.name);
+  if (every.code !== 0 || every.truncated) {
+    errors.push(`docker ps failed${every.truncated ? ': output truncated' : `: ${brief(every)}`}; runsc logs not swept`);
+    return { removed, errors };
+  }
+  const existing = new Set(lines(every));
+  for (const id of ledger.ids()) {
+    if (existing.has(id)) continue;
+    const dir = posix.join(runscLogRoot, id);
     try {
-      if ((await stat(dir)).mtimeMs > cutoff) continue;
-      await rm(dir, { recursive: true, force: true });
-      removed.logs.push(entry.name);
+      const info = await stat(dir).catch(error => (error.code === 'ENOENT' ? null : Promise.reject(error)));
+      if (info && info.mtimeMs > cutoff) continue;
+      if (info) { await rm(dir, { recursive: true, force: true }); removed.logs.push(id); }
+      ledger.forget(id);
     } catch (error) {
-      errors.push(`runsc log ${entry.name.slice(0, 12)}: ${error.code ?? error.name}`);
+      errors.push(`runsc log ${id.slice(0, 12)}: ${error.code ?? error.name}`);
     }
   }
   return { removed, errors };
 }
 
 /**
- * Seed step (6.2): a short-lived container under the 6.3 flags copies the controller-built seed tree (`<jobDir>/seed`,
- * read-only at /seed) into the home volume. It is not one of ROLES, so it never appears in a receipt; `teardown` removes it by label.
+ * Creates the job's home volume with the 128 MB quota of 7.3 and starts the holder: a verified `sleep` container (role `holder`,
+ * the 6.3 flags, read-only mount of the volume) that keeps the tmpfs mounted while seed, detonate and collect come and go. Docker
+ * unmounts a tmpfs volume once no container uses it, which would lose the seeded files. The holder sleeps HOLDER_SLEEP_SECONDS,
+ * longer than a job; `teardown` removes it first. Throws if the volume or the holder cannot be made. Returns the holder's isolation record.
+ */
+export async function startHome({ docker = dockerExec, timeoutMs = 15_000, ...spec }) {
+  const created = await tryDocker(docker, quotaHomeVolumeCreateArgs(spec.jobId), { timeoutMs });
+  if (created.code !== 0) throw new Error(`docker volume create failed: ${brief(created)}`);
+  const holder = { ...spec, role: 'holder', entrypoint: 'sleep', command: [String(HOLDER_SLEEP_SECONDS)] };
+  const { name, isolation } = await createVerified({ docker, ...holder });
+  const started = await tryDocker(docker, ['start', name], { timeoutMs });
+  if (started.code !== 0) {
+    await removeContainer(spec.jobId, name, { docker });
+    throw new Error(`docker start failed: ${brief(started)}`);
+  }
+  return isolation;
+}
+
+/**
+ * Seed step (6.2): a short-lived container (role `seed`, same checks as every other container: create → inspect →
+ * `verifyIsolation` → start) copies the controller-built seed tree (`<jobDir>/seed`, read-only at /seed) into the home
+ * volume. Throws unless it exits 0. It is not a receipt role; `teardown` removes it by label.
+ */
+export async function runSeed({ wallClockMs = 15_000, ...spec }) {
+  const result = await runContainer({ ...spec, role: 'seed', entrypoint: 'cp', command: ['-R', '/seed/.', '/home/dana/'], wallClockMs });
+  if (result.timedOut || result.code !== 0) throw new Error(`seed copy failed (exit ${result.code}): ${brief(result)}`);
+  return result;
+}
+
+/**
+ * `docker run --rm` arguments for the seed step without the create → inspect → verify sequence of `runSeed`, which replaces them.
+ * The seed is not one of ROLES, so it never appears in a receipt.
  */
 export function buildSeedArgs({ jobId, image, jobDir }) {
   if (typeof image !== 'string' || !image || image.startsWith('-')) throw new Error('image must be a non-empty image reference.');

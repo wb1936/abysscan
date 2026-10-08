@@ -41,7 +41,7 @@ The Detonation Ocean app accepts one file per job from a visitor and runs, emula
 
 ## Decision needed with this approval: Wine (SPEC §14 item 11)
 
-Tested on 2026-10-08 ([`evidence/gvisor-wsl/REPORT.md`](evidence/gvisor-wsl/REPORT.md)): Debian Wine 8.0 does not run under gVisor (`arch_prctl(ARCH_SET_GS)` unsupported; no 32-bit ELF). A newer WineHQ build is being tested. If it also fails, choose one:
+Tested on 2026-10-08 ([`evidence/gvisor-wsl/PIDS-AND-WINE.md`](evidence/gvisor-wsl/PIDS-AND-WINE.md) Part B): Wine 8.0, 10.0 and 11.0 all fail under gVisor (systrap, ptrace and kvm platforms). WineHQ 11.0 runs its built-ins under `runc` with the tightened profile `deploy/detonation/seccomp-wine.json` (294 of Docker's 380 default syscalls) and the other §6.3 flags. Choose one:
 
 - **(a) Wine step under `runc`** with every other §6.3 flag, a tight seccomp profile, no network and the synthetic profile. The receipt says "Ran under Wine without gVisor". Weaker: no gVisor kernel boundary and no gVisor syscall trace for that step. Needed for AT-22–AT-24.
 - **(b) Drop the Wine step.** Windows files are emulated or inspected only. AT-22–AT-24 cannot pass.

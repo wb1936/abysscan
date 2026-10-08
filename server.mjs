@@ -296,7 +296,7 @@ export function createAppServer({
   let hackathonCleanupUnconfirmed = false;
   let hackathonProofRuns = 0;
   let activeAdapter = null;
-  const server = createServer(async (request, response) => {
+  const handleRequest = async (request, response) => {
     let pathname;
     try {
       pathname = new URL(request.url || '/', 'http://127.0.0.1').pathname;
@@ -861,6 +861,13 @@ export function createAppServer({
     }
 
     sendJson(response, 404, { error: 'Not found.' });
+  };
+  // A handler that throws must answer 500 (or drop the socket) instead of becoming an unhandled rejection that ends the process.
+  const server = createServer((request, response) => {
+    handleRequest(request, response).catch(() => {
+      if (!response.headersSent) sendJson(response, 500, { error: 'Internal error.' });
+      else response.destroy();
+    });
   });
   server.teardownActiveScenario = async () => {
     if (activeAdapter?.activeSandbox) await activeAdapter.destroySandbox(activeAdapter.activeSandbox);

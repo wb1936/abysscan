@@ -11,7 +11,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  allowedEnv, buildContainerArgs, dockerExec, homeVolumeCreateArgs, runContainer, teardown, verifyIsolation,
+  allowedEnv, buildContainerArgs, createContainerLedger, dockerExec, homeVolumeCreateArgs, quotaHomeVolumeCreateArgs, reap, runContainer, runSeed, startHome, teardown,
+  verifyIsolation,
 } from '../backend/detonation/containers.mjs';
 import { isValidPng } from '../backend/detonation/analysis-loop.mjs';
 import { createJobController } from '../backend/detonation/jobs.mjs';
@@ -374,5 +375,86 @@ describe('samples (requires DETONATION_LIVE_SAMPLES=1)', { skip: process.env.DET
     assert.equal(job.report.verdict.depth, 'sunlight');
     assert.equal(job.report.verdict.complete, true);
     assert.deepEqual(findingIds(job), []);
+  });
+});
+
+describe('live home volume quota (docker + gVisor, harness commands only)', { skip: missing ?? false }, () => {
+  const IMAGE = 'detonation-ocean/detonate';
+  const MIB = 1024 * 1024;
+  // Runs `sh -c <script>` in a real, verified container of `role` (the harness replaces the entrypoint; nothing from samples/ or an upload runs).
+  const shell = (jobId, jobDir, role, script, itemIndex = 0) =>
+    runContainer({ docker: withEntrypoint('sh'), jobId, role, image: `detonation-ocean/${role}`, jobDir, itemIndex, command: ['-c', script], wallClockMs: 30_000 });
+
+  test('P1-3 (7.3): startHome caps the home volume at 128 MB, files survive from seed to detonate to collect, and teardown ends it all', async () => {
+    const { jobId, jobDir, dataDir } = jobFixture();
+    mkdirSync(join(jobDir, 'seed', 'Documents'), { recursive: true, mode: 0o755 });
+    writeFileSync(join(jobDir, 'seed', 'Documents', 'notes.txt'), 'seeded-by-the-controller\n', { mode: 0o644 });
+    try {
+      const holder = await startHome({ jobId, image: IMAGE, jobDir });
+      assert.equal(holder.role, 'holder');
+      assert.equal(docker('inspect', '--format', '{{.State.Running}}', `do-${jobId}-holder`).stdout.trim(), 'true');
+      assert.match(docker('volume', 'inspect', '--format', '{{json .Options}}', `do-${jobId}-home`).stdout, /"o":"size=128m,uid=10001,gid=10001,mode=0700"/);
+
+      await runSeed({ jobId, image: IMAGE, jobDir });
+      const written = await shell(jobId, jobDir, 'detonate', 'cat /home/dana/Documents/notes.txt && echo written-by-detonate > /home/dana/Documents/dropped.txt', 0);
+      assert.equal(written.code, 0, written.stderr);
+      assert.equal(written.stdout, 'seeded-by-the-controller\n', 'the detonate container sees the seeded file');
+
+      // A container that writes more than the quota with dd from /dev/zero (a harness command, not a sample) stops at the cap.
+      const filled = await shell(jobId, jobDir, 'detonate', 'dd if=/dev/zero of=/home/dana/fill bs=1M count=200; echo "dd-exit=$?"; ls -l /home/dana/fill; df -m /home/dana', 1);
+      console.log(`--- dd output ---\n${filled.stdout}${filled.stderr}-----------------`);
+      assert.match(filled.stderr, /No space left on device/);
+      assert.match(filled.stdout, /dd-exit=1/);
+      const size = Number(/(\d+) \w{3} +\d+ +[\d:]+ \/home\/dana\/fill/.exec(filled.stdout)?.[1]);
+      assert.ok(size > 100 * MIB && size <= 128 * MIB, `fill is ${size} bytes, expected between 100 MiB and 128 MiB`);
+
+      // The next containers, a collect and a second detonate step, see both files and the filled file.
+      const collected = await shell(jobId, jobDir, 'collect', 'cat /home/dana/Documents/dropped.txt; ls /home/dana/fill; touch /home/dana/x 2>&1 | head -1', 0);
+      assert.equal(collected.code, 0, collected.stderr);
+      assert.match(collected.stdout, /^written-by-detonate\n\/home\/dana\/fill\n.*Read-only file system/s);
+    } finally {
+      const removed = await teardown(jobId);
+      assert.equal(removed.confirmed, true, removed.errors.join('; '));
+      assert.deepEqual(leftovers(jobId), ['', ''], 'no container (holder included) or volume is left');
+      assert.equal(docker('volume', 'inspect', `do-${jobId}-home`).status, 1);
+      rmSync(dataDir, { recursive: true, force: true });
+    }
+  });
+
+  test('P1-3 (why a holder exists): without it a tmpfs volume is empty again for the next container', async () => {
+    const { jobId, jobDir, dataDir } = jobFixture();
+    try {
+      assert.equal((await dockerExec(quotaHomeVolumeCreateArgs(jobId))).code, 0);
+      const first = await shell(jobId, jobDir, 'detonate', 'echo lost > /home/dana/data.txt && cat /home/dana/data.txt');
+      assert.equal(first.stdout, 'lost\n');
+      const second = await shell(jobId, jobDir, 'detonate', 'ls /home/dana | wc -l; cat /home/dana/data.txt', 1);
+      assert.match(second.stdout, /^0\n/, 'the file is gone once no container uses the volume');
+    } finally {
+      await teardown(jobId);
+      rmSync(dataDir, { recursive: true, force: true });
+    }
+  });
+
+  test('P1-4 live: the reaper deletes only the ledger\'s runsc log directory and leaves a look-alike alone', async () => {
+    const { jobId, jobDir, dataDir } = jobFixture();
+    const ledger = createContainerLedger();
+    const foreign = 'f'.repeat(64);
+    try {
+      assert.equal((await dockerExec(homeVolumeCreateArgs(jobId))).code, 0);
+      const ran = await runContainer({ docker: withEntrypoint('true'), jobId, role: 'collect', image: 'detonation-ocean/collect', jobDir, wallClockMs: 20_000, ledger });
+      const id = JSON.parse(ran.inspectJson)[0].Id;
+      mkdirSync(join(LOG_ROOT, foreign), { recursive: true });
+      assert.deepEqual(ledger.ids(), [id]);
+      await teardown(jobId, { ledger });
+      const later = new Date(Date.now() + 3_600_000);
+      const result = await reap(60_000, { clock: () => later, ledger });
+      assert.deepEqual(result.removed.logs, []);
+      assert.equal(existsSync(join(LOG_ROOT, foreign)), true, 'a directory that is not in the ledger is never deleted');
+      assert.deepEqual(ledger.ids(), [], 'teardown already forgot the removed container');
+    } finally {
+      rmSync(join(LOG_ROOT, foreign), { recursive: true, force: true });
+      await teardown(jobId);
+      rmSync(dataDir, { recursive: true, force: true });
+    }
   });
 });

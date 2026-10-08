@@ -4,11 +4,20 @@
 import { rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { RUNSC_LOG_ROOT, classifyExit, runContainer } from './containers.mjs';
+import { MAX_ENTRIES, MAX_UNPACKED_BYTES, mapRunnerLine, parseRunnerLine } from './runner-result.mjs';
 import { parseTraceDir } from './trace.mjs';
 
 export { RUNSC_LOG_ROOT };
-// M1 runs py, sh and Node scripts for real (the runner argument is the JOB_KIND); every other type stays unexecuted.
-const KIND_BY_TYPE = { py: 'py', sh: 'sh', 'js-node': 'node' };
+// Runner kinds by detected type (deploy/detonation/runner/run.sh, the JOB_KIND argument). Scripts run for real, html, svg and pdf in
+// Chromium, Office files in LibreOffice, exe in Speakeasy, zip and eml are unpacked. Every other type stays unexecuted.
+const KIND_BY_TYPE = {
+  py: 'py', sh: 'sh', 'js-node': 'node', ps1: 'ps1', html: 'html', svg: 'svg', pdf: 'pdf', exe: 'exe', zip: 'zip', eml: 'eml',
+  docx: 'office', docm: 'office', xlsx: 'office', xlsm: 'office', doc: 'office', xls: 'office', pptx: 'office',
+};
+const CONTAINER_KINDS = new Set(['zip', 'eml']); // unpacked even when the upload is in the static size tier
+const BROWSER_KINDS = new Set(['html', 'svg', 'pdf']);
+const NATIVE_KINDS = new Set(['py', 'sh', 'node']); // their runner line carries nothing but the exit code
+const UNPACK_STDOUT_BYTES = 4 * 1024 * 1024; // up to 50 entries with 32 KB of head each, as base64
 const COLLECT_WALL_MS = 7_000; // under the 10 s collecting stage cap, which also covers the trace parse
 const ANALYSE_WALL_MS = 30_000; // SPEC 5.1: 30 s run per analysing attempt
 const CONTAINER_ID = /^[0-9a-f]{64}$/;
@@ -18,6 +27,12 @@ const MAX_ARTIFACT_BYTES = 8 * 1024 * 1024; // SPEC 7.3
 const ARTIFACT_STDOUT_BYTES = Math.ceil(MAX_ARTIFACT_BYTES * 4 / 3) + 64 * 1024; // base64 of the artifacts plus the script's own lines and JSON framing
 const ARTIFACT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.(?:png|svg|json|txt|csv)$/;
 const BASE64_RE = /^[A-Za-z0-9+/]*={0,2}$/;
+
+/** The runner kind for a typed item, or undefined when the type is inspected only (`typed` is `{detectedType, path}`). */
+export function runnerKind(typed) {
+  const kind = KIND_BY_TYPE[typed.detectedType];
+  return kind && (typed.path !== 'inspect' || CONTAINER_KINDS.has(kind)) ? kind : undefined;
+}
 
 const secretValues = env => Object.entries(env).filter(([name, value]) => SECRET_NAME_RE.test(name.toUpperCase()) && typeof value === 'string' && value.length >= 4).map(([, value]) => value);
 
@@ -58,15 +73,29 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
 
   return {
     /**
-     * Runs the sample through the runner in the `runsc-trace` container. A type that M1 does not run gets runner kind
-     * `inspect`, which run.sh rejects (exit 64) without touching the sample; the container still goes in the receipt.
+     * Runs the item through the runner in the `runsc-trace` container. A type that has no runner kind gets `inspect`, which run.sh
+     * rejects (exit 64) without touching the file; the container still goes in the receipt. `ctx.item.from` names a child's file in
+     * the home volume; `ctx.budget` is the unpacking budget left. Returns `{containers, evidence, coverage, children}`: the
+     * runner line mapped to EVIDENCE.md items, SPEC 6.6 coverage steps and, for zip and eml, the entries to detonate in turn.
      */
     async detonate(ctx) {
-      const kind = ctx.typed.path === 'run' ? KIND_BY_TYPE[ctx.typed.detectedType] : undefined;
-      const result = await run(ctx, 'detonate', { wallClockMs: ctx.caps.detonate, command: [kind ?? 'inspect'] });
+      const kind = runnerKind(ctx.typed);
+      const command = [kind ?? 'inspect'];
+      if (kind === 'office') command.push('--ext', ctx.typed.detectedType);
+      if (BROWSER_KINDS.has(kind)) command.push('--canary', ctx.canaryToken);
+      if (kind && ctx.item?.from) command.push('--from', ctx.item.from);
+      if (CONTAINER_KINDS.has(kind)) command.push('--max-entries', String(ctx.budget?.entries ?? MAX_ENTRIES), '--max-bytes', String(ctx.budget?.bytes ?? MAX_UNPACKED_BYTES));
+      const result = await run(ctx, 'detonate', { wallClockMs: ctx.caps.detonate, command, ...(CONTAINER_KINDS.has(kind) ? { outputCapBytes: UNPACK_STDOUT_BYTES } : {}) });
       const record = receiptRecord(result);
-      ctx.detonation = { id: JSON.parse(result.inspectJson)[0].Id, record, runnable: kind !== undefined };
-      return { containers: [record] };
+      ctx.detonation = { id: JSON.parse(result.inspectJson)[0].Id, record, runnable: kind !== undefined, kind };
+      if (kind === undefined) return { containers: [record] };
+      const at = ctx.clock().toISOString();
+      const line = parseRunnerLine(result.stdout);
+      const mapped = mapRunnerLine(kind, line, { at, sampleUrl: `file:///home/dana/Downloads/sample.${kind}` });
+      // A tool that printed nothing and was not stopped by the time or memory cap did not finish: the run is incomplete.
+      const silent = !line && !NATIVE_KINDS.has(kind) && record.exit.reason === null;
+      const evidence = [...mapped.evidence, ...(silent ? [{ source: 'static', kind: 'emulation-stopped', detail: 'The runner printed no result.', at, reason: 'runner-no-result' }] : [])];
+      return { containers: [record], evidence, coverage: mapped.steps, children: mapped.children };
     },
 
     /**
@@ -80,7 +109,7 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
       const dir = join(runscLogRoot, id);
       let parsed;
       try {
-        parsed = await parseTraceDir(dir, { now: ctx.clock() });
+        parsed = await parseTraceDir(dir, { now: ctx.clock(), kind: ctx.detonation.kind });
       } finally {
         await rm(dir, { recursive: true, force: true });
       }
@@ -106,7 +135,7 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
       const at = ctx.clock().toISOString();
       const evidence = diff.items.map((item, index) => ({ ...item, id: `ev-diff-${index + 1}`, at }));
       if (!ctx.detonation.runnable && ctx.typed.path !== 'inspect') {
-        evidence.push({ source: 'identify', kind: 'unsupported-type', detail: 'This type is not run in M1 (py, sh and node only).', at, detectedType: ctx.typed.detectedType });
+        evidence.push({ source: 'identify', kind: 'unsupported-type', detail: 'This type is not run in this build; it is inspected only.', at, detectedType: ctx.typed.detectedType });
       }
       if (diff.truncated) evidence.push({ source: 'diff', kind: 'emulation-stopped', reason: 'diff-truncated', detail: 'The file diff was cut.', at });
       const items = diff.items.slice(0, DIFF_SUMMARY_ITEMS).map(({ kind, path, to }) => ({ kind, path, to }));

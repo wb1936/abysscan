@@ -1,5 +1,7 @@
 # Vultr Cloud Compute path
 
+> **Superseded.** Detonation Ocean now deploys as one long-lived Vultr VM that runs Docker with gVisor, Caddy and the app under systemd (`docs/SPEC.md` section 10). The kit is [`deploy/vultr-vm/`](../deploy/vultr-vm/README.md): `setup.sh`, the systemd unit, the Caddyfile, `env.example` and the firewall rules. Use it for any deployment. Everything below describes the earlier design (a throwaway VPC-only instance created per run by the training-desktop adapter). It is kept as a record of that adapter, whose code and tests remain; do not use it to deploy Detonation Ocean, and do not set its `VULTR_SANDBOX_*` variables on the VM.
+
 **Status: prepared and mock-tested; not deployed.** No Vultr credentials were used and no cloud resources were created. The local adapter remains the default. The proposed runtime is an **ephemeral Vultr Cloud Compute environment**, not a microVM.
 
 ## Execution path

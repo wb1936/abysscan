@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  OUTPUT_CAP_BYTES, allowedEnv, buildContainerArgs, buildSeedArgs, capBytes, classifyExit, containerName, dockerEnv, homeVolumeCreateArgs, reap, removeContainer, runContainer,
-  teardown, verifyIsolation,
+  OUTPUT_CAP_BYTES, allowedEnv, buildContainerArgs, buildSeedArgs, capBytes, classifyExit, containerName, createContainerLedger, dockerEnv, homeVolumeCreateArgs, loadImageLock,
+  quotaHomeVolumeCreateArgs, reap, removeContainer, runContainer, runSeed, startHome, teardown, verifyIsolation,
 } from '../backend/detonation/containers.mjs';
 import { buildReceipt, compareCanary, hashFile, receiptAllowsDone, validateReceipt } from '../backend/detonation/receipts.mjs';
 
@@ -29,7 +29,7 @@ function fakeDaemon({ containers = [], volumes = [], failRm = false, failVolumeR
   const docker = async args => {
     state.calls.push(args);
     const filter = args[args.indexOf('--filter') + 1];
-    if (args[0] === 'ps') return ok(state.containers.filter(c => matches(c, filter)).map(c => `${c.id}\n`).join(''));
+    if (args[0] === 'ps') return ok(state.containers.filter(c => matches(c, filter)).map(c => (args.includes('--format') ? `${c.id} ${c.labels['detonation-ocean.role'] ?? ''}\n` : `${c.id}\n`)).join(''));
     if (args[0] === 'volume' && args[1] === 'ls') return ok(state.volumes.filter(v => matches(v, filter)).map(v => `${v.name}\n`).join(''));
     if (args[0] === 'rm') {
       if (failRm) return { code: 1, stdout: '', stderr: 'Error response from daemon: removal in progress' };
@@ -51,6 +51,7 @@ function fakeDaemon({ containers = [], volumes = [], failRm = false, failVolumeR
   docker.state = state;
   return docker;
 }
+const PS_FORMAT = '{{.ID}} {{.Label "detonation-ocean.role"}}';
 const labelled = id => ({ [`detonation-ocean.job`]: id, 'detonation-ocean.role': 'detonate' });
 
 test('docker args carry every 6.3 flag for each role, with the role runtime and mounts', () => {
@@ -91,6 +92,10 @@ test('docker args carry every 6.3 flag for each role, with the role runtime and 
     .concat(`type=bind,src=${jobDir}/script.py,dst=/in/script.py,readonly`));
   assert.ok(valuesOf(argsFor('analyse'), '--tmpfs').includes('/out:rw,nosuid,nodev,noexec,size=8m'));
   assert.deepEqual(homeVolumeCreateArgs(jobId), ['volume', 'create', '--label', 'detonation-ocean.job=j-abc123', 'do-j-abc123-home']);
+  assert.deepEqual(quotaHomeVolumeCreateArgs(jobId), [
+    'volume', 'create', '--label', 'detonation-ocean.job=j-abc123', '--driver', 'local', '--opt', 'type=tmpfs', '--opt', 'device=tmpfs',
+    '--opt', 'o=size=128m,uid=10001,gid=10001,mode=0700', 'do-j-abc123-home',
+  ]);
 });
 
 test('docker args refuse bad job ids, images, counters and any bind source outside <dataDir>/jobs/<jobId>', () => {
@@ -425,7 +430,7 @@ test('AT-9 logic: teardown removes every labelled container and volume, then con
   assert.deepEqual(docker.state.volumes.map(v => v.name), ['do-j-zzz-home']);
   const filter = 'label=detonation-ocean.job=j-abc123';
   assert.deepEqual(docker.state.calls, [
-    ['ps', '-a', '-q', '--no-trunc', '--filter', filter], ['rm', '-f', '-v', 'c1'], ['rm', '-f', '-v', 'c2'],
+    ['ps', '-a', '--no-trunc', '--format', PS_FORMAT, '--filter', filter], ['rm', '-f', '-v', 'c1'], ['rm', '-f', '-v', 'c2'],
     ['volume', 'ls', '-q', '--filter', filter], ['volume', 'rm', 'do-j-abc123-home'],
     ['ps', '-a', '-q', '--filter', filter], ['volume', 'ls', '-q', '--filter', filter],
   ]);
@@ -528,11 +533,11 @@ test('P1-3 reaper: output that hit the 64 KB cap fails closed — nothing is rem
     wrapped.state = docker.state;
     return wrapped;
   };
-  for (const [label, verb] of [['inspect', args => args[1] === 'inspect'], ['list', args => args[0] === 'ps' || (args[0] === 'volume' && args[1] === 'ls')]]) {
+  for (const [label, verb, errorCount] of [['inspect', args => args[1] === 'inspect', 2], ['list', args => args[0] === 'ps' || (args[0] === 'volume' && args[1] === 'ls'), 3]]) {
     const docker = truncating(verb);
-    const result = await reap(undefined, { docker, clock: () => now, runscLogRoot: NO_RUNSC_LOGS });
+    const result = await reap(undefined, { docker, clock: () => now, runscLogRoot: NO_RUNSC_LOGS, ledger: createContainerLedger() });
     assert.deepEqual(result.removed, { containers: [], volumes: [], logs: [] }, label);
-    assert.equal(result.errors.length, 2, label);
+    assert.equal(result.errors.length, errorCount, label);
     assert.ok(result.errors.every(error => /truncated/.test(error)), label);
     assert.equal(docker.state.containers.length, 1);
     assert.equal(docker.state.volumes.length, 1);
@@ -542,42 +547,181 @@ test('P1-3 reaper: output that hit the 64 KB cap fails closed — nothing is rem
   assert.deepEqual(await reap(undefined, { docker: odd, clock: () => now, runscLogRoot: NO_RUNSC_LOGS }), { removed: { containers: [], volumes: [], logs: [] }, errors: ['odd: age unreadable'] });
 });
 
-test('reaper: runsc log directories older than the age limit go, except those of live containers without the job label', async () => {
+test('P1-4 reaper: only runsc log directories named in the ledger, gone from docker and older than the age limit are deleted', async () => {
   const now = new Date('2026-10-07T12:10:00Z');
   const root = mkdtempSync(join(tmpdir(), 'do-runsc-'));
-  const [labelledOld, labelledYoung, foreign, orphan, orphanYoung] = ['a', 'b', 'c', 'd', 'e'].map(letter => letter.repeat(64));
+  const [ledgerOld, ledgerYoung, ledgerLive, ledgerGone, unlisted, unlistedOld] = ['a', 'b', 'c', 'd', 'e', 'f'].map(letter => letter.repeat(64));
   const age = (id, iso) => { mkdirSync(join(root, id)); writeFileSync(join(root, id, 'x.boot.txt'), 'trace'); utimesSync(join(root, id), new Date(iso), new Date(iso)); };
-  age(labelledOld, '2026-10-07T12:00:00Z'); age(labelledYoung, '2026-10-07T12:08:00Z'); age(foreign, '2026-10-07T11:00:00Z');
-  age(orphan, '2026-10-07T11:00:00Z'); age(orphanYoung, '2026-10-07T12:09:00Z');
+  age(ledgerOld, '2026-10-07T11:00:00Z'); age(ledgerYoung, '2026-10-07T12:09:00Z'); age(ledgerLive, '2026-10-07T11:00:00Z');
+  age(unlisted, '2026-10-07T11:00:00Z'); age(unlistedOld, '2000-01-01T00:00:00Z');
+  const others = ['postgres', 'caddy', 'not-hex', 'G'.repeat(64), 'a'.repeat(63)];
+  for (const name of others) age(name, '2000-01-01T00:00:00Z');
   writeFileSync(join(root, 'stray-file'), 'x');
-  const daemon = () => fakeDaemon({
-    containers: [
-      { id: labelledOld, created: '2026-10-07T12:00:00Z', labels: labelled('j-old') },
-      { id: labelledYoung, created: '2026-10-07T12:08:00Z', labels: labelled('j-young') },
-      { id: foreign, created: '2026-10-07T11:00:00Z', labels: {} },
-    ],
-  });
+  const ledgerFile = join(root, 'ledger.json');
+  const ledger = createContainerLedger(ledgerFile);
+  for (const id of [ledgerOld, ledgerYoung, ledgerLive, ledgerGone, 'postgres', 'G'.repeat(64), '../x']) ledger.add(id);
+  assert.deepEqual(ledger.ids().sort(), [ledgerOld, ledgerYoung, ledgerLive, ledgerGone].sort(), 'only 64-hex ids are accepted');
+  const daemon = fakeDaemon({ containers: [{ id: ledgerLive, created: '2026-10-07T12:08:00Z', labels: labelled('j-live') }] });
   // The fake daemon answers a `ps` without a filter with nothing; answer it with every container still present, as docker does.
-  const mapped = base => async args => {
-    if (args[0] === 'ps' && !args.includes('--filter')) return { code: 0, stdout: base.state.containers.map(c => `${c.id}\n`).join(''), stderr: '' };
-    return base(args);
-  };
+  const everything = async args => (args[0] === 'ps' && !args.includes('--filter')
+    ? { code: 0, stdout: daemon.state.containers.map(c => `${c.id}\n`).join(''), stderr: '' }
+    : daemon(args));
   try {
-    const base = daemon();
-    const result = await reap(undefined, { docker: mapped(base), clock: () => now, runscLogRoot: root });
-    assert.deepEqual(result.removed.logs.sort(), [labelledOld, orphan].sort());
+    const result = await reap(undefined, { docker: everything, clock: () => now, runscLogRoot: root, ledger });
+    assert.deepEqual(result.removed.logs, [ledgerOld]);
     assert.deepEqual(result.errors, []);
-    assert.deepEqual([labelledOld, labelledYoung, foreign, orphan, orphanYoung].map(id => existsSync(join(root, id))), [false, true, true, false, true]);
-    assert.equal(existsSync(join(root, 'stray-file')), true, 'only directories are removed');
+    assert.deepEqual(readdirSync(root).sort(), [...others, 'stray-file', 'ledger.json', ledgerYoung, ledgerLive, unlisted, unlistedOld].sort(),
+      'directories outside the ledger, young ones and those of live containers stay');
+    assert.deepEqual(ledger.ids().sort(), [ledgerYoung, ledgerLive].sort(), 'a deleted directory and an already missing one leave the ledger');
+    assert.deepEqual(createContainerLedger(ledgerFile).ids().sort(), [ledgerYoung, ledgerLive].sort(), 'the ledger is persisted');
 
-    // With no id mapping (docker cannot list) every directory older than the limit goes.
-    const unmapped = async args => (args[0] === 'ps' ? { code: 1, stdout: '', stderr: 'daemon down' } : { code: 0, stdout: '', stderr: '' });
-    const fallback = await reap(undefined, { docker: unmapped, clock: () => now, runscLogRoot: root });
-    assert.deepEqual(fallback.removed.logs, [foreign]);
-    assert.deepEqual([labelledYoung, orphanYoung].map(id => existsSync(join(root, id))), [true, true]);
+    // docker cannot list, or the listing is cut: the sweep is skipped and the failure reported.
+    const skipped = createContainerLedger();
+    skipped.add(ledgerYoung);
+    for (const answer of [{ code: 1, stdout: '', stderr: 'daemon down' }, { code: 0, stdout: '', stderr: '', truncated: true }]) {
+      const down = async args => (args[0] === 'ps' && !args.includes('--filter') ? answer : { code: 0, stdout: '', stderr: '' });
+      const outcome = await reap(undefined, { docker: down, clock: () => new Date('2026-10-07T13:00:00Z'), runscLogRoot: root, ledger: skipped });
+      assert.deepEqual(outcome.removed.logs, []);
+      assert.match(outcome.errors.at(-1), /runsc logs not swept/);
+      assert.equal(existsSync(join(root, ledgerYoung)), true);
+    }
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+const supportSpec = role => ({ jobId, role, jobDir });
+
+test('P1-3 (7.3): the recorded seed and holder fixtures pass the isolation check; their flags and mounts are pinned', () => {
+  const holder = verifyIsolation(fixture('holder'), supportSpec('holder'));
+  assert.equal(holder.role, 'holder');
+  assert.equal(holder.runtime, 'runsc');
+  assert.equal(verifyIsolation(fixture('seed'), supportSpec('seed')).role, 'seed');
+  assert.throws(() => verifyIsolation(fixture('holder'), supportSpec('seed')), /name.*labels.*mounts|mounts/);
+  assert.throws(() => verifyIsolation(mutated('holder', c => { at(c, '/home/dana').RW = true; }), supportSpec('holder')), /mounts/);
+  assert.throws(() => verifyIsolation(mutated('holder', c => { c.HostConfig.Runtime = 'runc'; }), supportSpec('holder')), /runtime/);
+  assert.throws(() => verifyIsolation(mutated('seed', c => { at(c, '/seed').RW = true; }), supportSpec('seed')), /mounts/);
+  assert.throws(() => verifyIsolation(mutated('seed', c => { c.HostConfig.NetworkMode = 'bridge'; }), supportSpec('seed')), /network-mode/);
+  assert.equal(containerName(jobId, 'holder'), 'do-j-abc123-holder');
+  assert.equal(containerName(jobId, 'seed'), 'do-j-abc123-seed');
+  assert.throws(() => containerName(jobId, 'root'), /role/);
+
+  const args = buildContainerArgs({ jobId, role: 'holder', image: 'img', jobDir, entrypoint: 'sleep', command: ['200'] });
+  assert.deepEqual(args.slice(-2), ['img', '200']);
+  assert.deepEqual(valuesOf(args, '--entrypoint'), ['sleep']);
+  assert.deepEqual(valuesOf(args, '--mount'), ['type=volume,src=do-j-abc123-home,dst=/home/dana,readonly']);
+  assert.deepEqual(valuesOf(args, '--tmpfs'), ['/tmp:rw,nosuid,nodev,size=64m']);
+  assert.deepEqual(valuesOf(args, '--label'), ['detonation-ocean.job=j-abc123', 'detonation-ocean.role=holder']);
+  assert.equal(valuesOf(args, '--runtime')[0], 'runsc');
+});
+
+test('P2-10: the container image must be the digest pinned for its role in images.lock.json', () => {
+  const lock = loadImageLock();
+  const digests = Object.fromEntries(['detonate', 'collect', 'analyse'].map(role => [role, JSON.parse(fixture(role))[0].Image]));
+  for (const role of ['detonate', 'collect', 'analyse']) assert.equal(lock[`detonation-ocean/${role}`], digests[role], `${role}: fixture and images.lock.json agree (run tests/fixtures/detonation/inspect/sync-image-ids.mjs after a rebuild)`);
+  const wrong = { ...lock, 'detonation-ocean/detonate': `sha256:${'0'.repeat(64)}` };
+  assert.throws(() => verifyIsolation(fixture('detonate'), { ...expected('detonate'), imageLock: wrong }), /isolation check failed:.*\bimage\b/);
+  assert.throws(() => verifyIsolation(fixture('collect'), { ...expected('collect'), imageLock: { ...lock, 'detonation-ocean/collect': undefined } }), /\bimage\b/);
+  assert.throws(() => verifyIsolation(fixture('collect'), { ...expected('collect'), imageLock: {} }), /\bimage\b/);
+  assert.throws(() => verifyIsolation(mutated('analyse', c => { c.Image = 'sha256:ffff'; }), expected('analyse')), /\bimage\b/);
+  assert.throws(() => verifyIsolation(mutated('analyse', c => { delete c.Image; }), expected('analyse')), /\bimage\b/);
+  assert.doesNotThrow(() => verifyIsolation(fixture('collect'), { ...expected('collect'), imageLock: { 'detonation-ocean/collect': digests.collect } }));
+  // The seed and the holder run the detonate image.
+  assert.throws(() => verifyIsolation(fixture('holder'), { ...supportSpec('holder'), imageLock: { ...lock, 'detonation-ocean/detonate': `sha256:${'1'.repeat(64)}` } }), /\bimage\b/);
+});
+
+test('P1-3 startHome: quota volume, then a verified holder started; failures leave nothing started', async () => {
+  const run = fakeRunDocker({ role: 'holder' });
+  const calls = [];
+  const docker = async (args, options) => {
+    calls.push(args);
+    if (args[0] === 'volume') return { code: 0, stdout: 'do-j-abc123-home\n', stderr: '' };
+    if (args[0] === 'start') { run.state.calls.push(args); return { code: 0, stdout: '', stderr: '' }; }
+    return run(args, options);
+  };
+  const ledger = createContainerLedger();
+  const record = await startHome({ jobId, image: 'img', jobDir, docker, ledger });
+  assert.equal(record.role, 'holder');
+  assert.deepEqual(calls.map(call => call.slice(0, 2).join(' ')), ['volume create', 'create --pull', 'container inspect', 'start do-j-abc123-holder']);
+  assert.deepEqual(calls[0], quotaHomeVolumeCreateArgs(jobId));
+  assert.deepEqual(valuesOf(calls[1], '--entrypoint'), ['sleep']);
+  assert.deepEqual(calls[1].slice(-2), ['img', '200']);
+  assert.deepEqual(ledger.ids(), [JSON.parse(fixture('holder'))[0].Id], 'the holder id is in the ledger');
+
+  const volumeFails = [];
+  await assert.rejects(startHome({ jobId, image: 'img', jobDir, docker: async args => { volumeFails.push(args[0]); return { code: 1, stdout: '', stderr: 'no driver' }; } }), /volume create failed: no driver/);
+  assert.deepEqual(volumeFails, ['volume']);
+
+  const bad = fakeRunDocker({ role: 'holder', mutate: c => { c.HostConfig.Privileged = true; } });
+  await assert.rejects(startHome({ jobId, image: 'img', jobDir, ledger, docker: async (args, options) => (args[0] === 'volume' ? { code: 0, stdout: '', stderr: '' } : bad(args, options)) }), /privileged/);
+  assert.deepEqual(verbs(bad), ['create', 'inspect', 'rm'], 'a holder that fails verification is removed and never started');
+
+  const startFails = fakeRunDocker({ role: 'holder' });
+  await assert.rejects(startHome({ jobId, image: 'img', jobDir, ledger, docker: async (args, options) => {
+    if (args[0] === 'volume') return { code: 0, stdout: '', stderr: '' };
+    if (args[0] === 'start') return { code: 1, stdout: '', stderr: 'cannot start' };
+    return startFails(args, options);
+  } }), /start failed: cannot start/);
+  assert.ok(verbs(startFails).includes('rm'));
+});
+
+test('P2-6 runSeed: create, inspect, verify as role seed, then start; a failed copy throws', async () => {
+  const docker = fakeRunDocker({ role: 'seed' });
+  const ledger = createContainerLedger();
+  const result = await runSeed({ jobId, image: 'img', jobDir, docker, ledger });
+  assert.deepEqual(verbs(docker), ['create', 'inspect', 'start', 'inspect']);
+  assert.equal(result.isolation.role, 'seed');
+  assert.equal(result.name, 'do-j-abc123-seed');
+  assert.deepEqual(docker.state.calls[0].slice(-4), ['img', '-R', '/seed/.', '/home/dana/']);
+  assert.deepEqual(valuesOf(docker.state.calls[0], '--entrypoint'), ['cp']);
+
+  const unverified = fakeRunDocker({ role: 'seed', mutate: c => { c.HostConfig.NetworkMode = 'bridge'; } });
+  await assert.rejects(runSeed({ jobId, image: 'img', jobDir, docker: unverified, ledger }), /network-mode/);
+  assert.ok(!verbs(unverified).includes('start'), 'a seed that fails verification never starts');
+
+  const failing = fakeRunDocker({ role: 'seed' });
+  await assert.rejects(runSeed({ jobId, image: 'img', jobDir, ledger, docker: async (args, options) => (args[0] === 'start' ? { code: 1, stdout: '', stderr: 'cp: error' } : failing(args, options)) }), /seed copy failed \(exit 1\)/);
+});
+
+test('P1-3 teardown removes the holder before the job\'s other containers, and forgets removed ids', async () => {
+  const [holder, detonate, seed] = ['1', '2', '3'].map(digit => digit.repeat(64));
+  const docker = fakeDaemon({ containers: [
+    { id: detonate, labels: labelled(jobId) },
+    { id: seed, labels: { ...labelled(jobId), 'detonation-ocean.role': 'seed' } },
+    { id: holder, labels: { ...labelled(jobId), 'detonation-ocean.role': 'holder' } },
+  ] });
+  const ledger = createContainerLedger();
+  for (const id of [holder, detonate, seed]) ledger.add(id);
+  const result = await teardown(jobId, { docker, runscLogRoot: NO_RUNSC_LOGS, ledger });
+  assert.equal(result.confirmed, true);
+  assert.deepEqual(docker.state.calls.filter(call => call[0] === 'rm').map(call => call.at(-1)), [holder, detonate, seed]);
+  assert.deepEqual(ledger.ids(), []);
+
+  const stuck = fakeDaemon({ containers: [{ id: detonate, labels: labelled(jobId) }], failRm: true });
+  ledger.add(detonate);
+  assert.equal((await teardown(jobId, { docker: stuck, runscLogRoot: NO_RUNSC_LOGS, ledger })).confirmed, false);
+  assert.equal(ledger.has(detonate), true, 'a container that could not be removed stays in the ledger for the reaper');
+});
+
+test('P1-3 teardown retries a volume removal that fails with "in use" and gives up on other errors at once', async () => {
+  const volumes = [{ name: 'do-j-abc123-home', labels: { 'detonation-ocean.job': jobId } }];
+  const daemon = fakeDaemon({ volumes });
+  let busy = 2;
+  const flaky = async args => (args[0] === 'volume' && args[1] === 'rm' && busy-- > 0 ? { code: 1, stdout: '', stderr: 'volume is in use - [469b]' } : daemon(args));
+  assert.equal((await teardown(jobId, { docker: flaky, runscLogRoot: NO_RUNSC_LOGS })).confirmed, true);
+  assert.equal(daemon.state.calls.filter(call => call[0] === 'volume' && call[1] === 'rm').length, 1, 'the daemon saw the successful attempt only');
+  let attempts = 0;
+  const broken = async args => (args[0] === 'volume' && args[1] === 'rm' ? (attempts += 1, { code: 1, stdout: '', stderr: 'permission denied' }) : fakeDaemon({ volumes })(args));
+  const result = await teardown(jobId, { docker: broken, runscLogRoot: NO_RUNSC_LOGS });
+  assert.equal(attempts, 1);
+  assert.equal(result.confirmed, false);
+  assert.match(result.errors[0], /docker volume rm failed: permission denied/);
+});
+
+test('P1-4: runContainer records the container id from inspect in the ledger', async () => {
+  const ledger = createContainerLedger();
+  await runContainer({ ...runSpec, docker: fakeRunDocker(), wallClockMs: 1000, ledger });
+  assert.deepEqual(ledger.ids(), [JSON.parse(fixture('detonate'))[0].Id]);
 });
 
 const goodContainer = (role, exit = { code: 0, reason: null }) => ({ ...verifyIsolation(fixture(role), expected(role)), exit });

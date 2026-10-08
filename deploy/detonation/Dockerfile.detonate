@@ -1,22 +1,79 @@
-# detonation-ocean/detonate, M1: Python 3, Node 22 and the runner (docs/SPEC.md 6.1, 6.6).
-# Wine, LibreOffice, PowerShell, OpenJDK and the emulators arrive with M4/M4b.
+# detonation-ocean/detonate, M1 + M4: Python 3, Node 22, PowerShell 7, Playwright Chromium, LibreOffice, oletools, pdfid and
+# pdf-parser, 7-Zip, Speakeasy, extract-msg and the runner (docs/SPEC.md 6.1, 6.6; deploy/detonation/TOOLS.md "Decisions taken").
+# Not here: Wine, Xvfb, OpenJDK, capa, box-js, DIE, ILSpy, msitools, Qiling (M4b or excluded by TOOLS.md).
 # Build with deploy/detonation/build-images.sh. Bases are pinned by digest (resolved 2026-10-07):
-#   debian:bookworm-slim   -> Debian 12, python3 3.11 from apt
-#   node:22-bookworm-slim  -> Node v22.23.3 (only the node binary is copied; no npm)
+#   debian:bookworm-slim   -> Debian 12, python3 3.11 and LibreOffice 7.4.7 from apt
+#   node:22-bookworm-slim  -> Node v22.23.3 (only the node binary is copied to the final image)
+# Every download below is checked against a SHA-256 or a git commit before it is unpacked. No ENV line is added: the AT-1
+# environment check pins the variable names, so run.sh sets every tool path itself.
 FROM node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 AS node
+
+# Playwright 1.64.0 (Apache-2.0) and its Chromium 1248 headless shell. The shell, not full Chromium: full Chromium peaks at 103-125
+# tasks under the nproc=128 cap (measured, pthread_create EAGAIN), the shell at about 70. The shell has no PDF viewer.
+FROM node AS playwright
+COPY runner/package.json runner/package-lock.json /opt/playwright/
+RUN cd /opt/playwright \
+ && npm ci --no-audit --no-fund --ignore-scripts \
+ && PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node node_modules/playwright-core/cli.js install chromium-headless-shell \
+ && rm -rf /opt/pw-browsers/ffmpeg-* /root/.npm
+
+FROM debian:bookworm-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587 AS fetch
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl xz-utils python3 python3-venv python3-pip \
+ && rm -rf /var/lib/apt/lists/*
+# PowerShell 7.6.6 (MIT, github.com/PowerShell/PowerShell/releases/tag/v7.6.6)
+RUN curl -fsSL -o /tmp/pwsh.tgz https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-x64.tar.gz \
+ && echo "ddbc4a2d113bbd46d283cfedcbcd117a70caefd7673f41f2b4e0000badf103bc  /tmp/pwsh.tgz" | sha256sum -c - \
+ && mkdir -p /opt/microsoft/powershell/7 && tar -xzf /tmp/pwsh.tgz -C /opt/microsoft/powershell/7 && chmod 0755 /opt/microsoft/powershell/7/pwsh
+# 7-Zip 26.04 (LGPL with the unRAR restriction; the 7zz binary only, see /usr/share/doc/detonation-ocean/THIRD-PARTY.md)
+RUN curl -fsSL -o /tmp/7z.txz https://github.com/ip7z/7zip/releases/download/26.04/7z2604-linux-x64.tar.xz \
+ && echo "fc0327ba27e89bd086cf426dff17d77de582953cdbbc10a6576540a06853ffcd  /tmp/7z.txz" | sha256sum -c - \
+ && mkdir -p /opt/7zip && tar -xJf /tmp/7z.txz -C /opt/7zip 7zz License.txt readme.txt
+# Didier Stevens' pdfid 0.2.10 and pdf-parser at commit b248e9aa (20260923a); public domain by the author's statement, pdf-parser keeps its MIT notice
+RUN mkdir -p /opt/pdftools \
+ && curl -fsSL -o /opt/pdftools/pdfid.py https://raw.githubusercontent.com/DidierStevens/DidierStevensSuite/b248e9aabac4dedc2619c986d07eb7a5f4c18d37/pdfid.py \
+ && curl -fsSL -o /opt/pdftools/pdf-parser.py https://raw.githubusercontent.com/DidierStevens/DidierStevensSuite/b248e9aabac4dedc2619c986d07eb7a5f4c18d37/pdf-parser.py \
+ && echo "e958a01f1c2596470f27d3c308061b85d7059ff476a58d74f1957a71b4f1248f  /opt/pdftools/pdfid.py" | sha256sum -c - \
+ && echo "a9fa2faa25e88ab0293543d14aa168ff21fc9fd25a0a8ad657b0dad3171214ac  /opt/pdftools/pdf-parser.py" | sha256sum -c -
+# Speakeasy 1.6.1 at commit 35b6600b (MIT, github.com/mandiant/speakeasy v1.6.1; the PyPI build is from 2022), oletools 0.60.2, extract-msg 0.56.1
+COPY runner/requirements.txt /tmp/requirements.txt
+RUN curl -fsSL -o /tmp/speakeasy.tgz https://github.com/mandiant/speakeasy/archive/35b6600b27d01191a28af58e3dcd29ac5bb7c338.tar.gz \
+ && echo "c311bcee9f2367c6f096bbf4b0d95d54e5435998a4f7643fd356c788c9d97e1e  /tmp/speakeasy.tgz" | sha256sum -c - \
+ && tar -xzf /tmp/speakeasy.tgz -C /tmp \
+ && python3 -m venv /opt/venv \
+ && /opt/venv/bin/pip install --no-cache-dir /tmp/speakeasy-35b6600b27d01191a28af58e3dcd29ac5bb7c338 -r /tmp/requirements.txt \
+ && /opt/venv/bin/pip uninstall -y pip wheel \
+ && find /opt/venv -name '__pycache__' -prune -exec rm -rf {} +
 
 FROM debian:bookworm-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587
 
+# LibreOffice 7.4.7 headless without the GUI packages (Writer, Calc, Impress), Chromium's shared libraries and two fonts.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends python3 \
+ && apt-get install -y --no-install-recommends \
+    python3 \
+    libreoffice-core-nogui=4:7.4.7-1+deb12u14 libreoffice-writer-nogui=4:7.4.7-1+deb12u14 \
+    libreoffice-calc-nogui=4:7.4.7-1+deb12u14 libreoffice-impress-nogui=4:7.4.7-1+deb12u14 \
+    libasound2 libatk-bridge2.0-0 libatk1.0-0 libatspi2.0-0 libcairo2 libcups2 libdbus-1-3 libdrm2 libgbm1 libglib2.0-0 \
+    libnspr4 libnss3 libpango-1.0-0 libx11-6 libxcb1 libxcomposite1 libxdamage1 libxext6 libxfixes3 libxkbcommon0 libxrandr2 \
+    fonts-dejavu-core fonts-liberation \
  && rm -rf /var/lib/apt/lists/* /var/cache/apt/* /var/log/apt /var/log/dpkg.log \
  && groupadd --gid 10001 dana \
  && useradd --uid 10001 --gid 10001 --no-create-home --home-dir /home/dana --shell /bin/bash dana \
  && install -d -o 10001 -g 10001 -m 0755 /home/dana
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
-COPY runner/run.sh /opt/detonation/run.sh
-RUN sed -i 's/\r$//' /opt/detonation/run.sh && chmod 0755 /opt/detonation/run.sh
+COPY --from=fetch /opt/microsoft /opt/microsoft
+COPY --from=fetch /opt/7zip /opt/7zip
+COPY --from=fetch /opt/pdftools /opt/pdftools
+COPY --from=fetch /opt/venv /opt/venv
+COPY --from=playwright /opt/playwright /opt/playwright
+COPY --from=playwright /opt/pw-browsers /opt/pw-browsers
+COPY runner/ /opt/detonation/
+RUN ln -s /opt/microsoft/powershell/7/pwsh /usr/local/bin/pwsh \
+ && ln -s /opt/7zip/7zz /usr/local/bin/7zz \
+ && mkdir -p /usr/share/doc/detonation-ocean && cp /opt/7zip/License.txt /usr/share/doc/detonation-ocean/7zip-License.txt \
+ && rm -f /opt/detonation/package.json /opt/detonation/package-lock.json /opt/detonation/requirements.txt /opt/detonation/README.md \
+ && sed -i 's/\r$//' /opt/detonation/run.sh && chmod 0755 /opt/detonation/run.sh
 
 ENV HOME=/home/dana DETONATION_SANDBOX=1 PYTHONDONTWRITEBYTECODE=1
 USER 10001:10001

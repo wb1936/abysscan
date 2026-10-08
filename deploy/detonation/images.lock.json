@@ -1,5 +1,5 @@
 {
-  "detonation-ocean/detonate": "sha256:7fdf53a6213abdf74ef7d90887990e86c37437e6377c40c37dde8e5c48b160e7",
-  "detonation-ocean/collect": "sha256:2f0b178bec790180ed695fa89f1e52d2f0d7ec23eef4d8e477faf4d80d20a484",
-  "detonation-ocean/analyse": "sha256:dd393cbdbf746eaab8754ae7b13008cf3b95946065658976a3ae2191e6d28dc2"
+  "detonation-ocean/detonate": "sha256:505cb9373a0343aa87a0c5df0949ffe8aa084e511b7def9592f105b8b3b8453a",
+  "detonation-ocean/collect": "sha256:50ce7855afb37cedc8862d817d5956c28fc86dc75bc988ef05150563734de1df",
+  "detonation-ocean/analyse": "sha256:d3505565db025eed74a722125590a676fcf4c12761f34e0aa99fd23b3a0ebb9f"
 }

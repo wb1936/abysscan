@@ -237,14 +237,21 @@ The controller's isolation check (from `verifyContainerIsolation`) is extended t
 
 | Source | How | Why the sample cannot tamper with it |
 |---|---|---|
-| Syscall trace | gVisor runtime `runsc-trace` with `--strace` and `--debug-log=/var/log/runsc/%ID%/` in `daemon.json`. The controller parses `openat`, `read`, `write`, `unlink`, `rename`, `execve`, `clone`, `connect`, `sendto` | Logged by the sandbox kernel on the host side |
+| Syscall trace | gVisor runtime `runsc-trace` in [`daemon.json`](../deploy/vultr-vm/daemon.json): `--strace`, a `--strace-syscalls` filter, `--strace-log-size=128` and `--debug-log=/var/log/runsc/%ID%/`. The controller reads each container's `*.boot.txt` and parses `openat`, `read`, `write`, `unlink`, `rename`, `execve`, `clone`, `connect`, `sendto` | Logged by the sandbox kernel on the host side |
 | File diff | After detonate exits, the collect container compares `do-<jobId>-home` with the seed manifest: added, changed, deleted, renamed files, and entropy of changed files | Runs after the sample has stopped, in a different container |
 | Emulator report | Speakeasy JSON (API calls, files, registry, network) and capa capabilities | The sample's code never runs natively; the emulator's report is produced by the emulator |
 | Browser | Playwright in the detonate container records requests (all fail with no network), downloads, dialogs, form submissions, and three screenshots | Recorded by the browser harness; the page runs in Chromium's own sandbox |
 | Static | `oletools`, `pdfid`, `LnkParse3`, pefile, signature checks | Read-only parsing |
-| Limits | Docker exit reason: `OOMKilled`, exit code 137 with the controller's timer, pids-limit `EAGAIN` on `clone` in the trace | Reported by Docker and gVisor |
+| Limits | Docker exit reason: `OOMKilled`, exit code 137 with the controller's timer. Process cap: `--ulimit nproc=128:128` makes `clone` fail with `errno=11` in the trace (enforced by gVisor inside the sandbox). `--pids-limit 512` guards only the sandbox's own host threads | Reported by Docker and gVisor |
 
-**To verify before relying on it:** that `runsc --strace` with `%ID%` log paths works on the chosen Docker/gVisor versions, and the trace volume per 30 s run. If it does not work, fall back to a `ptrace`-free in-container monitor running as a different user, and state the weaker guarantee in the README.
+**Verified on WSL2, not yet on the Vultr VM** ([REPORT.md](evidence/gvisor-wsl/REPORT.md)): Docker 29.8.2, gVisor `release-20260928.0`, systrap platform.
+
+- The strace lines go to `/var/log/runsc/<id>/*.boot.txt`, one directory per container.
+- `--strace-syscalls` keeps only `openat,creat,read,pread64,readv,write,pwrite64,writev,unlink,unlinkat,rmdir,rename,renameat,renameat2,execve,execveat,clone,clone3,fork,vfork,connect,sendto,sendmsg,sendmmsg`. `--strace-log-size=128` cuts each data buffer to 128 bytes.
+- A 30 s loop that runs `ls` repeatedly wrote 13.5 MB with these flags. The first draft (`--debug`, no filter) wrote 57 MB. The 20 MB trace cap in 7.3 stays as a read limit.
+- `sendto` prints only the buffer pointer, not its bytes. The payload preview is taken from the last `read` or `write` with the same address and length ([trace.mjs](../backend/detonation/trace.mjs)).
+
+If a later Docker or gVisor version breaks this, fall back to a `ptrace`-free in-container monitor running as a different user, and state the weaker guarantee in the README.
 
 ### 6.5 Rule engine (R-G3)
 
@@ -268,7 +275,7 @@ The controller's isolation check (from `verifyContainerIsolation`) is extended t
 | `remote-control` | Abyss | Repeated `connect` attempts to one host on a schedule; listening socket; scanning (≥ 10 distinct addresses) |
 | `injection` | Abyss | Emulator `WriteProcessMemory` + `CreateRemoteThread`, or DLL search-order hijack |
 | `second-stage` | Abyss | Writes a new executable file and attempts to run it; download attempt followed by `execve` |
-| `resource-hijack` | Abyss | Pids limit hit (`clone` → `EAGAIN` ≥ 100 times), or mining pool protocol in a connect attempt |
+| `resource-hijack` | Abyss | Process cap hit: ≥ 100 failed `clone`, `clone3`, `fork` or `vfork` calls (errno 11 or 12), or ≥ 1 failed call after ≥ 100 successful ones; or the sandbox crashes on process creation; or mining pool protocol (`stratum+`, `mining.subscribe`, `mining.authorize`) in a `connect` or `sendto` payload |
 | `system-wipe` | Trench | Trace `unlink`/`rmdir` attempts on system paths (`/bin`, `/etc`, `/usr`, `C:\Windows`) |
 | `encrypt` | Trench | ≥ 3 seeded user files changed to high entropy (≥ 7.5 bits/byte) or renamed with a new extension; or a ransom note file |
 | `destroy-files` | Trench | ≥ 3 seeded user files deleted or truncated; backup or shadow-copy deletion |
@@ -362,7 +369,7 @@ Rules:
 - Reads of `HKCU\Software\Wine`, calls to `wine_get_version`, or checks for Wine-only files add the `anti-analysis` signal.
 - Label: "Ran under Wine". Wine is not Windows; a clean result under Wine is still only "no harmful behaviour observed".
 
-**To verify before relying on it:** Wine inside gVisor. Wine uses system calls gVisor may not support. If it fails, the choice is (a) run the Wine step with `runc` plus the other flags in 6.3 and a tighter seccomp profile, and say so in the receipt, or (b) drop the Wine step. This needs a decision (section 14).
+**Result so far:** Debian Wine 8.0 does not run Windows programs under gVisor. Wine's 64-bit `ntdll` sets the `%gs` base with `arch_prctl(ARCH_SET_GS)`, which gVisor does not support. gVisor also cannot run 32-bit ELF binaries (`Exec format error`). WineHQ 10.0 and 11.0 are not yet tested ([PIDS-AND-WINE.md](evidence/gvisor-wsl/PIDS-AND-WINE.md) Part B; [REPORT.md](evidence/gvisor-wsl/REPORT.md) section 8). The choice is still open: (a) run the Wine step with `runc` plus the other flags in 6.3 and a tighter seccomp profile, and say so in the receipt, or (b) drop the Wine step. The decision is pending in [`safety-amendment-DRAFT.md`](safety-amendment-DRAFT.md) (section 14, item 11).
 
 #### Run Office macros
 
@@ -470,7 +477,7 @@ The one thing Wine and emulation cannot match is a real run. After the hackathon
 {
   "jobId": "j-…",
   "containers": [{"role": "detonate", "runtime": "runsc", "network": "none", "readOnlyRoot": true, "capDrop": ["ALL"],
-                  "user": "10001:10001", "memoryBytes": 536870912, "pidsLimit": 128, "nanoCpus": 1000000000,
+                  "user": "10001:10001", "memoryBytes": 536870912, "pidsLimit": 512, "nanoCpus": 1000000000,
                   "secretEnvVars": 0, "createdAt": "…", "exit": {"code": 137, "reason": "pids-limit"}, "removedAt": "…"}],
   "limitsHit": ["pids-limit"],
   "volumesRemoved": true,

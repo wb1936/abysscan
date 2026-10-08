@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -219,5 +219,51 @@ test('caps: more than 5000 added files sets truncated; output stays within 64 KB
     assert.ok(diff.counts.added <= 5000);
     assert.ok(find(diff, 'deleted', 'Documents/notes.txt'), 'seeded deletions are checked directly and survive the file cap');
     assert.ok(Buffer.byteLength(readFileSync(join(box.home, '..', 'diff.json'))) <= 64 * 1024);
+  } finally { box.cleanup(); }
+});
+
+// POSIX names may hold a backslash; the manifest turns backslashes into separators, a name on disk never does.
+const BS = String.fromCharCode(92);
+const posixOnly = { skip: process.platform === 'win32' };
+
+test('a directory named "..<BS>x" and a file named "a<BS>b" are reported under their real names', posixOnly, () => {
+  const box = sandbox(seedDocs());
+  try {
+    box.put(`..${BS}x/loot.bin`, 'payload');
+    box.put(`a${BS}b`, 'payload');
+    const diff = box.run();
+    assert.equal(find(diff, 'added', `..${BS}x/loot.bin`).sizeAfter, 7);
+    assert.equal(find(diff, 'added', `a${BS}b`).sizeAfter, 7);
+    assert.equal(diff.counts.added, 2);
+    assert.equal(diff.truncated, false);
+  } finally { box.cleanup(); }
+});
+
+test('a manifest path with backslashes names the seeded file; a backslash file of that name does not hide the deletion', posixOnly, () => {
+  const box = sandbox(seedDocs());
+  try {
+    const manifestPath = join(box.home, '..', 'seed-manifest.json');
+    writeFileSync(manifestPath, JSON.stringify([{ path: `Documents${BS}notes.txt`, size: Buffer.byteLength(text + '3'), sha256: sha256(text + '3') }]));
+    assert.deepEqual(box.run().items.filter(entry => entry.path.endsWith('notes.txt')), []);
+    unlinkSync(box.path('Documents/notes.txt'));
+    box.put(`Documents${BS}notes.txt`, 'payload');
+    const diff = box.run();
+    assert.ok(find(diff, 'deleted', 'Documents/notes.txt'), 'the real Documents/notes.txt is gone');
+    assert.ok(find(diff, 'added', `Documents${BS}notes.txt`), 'the backslash file is a different file');
+  } finally { box.cleanup(); }
+});
+
+test('an unreadable directory marks the diff truncated and is not reported as a deletion', { skip: process.platform === 'win32' || process.getuid?.() === 0 }, () => {
+  const box = sandbox(seedDocs());
+  try {
+    box.put('Pictures/hidden/loot.bin', 'payload');
+    chmodSync(box.path('Pictures/hidden'), 0o000);
+    chmodSync(box.path('Documents'), 0o000);
+    const diff = box.run();
+    chmodSync(box.path('Pictures/hidden'), 0o755);
+    chmodSync(box.path('Documents'), 0o755);
+    assert.equal(diff.truncated, true);
+    assert.deepEqual(diff.truncation, ['unreadable-dir']);
+    assert.equal(diff.items.filter(entry => entry.kind === 'deleted').length, 0);
   } finally { box.cleanup(); }
 });

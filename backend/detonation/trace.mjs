@@ -4,7 +4,12 @@
 // Scope rule: runsc traces the whole container, including the runner (run.sh: bash, cp, chmod). Nothing is kept until the
 // first `execve` of `python3`, `bash` or `node` with the single argument `.../Downloads/sample.<py|sh|js>` (the interpreter
 // starting the sandboxed sample; cp and chmod name the same path but take more arguments). That `execve` and its PATH-search
-// retries are dropped, and every later syscall of every process is the sample's.
+// retries are dropped, and every later syscall of every process is the sample's. `pwsh` (ps1) and `soffice` (Office) take flags
+// first, so for them the file is the last argument. Runner kinds that run a tool over the file instead of the file itself (Playwright
+// for html, svg and pdf, Speakeasy for exe, 7zz and python email for zip and eml) are not traced: the file's code does not make
+// syscalls there, the tool's own are noise, and `kind` turns the syscall items off (a sandbox crash is still seen).
+// Scratch the runner gives its tools lives under /tmp/dt (NOISE_PATH); a macro that writes there is not seen by the trace
+// (the file diff covers only the home volume), a known gap recorded in deploy/detonation/runner/README.md.
 //
 // What the trace shows (measured, release-20260928.0): `sendto` prints only the buffer pointer, never its bytes, so a
 // payload preview is looked up from the last `read`/`write` that printed the same address and the same length
@@ -25,10 +30,12 @@ const MAX_ARGV = 32;
 const MAX_ARG_CHARS = 256;
 // Per-kind caps keep a noisy sample from pushing the job over the 500-item evidence limit (jobs.mjs MAX_EVIDENCE).
 const MAX_ITEMS = { 'file-read': 100, 'file-write': 100, unlink: 100, rmdir: 40, rename: 40, execve: 40, connect: 40, sendto: 40 };
-const SAMPLE_ARG = /\/Downloads\/sample\.(?:py|sh|js)$/;
+const SAMPLE_ARG = /\/Downloads\/sample\.(?:py|sh|js|ps1|docx|docm|xlsx|xlsm|doc|xls|pptx)$/;
 const INTERPRETERS = new Set(['python3', 'bash', 'node']);
+const FLAG_TAKING = new Set(['pwsh', 'soffice', 'soffice.bin', 'oosplash']);
+const TRACED_KINDS = new Set(['py', 'sh', 'node', 'ps1', 'office']);
 const READ_PATH = /^\/(?:home|root|tmp|var\/tmp|dev\/shm)\//;
-const NOISE_PATH = /^\/(?:dev|proc|sys)\/|\/__pycache__\//;
+const NOISE_PATH = /^\/(?:dev|proc|sys)\/|\/__pycache__\/|^\/tmp\/(?:dt\/|\.dotnet\/|clr-debug-pipe|CoreFxPipe_|OSL_PIPE_)/;
 const WRITE_FLAGS = /O_(?:WRONLY|RDWR|CREAT|TRUNC|APPEND)/;
 const AT_REMOVEDIR = 0x200;
 const ENOENT = 2;
@@ -89,11 +96,13 @@ function timestamp([month, day, hour, minute, second, fraction], now) {
 
 /**
  * Consumes log lines (any iterable or async iterable of strings).
- * Returns `{items, sampleStarted, pidsLimit, sandboxCrash}`: items sorted by time, `pidsLimit` true when process creation failed or the sandbox
+ * Returns `{items, sampleStarted, traced, pidsLimit, sandboxCrash}`: items sorted by time, `pidsLimit` true when process creation failed or the sandbox
  * crashed on it, `sandboxCrash` true only for the crash. The `clone-eagain` item carries `count` (failed creations) and `created`
- * (successful clone-family calls, threads included, before the first failure).
+ * (successful clone-family calls, threads included, before the first failure). `kind` is the runner kind; one that is not in
+ * TRACED_KINDS yields no items (`traced` false, `sampleStarted` true so a missing marker is not an error).
  */
-export async function parseTraceLines(lines, { now = new Date() } = {}) {
+export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } = {}) {
+  const traced = TRACED_KINDS.has(kind);
   const items = [];
   const counts = {};
   const seen = new Set();
@@ -143,11 +152,12 @@ export async function parseTraceLines(lines, { now = new Date() } = {}) {
       const [path, argvText] = [textOf(args[0]), args[1] ?? ''];
       const argv = quotedStrings(argvText).slice(0, MAX_ARGV).map(arg => arg.slice(0, MAX_ARG_CHARS));
       // The runner's own cp and chmod also name the sample path; only the interpreter takes it as its sole argument.
-      if (argv.length === 2 && INTERPRETERS.has(posix.basename(argv[0])) && SAMPLE_ARG.test(argv[1])) { started = true; return; }
+      const base = posix.basename(argv[0] ?? '');
+      if (SAMPLE_ARG.test(argv.at(-1) ?? '') && ((argv.length === 2 && INTERPRETERS.has(base)) || (argv.length >= 2 && FLAG_TAKING.has(base)))) { started = true; return; }
       if (started && path) pendingExec.set(pid, { at, path, argv });
       return;
     }
-    if (!started) return;
+    if (!started || !traced) return;
     const failed = errno !== undefined;
     switch (name) {
       case 'openat': case 'creat': {
@@ -245,7 +255,7 @@ export async function parseTraceLines(lines, { now = new Date() } = {}) {
     items.push({ source: 'trace', kind: 'clone-eagain', detail: `${cloneFailures} process creations failed after ${cloneCreated} succeeded`, at: firstCloneFailure, count: cloneFailures, created: cloneCreated });
   }
   items.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
-  return { items, sampleStarted: started, pidsLimit: sandboxCrash || cloneFailures > 0, sandboxCrash };
+  return { items, sampleStarted: started || !traced, traced, pidsLimit: sandboxCrash || cloneFailures > 0, sandboxCrash };
 }
 
 /** Streams one file, at most `cap` bytes; a cut final line is dropped. */
@@ -264,7 +274,7 @@ async function* readLines(path, size, cap) {
  * Parses `<dir>/*.boot.txt` (REPORT 2: the file name carries a start time). Returns `parseTraceLines` plus `truncated`
  * (the log was longer than `cap` bytes; a sandbox panic in the unread tail is still seen).
  */
-export async function parseTraceDir(dir, { cap = TRACE_CAP_BYTES, now = new Date() } = {}) {
+export async function parseTraceDir(dir, { cap = TRACE_CAP_BYTES, now = new Date(), kind = 'py' } = {}) {
   const files = (await readdir(dir)).filter(name => name.endsWith('.boot.txt')).sort();
   if (!files.length) throw new Error('The syscall trace log is missing.');
   const sizes = await Promise.all(files.map(async name => (await stat(join(dir, name))).size));
@@ -277,7 +287,7 @@ export async function parseTraceDir(dir, { cap = TRACE_CAP_BYTES, now = new Date
       room -= sizes[index];
     }
   }());
-  const parsed = await parseTraceLines(lines, { now });
+  const parsed = await parseTraceLines(lines, { now, kind });
   const truncated = total > cap;
   if (truncated && !parsed.sandboxCrash) {
     const tail = createReadStream(join(dir, files.at(-1)), { encoding: 'utf8', start: Math.max(0, sizes.at(-1) - 64 * 1024) });

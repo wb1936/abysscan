@@ -14,7 +14,8 @@ import { createInferenceClient } from './inference.mjs';
 import { addResult, applyBatch, loadState, publicView, saveState } from './ocean-state.mjs';
 import { buildReceipt, compareCanary, hashFile, receiptAllowsDone, validateReceipt } from './receipts.mjs';
 import * as replay from './replay.mjs';
-import { createStages } from './stages.mjs';
+import { MAX_DEPTH, MAX_ENTRIES, MAX_UNPACKED_BYTES } from './runner-result.mjs';
+import { createStages, runnerKind } from './stages.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const SEED_SOURCE = join(root, 'deploy/detonation/seed/home/dana');
@@ -29,6 +30,8 @@ const ARTIFACT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.(?:png|svg|json|txt|csv)$
 const SECRET_NAME_RE = /KEY|TOKEN|SECRET/;
 const PATH_LABELS = { run: 'Executed on Linux', wine: 'Ran under Wine', emulate: 'Emulated', inspect: 'Inspected' };
 const STAGE_EVENTS = new Set(['coverage', 'parser-attempt']);
+const EMULATED_TYPES = new Set(['exe']); // typed 'wine' by filetype.mjs; the Wine step is not built, so Speakeasy emulates them
+const ITEM_RESERVE_MS = 70_000; // left for collecting, analysing and explaining when children are detonated one after another
 // The detonating cap (CAPS_MS.detonate) is the container's wall clock; create, inspect and a confirmed kill happen around it.
 const DETONATE_GRACE_MS = 5_000;
 
@@ -44,6 +47,15 @@ export class JobError extends Error {
 }
 
 const sha256 = data => createHash('sha256').update(data);
+
+/** The run path of a detected type (5.2, 6.6): inspect-only for an unsupported type or a file over 10 MB, Speakeasy for the exe types. */
+function pathFor(found, tier) {
+  const path = tier === 'static' || !found.supported ? 'inspect' : found.path;
+  return path === 'wine' && EMULATED_TYPES.has(found.detectedType) ? 'emulate' : path;
+}
+
+const safeExtension = name => (/^[a-z0-9_+-]{0,12}$/.test(name) ? name : '');
+const tagged = (list, index) => (index === 0 || !Array.isArray(list) ? list : list.map(item => ({ ...item, item: index })));
 
 /** Replaces every value of an env var whose name contains KEY, TOKEN or SECRET (7.2). */
 export function createRedactor(env) {
@@ -237,8 +249,8 @@ export function createJobController({
     try {
       const found = detectType(file, claimedName);
       const tier = sizeTier(file.length);
-      const path = tier === 'static' || !found.supported ? 'inspect' : found.path;
-      const extension = /^[a-z0-9_+-]{0,12}$/.test(found.claimedExtension) ? found.claimedExtension : '';
+      const path = pathFor(found, tier);
+      const extension = safeExtension(found.claimedExtension);
       ctx.typed = { detectedType: found.detectedType, claimedExtension: extension, path, mismatch: found.mismatch, sizeTier: tier };
       ctx.sizeBytes = file.length;
       ctx.sampleSha256 = sha256(file).digest('hex'); // memory only: dedup within the job (5.4)
@@ -255,29 +267,76 @@ export function createJobController({
       jobTimer = setTimeout(() => abort.abort(), caps.job);
       expired = new Promise((_, reject) => abort.signal.addEventListener('abort', () => reject(new JobError(500, `The job exceeded ${caps.job / 1000} seconds.`))));
       expired.catch(() => {});
+      const slotAt = now();
       hostBefore = await hashFile(canaryFile).catch(() => null);
 
       setStage(job, 'detonating');
       await guard(() => seedHome(ctx), caps.prep, 'detonating');
-      keepContainers(await guard(() => stages.detonate(ctx), caps.detonate + DETONATE_GRACE_MS, 'detonating'));
+      const items = [{ index: 0, parent: null, depth: 1, typed: ctx.typed, supported: found.supported }];
+      const produced = []; // what the runners mapped, and what the pipeline itself refused to run (5.3)
+      const queue = [items[0]];
+      const unpacked = { entries: 0, bytes: 0 };
+      ctx.budget = { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES };
+      const refuse = (item, reason, detail) => {
+        const at = clock().toISOString();
+        produced.push(...tagged([{ source: 'static', kind: 'emulation-stopped', detail, at, reason }], item.index));
+        return { step: 'run', status: 'skipped', detail };
+      };
+      while (queue.length) {
+        const item = queue.shift();
+        const itemCtx = item.index === 0 ? ctx : { ...ctx, itemIndex: item.index, typed: item.typed, item: { from: item.from }, budget: { entries: MAX_ENTRIES - unpacked.entries, bytes: MAX_UNPACKED_BYTES - unpacked.bytes } };
+        const kind = runnerKind(item.typed);
+        const container = kind === 'zip' || kind === 'eml';
+        let refused = null;
+        if (item.index > 0 && now() - slotAt + caps.detonate + DETONATE_GRACE_MS > caps.job - Math.min(ITEM_RESERVE_MS, caps.job * 0.4)) refused = refuse(item, 'job-budget', 'Not run: the job time budget was used.');
+        else if (container && item.depth > MAX_DEPTH) refused = refuse(item, 'unpack-depth', `Not unpacked: archives nested more than ${MAX_DEPTH} levels deep.`);
+        else if (container && item.index > 0 && (unpacked.entries >= MAX_ENTRIES || unpacked.bytes >= MAX_UNPACKED_BYTES)) refused = refuse(item, 'unpack-limit', 'Not unpacked: the 50 entry or 50 MB limit was used.');
+        const result = refused ? null : await guard(() => stages.detonate(itemCtx), caps.detonate + DETONATE_GRACE_MS, 'detonating');
+        keepContainers(result);
+        item.detonation = refused ? undefined : itemCtx.detonation;
+        produced.push(...tagged(result?.evidence ?? [], item.index));
+        const label = container ? 'Unpacked' : kind ? PATH_LABELS[item.typed.path] : PATH_LABELS.inspect;
+        const steps = [{ step: 'identify', status: 'done', detail: `Identified as ${item.typed.detectedType}: ${label}.` }, ...(refused ? [refused] : result?.coverage ?? [])];
+        if (refused || Array.isArray(result?.coverage)) emit(job, 'coverage', { item: item.index, parent: item.parent, steps });
+        if (!Array.isArray(result?.children)) continue;
+        unpacked.entries += result.children.length;
+        unpacked.bytes += result.children.reduce((sum, child) => sum + child.size, 0);
+        for (const child of result.children) {
+          const childFound = detectType(child.head, child.name);
+          const childTier = sizeTier(child.size);
+          const typed = { detectedType: childFound.detectedType, claimedExtension: safeExtension(childFound.claimedExtension), path: pathFor(childFound, childTier), mismatch: childFound.mismatch, sizeTier: childTier };
+          const next = { index: items.length, parent: item.index, depth: item.depth + 1, typed, supported: childFound.supported && childTier !== 'static', from: child.path };
+          items.push(next);
+          queue.push(next);
+        }
+      }
 
       setStage(job, 'collecting');
       const gathered = await guard(async () => {
-        const trace = await stages.parseTrace(ctx);
-        return { trace: Array.isArray(trace) ? trace : [], collected: await stages.collect(ctx) };
-      }, caps.collect, 'collecting');
+        const trace = [];
+        for (const item of items) {
+          if (item.index > 0 && !item.detonation) continue;
+          const itemCtx = item.index === 0 ? ctx : { ...ctx, itemIndex: item.index, typed: item.typed, detonation: item.detonation };
+          const parsed = await stages.parseTrace(itemCtx);
+          trace.push(...tagged(Array.isArray(parsed) ? parsed : [], item.index));
+        }
+        return { trace, collected: await stages.collect(ctx) };
+      }, caps.collect + 3_000 * (items.length - 1), 'collecting');
       keepContainers(gathered.collected);
       ctx.diffSummary = gathered.collected?.diffSummary;
       ctx.staticResults = gathered.collected?.staticResults;
       const at = clock().toISOString();
-      const identify = [
-        ...(ctx.typed.mismatch ? [{ source: 'identify', kind: 'type-mismatch', detail: 'The content type differs from the extension.', at, detectedType: ctx.typed.detectedType, claimedExtension: extension }] : []),
-        ...(found.supported ? [] : [{ source: 'identify', kind: 'unsupported-type', detail: 'Type outside the supported set; inspected only.', at, detectedType: ctx.typed.detectedType }]),
-      ];
-      const { evidence, truncated } = normaliseEvidence([...identify, ...gathered.trace, ...(gathered.collected?.evidence ?? [])]);
+      const identify = items.flatMap(item => tagged([
+        ...(item.typed.mismatch ? [{ source: 'identify', kind: 'type-mismatch', detail: 'The content type differs from the extension.', at, detectedType: item.typed.detectedType, claimedExtension: item.typed.claimedExtension }] : []),
+        ...(item.supported ? [] : [{ source: 'identify', kind: 'unsupported-type', detail: 'Type outside the supported set or over 10 MB; inspected only.', at, detectedType: item.typed.detectedType }]),
+      ], item.index));
+      const { evidence, truncated } = normaliseEvidence([...identify, ...produced, ...gathered.trace, ...(gathered.collected?.evidence ?? [])]);
       ctx.evidence = evidence;
       for (const item of evidence) emit(job, 'evidence', item);
-      ctx.verdict = evaluate({ evidence, path, complete: !truncated, seedManifest: ctx.seedManifest, canaryTokens: [ctx.canaryToken] });
+      // One verdict over every item's evidence is the deepest child verdict: depth is the deepest finding of any item (5.3, 6.5).
+      // An archive that was unpacked has been run, so a root typed 'inspect' is not inspect-only when a runner handled anything.
+      const evaluatedPath = path === 'inspect' && items.some(item => item.detonation?.runnable) ? 'run' : path;
+      ctx.verdict = evaluate({ evidence, path: evaluatedPath, complete: !truncated, seedManifest: ctx.seedManifest, canaryTokens: [ctx.canaryToken] });
       for (const id of ctx.verdict.signals) emit(job, 'signal', { id, evidenceIds: [] });
       for (const { id, depth, family, evidenceIds } of ctx.verdict.findings) emit(job, 'finding', { id, depth, family, creature: creatureName(id), evidenceIds });
       if (desktopHub) {

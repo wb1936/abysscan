@@ -1,7 +1,9 @@
 // Builds deploy/detonation/seccomp-wine.json from Docker's default seccomp profile (investigation B, runc fallback).
 // usage: curl -sLO https://raw.githubusercontent.com/moby/profiles/main/seccomp/default.json
 //        node make-seccomp-wine.mjs default.json ../../../../deploy/detonation/seccomp-wine.json
-// UNTESTED against Wine: every removal below is a candidate for "restore if a Wine built-in fails".
+// Tested 2026-10-08 against Wine 11.0 built-ins + Xvfb under runc (PIDS-AND-WINE.md section B.5). Every removal below is
+// a candidate for "restore if a Wine built-in fails"; strace -f -c of the real runs showed Xvfb needs setuid/setgid/
+// setresuid (to its own uid), so those three are re-added below with a uid condition.
 // Restore procedure and measurement: docs/evidence/gvisor-wsl/PIDS-AND-WINE.md section B.
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -46,8 +48,18 @@ for (const domain of [1, 2, 10, 16]) {
   profile.syscalls.push({ names: ["socket"], action: "SCMP_ACT_ALLOW", args: [{ index: 0, value: domain, op: "SCMP_CMP_EQ" }] });
 }
 
-// Native x86-64 syscall ABI only: no int 0x80 or x32 entry. New WoW64 runs 32-bit Windows code inside the 64-bit process.
-profile.archMap = profile.archMap.filter((a) => a.architecture === "SCMP_ARCH_X86_64").map((a) => ({ architecture: a.architecture, subArchitectures: [] }));
+// Xvfb (the X server's xkbcomp launch) calls setgid(uid), setuid(uid) and setresuid(-1, uid, -1) with the container's own
+// ids, and aborts with a failed display when they get EPERM. Without capabilities they cannot change identity, so allow
+// them only for the job UID (SPEC 6.3: 10001). Everything else in the identity family stays blocked.
+const JOB_UID = 10001;
+for (const [name, index] of [["setuid", 0], ["setgid", 0], ["setresuid", 1]]) {
+  profile.syscalls.push({ names: [name], action: "SCMP_ACT_ALLOW", args: [{ index, value: JOB_UID, op: "SCMP_CMP_EQ" }] });
+}
+
+// x86-64 and i386 syscall ABIs, no x32. Measured 2026-10-08: with the i386 ABI removed, `rundll32.exe` of a WINEARCH=wow64
+// prefix is killed by SIGSYS on its first i386 `set_thread_area` (audit arch=40000003), and 32-bit programs cannot run.
+// A WINEARCH=win64 prefix never uses the i386 ABI; drop "SCMP_ARCH_X86" below for a 64-bit-only deployment.
+profile.archMap = profile.archMap.filter((a) => a.architecture === "SCMP_ARCH_X86_64").map((a) => ({ architecture: a.architecture, subArchitectures: ["SCMP_ARCH_X86"] }));
 profile.syscalls = profile.syscalls.filter((e) => !e.includes?.arches || e.includes.arches.includes("amd64"));
 
 writeFileSync(dst, JSON.stringify(profile, null, 2) + "\n");
