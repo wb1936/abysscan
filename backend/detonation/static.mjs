@@ -59,3 +59,120 @@ export function mapOffice(report, { at }) {
   }
   return items;
 }
+
+// --- M4b: capa, YARA and the generic last resort (docs/SPEC.md 6.6 "Static", "Generic") ----------------------------------------------
+
+const CAPA_NAME = 80;
+const MAX_CAPA_ITEMS = 12;
+const MAX_YARA_ITEMS = 10;
+// capa rule namespaces that say something on their own. A rule elsewhere counts only when it maps to an ATT&CK technique; "parse PE header"
+// and "contain loop" are what almost every program does.
+const CAPA_ANTI_ANALYSIS = /^anti-analysis\/(?!packer)/;
+const CAPA_PACKER = /^anti-analysis\/packer/;
+const CAPA_SURVEY = /^host-interaction\/(?:os\/info|hardware|network\/adapter)/;
+const CAPA_ADMIN = /^host-interaction\/uac/;
+const CAPA_ALWAYS = /^(?:persistence|impact|c2|collection|communication\/http\/server)(?:\/|$)/;
+const CAPA_QUIET = /^(?:load-code\/pe|executable|linking|runtime|compiler)(?:\/|$)/;
+
+/**
+ * `static.py` capa report (`{ok, rules: [{name, namespace, attack: [id], count}]}`). Twilight signals only (EVIDENCE.md): packer rules give
+ * `obfuscation`, anti-analysis rules `anti-analysis`, survey rules `system-survey`, UAC rules `admin-request`; persistence, impact, c2 and
+ * collection rules, and any other rule with an ATT&CK technique, are `suspicious`. capa failing or timing out is `emulation-stopped`.
+ */
+export function mapCapa(capa, { at }) {
+  if (!isObject(capa)) return [];
+  if (capa.ok !== true) return [item('emulation-stopped', at, 'capa could not analyse the file.', { reason: 'capa-failed' })];
+  const items = [];
+  for (const rule of (Array.isArray(capa.rules) ? capa.rules.filter(isObject) : [])) {
+    const name = text(rule.name, CAPA_NAME);
+    const namespace = text(rule.namespace, 120);
+    const attack = (Array.isArray(rule.attack) ? rule.attack : []).map(id => text(id, 16));
+    const tool = 'capa';
+    if (CAPA_PACKER.test(namespace)) items.push(item('obfuscation', at, `capa matched "${name}".`, { technique: `capa: ${name}`, tool }));
+    else if (CAPA_ANTI_ANALYSIS.test(namespace)) items.push(item('anti-analysis', at, `capa matched "${name}".`, { technique: `capa: ${name}`, tool }));
+    else if (CAPA_ADMIN.test(namespace)) items.push(item('admin-request', at, `capa matched "${name}".`, { indicator: `capa: ${name}`, tool }));
+    else if (CAPA_SURVEY.test(namespace)) items.push(item('system-survey', at, `capa matched "${name}".`, { indicator: `capa: ${name}`, tool }));
+    else if (!CAPA_QUIET.test(namespace) && (CAPA_ALWAYS.test(namespace) || attack.length > 0)) {
+      items.push(item('suspicious', at, `capa matched "${name}"${attack.length ? ` (${attack.slice(0, 3).join(', ')})` : ''}.`, { indicator: `capa: ${name}`, tool }));
+    }
+  }
+  return items.slice(0, MAX_CAPA_ITEMS);
+}
+
+const YARA_EXPLOIT = /exploit|cve[-_]\d{4}/i;
+const YARA_PACKER = /pack|upx|obfus|crypt(?:er|or)/i;
+
+/**
+ * `static.py` YARA report (`{ok, matches: [{rule, tags, author, description, reference}]}`) from signature-base. A rule that names an exploit is
+ * `exploit-indicator`, one that names a packer or obfuscator `obfuscation`; every other match is `suspicious`. A match is never a finding on its own.
+ */
+export function mapYara(yara, { at }) {
+  if (!isObject(yara)) return [];
+  if (yara.ok !== true) return [item('emulation-stopped', at, 'The YARA rules could not be loaded.', { reason: 'yara-failed' })];
+  return (Array.isArray(yara.matches) ? yara.matches.filter(isObject) : []).slice(0, MAX_YARA_ITEMS).map(match => {
+    const rule = text(match.rule, 80);
+    const named = `${rule} ${(Array.isArray(match.tags) ? match.tags : []).join(' ')}`;
+    const detail = `YARA rule ${rule}${match.author ? ` by ${text(match.author, 60)}` : ''} matched.`;
+    if (YARA_EXPLOIT.test(named)) return item('exploit-indicator', at, detail, { indicator: `yara ${rule}`, tool: 'yara' });
+    if (YARA_PACKER.test(named)) return item('obfuscation', at, detail, { technique: `yara ${rule}`, tool: 'yara' });
+    return item('suspicious', at, detail, { indicator: `yara ${rule}`, tool: 'yara' });
+  });
+}
+
+/** The `static` runner kind's `{format, capa, yara}`: evidence and a one-line coverage detail. */
+export function mapStatic(report, { at }) {
+  const data = isObject(report) ? report : {};
+  const capa = mapCapa(data.capa, { at });
+  const yara = mapYara(data.yara, { at });
+  const rules = Number(data.capa?.ruleCount) || 0;
+  const matches = Number(data.yara?.matchCount) || 0;
+  const failed = [data.capa && data.capa.ok !== true ? 'capa' : '', data.yara && data.yara.ok !== true ? 'YARA' : ''].filter(Boolean);
+  const detail = `${data.capa ? `capa matched ${rules} rule(s); ` : ''}YARA matched ${matches} rule(s)${failed.length ? `; ${failed.join(' and ')} could not finish` : ''}.`;
+  return { evidence: [...capa, ...yara], status: failed.length === (data.capa ? 2 : 1) ? 'failed' : failed.length ? 'stopped' : 'done', detail };
+}
+
+const RUN_KEY_TEXT = /CurrentVersion\\Run/i;
+const SHELL_TOOL_TEXT = /\b(?:powershell|cmd\.exe|wscript|cscript|mshta|rundll32|regsvr32|schtasks|certutil|bitsadmin)\b/i;
+const HIGH_ENTROPY = 7.6;
+
+/**
+ * `generic.py` report: strings, entropy, binwalk and YARA. Twilight signals only: a file that is near-random throughout is `obfuscation`;
+ * an embedded executable or archive, a Run key and shell-tool names in the text are `suspicious`.
+ */
+export function mapGeneric(report, { at }) {
+  const data = isObject(report) ? report : {};
+  const items = [];
+  if (Number(data.entropy?.overall) >= HIGH_ENTROPY && Number(data.entropy?.mean) >= HIGH_ENTROPY - 0.4) {
+    items.push(item('obfuscation', at, `The content is near-random (entropy ${Number(data.entropy.overall)}).`, { technique: 'high-entropy content' }));
+  }
+  if (Number(data.binwalk?.executables) > 0) items.push(item('suspicious', at, 'binwalk found an executable inside the file.', { indicator: 'embedded executable', tool: 'binwalk' }));
+  if (Number(data.binwalk?.archives) > 0) items.push(item('suspicious', at, 'binwalk found an archive inside the file.', { indicator: 'embedded archive', tool: 'binwalk' }));
+  const strings = (Array.isArray(data.strings?.interesting) ? data.strings.interesting : []).map(line => text(line, 200));
+  if (strings.some(line => RUN_KEY_TEXT.test(line))) items.push(item('suspicious', at, 'The file mentions a Run registry key.', { indicator: 'Run key text', tool: 'strings' }));
+  if (strings.some(line => SHELL_TOOL_TEXT.test(line))) items.push(item('suspicious', at, 'The file names a Windows shell tool.', { indicator: 'shell tool text', tool: 'strings' }));
+  items.push(...mapYara(data.yara, { at }));
+  const detail = `Strings (${Number(data.strings?.ascii) || 0} ASCII, ${Number(data.strings?.utf16) || 0} UTF-16), entropy ${Number(data.entropy?.overall) || 0}, ${Array.isArray(data.binwalk?.found) ? data.binwalk.found.length : 0} binwalk hit(s), YARA ${Number(data.yara?.matchCount) || 0} match(es).`;
+  return { evidence: items.slice(0, MAX_CAPA_ITEMS + MAX_YARA_ITEMS), detail };
+}
+
+// A signal id a model-written parser reported (analysis-loop.mjs TWILIGHT_SIGNALS) to the static item that gives that signal. Static evidence
+// adds Twilight signals only, so a parser can never raise a finding. Signals that need runtime evidence (`unknown-hosts`) become `suspicious`.
+const parserItem = (source, kind, at, detail, fields) => ({ source, kind, detail, at, ...fields });
+const PARSER_ITEMS = {
+  'exploit-unproven': at => parserItem('static', 'exploit-indicator', at, 'The parser reported exploit content.', { indicator: 'model-written parser: exploit content' }),
+  'phishing-unproven': at => parserItem('static', 'phishing-indicator', at, 'The parser reported phishing content.', { indicator: 'model-written parser: phishing content' }),
+  'anti-analysis': at => parserItem('static', 'anti-analysis', at, 'The parser reported anti-analysis content.', { technique: 'model-written parser: anti-analysis' }),
+  'type-mismatch': at => parserItem('identify', 'type-mismatch', at, 'The parser reported a content type that differs from the extension.', { detectedType: 'unknown', claimedExtension: '' }),
+  adware: at => parserItem('static', 'adware-indicator', at, 'The parser reported adware content.', { indicator: 'model-written parser: adware' }),
+  'admin-request': at => parserItem('static', 'admin-request', at, 'The parser reported a request for administrator rights.', { indicator: 'model-written parser: admin request' }),
+  'system-survey': at => parserItem('static', 'system-survey', at, 'The parser reported system survey content.', { indicator: 'model-written parser: system survey' }),
+  'hidden-commands': at => parserItem('static', 'hidden-command', at, 'The parser reported hidden commands.', { tool: 'model-written parser', commandPreview: '' }),
+  obfuscated: at => parserItem('static', 'obfuscation', at, 'The parser reported obfuscated content.', { technique: 'model-written parser: obfuscated' }),
+  unsigned: at => parserItem('identify', 'unsigned', at, 'The parser reported that the file is unsigned.', { reason: 'model-written parser: unsigned' }),
+  incomplete: at => parserItem('static', 'emulation-stopped', at, 'The parser could not read all of the file.', { reason: 'parser-incomplete' }),
+};
+
+/** Static evidence for the signal ids a parser reported; ids outside the Twilight list never reach this function (runParserLoop filters them). */
+export function mapParserSignals(signals, { at }) {
+  return (Array.isArray(signals) ? signals : []).map(id => (PARSER_ITEMS[id] ?? (() => item('suspicious', at, `The parser reported ${text(id, 40)}.`, { indicator: `model-written parser: ${text(id, 40)}` })))(at));
+}

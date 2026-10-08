@@ -3,6 +3,7 @@
 // Run where `docker` and the runsc debug logs (/var/log/runsc/<container id>/) are both reachable: Linux or WSL.
 import { rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { createChain } from './chain.mjs';
 import { RUNSC_LOG_ROOT, assertOpen, classifyExit, runContainer } from './containers.mjs';
 import { MAX_ENTRIES, MAX_UNPACKED_BYTES, mapRunnerLine, parseRunnerLine } from './runner-result.mjs';
 import { parseTraceDir } from './trace.mjs';
@@ -70,22 +71,32 @@ function receiptRecord(result, flags) {
 export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT } = {}) {
   const secrets = secretValues(env);
   const imageOf = role => env[`DETONATION_${role.toUpperCase()}_IMAGE`] || `detonation-ocean/${role}`;
+  const wineApproved = env.DETONATION_WINE_RUNC === 'true'; // docs/SPEC.md 6.6: the Wine step runs on runc and only when the operator has approved it
   // A stage can outlive its job's guard (a timeout or the whole-job cap); once ctx.signal aborts the job is being torn down and no container may start.
   const run = (ctx, role, spec) => {
     assertOpen(ctx.signal);
     return runContainer({ docker: ctx.docker, jobId: ctx.jobId, role, image: imageOf(role), jobDir: ctx.jobDir, itemIndex: ctx.itemIndex, secrets, signal: ctx.signal, ...spec });
   };
 
+  let detonateChain;
+
   return {
     /**
-     * Runs the item through the runner in the `runsc-trace` container. A type that has no runner kind gets `inspect`, which run.sh
-     * rejects (exit 64) without touching the file; the container still goes in the receipt. `ctx.item.from` names a child's file in
-     * the home volume; `ctx.budget` is the unpacking budget left. Returns `{containers, evidence, coverage, children}`: the
-     * runner line mapped to EVIDENCE.md items, SPEC 6.6 coverage steps and, for zip and eml, the entries to detonate in turn.
+     * Runs the item through the runner in the `runsc-trace` container. A type with a single runner kind (scripts, pages, documents,
+     * archives) runs that one container. An executable or any other type goes through the compatibility chain of SPEC 6.6
+     * (chain.mjs): identify, unwrap, Wine, emulate, static and generic, one container per step that runs. `ctx.item.from` names a
+     * child's file in the home volume; `ctx.budget` is the unpacking budget left. Returns `{containers, evidence, coverage, children}`:
+     * the runner line mapped to EVIDENCE.md items, SPEC 6.6 coverage steps and the entries to detonate in turn. The chain adds
+     * `artifacts` (Wine screenshots), `label`, `path`, `identify` (coverage text) and `parse` (the head of an unknown format).
      */
     async detonate(ctx) {
       const kind = runnerKind(ctx.typed);
-      const command = [kind ?? 'inspect'];
+      if (kind === undefined || kind === 'exe') {
+        detonateChain ??= createChain({ run, receiptRecord, wineApproved });
+        const { steps, ...chained } = await detonateChain(ctx);
+        return { ...chained, coverage: steps };
+      }
+      const command = [kind];
       // A child's file is stored without its name, so the runner is told the extension to give its copy; the root keeps the default.
       if (kind === 'office' || (kind && ctx.item?.from)) command.push('--ext', kind === 'office' ? ctx.typed.detectedType : EXTENSION_BY_KIND[kind] ?? kind);
       if (BROWSER_KINDS.has(kind)) command.push('--canary', ctx.canaryToken);
@@ -93,8 +104,7 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
       if (CONTAINER_KINDS.has(kind)) command.push('--max-entries', String(ctx.budget?.entries ?? MAX_ENTRIES), '--max-bytes', String(ctx.budget?.bytes ?? MAX_UNPACKED_BYTES));
       const result = await run(ctx, 'detonate', { wallClockMs: ctx.caps.detonate, command, ...(CONTAINER_KINDS.has(kind) ? { outputCapBytes: UNPACK_STDOUT_BYTES } : {}) });
       const record = receiptRecord(result);
-      ctx.detonation = { id: JSON.parse(result.inspectJson)[0].Id, record, runnable: kind !== undefined, kind };
-      if (kind === undefined) return { containers: [record] };
+      ctx.detonation = { id: JSON.parse(result.inspectJson)[0].Id, record, runnable: true, kind };
       const at = ctx.clock().toISOString();
       const line = parseRunnerLine(result.stdout);
       const mapped = mapRunnerLine(kind, line, { at, sampleUrl: `file://${ctx.item?.from ? '/tmp/dt' : '/home/dana/Downloads'}/sample.${kind}` });
@@ -155,10 +165,14 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
      */
     async runScript(code, ctx) {
       assertOpen(ctx.signal);
-      const files = { 'evidence.json': JSON.stringify(ctx.evidence), 'diff.json': JSON.stringify(ctx.diff ?? { items: [] }), 'static.json': JSON.stringify(ctx.staticResults ?? {}), 'script.py': code };
+      // A parser run (`ctx.parser = {file, bytes}`, SPEC 6.6 Generic) sees its script and the one file; a child's head is written for it.
+      const files = ctx.parser
+        ? { 'script.py': code, ...(ctx.parser.file === 'parser' ? { 'parser-sample.bin': ctx.parser.bytes } : {}) }
+        : { 'evidence.json': JSON.stringify(ctx.evidence), 'diff.json': JSON.stringify(ctx.diff ?? { items: [] }), 'static.json': JSON.stringify(ctx.staticResults ?? {}), 'script.py': code };
       for (const [name, data] of Object.entries(files)) await writeFile(join(ctx.jobDir, name), data, { mode: 0o644 });
-      ctx.analyseAttempts = (ctx.analyseAttempts ?? 0) + 1;
-      const result = await run(ctx, 'analyse', { attempt: ctx.analyseAttempts, wallClockMs: ANALYSE_WALL_MS, outputCapBytes: ARTIFACT_STDOUT_BYTES, command: [] });
+      const counters = (ctx.counters ??= { analyse: 0 }); // shared by every copy of the job context, so a container name is never used twice
+      counters.analyse += 1;
+      const result = await run(ctx, 'analyse', { attempt: counters.analyse, wallClockMs: ANALYSE_WALL_MS, outputCapBytes: ARTIFACT_STDOUT_BYTES, command: [], parserSample: ctx.parser?.file });
       ctx.containers.push(receiptRecord(result));
       return {
         exitCode: result.timedOut ? 124 : result.code,

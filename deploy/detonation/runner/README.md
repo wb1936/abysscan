@@ -1,4 +1,4 @@
-# Detonate runner (M4)
+# Detonate runner (M4, M4b)
 
 `run.sh` is the entrypoint of `detonation-ocean/detonate`. The controller passes the runner kind as the first argument
 (`backend/detonation/stages.mjs`) and reads one JSON status line from the end of stdout (`backend/detonation/runner-result.mjs`).
@@ -12,6 +12,14 @@ Every container runs under the SPEC 6.3 flags and the `runsc-trace` runtime; the
 | `office` | `office.py`: olevba (oletools 0.60.2), then LibreOffice 7.4.7 headless | `office.olevba`, `office.libreoffice` |
 | `exe` | `emulate.py`: Speakeasy 1.6.1, 30 s and 5 M instructions; the file never runs natively | `emulation` |
 | `zip` `eml` | `unpack.py`: 7-Zip 26.04 (`7zz`) or python `email` | `unpack` (entries with name, size, first 32 KB) |
+| `identify` | `identify.py`: pefile, LIEF, osslsigncode, dnfile; unwraps UPX (`upx -d`), Inno Setup (innoextract), NSIS and self-extracting archives (7zz), PyInstaller (pyinstxtractor) in the same container | `identify`, `unwrap`, `dotnet` |
+| `unwrap --method asar\|msi\|7z` | `unwrap.py`: `@electron/asar extract`, 7zz | `unpack` |
+| `static --format pe` | `static.py`: capa 9.4.0 (22 s limit, rule cache built into the image, no FLIRT signatures) and YARA with signature-base | `static.capa`, `static.yara` |
+| `generic` | `generic.py`: strings, entropy, binwalk 3.1.0, YARA; the first 4 KB come back as base64 for the model-written parser | `generic` |
+
+The `identify`, `unwrap`, `static` and `generic` kinds run in `/opt/static-venv` (LIEF, dnfile, pefile, yara-python); Speakeasy stays in `/opt/venv`.
+The controller starts one container per step of the compatibility chain (`backend/detonation/chain.mjs`), each with its own 30 s wall clock.
+`wine_run.py`, `wine_evidence.py` and `wine_prefix.sh` belong to the separate `detonation-ocean/wine` image (`Dockerfile.wine`, runc, seccomp-wine.json) and are removed from this one.
 
 `extract-msg` 0.56.1 is installed for `.msg`; no runner kind uses it yet (`filetype.mjs` does not route `.msg`).
 

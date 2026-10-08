@@ -94,7 +94,7 @@ Browser ──HTTPS──► Vultr Cloud Compute VM (Ubuntu 24.04)
 | `/` | Ocean with schools and finding creatures; upload button |
 | `/upload` | Upload form and consent |
 | `/job/<jobId>#<token>` | Live run and report |
-| `/desktop.html?job=<jobId>` | Desktop replay (existing page, subscribed to the job's world events) |
+| `/desktop.html?job=<replayId>` | Desktop replay (existing page, subscribed to the job's world events). `replayId` is random per job and sent only in the token-checked job events ([EVENTS.md](detonation/EVENTS.md)), never the job id |
 | `/about` | Architecture, containment, limits |
 
 ### 4.2 Routes
@@ -108,7 +108,7 @@ All routes check `Origin` against `APP_PUBLIC_ORIGIN`. Job routes require `Autho
 | `GET /api/jobs/<id>/events` | Server-sent events: stage changes, analysis attempts, evidence items, findings. Replays from `Last-Event-ID` |
 | `GET /api/jobs/<id>/artifacts/<name>` | Analysis outputs only (`.png`, `.svg`, `.json`, `.txt`, `.csv`, ≤ 8 MB total). Never the upload. `Content-Disposition: attachment` for non-images; `X-Content-Type-Options: nosniff`; strict CSP |
 | `GET /api/ocean` | `{batchAt, schools: [{species, depth, count}], creatures: [{findingId, eaten}]}`. No job IDs, names, hashes or times finer than the batch |
-| `GET /api/desktop/world`, `/api/desktop/events` | Existing routes ([`desktop-parity/BACKEND.md`](desktop-parity/BACKEND.md)); the controller publishes replay patches to `run=<jobId>` |
+| `GET /api/desktop/world`, `/api/desktop/events` | Existing routes ([`desktop-parity/BACKEND.md`](desktop-parity/BACKEND.md)); the controller publishes replay patches to `run=<replayId>` |
 | `GET /api/health` | Existing; adds `{acceptingJobs, queueDepth}` |
 
 The existing training, OAuth, hackathon-proof and ocean-session routes stay disabled in production (`VULTR_HACKATHON_MODE` behaviour).
@@ -349,7 +349,7 @@ Wine runs many Windows programs on Linux for real. It runs inside the same deton
 
 Setup:
 
-- A pinned Wine build and a pre-built 64-bit prefix with 32-bit support, baked into the image. Wine Mono is included for simple .NET programs.
+- WineHQ 11.0 (new WoW64) with a pre-built prefix, baked into the image. 32-bit programs need the `i386-windows` files from `wine-stable-i386`. Wine Mono is included for simple .NET programs. The Wine step runs on runc with `deploy/detonation/seccomp-wine.json`, not gVisor, and only when `DETONATION_WINE_RUNC=true`, pending the user's decision ([PIDS-AND-WINE.md](evidence/gvisor-wsl/PIDS-AND-WINE.md) Part B).
 - `C:\Users\Dana\Documents`, `Downloads`, `Desktop`, `Pictures` and `AppData` map to the seeded `/home/dana` folders, so file effects land in the same diff as Linux runs.
 - Honey files are also placed where Windows software looks: `AppData\Roaming\Microsoft\Credentials`, browser profiles under `AppData\Local`, wallet folders.
 - A virtual screen (`Xvfb`, 1280×800) lets GUI programs open windows. Screenshots are taken at 2 s, 10 s and at exit. They are shown in the report and the replay, and may be checked by the optional vision model.
@@ -505,7 +505,7 @@ Inference client: `POST https://api.vultrinference.com/v1/chat/completions`, `te
 
 ### 9.1 Replay mapping
 
-`replay.mjs` publishes world patches to `/api/desktop/events?run=<jobId>`, in evidence order, validated by `ui/desktop/world-model.js`.
+`replay.mjs` publishes world patches to `/api/desktop/events?run=<replayId>`, in evidence order, validated by `ui/desktop/world-model.js`.
 
 | Evidence | Windows shell | macOS shell |
 |---|---|---|

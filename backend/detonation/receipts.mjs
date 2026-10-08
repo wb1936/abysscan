@@ -2,16 +2,19 @@
 // A job is `done` only if teardownConfirmed and the host canary is unchanged.
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { EXIT_REASONS, LIMITS, ROLES, ROLE_RUNTIME } from './containers.mjs';
+import { EXIT_REASONS, LIMITS, ROLES, ROLE_RUNTIME, pidsLimitFor } from './containers.mjs';
 
 export const hashFile = async path => createHash('sha256').update(await readFile(path)).digest('hex');
 
 /** `unchanged` only when both hashes exist and match. */
 export const compareCanary = (before, after) => (before && before === after ? 'unchanged' : 'changed');
 
+export const WINE_NOTE = 'Ran under Wine without gVisor: the Wine step runs on runc with a seccomp profile, behind the same flags as every other container.';
+
 /**
  * `containers` are `verifyIsolation` records plus `exit: {code, reason}` (`classifyExit`).
  * `teardown` is the `teardown(jobId)` result; the home volume counts as removed when teardown is confirmed.
+ * A receipt with a `wine` container carries `notes: [WINE_NOTE]`.
  */
 export function buildReceipt({ jobId, containers, teardown, uploadDeleted, hostCanary, inference }) {
   return {
@@ -24,6 +27,7 @@ export function buildReceipt({ jobId, containers, teardown, uploadDeleted, hostC
     hostCanary,
     teardownConfirmed: teardown.confirmed,
     inference,
+    ...(containers.some(container => container.role === 'wine') ? { notes: [WINE_NOTE] } : {}),
   };
 }
 
@@ -42,7 +46,7 @@ export function validateReceipt(receipt) {
     if (!Array.isArray(c?.capDrop) || !c.capDrop.includes('ALL')) at('capDrop');
     if (c?.user !== LIMITS.user) at('user');
     if (c?.memoryBytes !== LIMITS.memoryBytes) at('memoryBytes');
-    if (c?.pidsLimit !== LIMITS.pidsLimit) at('pidsLimit');
+    if (c?.pidsLimit !== pidsLimitFor(c?.role)) at('pidsLimit');
     if (c?.nanoCpus !== LIMITS.nanoCpus) at('nanoCpus');
     if (c?.secretEnvVars !== 0) at('secretEnvVars');
     if (typeof c?.createdAt !== 'string') at('createdAt');

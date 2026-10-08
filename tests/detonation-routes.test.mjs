@@ -404,9 +404,12 @@ test('P1-2: with four uploads in flight the fifth is refused before its body is 
   try {
     const stalled = ['198.51.100.31', '198.51.100.32', '198.51.100.33', '198.51.100.34'].map(ip => stalledUpload(port, ip));
     await until(() => stagedFiles(uploadDir).length === 4, 'four temp files');
-    const big = multipart([{ name: 'file', filename: 'a.bin', data: Buffer.alloc(1024 * 1024, 1) }, { name: 'consent', data: 'true' }]);
-    const fifth = await post(port, big, { 'X-Forwarded-For': '198.51.100.35' });
-    assert.equal(fifth.status, 503);
+    // A refusal closes the connection without reading the body. The client declares 1 MiB but sends 16 bytes, so there is no unread
+    // data in flight when the server closes: a full 1 MiB write could be answered with a socket reset (ECONNRESET) instead of the 503.
+    const fifthUpload = stalledUpload(port, '198.51.100.35', { declared: 1024 * 1024 });
+    const fifth = await fifthUpload.reply;
+    fifthUpload.req.destroy();
+    assert.equal(fifth?.status, 503);
     assert.equal(fifth.headers.connection, 'close');
     assert.equal(stagedFiles(uploadDir).length, 4, 'no temp file for the refused upload');
     for (const { req } of stalled) req.destroy();
@@ -415,8 +418,10 @@ test('P1-2: with four uploads in flight the fifth is refused before its body is 
 
     const first = stalledUpload(port, '198.51.100.40');
     await until(() => stagedFiles(uploadDir).length === 1, 'the first temp file');
-    const second = await post(port, upload(), { 'X-Forwarded-For': '198.51.100.40' });
-    assert.equal(second.status, 429);
+    const secondUpload = stalledUpload(port, '198.51.100.40');
+    const second = await secondUpload.reply;
+    secondUpload.req.destroy();
+    assert.equal(second?.status, 429);
     assert.match(json(second).error, /upload in progress/);
     first.req.destroy();
     await first.reply;

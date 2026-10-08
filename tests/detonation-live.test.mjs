@@ -23,6 +23,8 @@ import { evaluate } from '../backend/detonation/findings.mjs';
 import { createDetonationRoutes } from '../backend/detonation/routes.mjs';
 import { hashFile } from '../backend/detonation/receipts.mjs';
 import { createStages } from '../backend/detonation/stages.mjs';
+import { parseRunnerLine } from '../backend/detonation/runner-result.mjs';
+import { mapWine } from '../backend/detonation/wine.mjs';
 
 const docker = (...args) => spawnSync('docker', args, { encoding: 'utf8' });
 const info = docker('info', '--format', '{{json .Runtimes}}');
@@ -68,10 +70,10 @@ function instrumentedDocker({ entrypoints = {}, failRm = false } = {}) {
   return exec;
 }
 
-async function runPipeline({ file, claimedName = 'upload.bin', ...dockerOptions }) {
+async function runPipeline({ file, claimedName = 'upload.bin', env = ENV, inference = NO_MODEL, ...dockerOptions }) {
   const dataDir = mkdtempSync(join(tmpdir(), 'do-live-'));
   const exec = instrumentedDocker(dockerOptions);
-  const controller = createJobController({ env: ENV, dataDir, docker: exec, inference: NO_MODEL, logger() {} });
+  const controller = createJobController({ env, dataDir, docker: exec, inference, logger() {} });
   await controller.start();
   const hostBefore = await hashFile(join(dataDir, 'host-canary'));
   const { jobId } = controller.submit({ file, claimedName, ip: '127.0.0.1' });
@@ -149,10 +151,12 @@ describe('live pipeline (docker + gVisor, harmless commands only)', { skip: miss
     rmSync(dataDir, { recursive: true, force: true });
   });
 
-  test('an unsupported upload goes through the unmodified runner stages: the runner refuses the kind, nothing runs, the job is done and incomplete', async () => {
+  test('an unknown format goes through the unmodified runner stages: the generic step reads it (strings, entropy, binwalk, YARA), nothing runs, the job is done and incomplete', async () => {
     const { job, jobId, seen, dataDir } = await runPipeline({ file: HARMLESS_UPLOAD });
     assert.equal(job.state, 'done', job.error ?? '');
-    assert.deepEqual(job.report.receipt.containers.map(item => [item.role, item.exit.code]), [['detonate', 64], ['collect', 0]]);
+    assert.deepEqual(job.report.receipt.containers.map(item => [item.role, item.exit.code]), [['detonate', 0], ['collect', 0]]);
+    const coverage = job.events.filter(item => item.event === 'coverage').map(item => item.data);
+    assert.deepEqual(coverage.map(event => event.steps.map(step => [step.step, step.status])), [[['identify', 'done'], ['generic', 'done']]]);
     assert.deepEqual([job.report.verdict.depth, job.report.verdict.complete], ['twilight', false]);
     assert.ok(!job.report.evidence.some(item => item.source === 'trace' || item.source === 'diff'));
     assert.deepEqual(leftovers(jobId), ['', '']);
@@ -482,6 +486,185 @@ describe('live runner kinds (M4: browser, static, office, emulator, unpack; iner
   });
 });
 
+// M4b compatibility chain (SPEC 6.6, AT-19 to AT-24). Inputs are inert programs built from source in tests/fixtures/detonation/exe (inert.c, UPX-packed
+// and Inno Setup copies of it, and the probes probe-effects.c, probe-wine-check.c and probe-missing-dll.c). Wine runs only those and its own built-ins.
+// The Wine tests need the wine image and the runc runtime; the job sets DETONATION_WINE_RUNC=true for them. Nothing from samples/ runs.
+const wineMissing = missing ?? (docker('image', 'inspect', 'detonation-ocean/wine').status !== 0 ? 'run deploy/detonation/build-images.sh first (wine image)'
+  : !/"runc"/.test(info.stdout) ? 'the runc runtime is not registered' : null);
+
+describe('live compatibility chain (M4b: identify, unwrap, static, generic, parser; inert inputs only)', { skip: missing ?? false }, () => {
+  const exe = name => readFileSync(new URL(`./fixtures/detonation/exe/${name}`, import.meta.url));
+  // Typed 'unknown' (the detector calls bytes such as 0x07 text): a magic and a spread of byte values.
+  const BLOB = Buffer.concat([Buffer.from('BLOB'), Buffer.from(Array.from({ length: 300 }, (_, i) => (i * 37 + 11) % 256))]);
+  const coverage = job => job.events.filter(item => item.event === 'coverage').map(item => item.data);
+  const stepsOf = (job, item) => Object.fromEntries(coverage(job).find(event => event.item === item).steps.map(step => [step.step, step]));
+  const clean = result => {
+    assert.deepEqual(leftovers(result.jobId), ['', ''], 'no container or volume carries the job label');
+    assert.equal(result.job.report.receipt.teardownConfirmed, true);
+    rmSync(result.dataDir, { recursive: true, force: true });
+  };
+  const done = result => {
+    assert.equal(result.job.state, 'done', result.job.error ?? '');
+    assert.ok(result.job.report.receipt.containers.every(item => item.network === 'none'), 'every container ran with no network');
+  };
+
+  test('AT-19: a UPX-packed program is unpacked with upx -d and the unpacked binary (item 1) is emulated; the coverage list shows both steps', async () => {
+    const result = await runPipeline({ file: exe('inert-upx.exe'), claimedName: 'packed.exe' });
+    done(result);
+    const { job } = result;
+    assert.deepEqual(coverage(job).map(event => [event.item, event.parent]), [[0, null], [1, 0]]);
+    const root = stepsOf(job, 0);
+    assert.equal(root.unwrap.status, 'done');
+    assert.match(root.unwrap.detail, /^Unwrapped a UPX-packed program: 1 part\(s\)\.$/);
+    assert.match(root.identify.detail, /packed with UPX/);
+    const child = stepsOf(job, 1);
+    assert.deepEqual([child.emulate.status, child.static.status], ['done', 'done'], 'the unpacked binary is emulated and checked');
+    assert.ok(job.report.evidence.some(item => item.item === 1 && item.source === 'emulator' && item.kind === 'api-call'), 'the child\'s API calls are tagged item 1');
+    assert.ok(job.report.verdict.signals.includes('obfuscated'));
+    assert.deepEqual(job.report.verdict.findings, []);
+    assert.equal(job.report.receipt.containers.filter(item => item.role === 'wine').length, 0, 'Wine is not approved: no container');
+    clean(result);
+  });
+
+  test('AT-20: an Inno Setup installer is unwrapped with innoextract and its payload .exe is analysed as a child item', async () => {
+    const result = await runPipeline({ file: exe('inno-inert-6.3.3.exe'), claimedName: 'setup.exe' });
+    done(result);
+    const { job } = result;
+    const root = stepsOf(job, 0);
+    assert.equal(root.unwrap.status, 'done');
+    assert.match(root.unwrap.detail, /Inno Setup installer: 1 part\(s\); innoextract lists the installer files only; its \[Run\] entries are not exposed; setup data 6\.3\.0\./);
+    const payload = coverage(job).find(event => event.item === 1);
+    assert.equal(payload.parent, 0);
+    assert.ok(payload.steps.some(step => step.step === 'emulate' && step.status === 'done'), 'the payload is emulated');
+    clean(result);
+  });
+
+  test('AT-20 (limit): an installer made by an Inno Setup newer than innoextract reads is a failed unwrap step and an incomplete job, not a clean one', async () => {
+    const result = await runPipeline({ file: exe('inno-inert-6.7.3.exe'), claimedName: 'setup.exe' });
+    done(result);
+    const root = stepsOf(result.job, 0);
+    assert.equal(root.unwrap.status, 'failed');
+    assert.match(root.unwrap.detail, /innoextract reads Inno Setup only up to 6\.3\.3/);
+    assert.ok(result.job.report.verdict.signals.includes('incomplete'));
+    clean(result);
+  });
+
+  test('exe with Wine not approved: the coverage list says "Wine: skipped (not approved)", Speakeasy emulates, capa and YARA find nothing in a program that only returns', async () => {
+    const result = await runPipeline({ file: exe('probe-effects.exe'), claimedName: 'probe.exe' });
+    done(result);
+    const steps = stepsOf(result.job, 0);
+    assert.equal(steps.wine.detail, 'Wine: skipped (not approved)');
+    assert.ok(['done', 'stopped'].includes(steps.emulate.status), 'Speakeasy ran the program and may stop at an API it lacks');
+    assert.equal(steps.static.status, 'done');
+    assert.equal(result.job.report.file.path, 'emulate');
+    assert.equal(result.job.report.receipt.containers.filter(item => item.role === 'wine').length, 0);
+    assert.equal(result.job.report.receipt.notes, undefined);
+    clean(result);
+  });
+
+  test('generic: strings, entropy, binwalk and YARA read a file nothing else understands; nothing runs; the job is incomplete', async () => {
+    const result = await runPipeline({ file: BLOB, claimedName: 'blob.bin' });
+    done(result);
+    const steps = stepsOf(result.job, 0);
+    assert.equal(steps.generic.status, 'done');
+    assert.match(steps.generic.detail, /^Strings \(\d+ ASCII, \d+ UTF-16\), entropy [\d.]+, \d+ binwalk hit\(s\), YARA \d+ match\(es\)\.$/);
+    assert.equal(steps.parser.status, 'skipped', 'no model in this run');
+    assert.equal(result.job.report.file.path, 'inspect');
+    assert.ok(result.job.report.verdict.signals.includes('incomplete'));
+    clean(result);
+  });
+
+  test('AT-21: a model-written parser reads an unknown format in the analyse container; a crash is retried with stderr; the result is a Twilight signal and no finding', async () => {
+    const replies = [
+      '```python\nraise RuntimeError("parser boom")\n```',
+      '```python\nimport json\ndata = open("/in/sample", "rb").read()\njson.dump(["obfuscated"] if data[:4] == b"BLOB" else [], open("signals.json", "w"))\n```',
+    ];
+    const prompts = [];
+    const inference = { available: () => true, complete: async messages => { prompts.push(JSON.stringify(messages)); return replies.shift() ?? 'no script'; } };
+    const result = await runPipeline({ file: BLOB, claimedName: 'blob.bin', inference });
+    done(result);
+    const { job } = result;
+    const attempts = job.events.filter(item => item.event === 'parser-attempt').map(item => item.data);
+    assert.deepEqual(attempts.map(attempt => [attempt.n, attempt.exitCode]), [[1, 1], [2, 0]]);
+    assert.match(attempts[0].stderr, /parser boom/);
+    assert.match(prompts[1], /parser boom/, 'the retry prompt carries the crash\'s stderr');
+    assert.ok(job.report.verdict.signals.includes('obfuscated'));
+    assert.deepEqual(job.report.verdict.findings, []);
+    assert.equal(job.report.verdict.depth, 'twilight');
+    assert.equal(stepsOf(job, 0).parser.status, 'done');
+    clean(result);
+  });
+
+  describe('Wine (runc + seccomp-wine.json; DETONATION_WINE_RUNC=true)', { skip: wineMissing ?? false }, () => {
+    const WINE_ENV = { ...ENV, DETONATION_WINE_RUNC: 'true' };
+    const wineRun = name => runPipeline({ file: exe(name), claimedName: name, env: WINE_ENV });
+    const wineContainer = result => result.job.report.receipt.containers.find(item => item.role === 'wine');
+
+    test('the Wine harness runs a Wine built-in (cmd /c echo hi) in a verified runc container with the seccomp profile and the 6.3 flags', async () => {
+      const { jobId, jobDir, dataDir } = jobFixture();
+      try {
+        assert.equal((await dockerExec(homeVolumeCreateArgs(jobId))).code, 0);
+        const result = await runContainer({
+          docker: dockerExec, jobId, role: 'wine', image: 'detonation-ocean/wine', jobDir, wallClockMs: 30_000, outputCapBytes: 4.5 * 1024 * 1024,
+          command: ['--kind', 'builtin', '--builtin', 'cmd-echo', '--file', '/in/sample'],
+        });
+        assert.equal(result.code, 0, result.stderr);
+        assert.deepEqual([result.isolation.role, result.isolation.runtime, result.isolation.pidsLimit, result.isolation.network], ['wine', 'runc', 128, 'none']);
+        const inspected = JSON.parse(result.inspectJson)[0];
+        assert.equal(inspected.HostConfig.SecurityOpt.filter(option => option.startsWith('seccomp=')).length, 1);
+        const line = parseRunnerLine(result.stdout);
+        const mapped = mapWine(line.wine, { at: new Date().toISOString() });
+        assert.equal(mapped.status, 'done');
+        assert.deepEqual(mapped.evidence.filter(item => item.kind === 'execve').map(item => item.path), ['C:\\windows\\system32\\cmd.exe']);
+        assert.match(line.wine.stdout, /hi/);
+      } finally {
+        await teardown(jobId);
+        rmSync(dataDir, { recursive: true, force: true });
+      }
+    });
+
+    test('AT-22: a program that writes a Run key and a file in Documents and opens a window runs under Wine: persistence, the file in the diff, screenshots, "Ran under Wine"', async () => {
+      const result = await wineRun('probe-effects.exe');
+      done(result);
+      const { job } = result;
+      assert.equal(job.report.file.path, 'wine');
+      assert.equal(job.events.find(item => item.event === 'typed').data.label, 'Ran under Wine');
+      assert.deepEqual(job.report.verdict.findings.map(finding => finding.id), ['persistence']);
+      assert.ok(job.report.evidence.some(item => item.source === 'registry' && item.kind === 'key-added' && /CurrentVersion\\Run$/.test(item.key)), 'the Run key is in the registry diff');
+      assert.ok(job.report.evidence.some(item => item.source === 'diff' && item.kind === 'added' && /\/Documents\//.test(item.path)), 'the file in Documents is in the diff');
+      const shots = [...job.artifacts.keys()].filter(name => /^wine-i0-.*\.png$/.test(name));
+      assert.ok(shots.length >= 2, `screenshots ${shots}`);
+      for (const name of shots) assert.ok(isValidPng(job.artifacts.get(name)), name);
+      assert.ok(job.report.evidence.some(item => item.kind === 'screenshot' && item.artifact === shots[0]));
+      assert.equal(stepsOf(job, 0).wine.status, 'done');
+      assert.equal(stepsOf(job, 0).emulate.status, 'skipped');
+      const container = wineContainer(result);
+      assert.deepEqual([container.runtime, container.pidsLimit, container.network], ['runc', 128, 'none']);
+      assert.match(job.report.receipt.notes[0], /^Ran under Wine without gVisor/);
+      clean(result);
+    });
+
+    test('AT-23: a program that needs an unimplemented Windows function fails under Wine within 2 s and the chain moves on to Speakeasy; the coverage list shows both', async () => {
+      const result = await wineRun('probe-missing-dll.exe');
+      done(result);
+      const steps = stepsOf(result.job, 0);
+      assert.equal(steps.wine.status, 'failed');
+      assert.match(steps.wine.detail, /^Wine could not run it/);
+      assert.ok(['done', 'stopped', 'failed'].includes(steps.emulate.status), 'the emulator was tried');
+      assert.equal(result.job.report.file.path, 'emulate');
+      clean(result);
+    });
+
+    test('AT-24: a program that reads HKCU\\Software\\Wine and exits gets the anti-analysis signal', async () => {
+      const result = await wineRun('probe-wine-check.exe');
+      done(result);
+      assert.ok(result.job.report.verdict.signals.includes('anti-analysis'));
+      assert.deepEqual(result.job.report.verdict.findings, []);
+      clean(result);
+    });
+  });
+});
+
 // Samples: everything below executes files from samples/ inside the sandbox. Do not enable without the safety amendment.
 describe('samples (requires DETONATION_LIVE_SAMPLES=1)', { skip: process.env.DETONATION_LIVE_SAMPLES !== '1' ? 'set DETONATION_LIVE_SAMPLES=1 after the safety amendment' : (missing ?? false) }, () => {
   const sample = name => readFileSync(new URL(name, SAMPLES));
@@ -611,6 +794,66 @@ describe('samples (requires DETONATION_LIVE_SAMPLES=1)', { skip: process.env.DET
     assert.equal(job.state, 'done', job.error ?? '');
     assert.deepEqual([severity(job).depth, findingIds(job)], ['sunlight', []]);
     assert.equal(severity(job).complete, true);
+  });
+
+  // M4b samples (README "Wine samples"). They are Windows programs from samples/bin, run only here under the safety amendment, with Wine approved.
+  // Written for AT-19 to AT-24; not run by the build that added them.
+  const WINE_ENV = { ...ENV, DETONATION_WINE_RUNC: 'true' };
+  const wineRuns = new Map();
+  const runWine = name => {
+    if (!wineRuns.has(name)) wineRuns.set(name, runPipeline({ file: sample(name), claimedName: name.split('/').at(-1), env: WINE_ENV }));
+    return wineRuns.get(name);
+  };
+  after(() => { for (const result of wineRuns.values()) result.then(({ dataDir }) => rmSync(dataDir, { recursive: true, force: true }), () => {}); });
+  const coverageOf = (job, item) => Object.fromEntries(job.events.filter(event => event.event === 'coverage').map(event => event.data).find(event => event.item === item).steps.map(step => [step.step, step]));
+
+  test('AT-19 (sample): runkey-upx.exe is unpacked with upx -d and the unpacked program (item 1) runs', async () => {
+    const { job } = await runWine('bin/runkey-upx.exe');
+    assert.equal(job.state, 'done', job.error ?? '');
+    assert.equal(coverageOf(job, 0).unwrap.status, 'done');
+    const child = coverageOf(job, 1);
+    assert.ok(child.wine.status === 'done' || child.emulate.status === 'done', 'the unpacked program ran under Wine or in the emulator');
+  });
+
+  test('AT-20 (sample): setup-demo.exe is unwrapped with innoextract and its payload is a child item; an Inno Setup newer than 6.3.3 is a failed, incomplete unwrap', async () => {
+    const { job } = await runWine('bin/setup-demo.exe');
+    assert.equal(job.state, 'done', job.error ?? '');
+    const unwrap = coverageOf(job, 0).unwrap;
+    if (unwrap.status === 'done') assert.ok(job.events.some(event => event.event === 'coverage' && event.data.item === 1 && event.data.parent === 0), 'the payload is item 1');
+    else assert.ok(unwrap.status === 'failed' && /innoextract/.test(unwrap.detail) && job.report.verdict.signals.includes('incomplete'));
+  });
+
+  test('AT-22 (sample): runkey.exe runs under Wine, writes a Run key and a file in Documents and opens a window: persistence, the file in the diff, a screenshot, "Ran under Wine"', async () => {
+    const { job } = await runWine('bin/runkey.exe');
+    assert.equal(job.state, 'done', job.error ?? '');
+    assert.equal(job.report.file.path, 'wine');
+    assert.ok(findingIds(job).includes('persistence'));
+    assert.ok(job.report.evidence.some(item => item.source === 'diff' && item.kind === 'added' && /\/Documents\//.test(item.path)));
+    assert.ok([...job.artifacts.keys()].some(name => /^wine-i0-.*\.png$/.test(name)));
+  });
+
+  test('AT-23 (sample): needs-unimplemented.exe fails under Wine within 2 s and the chain moves on to Speakeasy; the coverage list shows both', async () => {
+    const { job } = await runWine('bin/needs-unimplemented.exe');
+    assert.equal(job.state, 'done', job.error ?? '');
+    const steps = coverageOf(job, 0);
+    assert.equal(steps.wine.status, 'failed');
+    assert.ok(steps.emulate && steps.emulate.status !== 'skipped');
+  });
+
+  test('AT-24 (sample): wine-check.exe reads HKCU\\Software\\Wine and exits: the anti-analysis signal', async () => {
+    const { job } = await runWine('bin/wine-check.exe');
+    assert.equal(job.state, 'done', job.error ?? '');
+    assert.ok(hasSignal(job, 'anti-analysis'));
+  });
+
+  test('M4b: hello.bat and hello.vbs run under Wine (cmd /c, wscript) and are inspected by the generic step first', async () => {
+    for (const name of ['hello.bat', 'hello.vbs']) {
+      const { job } = await runWine(name);
+      assert.equal(job.state, 'done', job.error ?? '');
+      const steps = coverageOf(job, 0);
+      assert.equal(steps.generic.status, 'done', name);
+      assert.ok(['done', 'stopped', 'failed'].includes(steps.wine.status), name);
+    }
   });
 });
 

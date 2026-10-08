@@ -40,15 +40,8 @@ HTTPS check at the end of `setup.sh` may only pass once DNS has propagated.
 
 ### 4. Get the code onto the VM
 
-From your machine, in a clean checkout of the commit you want to deploy:
-
-```
-git -c core.autocrlf=false archive HEAD | ssh root@<vm-ip> 'mkdir -p /root/detonation-ocean-src && tar -x -C /root/detonation-ocean-src'
-```
-
-(Or `git clone` the repository on the VM.) The `-c core.autocrlf=false` matters on Windows: otherwise the archive carries CRLF line
-endings and the scripts fail; `setup.sh` refuses such a checkout. Anything with `server.mjs` and `deploy/` at its top level works
-as the checkout.
+`git clone` the repository on the VM, or copy a clean checkout of the commit you want to deploy. Anything with `server.mjs` and
+`deploy/` at its top level works as the checkout. Checkouts are LF (`.gitattributes` sets `eol=lf`); `setup.sh` refuses CRLF files.
 
 ### 5. Run the installer (on the VM, as root)
 

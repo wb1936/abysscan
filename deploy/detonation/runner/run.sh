@@ -3,13 +3,17 @@
 # tool for JOB_KIND (argument 1, else env). The last stdout line is always one JSON status line; the tools below print it
 # themselves. The controller owns the 30 s wall clock and the container flags; this script only picks and runs.
 #
-#   run.sh <kind> [--ext EXT] [--canary TOKEN] [--from PATH] [--max-entries N] [--max-bytes N]
+#   run.sh <kind> [--ext EXT] [--canary TOKEN] [--from PATH] [--max-entries N] [--max-bytes N] [--method M] [--format F]
 #
 #   py sh node ps1   run the file for real with python3, bash, node or pwsh (ps1 gets a static scan first)
 #   html svg pdf     Playwright Chromium harness (browser.mjs); pdf also gets pdfid and pdf-parser (pdf_static.py)
 #   office           olevba, then LibreOffice headless with macros enabled (office.py); --ext is the Office extension
 #   exe              Speakeasy emulation, 30 s and 5 M instructions (emulate.py); the file never runs natively
 #   zip eml          unpack with 7zz or python email under the SPEC 5.3 caps (unpack.py)
+#   identify         M4b: headers, packer, signature of a PE; unwraps UPX, Inno Setup, NSIS, self-extractors, PyInstaller (identify.py)
+#   unwrap           M4b: --method asar|msi|7z for a file that is not a PE (unwrap.py)
+#   static           M4b: capa (--format pe) and YARA signature-base (static.py)
+#   generic          M4b: strings, entropy, binwalk and YARA for any file (generic.py)
 #
 # --from names a gzip file this job's earlier unpack wrote under ~/Downloads/.unpacked (a child item); the default is /in/sample.
 # Scratch for the tools is /tmp/dt, never the home volume, so a tool's own files stay out of the file diff. The same holds for
@@ -26,6 +30,8 @@ ext=""
 canary=""
 max_entries=50
 max_bytes=52428800
+method=""
+format=""
 
 invalid() { printf '{"detonationRunner":1,"kind":"invalid","started":false}\n'; exit 64; }
 while [ $# -gt 0 ]; do
@@ -36,6 +42,8 @@ while [ $# -gt 0 ]; do
     --canary) canary="$2" ;;
     --max-entries) max_entries="$2" ;;
     --max-bytes) max_bytes="$2" ;;
+    --method) method="$2" ;;
+    --format) format="$2" ;;
     *) invalid ;;
   esac
   shift 2
@@ -46,18 +54,23 @@ case "$kind" in
   sh)   ext=${ext:-sh} ;;
   node) ext=${ext:-js} ;;
   ps1|html|svg|pdf|exe|zip|eml) ext=${ext:-$kind} ;;
+  identify|static|generic|unwrap) ext=${ext:-bin} ;;
   office) case "$ext" in docx|docm|xlsx|xlsm|doc|xls|pptx) ;; *) invalid ;; esac ;;
   *) invalid ;;
 esac
 [[ "$ext" =~ ^[a-z0-9]{1,8}$ ]] || invalid
 [[ "$canary" =~ ^[A-Z0-9]{0,16}$ ]] || invalid
 [[ "$max_entries" =~ ^[0-9]{1,4}$ && "$max_bytes" =~ ^[0-9]{1,10}$ ]] || invalid
+[[ "$method" =~ ^(asar|msi|7z)?$ && "$format" =~ ^(pe|elf|macho|other)?$ ]] || invalid
+[ "$kind" != unwrap ] || [ -n "$method" ] || invalid
 [ "$from" = /in/sample ] || [[ "$from" =~ ^/home/dana/Downloads/\.unpacked/[0-9]+/[0-9]+\.dat$ ]] || invalid
 
 home="${HOME:-/home/dana}"
 downloads="$home/Downloads"
 scratch=/tmp/dt
-if [ "$from" = /in/sample ] && [ "$kind" != exe ] && [ "$kind" != zip ] && [ "$kind" != eml ]; then
+scratch_kind=no
+case "$kind" in exe|zip|eml|identify|unwrap|static|generic) scratch_kind=yes ;; esac
+if [ "$from" = /in/sample ] && [ "$scratch_kind" = no ]; then
   target="$downloads/sample.$ext"
   shown="Downloads/sample.$ext"
 else
@@ -125,5 +138,16 @@ case "$kind" in
     tool_env
     ulimit -f 65536
     exec /opt/venv/bin/python /opt/detonation/unpack.py --kind "$kind" --file "$target" --ext "$ext" --max-entries "$max_entries" --max-bytes "$max_bytes"
+    ;;
+  identify|unwrap|static|generic)
+    tool_env
+    ulimit -f 65536
+    case "$kind" in
+      identify) extra=(--max-entries "$max_entries" --max-bytes "$max_bytes") ;;
+      unwrap)   extra=(--method "$method" --max-entries "$max_entries" --max-bytes "$max_bytes") ;;
+      static)   extra=(--format "${format:-pe}") ;;
+      generic)  extra=() ;;
+    esac
+    exec /opt/static-venv/bin/python "/opt/detonation/$kind.py" --kind "$kind" --file "$target" --ext "$ext" "${extra[@]}"
     ;;
 esac

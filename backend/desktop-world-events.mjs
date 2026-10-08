@@ -106,6 +106,11 @@ export class DesktopEventHub {
     return { id, delivered: entry.clients.size };
   }
 
+  // True once an event was published to the run or a client subscribed to it; a query never creates the run.
+  has(run) {
+    return this.#runs.has(run);
+  }
+
   subscribers(run) {
     return this.#runs.get(run)?.clients.size ?? 0;
   }

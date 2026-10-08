@@ -41,6 +41,23 @@ Only the tools below ship. Each image carries its licence texts and pinned sourc
 | androguard | Apache-2.0 | Apache-2.0 notice |
 | CFR | MIT | MIT notice |
 
+### Pinned in the M4b build (`Dockerfile.detonate`, `Dockerfile.wine`)
+
+Every download is checked against a SHA-256 or a git commit before it is unpacked. The licence texts are copied to `/usr/share/doc/detonation-ocean/` in the image.
+
+| Tool | Pin | Note |
+|---|---|---|
+| UPX | 5.2.1, static `amd64_linux` release | `LICENSE` and `COPYING` copied. Used only for `upx -d`. |
+| innoextract | git `6e9e34e` (2025-02-06, the last upstream commit), built from source | Reads Inno Setup up to 6.3.3. Debian's 1.9 stops at 6.0.5. Neither reads Inno Setup 6.4 or later; such an installer is a failed unwrap step. innoextract does not expose `[Run]` entries. |
+| osslsigncode | Debian 12 package 2.5-4 | |
+| pyinstxtractor | commit `815d31cf` | Run with the image's Python; parts are inspect-only. |
+| @electron/asar | 4.3.1 with the lock file's integrity hashes | Its eight packages are MIT or BlueOak-1.0.0. Parts are inspect-only. |
+| binwalk | 3.1.0, built with `cargo install --locked` | The Rust toolchain stays in the build stage. |
+| capa, capa-rules | 9.4.0 | Run in its own virtualenv with a rule cache built at image build time. **Without the FLIRT library signatures:** they raised its peak memory from 223 MB to 868 MB on a 14 KB program, over the 512 MB container limit. |
+| YARA (yara-python), LIEF, dnfile, pefile | 4.5.4, 1.0.0, 0.18.0, 2024.8.26 | Pinned in `runner/static-requirements.txt` with every dependency. |
+| signature-base | commit `94a1c48d` | Compiled at build time by `runner/yara_build.py`. Rules whose meta licence is not the Detection Rule License 1.1 are dropped (44 of 5 954 in this build; one file does not compile and is skipped). `ATTRIBUTION.txt` and the DRL text ship with the compiled rules. |
+| WineHQ (stable) | 11.0.0.0~bookworm-1, from the WineHQ apt repository (key checked by SHA-256) | LGPL-2.1. The image keeps `runner/wine_NOTICE.txt`. **Wine Mono is not installed** (too large for the image); .NET programs are read statically with dnfile and are not run. |
+
 ### Not shipped
 
 - **Fall-back to Inspect, or not used:** ViperMonkey, XLMMacroDeobfuscator, pyOneNote, p7zip (replaced by 7-Zip), cabextract (7-Zip covers CAB), pyinstxtractor-ng, Qiling (decision 3), and the YARA-Forge rule bundle (decision 5).

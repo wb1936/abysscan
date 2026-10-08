@@ -91,7 +91,12 @@ Speakeasy items (`backend/detonation/emulator.mjs`): one `api-call` per API name
 | `registry-read` | `hive`, `key` | anti-analysis (`HKCU\Software\Wine`) |
 | `api-call` | `api`, `args` | anti-analysis (`wine_get_version`) |
 | `file-check` | `path` | anti-analysis (Wine-only file probe) |
-| `execve` | `path`, `argv[]` | child processes started, as for trace |
+| `execve` | `path`, `argv[]` | child processes started, as for trace (Wine's own helper processes are left out) |
+| `added`, `changed`, `deleted` | `path` (a `C:\\` path), `sizeBefore` (null), `sizeAfter`, `entropyAfter`, `executable`, `seeded` (false) | files the program changed in the Wine prefix outside the shell folders; files in `Documents`, `Downloads`, `Desktop` and `Pictures` land in the home volume and come from the collector |
+| `screenshot` | `caption`, `artifact` (job artifact name `wine-i<item>-<2s\|10s\|exit>.png`), `image?` (a `data:` URL, only when the picture is under 30 KB) | none (shown in the report and the replay) |
+| `emulation-stopped` | `reason` `wine-timeout` | incomplete (the program was still running at the 12 s limit) |
+
+The registry diff (`registry` source) is computed inside the Wine container before it stops: a second start of the same prefix gives the `system.reg`/`user.reg` copies to compare against, so what Wine rewrites at every start is in both.
 
 ### `static` (oletools, pdfid, LnkParse3, pefile, capa, YARA, signature checks)
 
@@ -171,9 +176,22 @@ All have `indicator` (or `technique` / `tool`) text. Static evidence adds Twilig
 
 Every upload is an **item**; an archive or an email adds one **child item** per entry or attachment (SPEC 5.3), and each child goes through its own detonate container. Caps over the whole job: 50 entries, 50 MB unpacked, ratio ≤ 100:1 per entry, archives nested at most 3 levels (the uploaded archive is level 1), 180 s. Evidence of a child carries `item` (its index; the upload is 0 and untagged). The verdict is one `evaluate` over every item's evidence, so its depth is the deepest finding of any child and its signals are the union. A cap that stops unpacking or running an item adds an `emulation-stopped` item, which gives the `incomplete` signal.
 
-`emulation-stopped` `reason` values the controller adds: `unpack-entries`, `unpack-bytes`, `unpack-ratio`, `unpack-encrypted`, `unpack-error` (the unpacker, from the runner), `unpack-depth`, `unpack-limit`, `job-budget` (the pipeline refused to run a child), `browser-failed`, `browser-timeout`, `libreoffice-failed`, `libreoffice-timeout`, `olevba-failed`, `pdfid-failed`, `emulator-failed`, `emulator-timeout`, `emulator-error <where>` and `runner-no-result`.
+`emulation-stopped` `reason` values the controller adds: `unpack-entries`, `unpack-bytes`, `unpack-ratio`, `unpack-encrypted`, `unpack-error` (the unpacker, from the runner), `unpack-depth`, `unpack-limit`, `job-budget` (the pipeline refused to run a child), `browser-failed`, `browser-timeout`, `libreoffice-failed`, `libreoffice-timeout`, `olevba-failed`, `pdfid-failed`, `emulator-failed`, `emulator-timeout`, `emulator-error <where>` and `runner-no-result`. The M4b chain adds `job-budget` (a step no longer fitted in the 180 s job: Wine, emulation, static, generic or the parser), `unpack-depth` (for an executable nested more than three levels), `dotnet-static-only` (a .NET assembly is read with dnfile and not run), `wine-timeout`, `capa-failed`, `yara-failed`, `parser-failed` (three crashing parsers) and `parser-incomplete` (a parser reported the `incomplete` signal).
 
 Static items added by the M4 runners (all `source` `static`): pdfid names `/JS /JavaScript /OpenAction /AA /Launch /EmbeddedFile /RichMedia /XFA` give `exploit-indicator`; olevba `AutoExec` rows give `exploit-indicator`, `Suspicious` and `IOC` rows `suspicious`, encoded-string rows `obfuscation`; PowerShell text hits give `obfuscation` (base64 decoding, encoded command, character-code strings), `hidden-command` (hidden window, execution-policy bypass) and `suspicious` (download cradle); an email link whose text names another host than its target, or that points at a bare address, gives `phishing-indicator`.
+
+Static items added by the M4b chain ([SPEC §6.6](../SPEC.md#66-compatibility-r-t2); `backend/detonation/{identify,unwrap,static,wine,chain}.mjs`). All add Twilight signals only:
+
+| Producer | Items |
+|---|---|
+| Identify (pefile, LIEF, osslsigncode) | `identify` `unsigned` for a missing or invalid Authenticode signature; `static` `obfuscation` for a packer name or a high-entropy code section |
+| .NET (dnfile) | `emulation-stopped` `dotnet-static-only`; `suspicious` for P/Invoke imports such as `VirtualAlloc`; `obfuscation` when most names are unreadable |
+| capa | A rule counts only when it says something on its own: `anti-analysis/packer` gives `obfuscation`, other `anti-analysis` gives `anti-analysis`, `host-interaction/uac` gives `admin-request`, OS-info rules give `system-survey`; `persistence`, `impact`, `c2`, `collection` and any other rule with an ATT&CK technique give `suspicious`. Rules such as "parse PE header" or "contain loop" give nothing |
+| YARA (signature-base) | A rule that names an exploit or CVE gives `exploit-indicator`, a packer or obfuscator `obfuscation`, anything else `suspicious` (at most 10) |
+| Generic (strings, entropy, binwalk) | `obfuscation` for near-random content; `suspicious` for an embedded executable or archive, a Run key in the text, or a Windows shell tool name |
+| Model-written parser (AT-21) | One static item per Twilight signal id the parser reported (`exploit-unproven` gives `exploit-indicator`, `obfuscated` gives `obfuscation`, and so on); ids outside the Twilight list are dropped. `unknown-hosts` becomes `suspicious` because only a run can show a host |
+
+The unwrap step lists its result in the coverage list, never a file name. Parts of a PyInstaller bundle or an Electron app are child items with `path` `inspect`: they are read by the generic step and never run, whatever their type. innoextract lists an installer's files only (its `[Run]` entries are not exposed), and reads Inno Setup up to 6.3.3: a newer installer is a `failed` unwrap step with `unpack-error`, which gives `incomplete`.
 
 ### Coverage events
 
@@ -183,4 +201,4 @@ Static items added by the M4 runners (all `source` `static`): pdfid names `/JS /
 {"item": 2, "parent": 0, "steps": [{"step": "identify", "status": "done", "detail": "Identified as html: Executed on Linux."}, {"step": "run", "status": "done", "detail": "Rendered in headless Chromium with no network; screenshots taken."}]}
 ```
 
-`step` is `identify`, `unwrap`, `run`, `emulate` or `static`; `status` is `done`, `stopped` (ran, then hit a limit: "Stopped at NtQuerySystemInformation after 1200000 instructions"), `skipped` (refused by a cap) or `failed`. `detail` is plain text without a file name or a hash.
+`step` is `identify`, `unwrap`, `run`, `wine`, `emulate`, `static`, `generic` or `parser`; `status` is `done`, `stopped` (ran, then hit a limit: "Stopped at NtQuerySystemInformation after 1200000 instructions"), `skipped` (refused by a cap) or `failed`. `detail` is plain text without a file name or a hash.

@@ -6,8 +6,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { rm, stat } from 'node:fs/promises';
 import { join, posix, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 
-export const ROLES = Object.freeze(['detonate', 'collect', 'analyse']);
+// `wine` is the one role that runs on runc (docs/evidence/gvisor-wsl/PIDS-AND-WINE.md Part B); the controller starts it only when DETONATION_WINE_RUNC=true.
+export const ROLES = Object.freeze(['detonate', 'collect', 'analyse', 'wine']);
 // Containers the controller starts around the analysed ones. They get the same 6.3 flags and the same isolation check but are
 // not receipt roles: `seed` copies the profile into the home volume, `holder` keeps that volume mounted (see `startHome`).
 export const SUPPORT_ROLES = Object.freeze(['seed', 'holder']);
@@ -20,6 +22,7 @@ export const HOLDER_SLEEP_SECONDS = 200;
 const VOLUME_RM_ATTEMPTS = 4;
 const VOLUME_RM_RETRY_MS = 500;
 const LOCK_FILE = fileURLToPath(new URL('../../deploy/detonation/images.lock.json', import.meta.url));
+export const SECCOMP_WINE_FILE = fileURLToPath(new URL('../../deploy/detonation/seccomp-wine.json', import.meta.url));
 // Where `runsc-trace` writes one debug-log directory per container, named by the full container id (daemon.json, docs/SPEC.md 6.4).
 export const RUNSC_LOG_ROOT = '/var/log/runsc';
 const CONTAINER_ID = /^[0-9a-f]{64}$/;
@@ -27,12 +30,16 @@ export const EXIT_REASONS = Object.freeze(['time', 'oom', 'pids-limit']);
 export const LIMITS = Object.freeze({ memoryBytes: 512 * 1024 * 1024, pidsLimit: 512, nproc: 128, nanoCpus: 1_000_000_000, user: '10001:10001' });
 // gVisor ignores the pids cap for processes inside the sandbox and crashes when it is tight. The real process cap is the nproc ulimit;
 // `--pids-limit` guards the sentry's host threads and stays at least 4 x nproc (docs/evidence/gvisor-wsl/PIDS-AND-WINE.md A).
+// runc enforces the cap on real processes and the Wine seccomp profile guards the rest (PIDS-AND-WINE.md B). The Wine server and its helpers
+// use well under 128; nproc stays at 128 like every role.
+export const WINE_PIDS_LIMIT = 128;
+export const pidsLimitFor = role => (role === 'wine' ? WINE_PIDS_LIMIT : LIMITS.pidsLimit);
 export const JOB_LABEL = 'detonation-ocean.job';
 export const ROLE_LABEL = 'detonation-ocean.role';
-export const ROLE_RUNTIME = Object.freeze({ detonate: 'runsc-trace', collect: 'runsc', analyse: 'runsc', seed: 'runsc', holder: 'runsc' });
+export const ROLE_RUNTIME = Object.freeze({ detonate: 'runsc-trace', collect: 'runsc', analyse: 'runsc', wine: 'runc', seed: 'runsc', holder: 'runsc' });
 // Image name in images.lock.json that each role must run. The seed and holder run the same image as the job's detonate step.
 const ROLE_IMAGE = Object.freeze({
-  detonate: 'detonation-ocean/detonate', collect: 'detonation-ocean/collect', analyse: 'detonation-ocean/analyse',
+  detonate: 'detonation-ocean/detonate', collect: 'detonation-ocean/collect', analyse: 'detonation-ocean/analyse', wine: 'detonation-ocean/wine',
   seed: 'detonation-ocean/detonate', holder: 'detonation-ocean/detonate',
 });
 const KILL_GRACE_MS = 10_000;
@@ -43,11 +50,13 @@ const SECRET_NAME_RE = /VULTR_|KEY|TOKEN|SECRET/;
 const PUBLIC_IMAGE_VARS = [(name, value) => name === 'GPG_KEY' && /^(?:[0-9A-F]{40})?$/.test(value)];
 const NO_NEW_PRIVILEGES = ['no-new-privileges:true', 'no-new-privileges=true', 'no-new-privileges'];
 // The only host files a container may see, always `<jobDir>/<name>` (6.3).
-const JOB_FILES = { seed: 'seed', sample: 'sample.bin', manifest: 'seed-manifest.json', evidence: 'evidence.json', diff: 'diff.json', static: 'static.json', script: 'script.py' };
+// `parser` is the head of a child file for the parser loop (jobs.mjs); the uploaded file itself is `sample`.
+const JOB_FILES = { seed: 'seed', sample: 'sample.bin', parser: 'parser-sample.bin', manifest: 'seed-manifest.json', evidence: 'evidence.json', diff: 'diff.json', static: 'static.json', script: 'script.py' };
 const ROLE_BINDS = {
   seed: [['seed', '/seed']],
   holder: [],
   detonate: [['sample', '/in/sample']],
+  wine: [['sample', '/in/sample']],
   collect: [['manifest', '/in/seed-manifest.json']],
   analyse: [['evidence', '/in/evidence.json'], ['diff', '/in/diff.json'], ['static', '/in/static.json'], ['script', '/in/script.py']],
 };
@@ -90,17 +99,27 @@ export const allowedEnv = (itemIndex = 0) => ({
   HOME: '/home/dana', USER: 'dana', PATH: '/usr/local/bin:/usr/bin:/bin', LANG: 'C.UTF-8', DETONATION_SANDBOX: '1', JOB_ITEM: String(checkCounter('itemIndex', itemIndex, 0)),
 });
 
+// Wine's prefix (registry, C: drive) is copied here at the start of a run. It must be executable (Wine maps its DLLs from it) and owned by the sandbox user.
+const WINE_PREFIX_TMPFS = 'rw,exec,nosuid,nodev,size=192m,uid=10001,gid=10001,mode=0700';
+
 export const tmpfsFor = role => ({
   '/tmp': 'rw,nosuid,nodev,size=64m',
-  ...(checkRole(role, ALL_ROLES) === 'detonate' || SUPPORT_ROLES.includes(role) ? {} : { '/out': 'rw,nosuid,nodev,noexec,size=8m' }),
+  ...(checkRole(role, ALL_ROLES) === 'wine' ? { '/prefix': WINE_PREFIX_TMPFS } : {}),
+  ...(['detonate', 'wine'].includes(role) || SUPPORT_ROLES.includes(role) ? {} : { '/out': 'rw,nosuid,nodev,noexec,size=8m' }),
 });
 
-/** Bind and volume mounts per role (6.3). Every bind source is `<jobDir>/<fixed name>`; callers cannot name a host path. */
-export function mountsFor(jobId, role, jobDir) {
+/**
+ * Bind and volume mounts per role (6.3). Every bind source is `<jobDir>/<fixed name>`; callers cannot name a host path.
+ * `parserSample` ('sample' for the upload, 'parser' for a child's head) makes an `analyse` container a parser run: it sees only its script and
+ * that file at /in/sample, not the job's evidence.
+ */
+export function mountsFor(jobId, role, jobDir, { parserSample } = {}) {
   const fs = checkJobDir(jobDir, jobId);
   const home = homeVolumeName(jobId);
-  const binds = ROLE_BINDS[checkRole(role, ALL_ROLES)].map(([key, target]) => ({ type: 'bind', source: fs.join(jobDir, JOB_FILES[key]), target, readOnly: true }));
-  if (role === 'detonate' || role === 'seed') return [...binds, { type: 'volume', source: home, target: '/home/dana', readOnly: false }];
+  const parser = role === 'analyse' && ['sample', 'parser'].includes(parserSample);
+  const keys = parser ? [['script', '/in/script.py'], [parserSample, '/in/sample']] : ROLE_BINDS[checkRole(role, ALL_ROLES)];
+  const binds = keys.map(([key, target]) => ({ type: 'bind', source: fs.join(jobDir, JOB_FILES[key]), target, readOnly: true }));
+  if (role === 'detonate' || role === 'seed' || role === 'wine') return [...binds, { type: 'volume', source: home, target: '/home/dana', readOnly: false }];
   if (role === 'collect' || role === 'holder') return [{ type: 'volume', source: home, target: '/home/dana', readOnly: true }, ...binds];
   return binds;
 }
@@ -120,9 +139,9 @@ export const quotaHomeVolumeCreateArgs = jobId => [
 ];
 
 /** `docker create` arguments for one container. Every isolation flag of 6.3 lives here so a test can pin them. */
-export function buildContainerArgs({ jobId, role, image, jobDir, itemIndex = 0, attempt = 1, entrypoint, command = [] }) {
+export function buildContainerArgs({ jobId, role, image, jobDir, itemIndex = 0, attempt = 1, entrypoint, command = [], parserSample }) {
   if (typeof image !== 'string' || !image || image.startsWith('-')) throw new Error('image must be a non-empty image reference.');
-  const mounts = mountsFor(jobId, role, jobDir).flatMap(({ type, source, target, readOnly }) =>
+  const mounts = mountsFor(jobId, role, jobDir, { parserSample }).flatMap(({ type, source, target, readOnly }) =>
     ['--mount', `type=${type},src=${source},dst=${target}${readOnly ? ',readonly' : ''}`]);
   return [
     'create', '--pull', 'never', '--name', containerName(jobId, role, itemIndex, attempt),
@@ -131,9 +150,10 @@ export function buildContainerArgs({ jobId, role, image, jobDir, itemIndex = 0, 
     '--read-only',
     '--cap-drop', 'ALL',
     '--security-opt', 'no-new-privileges:true',
+    ...(role === 'wine' ? ['--security-opt', `seccomp=${SECCOMP_WINE_FILE}`] : []),
     '--user', LIMITS.user,
     '--ulimit', `nproc=${LIMITS.nproc}:${LIMITS.nproc}`,
-    '--pids-limit', String(LIMITS.pidsLimit),
+    '--pids-limit', String(pidsLimitFor(role)),
     '--memory', '512m', '--memory-swap', '512m',
     '--cpus', '1',
     '--log-driver', 'none',
@@ -338,18 +358,46 @@ const isEmpty = value => value == null || (Array.isArray(value) ? value.length =
 const isNprocOnly = ulimits => Array.isArray(ulimits) && ulimits.length === 1 && ulimits[0].Name === 'nproc' && ulimits[0].Soft === LIMITS.nproc && ulimits[0].Hard === LIMITS.nproc;
 const joinsOtherNamespace = mode => /^(host|container:)/.test(mode ?? '');
 
+let wineProfile;
+/** The Wine seccomp profile as parsed JSON, read once; null when the file is unreadable (then no wine container verifies). */
+function loadWineProfile() {
+  try {
+    return (wineProfile ??= JSON.parse(readFileSync(SECCOMP_WINE_FILE, 'utf8')));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Docker shows a `seccomp=<file>` option in SecurityOpt as the profile's JSON text. Every role shows `no-new-privileges` and nothing else,
+ * except `wine`, which also shows seccomp-wine.json's profile (compared as JSON, so formatting does not matter).
+ */
+function securityOptOk(options, role, expected = loadWineProfile()) {
+  if (!Array.isArray(options)) return false;
+  const seccomp = options.filter(option => String(option).startsWith('seccomp='));
+  const rest = options.filter(option => !String(option).startsWith('seccomp='));
+  if (rest.length !== 1 || !NO_NEW_PRIVILEGES.includes(rest[0])) return false;
+  if (role !== 'wine') return seccomp.length === 0;
+  if (seccomp.length !== 1 || !expected) return false;
+  try {
+    return isDeepStrictEqual(JSON.parse(seccomp[0].slice('seccomp='.length)), expected);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Throws unless the container shows every flag of 6.3, the role's runtime and mount list (derived from `jobDir`, never
  * from the caller), nothing extra (devices, binds, host namespaces, other security options) and no secret in its
  * environment. `secrets` are values that must not appear in any variable. The image must be the one pinned for the role in
  * `imageLock` (images.lock.json; tests inject it). The exit code is not checked: a killed sample is classified by `classifyExit`.
  */
-export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 0, attempt = 1, secrets = [], imageLock: lock = loadImageLock() }) {
+export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 0, attempt = 1, secrets = [], imageLock: lock = loadImageLock(), parserSample, seccompProfile }) {
   const container = JSON.parse(inspectJson)?.[0];
   const host = container?.HostConfig ?? {};
   const networks = Object.keys(container?.NetworkSettings?.Networks ?? {});
   const labels = container?.Config?.Labels ?? {};
-  const expectedMounts = mountsFor(jobId, role, jobDir);
+  const expectedMounts = mountsFor(jobId, role, jobDir, { parserSample });
   const wantTmpfs = Object.entries(tmpfsFor(role));
   const gotTmpfs = host.Tmpfs ?? {};
   const mounts = (container?.Mounts ?? []).filter(mount => mount.Type !== 'tmpfs');
@@ -371,13 +419,13 @@ export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 
   if (host.ReadonlyRootfs !== true) problems.push('read-only-root');
   if (!Array.isArray(host.CapDrop) || !host.CapDrop.some(cap => String(cap).toUpperCase() === 'ALL')) problems.push('cap-drop');
   if (host.Privileged === true || host.CapAdd?.length) problems.push('privileged');
-  if (!Array.isArray(host.SecurityOpt) || host.SecurityOpt.length !== 1 || !NO_NEW_PRIVILEGES.includes(host.SecurityOpt[0])) problems.push('security-opt');
+  if (!securityOptOk(host.SecurityOpt, role, seccompProfile)) problems.push('security-opt');
   if (!isEmpty(host.Devices)) problems.push('devices');
   if ([host.PidMode, host.IpcMode, host.UsernsMode].some(joinsOtherNamespace)) problems.push('namespaces');
   if (![host.Binds, host.VolumesFrom, host.Links].every(isEmpty)) problems.push('binds');
   if (host.LogConfig?.Type !== 'none') problems.push('log-driver');
   if (container?.Config?.User !== LIMITS.user) problems.push('user');
-  if (host.PidsLimit !== LIMITS.pidsLimit) problems.push('pids-limit');
+  if (host.PidsLimit !== pidsLimitFor(role)) problems.push('pids-limit');
   if (!isNprocOnly(host.Ulimits)) problems.push('nproc');
   if (host.Memory !== LIMITS.memoryBytes) problems.push('memory');
   if (host.MemorySwap !== LIMITS.memoryBytes) problems.push('memory-swap');

@@ -78,8 +78,10 @@ const python = process.platform === 'win32' ? 'python' : 'python3';
 function runWithoutSandbox(command, args) {
   const env = { ...process.env };
   delete env.DETONATION_SANDBOX;
-  const result = spawnSync(command, args, { cwd: root, env, timeout: 2000, stdio: 'ignore' });
-  assert.equal(result.error, undefined, 'finished within 2 s');
+  // The guard returns before any work (loop.js would run for good without it). The limit is generous because the suite runs many test files at once, and
+  // starting an interpreter under that load has taken over 2 s.
+  const result = spawnSync(command, args, { cwd: root, env, timeout: 15_000, stdio: 'ignore' });
+  assert.equal(result.error, undefined, 'finished before the 15 s limit');
   assert.equal(result.status, 0);
 }
 

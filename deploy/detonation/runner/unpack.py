@@ -6,6 +6,9 @@ gzipped: neutral names keep archive entry names out of paths, and gzip keeps the
 archive to the file diff (a PE, an ELF, a shebang script or a .zip added to the home volume reads as a second stage or a staged
 archive). Each is listed with its original name, size and first bytes so the controller can type it. The depth cap (3) is the
 controller's: it knows how deep each archive is.
+
+identify.py and unwrap.py import this module for `store`, `destination` and `unpack_zip` (installers and self-extracting archives are read
+with 7zz exactly like a zip).
 """
 import base64
 import email
@@ -135,4 +138,5 @@ def main():
     finish(args, unpack=unpack)
 
 
-main()
+if __name__ == "__main__":
+    main()

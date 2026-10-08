@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const lock = JSON.parse(readFileSync(fileURLToPath(new URL('../../../../deploy/detonation/images.lock.json', import.meta.url)), 'utf8'));
 // The seed and holder run the detonate image.
-const imageOf = { detonate: 'detonate', collect: 'collect', analyse: 'analyse', seed: 'detonate', holder: 'detonate' };
+const imageOf = { detonate: 'detonate', collect: 'collect', analyse: 'analyse', wine: 'wine', seed: 'detonate', holder: 'detonate' };
 
 for (const [fixture, image] of Object.entries(imageOf)) {
   const file = `${here}${fixture}.json`;

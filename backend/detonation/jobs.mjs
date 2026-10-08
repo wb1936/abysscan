@@ -8,7 +8,7 @@ import { dirname, join, relative, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
-import { runAnalysis } from './analysis-loop.mjs';
+import { runAnalysis, runParserLoop } from './analysis-loop.mjs';
 import { REAP_MAX_AGE_MS, dockerExec, reap, runSeed, startHome, teardown } from './containers.mjs';
 import { detectType, sizeTier } from './filetype.mjs';
 import { evaluate } from './findings.mjs';
@@ -18,6 +18,7 @@ import { buildReceipt, compareCanary, hashFile, receiptAllowsDone, validateRecei
 import * as replay from './replay.mjs';
 import { MAX_DEPTH, MAX_ENTRIES, MAX_UNPACKED_BYTES } from './runner-result.mjs';
 import { createStages, runnerKind } from './stages.mjs';
+import { mapParserSignals } from './static.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const SEED_SOURCE = join(root, 'deploy/detonation/seed/home/dana');
@@ -37,7 +38,9 @@ const ARTIFACT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.(?:png|svg|json|txt|csv)$
 const SECRET_NAME_RE = /KEY|TOKEN|SECRET/;
 const PATH_LABELS = { run: 'Executed on Linux', wine: 'Ran under Wine', emulate: 'Emulated', inspect: 'Inspected' };
 const STAGE_EVENTS = new Set(['coverage', 'parser-attempt']);
-const EMULATED_TYPES = new Set(['exe']); // typed 'wine' by filetype.mjs; the Wine step is not built, so Speakeasy emulates them
+const EMULATED_TYPES = new Set(['exe', 'dll']); // typed 'wine' by filetype.mjs; Speakeasy emulates them when Wine is not approved or could not run them
+const HEAD_BYTES = 4096;
+const PARSER_MIN_MS = 45_000; // one 30 s parser run plus a model call must fit before the reserve for collecting, analysing and explaining
 const ITEM_RESERVE_MS = 70_000; // left for collecting, analysing and explaining when children are detonated one after another
 // The detonating cap (CAPS_MS.detonate) is the container's wall clock; create, inspect and a confirmed kill happen around it.
 const DETONATE_GRACE_MS = 5_000;
@@ -55,10 +58,14 @@ export class JobError extends Error {
 
 const sha256 = data => createHash('sha256').update(data);
 
-/** The run path of a detected type (5.2, 6.6): inspect-only for an unsupported type or a file over 10 MB, Speakeasy for the exe types. */
-function pathFor(found, tier) {
+/**
+ * The run path of a detected type (5.2, 6.6): inspect-only for an unsupported type or a file over 10 MB. A Windows type is 'wine' only when
+ * DETONATION_WINE_RUNC=true; without it the exe types are emulated and the other Windows types (msi, bat, vbs, hta) are inspected only.
+ */
+function pathFor(found, tier, wineApproved) {
   const path = tier === 'static' || !found.supported ? 'inspect' : found.path;
-  return path === 'wine' && EMULATED_TYPES.has(found.detectedType) ? 'emulate' : path;
+  if (path !== 'wine' || wineApproved) return path;
+  return EMULATED_TYPES.has(found.detectedType) ? 'emulate' : 'inspect';
 }
 
 const safeExtension = name => (/^[a-z0-9_+-]{0,12}$/.test(name) ? name : '');
@@ -189,6 +196,8 @@ function normaliseEvidence(items) {
  *   analyse(ctx)    -> runAnalysis result (attempts, artifacts, explanation, modelAvailable) plus {containers}
  *   explain(ctx)    -> {text, modelAvailable}
  *   runScript(code) -> {exitCode, stderr, artifacts}             used by the default analyse
+ *   parse(ctx)      -> {ok, modelAvailable, attempts, signals}   the model-written parser for an unknown format (ctx.parser.bytes; SPEC 6.6 Generic)
+ * detonate may also return {artifacts: {name: Buffer}, label, path, identify, parse: {bytes}} (stages.mjs, chain.mjs).
  * `containers` are verifyIsolation records plus `exit` (receipts.mjs). detonate, collect, parseTrace and runScript default to
  * the Docker and gVisor stages of stages.mjs.
  */
@@ -197,6 +206,7 @@ export function defaultStages(env = process.env) {
     ...createStages({ env }),
     analyse: ctx => runAnalysis({ verdict: ctx.verdict, evidenceSummary: ctx.evidence, diffSummary: ctx.diffSummary, staticResults: ctx.staticResults, model: ctx.model, runScript: ctx.runScript, emit: ctx.emitAttempt }),
     explain: ctx => ({ text: ctx.analysis.explanation, modelAvailable: ctx.analysis.modelAvailable }),
+    parse: ctx => runParserLoop({ bytes: ctx.parser.bytes, model: ctx.model, runScript: ctx.runScript, emit: ctx.emitAttempt }),
   };
 }
 
@@ -219,6 +229,7 @@ export function createJobController({
   const caps = { ...CAPS_MS, ...capOverrides };
   const limits = { ...LIMITS_DEFAULT, ...limitOverrides };
   const enabled = env.DETONATION_ENABLED === 'true';
+  const wineApproved = env.DETONATION_WINE_RUNC === 'true';
   const key = parseKey(env.UPLOAD_ENCRYPTION_KEY);
   const redact = createRedactor(env);
   const seedImage = env.DETONATION_SEED_IMAGE || env.DETONATION_DETONATE_IMAGE || 'detonation-ocean/detonate';
@@ -296,7 +307,7 @@ export function createJobController({
     const abort = new AbortController();
     const model = { available: () => inference.available(), complete: (messages, options) => { ctx.inferenceCalls += 1; return inference.complete(messages, options); } };
     const ctx = {
-      jobId, jobDir, docker, clock, caps, signal: abort.signal, containers: [], evidence: [], inferenceCalls: 0, itemIndex: 0,
+      jobId, jobDir, docker, clock, caps, signal: abort.signal, containers: [], evidence: [], inferenceCalls: 0, itemIndex: 0, counters: { analyse: 0 },
       paths: { sample: join(jobDir, 'sample.bin'), manifest: join(jobDir, 'seed-manifest.json') },
       canaryToken: newCanaryToken(), model, runScript: code => stages.runScript(code, ctx),
       emit: (event, data) => { if (STAGE_EVENTS.has(event)) emit(job, event, data); },
@@ -304,6 +315,7 @@ export function createJobController({
     };
     const replayId = desktopHub ? newReplayId() : null; // not the job id: the job id is not a secret, a replay must not be readable with it
     let failure = null;
+    let analysisArtifacts = [];
     let failedEmitted = false;
     let hostBefore = null;
     let slot = false;
@@ -330,10 +342,11 @@ export function createJobController({
       }
       const found = detectType(sealed.detectable, claimedName);
       const tier = sizeTier(sealed.size);
-      const path = pathFor(found, tier);
+      const path = pathFor(found, tier, wineApproved);
       const extension = safeExtension(found.claimedExtension);
       ctx.typed = { detectedType: found.detectedType, claimedExtension: extension, path, mismatch: found.mismatch, sizeTier: tier };
       ctx.sizeBytes = sealed.size;
+      ctx.head = Buffer.from(sealed.detectable.subarray(0, HEAD_BYTES)); // lets the compatibility chain recognise an .asar archive
       ctx.sampleSha256 = sealed.sha256; // memory only: dedup within the job (5.4)
       setStage(job, 'typed');
       emit(job, 'typed', {
@@ -353,32 +366,82 @@ export function createJobController({
 
       setStage(job, 'detonating');
       await guard(() => seedHome(ctx), caps.prep, 'detonating');
-      const items = [{ index: 0, parent: null, depth: 1, typed: ctx.typed, supported: found.supported }];
+      const items = [{ index: 0, parent: null, depth: 1, typed: ctx.typed, supported: found.supported, head: ctx.head }];
       const produced = []; // what the runners mapped, and what the pipeline itself refused to run (5.3)
       const queue = [items[0]];
       const unpacked = { entries: 0, bytes: 0 };
       ctx.budget = { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES };
+      const reserveMs = Math.min(ITEM_RESERVE_MS, caps.job * 0.4);
+      ctx.timeLeftMs = () => caps.job - (now() - slotAt) - reserveMs; // what the compatibility chain may still spend on steps (chain.mjs)
       const refuse = (item, reason, detail) => {
         const at = clock().toISOString();
         produced.push(...tagged([{ source: 'static', kind: 'emulation-stopped', detail, at, reason }], item.index));
         return { step: 'run', status: 'skipped', detail };
       };
+      const storeArtifact = (name, data) => {
+        const used = [...job.artifacts.values()].reduce((sum, buffer) => sum + buffer.length, 0);
+        if (!ARTIFACT_RE.test(name) || !Buffer.isBuffer(data) || used + data.length > MAX_ARTIFACT_BYTES) return false;
+        job.artifacts.set(name, data);
+        return true;
+      };
+      // SPEC 6.6 Generic: the model writes a parser for a format nobody knows. It adds Twilight signals only (static evidence).
+      const parseUnknown = async (item, itemCtx, bytes) => {
+        const deadline = slotAt + caps.job - reserveMs;
+        const at = () => clock().toISOString();
+        if (!stages.parse || deadline - now() < PARSER_MIN_MS) {
+          return {
+            evidence: [{ source: 'static', kind: 'emulation-stopped', detail: 'The model-written parser was not run: the job time budget was used.', at: at(), reason: 'job-budget' }],
+            step: { step: 'parser', status: 'skipped', detail: 'Parser: skipped (job time budget).' },
+          };
+        }
+        const parserCtx = { ...itemCtx, parser: { file: item.index === 0 ? 'sample' : 'parser', bytes } };
+        parserCtx.runScript = code => (now() > deadline ? Promise.resolve({ exitCode: 124, stderr: 'The job time budget ran out.', artifacts: {} }) : stages.runScript(code, parserCtx));
+        parserCtx.model = { available: () => model.available(), complete: (messages, options) => (now() > deadline ? Promise.reject(new Error('The job time budget ran out.')) : model.complete(messages, options)) };
+        parserCtx.emitAttempt = attempt => ctx.emitAttempt(item.index ? { ...attempt, item: item.index } : attempt);
+        const outcome = await guard(() => stages.parse(parserCtx), Math.max(1_000, deadline - now() + 45_000), 'detonating');
+        if (outcome?.modelAvailable === false) return { evidence: [], step: { step: 'parser', status: 'skipped', detail: 'Parser: skipped (no model is available).' } };
+        if (outcome?.ok === true) {
+          const signals = Array.isArray(outcome.signals) ? outcome.signals : [];
+          return {
+            evidence: mapParserSignals(signals, { at: at() }),
+            step: { step: 'parser', status: 'done', detail: `A model-written parser ran (${outcome.attempts?.length ?? 1} attempt(s)) and reported ${signals.length} signal(s).` },
+          };
+        }
+        return {
+          evidence: [{ source: 'static', kind: 'emulation-stopped', detail: 'The model-written parser did not produce a result.', at: at(), reason: 'parser-failed' }],
+          step: { step: 'parser', status: 'failed', detail: `The model-written parser did not produce a result after ${outcome?.attempts?.length ?? 0} attempt(s).` },
+        };
+      };
       while (queue.length) {
         const item = queue.shift();
-        const itemCtx = item.index === 0 ? ctx : { ...ctx, itemIndex: item.index, typed: item.typed, item: { from: item.from }, budget: { entries: MAX_ENTRIES - unpacked.entries, bytes: MAX_UNPACKED_BYTES - unpacked.bytes } };
+        const budget = { entries: MAX_ENTRIES - unpacked.entries, bytes: MAX_UNPACKED_BYTES - unpacked.bytes };
+        const itemCtx = item.index === 0 ? ctx : { ...ctx, itemIndex: item.index, typed: item.typed, item: { from: item.from, head: item.head }, budget };
+        itemCtx.unwrapDepthExceeded = item.depth > MAX_DEPTH; // the chain reads these two from the context it is given
         const kind = runnerKind(item.typed);
         const container = kind === 'zip' || kind === 'eml';
         let refused = null;
-        if (item.index > 0 && now() - slotAt + caps.detonate + DETONATE_GRACE_MS > caps.job - Math.min(ITEM_RESERVE_MS, caps.job * 0.4)) refused = refuse(item, 'job-budget', 'Not run: the job time budget was used.');
+        if (item.index > 0 && now() - slotAt + caps.detonate + DETONATE_GRACE_MS > caps.job - reserveMs) refused = refuse(item, 'job-budget', 'Not run: the job time budget was used.');
         else if (container && item.depth > MAX_DEPTH) refused = refuse(item, 'unpack-depth', `Not unpacked: archives nested more than ${MAX_DEPTH} levels deep.`);
         else if (container && item.index > 0 && (unpacked.entries >= MAX_ENTRIES || unpacked.bytes >= MAX_UNPACKED_BYTES)) refused = refuse(item, 'unpack-limit', 'Not unpacked: the 50 entry or 50 MB limit was used.');
-        const result = refused ? null : await guard(() => stages.detonate(itemCtx), caps.detonate + DETONATE_GRACE_MS, 'detonating');
+        // The compatibility chain (chain.mjs) runs one container per step, each with its own wall clock; the job cap bounds the sum.
+        const chain = kind === undefined || kind === 'exe';
+        const result = refused ? null : await guard(() => stages.detonate(itemCtx), chain ? caps.job : caps.detonate + DETONATE_GRACE_MS, 'detonating');
         keepContainers(result);
         item.detonation = refused ? undefined : itemCtx.detonation;
         produced.push(...tagged(result?.evidence ?? [], item.index));
-        const label = container ? 'Unpacked' : kind ? PATH_LABELS[item.typed.path] : PATH_LABELS.inspect;
+        for (const [name, data] of Object.entries(result?.artifacts ?? {})) storeArtifact(name, data);
+        if (typeof result?.path === 'string') item.typed.path = result.path; // the route that really ran: Wine can fail and the emulator take over
+        const label = result?.label ?? (container ? 'Unpacked' : kind ? PATH_LABELS[item.typed.path] : PATH_LABELS.inspect);
         const inspectedOnly = { step: 'run', status: 'skipped', detail: 'Inspected only: this type is not run.' };
-        const steps = [{ step: 'identify', status: 'done', detail: `Identified as ${item.typed.detectedType}: ${label}.` }, ...(refused ? [refused] : result?.coverage ?? (item.index > 0 ? [inspectedOnly] : []))];
+        const steps = [
+          { step: 'identify', status: 'done', detail: `Identified as ${item.typed.detectedType}: ${label}.${result?.identify ? ` ${result.identify}.` : ''}` },
+          ...(refused ? [refused] : result?.coverage ?? (item.index > 0 ? [inspectedOnly] : [])),
+        ];
+        if (result?.parse) {
+          const parsed = await parseUnknown(item, itemCtx, result.parse.bytes);
+          produced.push(...tagged(parsed.evidence, item.index));
+          steps.push(parsed.step);
+        }
         if (refused || Array.isArray(result?.coverage) || item.index > 0) emit(job, 'coverage', { item: item.index, parent: item.parent, steps });
         if (!Array.isArray(result?.children)) continue;
         unpacked.entries += result.children.length;
@@ -386,8 +449,12 @@ export function createJobController({
         for (const child of result.children) {
           const childFound = detectType(child.head, child.name);
           const childTier = sizeTier(child.size);
-          const typed = { detectedType: childFound.detectedType, claimedExtension: safeExtension(childFound.claimedExtension), path: pathFor(childFound, childTier), mismatch: childFound.mismatch, sizeTier: childTier };
-          const next = { index: items.length, parent: item.index, depth: item.depth + 1, typed, supported: childFound.supported && childTier !== 'static', from: child.path };
+          // Parts of a PyInstaller bundle or an Electron app are read, never run: the type stays what it is, the path is inspect.
+          const typed = {
+            detectedType: childFound.detectedType, claimedExtension: safeExtension(childFound.claimedExtension), mismatch: childFound.mismatch, sizeTier: childTier,
+            path: child.inspectOnly ? 'inspect' : pathFor(childFound, childTier, wineApproved), ...(child.inspectOnly ? { inspectOnly: true } : {}),
+          };
+          const next = { index: items.length, parent: item.index, depth: item.depth + 1, typed, supported: childFound.supported && childTier !== 'static', from: child.path, head: child.head };
           items.push(next);
           queue.push(next);
         }
@@ -417,13 +484,13 @@ export function createJobController({
       for (const item of evidence) emit(job, 'evidence', item);
       // One verdict over every item's evidence is the deepest child verdict: depth is the deepest finding of any item (5.3, 6.5).
       // An archive that was unpacked has been run, so a root typed 'inspect' is not inspect-only when a runner handled anything.
-      const evaluatedPath = path === 'inspect' && items.some(item => item.detonation?.runnable) ? 'run' : path;
+      const evaluatedPath = ctx.typed.path === 'inspect' && items.some(item => item.detonation?.runnable) ? 'run' : ctx.typed.path;
       ctx.verdict = evaluate({ evidence, path: evaluatedPath, complete: !truncated, seedManifest: ctx.seedManifest, canaryTokens: [ctx.canaryToken] });
       for (const id of ctx.verdict.signals) emit(job, 'signal', { id, evidenceIds: [] });
       for (const { id, depth, family, evidenceIds } of ctx.verdict.findings) emit(job, 'finding', { id, depth, family, creature: creatureName(id), evidenceIds });
       if (desktopHub) {
         try {
-          await replay.publish(replayId, replay.evidenceToPatches(evidence, { path, label: PATH_LABELS[path] }), { hub: desktopHub });
+          await replay.publish(replayId, replay.evidenceToPatches(evidence, { path: ctx.typed.path, label: PATH_LABELS[ctx.typed.path] }), { hub: desktopHub });
         } catch (error) {
           log({ job: jobId, error: `replay: ${error?.name ?? 'Error'}` });
         }
@@ -432,12 +499,7 @@ export function createJobController({
       setStage(job, 'analysing', { attempt: 1 });
       ctx.analysis = await guard(() => stages.analyse(ctx), caps.analyse, 'analysing');
       keepContainers(ctx.analysis);
-      let stored = 0;
-      for (const [name, data] of Object.entries(ctx.analysis.artifacts ?? {})) {
-        if (!ARTIFACT_RE.test(name) || !Buffer.isBuffer(data) || stored + data.length > MAX_ARTIFACT_BYTES) continue;
-        job.artifacts.set(name, data);
-        stored += data.length;
-      }
+      analysisArtifacts = Object.entries(ctx.analysis.artifacts ?? {}).filter(([name, data]) => storeArtifact(name, data)).map(([name]) => name);
 
       setStage(job, 'explaining');
       const explanation = await guard(() => stages.explain(ctx), caps.explain, 'explaining');
@@ -477,7 +539,7 @@ export function createJobController({
         emit(job, 'error', { message: job.error });
       } else {
         const attempts = (ctx.analysis.attempts ?? []).map(attempt => ({ ...attempt }));
-        if (ctx.analysis.scriptOk && attempts.length) attempts.at(-1).artifacts = [...job.artifacts.keys()];
+        if (ctx.analysis.scriptOk && attempts.length) attempts.at(-1).artifacts = analysisArtifacts;
         job.report = {
           jobId,
           file: { detectedType: ctx.typed.detectedType, claimedExtension: ctx.typed.claimedExtension, path: ctx.typed.path, sizeBytes: ctx.sizeBytes },

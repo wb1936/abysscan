@@ -31,6 +31,17 @@ import { loadScenarioKinds } from './backend/sandbox/scenarios.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 const LOOPBACK_PEERS = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const MAX_JSON_BYTES = 2048;
+// Behind Caddy the peer is loopback and the last X-Forwarded-For entry is the address Caddy saw (same rule as backend/detonation/routes.mjs).
+function peerAddress(request) {
+  const peer = request.socket.remoteAddress ?? '';
+  if (!LOOPBACK_PEERS.has(peer)) return peer;
+  return String(request.headers['x-forwarded-for'] ?? '').split(',').at(-1).trim() || peer;
+}
+// Detonation replay runs (backend/detonation/jobs.mjs newReplayId) are 40 random characters of a-z2-7. Only the controller creates one, by
+// publishing; a subscriber to an unknown one gets 404 and no hub entry, so callers cannot fill the hub's run slots.
+const REPLAY_RUN_RE = /^[a-z2-7]{40}$/;
+const REPLAY_SUBSCRIBERS_PER_RUN = 4;
+const REPLAY_SUBSCRIBERS_PER_IP = 4;
 const TRAINING_ROUTES = new Set([
   '/api/training/scenarios', '/api/training/start', '/api/training/view',
   '/api/training/action', '/api/training/reset', '/api/training/close',
@@ -280,6 +291,7 @@ export function createAppServer({
   const sandboxMode = desktopSandboxMode || 'simulated';
   if (!SANDBOX_MODES.includes(sandboxMode)) throw new TypeError(`DESKTOP_SANDBOX_MODE must be one of: ${SANDBOX_MODES.join(', ')}.`);
   const activeSandboxRuns = new Map();
+  const replaySubscribersByIp = new Map();
   const buildId = computeDesktopBuildId(root);
   const templateShellsEnabled = requestedTemplateShells === true && !hackathonControllerMode && !production && process.env.VULTR_SANDBOX_MODE !== 'vultr';
   if (!SHELL_ORIGIN_RE.test(shellOrigin)) throw new TypeError('shellOrigin must be an http://127.0.0.1:<port> origin.');
@@ -673,9 +685,26 @@ export function createAppServer({
           sendJson(response, 403, { error: 'Local origin required.', code: 'LOCAL_ORIGIN_REQUIRED' });
           return;
         }
+        const replay = REPLAY_RUN_RE.test(run);
+        const ip = replay ? peerAddress(request) : '';
+        if (replay && !desktopEvents.has(run)) {
+          sendJson(response, 404, { error: 'Not found.' });
+          return;
+        }
+        if (replay && (desktopEvents.subscribers(run) >= REPLAY_SUBSCRIBERS_PER_RUN || (replaySubscribersByIp.get(ip) ?? 0) >= REPLAY_SUBSCRIBERS_PER_IP)) {
+          sendJson(response, 503, { error: 'Too many subscribers for this run.', code: 'EVENTS_FULL' });
+          return;
+        }
         const lastEventId = String(request.headers['last-event-id'] || params.get('last') || '').slice(0, 64);
         if (!desktopEvents.subscribe(run, response, lastEventId, { 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': CSP, 'Referrer-Policy': 'no-referrer' })) {
           sendJson(response, 503, { error: 'Too many subscribers for this run.', code: 'EVENTS_FULL' });
+        } else if (replay) {
+          replaySubscribersByIp.set(ip, (replaySubscribersByIp.get(ip) ?? 0) + 1);
+          response.on('close', () => {
+            const left = (replaySubscribersByIp.get(ip) ?? 1) - 1;
+            if (left > 0) replaySubscribersByIp.set(ip, left);
+            else replaySubscribersByIp.delete(ip);
+          });
         }
         return;
       }

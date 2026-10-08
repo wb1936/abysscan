@@ -10,11 +10,11 @@
 | `signal` | `{id, evidenceIds}` | When the rule engine first raises a Twilight signal |
 | `finding` | `{id, depth, family, creature, evidenceIds}` | When the rule engine first raises a finding; the UI plays the bite or eat when it arrives |
 | `analysis-attempt` | `{n, code, exitCode, stderr}` | Each analysis-loop attempt (SPEC §8) |
-| `parser-attempt` | `{n, code, exitCode, stderr}` | Each generic-parser attempt (SPEC §6.6) |
-| `coverage` | `{item, parent, steps: [{step, status, detail}]}` | Coverage list update (SPEC §6.6). One event per item: `item` is 0 for the upload, `parent` is the archive or email item it came from (null for the upload) |
+| `parser-attempt` | `{n, code, exitCode, stderr, item?}` | Each generic-parser attempt (SPEC §6.6). `item` names a child item; it is absent for the upload |
+| `coverage` | `{item, parent, steps: [{step, status, detail}]}` | Coverage list update (SPEC §6.6). One event per item: `item` is 0 for the upload, `parent` is the archive or email item it came from (null for the upload). `step` is `identify`, `unwrap`, `run`, `wine`, `emulate`, `static`, `generic` or `parser` ([EVIDENCE.md](EVIDENCE.md#coverage-events)) |
 | `verdict` | The report `verdict` object (SPEC §5.4) | Once, from the rule engine |
 | `explanation` | `{text, modelAvailable}` | Once |
-| `receipt` | The receipt (SPEC §7.5) | After teardown |
+| `receipt` | The receipt (SPEC §7.5) | After teardown. A job with a Wine step adds `notes: ["Ran under Wine without gVisor: …"]`, and that container shows runtime `runc` and `pidsLimit` 128 |
 | `report` | The full report (SPEC §5.4) | Last event of a `done` job |
 | `error` | `{message}` — never a path, stack trace or container output | On `failed` |
 

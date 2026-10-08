@@ -436,6 +436,9 @@ test('7.4: queued jobs re-check the gate after acquire(); a teardown failure ahe
   });
   await controller.start();
   const first = submit(controller, { ip: '198.51.100.1' });
+  // Sealing the upload is asynchronous, so two jobs submitted together can reach the queue in either order. The second job is submitted
+  // once the first holds the only slot, which is the order this test is about.
+  while (!controller.getJob(first.jobId).events.some(item => item.event === 'stage' && item.data.stage === 'detonating')) await new Promise(resolve => setImmediate(resolve));
   const second = submit(controller, { ip: '198.51.100.2' });
   await controller.idle();
   assert.equal(controller.getJob(first.jobId).state, 'failed');
