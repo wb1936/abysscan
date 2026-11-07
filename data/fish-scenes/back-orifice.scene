@@ -1,0 +1,87 @@
+# Back Orifice (1998). A remote-control tool: whoever ran it handed their PC to a stranger on the internet.
+os windows
+about
+  | Back Orifice was glued to a harmless-looking program, such as a game, and mailed around. The game ran normally while a hidden remote-control tool installed itself.
+  | Once it was running, a stranger could use the PC from the internet: open and read files, watch the screen, log every key typed, pop up messages and start programs.
+
+# The decoy game with the trojan joined to it. Windows hides the .exe, so it reads whack-the-mole.
+view bo-game panel
+  title Whack-the-Mole
+  app Whack-the-Mole
+  size 520x360
+  icon program
+  heading Whack-the-Mole
+  | Click the moles as fast as you can. Score: 12
+  button Quit -> close primary
+
+program whack-the-mole whack-the-mole
+  publisher none
+  signed no
+  prompt open-warning
+  description Funny game
+  process " .exe"
+  cpu 3
+  mem 1
+  parent explorer.exe
+  command C:\Windows\System\ .exe
+  startup " .exe" C:\Windows\System\ .exe
+  location HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunServices
+  view bo-game
+
+view bo-msg message
+  title Hello
+  icon info
+  | Hello from your new administrator. I can see your files, your screen and what you type. (Fictional message from the remote controller.)
+  button OK -> close primary
+
+step A friend sends a game
+  look the email and the attachment: whack-the-mole, with a program icon
+  | Sam's message is short and friendly. The attachment looks like a game. Windows hides the end of its name, so you only see whack-the-mole, but it is a program (.exe).
+  | Sam's account may already be infected, which is how it reached Dana. Right-click the file and choose Properties to see "Application".
+file Downloads/whack-the-mole.exe
+  program whack-the-mole
+  size 233472
+mail game
+  from Sam Patel <sam.patel@mailbox.example>
+  subject Funny game, try it
+  attach Downloads/whack-the-mole.exe
+  | Saw this and thought of you. Takes 2 minutes.
+open game
+
+step Windows asks before it runs
+  look the Open File - Security Warning: Publisher "Unknown Publisher", Type "Application"
+  when prompt whack-the-mole
+  | Opening the attachment makes Windows ask whether to run a program from an unknown publisher. A friend's game is not a reason to say yes.
+  | Most victims clicked Run.
+open Downloads/whack-the-mole.exe
+
+step The game works fine
+  look the Whack-the-Mole window
+  when run whack-the-mole
+  | The game really does run, so nothing looks wrong. That is the trick: behind it, a second program installed itself.
+answer run
+
+step A program with a blank name
+  look Task Manager: a process named " .exe" (a space, then .exe), and the same name in Startup apps
+  | Back Orifice copied itself to C:\Windows\System as " .exe". The blank-looking name hides it in a list.
+  | It also added itself to the Windows start-up entry, so it starts every time the PC does.
+open taskmanager
+
+step A stranger takes control
+  look the message box and the programs that open by themselves
+  | Someone on the internet sends commands to port 31337 on this PC. Here the connection is blocked, so this is an illustration of what the victim saw.
+  | A message box appeared from nowhere and programs started by themselves. The attacker could also read files, see the screen and log keys, which the victim never saw.
+attack spyware-surveillance
+  | the files
+  | the screen
+  | every key typed
+  | message boxes
+show bo-msg
+open calculator
+block 192.0.2.77 31337
+# The step is about this window: it comes to the front, as a new pop-up does.
+show bo-msg
+
+lesson
+  | Do not run programs sent by email, even from friends: their account or PC may already be infected.
+  | A program with a blank or odd name in Task Manager is worth asking IT about. Check Properties: Type "Application" means a program, not a document or a game you can trust.

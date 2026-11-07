@@ -1,0 +1,112 @@
+# Ask Toolbar in the Java installer (2005-2015). A pre-ticked box in a trusted security update.
+os windows
+about
+  | Updating Java, which people did for security, showed an offer with the box already ticked: install the Ask Toolbar and make Ask the default search.
+  | Clicking Next without reading installed it, and the browser's search and home page changed to Ask.
+
+# The installer's setup window: three pages, and the offer on page 2 arrives already ticked.
+view java-setup wizard
+  title Java Setup
+  app Java Setup
+  publisher Northgate Runtime Corp
+  page Welcome to Java
+  icon program
+  | Java lets your browser run programs and games. This update fixes security problems.
+  | Click Install to update to Version 8 Update 45.
+  button Install -> next primary
+  button Cancel -> close
+  page Optional software
+  icon info
+  | Java is free. Optional software from our partner helps keep it that way.
+  section Ask Toolbar
+  check [x] Install the Ask Toolbar
+  check [x] Make Ask my default search provider and home page
+  note Both boxes are already ticked. You must untick them yourself to say no.
+  button Next -> next primary
+  button Cancel -> close
+  page Complete
+  icon shield-ok
+  | You have successfully installed Java.
+  | The Ask Toolbar was added to your browser.
+  button Finish -> done primary
+
+# The installer is a genuine, signed update. The risk is the offer inside it, not the program.
+program javaup Java Setup (jre-8u45-setup.exe)
+  publisher Northgate Runtime Corp
+  signed yes
+  prompt open-warning
+  prompt elevation
+  description Java update with the Ask Toolbar offer
+  process AskToolbarUpdater.exe
+  cpu 1
+  mem 24
+  parent jre-8u45-setup.exe
+  command C:\Program Files\Askline\Toolbar\AskToolbarUpdater.exe
+  startup Ask Toolbar Updater C:\Program Files\Askline\Toolbar\AskToolbarUpdater.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  view java-setup
+
+step Dana updates Java, as she should
+  look Software Update, and the notification
+  | Java reminds Dana to update for security. Updating is the right thing to do, and the installer comes from the real publisher.
+update Java 8 Update 45
+  kb JAVA-8u45
+  size 62 MB
+notify settings Java update available
+  | A new version of Java is ready to install. Click to update now.
+file Downloads/jre-8u45-setup.exe
+  program javaup
+  size 1048576
+open updates
+
+step Windows asks before it runs
+  look the Open File warning: Publisher "Northgate Runtime Corp"
+  when prompt javaup
+  | This is the normal Windows check for an installer. The publisher is known and signed, so Dana clicks Run.
+  | That makes the next screens feel just as safe.
+open Downloads/jre-8u45-setup.exe
+
+step The setup page has an offer, already ticked
+  look the Java Setup window: both boxes are ticked
+  when page java-setup 2
+  | Before the update installs, a page offers the Ask Toolbar and Ask as the default search. Both boxes are ticked for you.
+  | Dana lets the installer run and sees the first page.
+answer run
+answer run
+press java-setup next
+
+step Next accepts them
+  look the browser: a toolbar on top, and Ask as the home page
+  when page java-setup 3
+  | Clicking Next, as people do in installers, accepts both offers. Nothing looks wrong, and Java itself still updates.
+  | The browser now has an Ask toolbar, search goes to Ask, and the home page is Ask.
+page ask ask-search.invalid
+  title Ask Search
+  heading Ask
+  toolbar Ask Toolbar
+  toolbar Ask Weather
+  | Ask a question...
+  section Sponsored results
+  tone injected
+  item Cheap flights: compare 40 sites
+  item Free PC speed-up scan
+  item Win a gift card, click here
+  note Ads like these now appear next to your searches. Askline Media is paid for each click.
+homepage ask
+notify browser Default search changed
+  | Your search provider and home page are now ask-search.invalid.
+press java-setup next
+open ask
+
+step A helper keeps running
+  look Task Manager: AskToolbarUpdater.exe, and the start-up list
+  | A small updater starts with Windows. It keeps the toolbar and the search setting in place, so changing them back may not last.
+attack spyware-surveillance
+  | the home page
+  | every search
+  | the search ads
+open taskmanager
+
+lesson
+  | Read every page of an installer before clicking Next, and untick offers you did not ask for.
+  | Choose "Custom" install when there is one: that is where the extras hide.

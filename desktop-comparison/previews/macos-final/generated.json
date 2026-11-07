@@ -90,6 +90,14 @@
       "expected": 1
     },
     {
+      "description": "programs: opening a world file goes through the OS (prompts, programs, read-only PDFs; docs/desktop-parity/PROGRAMS.md)",
+      "expected": 1
+    },
+    {
+      "description": "programs: Get Info on a world file opens the shared Properties dialog",
+      "expected": 1
+    },
+    {
       "description": "mail: scene links and attachments under the body",
       "expected": 1
     },
@@ -310,24 +318,56 @@
       "expected": 1
     },
     {
+      "description": "programs: file icons show the shared type icon",
+      "expected": 1
+    },
+    {
+      "description": "programs: Activity Monitor's Inspect window shows a scene process's parent, command and network",
+      "expected": 1
+    },
+    {
+      "description": "programs: Finder hides a hidden (system) file as it hides dot-files, until Show Hidden Files",
+      "expected": 1
+    },
+    {
+      "description": "programs: Finder item menu Get Info",
+      "expected": 1
+    },
+    {
+      "description": "programs: Finder File > Get Info and ⌘I",
+      "expected": 1
+    },
+    {
+      "description": "programs: Finder background menu Get Info (selection)",
+      "expected": 1
+    },
+    {
       "description": "replay: a new Safari tab opens the world homepage",
       "expected": 1
     },
     {
       "description": "replay: Settings opens the Login Items pane",
       "expected": 1
+    },
+    {
+      "description": "Dock: a full-screen window hides the Dock until the pointer reaches the edge (as macOS does; a ransom or boot screen covers it)",
+      "expected": 1
+    },
+    {
+      "description": "Finder: View > Show All Filename Extensions toggles the shared setting (sys.showExtensions, as Explorer does)",
+      "expected": 1
     }
   ],
   "files": [
     {
       "file": "assets/macos-final.js",
-      "bytes": 2429165,
-      "sha256": "b3273b091a5f0db7b48fd97ae6d287b6b1317d18671aa0b33e1544ceb847a319"
+      "bytes": 2431798,
+      "sha256": "9d5e6e6b7be93dbabb3a1c988a367aa6ebf2df5fdc02b4dbb5fa33701aa4bc6f"
     },
     {
       "file": "index.html",
-      "bytes": 4350,
-      "sha256": "53feb9745cf8c3a889d60e7400ae1a36fe7ac0684c8cebbe85a540d78e77c605"
+      "bytes": 4390,
+      "sha256": "852479dd7e4ed318026635d35ffe6cdeb6109bed7453bbdb9433d8af02babf4f"
     },
     {
       "file": "world-seed.js",
@@ -336,8 +376,13 @@
     },
     {
       "file": "world-model.js",
-      "bytes": 87896,
-      "sha256": "d6b80dab5e4f93b463081099ade0bcd6a022eed972290ff860c23017cafd2009"
+      "bytes": 118404,
+      "sha256": "380750481c47424d99171670bdf87fef055280ca597ee1c88ca11a244a32c579"
+    },
+    {
+      "file": "program-ui.js",
+      "bytes": 58069,
+      "sha256": "895c70d84a51898d961011be7aa987020a387ac74383975b1ed64ffcbb805880"
     },
     {
       "file": "assets/index-BqrKPhU7.css",

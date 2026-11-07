@@ -1,0 +1,117 @@
+# Flashback (2011-2012). The largest Mac infection of its time: a fake Flash installer, later a silent Java exploit.
+os macos
+about
+  | Flashback first posed as a Flash Player installer that asked for the Mac's admin password. In 2012 it used an unpatched Java flaw on hacked websites, so visiting a page was enough.
+  | More than 600,000 Macs ran it. It rerouted clicks on search results through advertisers, who paid for each one.
+
+# The installer wizard: a copy of the look of a plug-in installer, with a training note.
+view flashback-installer wizard
+  title Install Flash Player (training copy)
+  app Installer
+  publisher Example Media Tools
+  page Introduction
+  icon program
+  | Welcome to the Flash Player installer. This is how Flashback's fake installer looked: ordinary pages, then a password request.
+  button Continue -> next primary
+  button Cancel -> close
+  page Install
+  icon gear
+  | The installer will put the plug-in on this Mac. It asked for an administrator name and password first.
+  | Flashback also worked without the password. If the password was refused, it installed itself in the user's own folders instead.
+  button Go Back -> back
+  button Install -> next primary
+  button Cancel -> close
+  page Summary
+  icon shield-bad
+  | The installation was successful.
+  | Nothing visible was added to the Dock. A hidden file called .jupdate and a login helper were installed.
+  button Close -> done primary
+
+# The Java warning of the early 2012 versions, shown as a message box.
+view flashback-java message
+  title Java
+  icon warning
+  | The application's digital signature cannot be verified. Do you want to run the application?
+  | Publisher: Example Update Co. (self-signed, not verified)
+  button Cancel -> close
+  button Run -> notify:flashback-java primary
+
+# The program: the fake Flash installer (.pkg). Opening it shows Gatekeeper, then the administrator password sheet.
+program flashback Install Flash Player.pkg
+  publisher none
+  signed no
+  prompt open-warning
+  prompt elevation
+  description Flash Player installer
+  startup com.java.update.plist ~/.jupdate
+  location ~/Library/LaunchAgents
+  view flashback-installer
+
+step A recipe video needs "Flash Player"
+  look the "Install Flash Player" button
+  | A recipe site says its video needs the latest Flash Player. The installer it offers is fake.
+  | Click "Install Flash Player", or press Next.
+page blog recipes-daily.example
+  title Recipes Daily
+  heading Weeknight dinners in 20 minutes
+  | To play this recipe video you need the latest Flash Player.
+  button Install Flash Player
+  button Not now
+open blog
+
+step The installer is downloaded
+  look Downloads: Install Flash Player.pkg
+  when choose blog 1
+  | Safari saves Install Flash Player.pkg in Downloads. It looks like the real plug-in installer.
+file Downloads/Install Flash Player.pkg
+  program flashback
+  size 2097152
+open Downloads
+
+step Gatekeeper and a password request
+  look the "downloaded from the Internet" warning, then the password sheet
+  when prompt flashback
+  | macOS warns that the file came from the Internet, then asks for the administrator password. A real Flash installer asked too, so most victims typed it.
+  | Flashback did not need the password to infect the Mac: it fell back to Dana's own folders.
+open Downloads/Install Flash Player.pkg
+
+step The installer finishes and hides itself
+  look Home: .jupdate, shown only because hidden files are on
+  when run flashback
+  | The installer looks normal, so Dana sees nothing wrong. The plug-in she wanted was never installed.
+  | Flashback's files start with a dot, which Finder hides. It also adds a login item, com.java.update.plist, so it starts every time Dana logs in. It loaded itself into the browsers instead of running as a visible program.
+answer run
+answer run
+press flashback-installer next
+press flashback-installer next
+file Home/.jupdate
+  hidden
+  size 41984
+file Home/.libgmalloc.dylib
+  hidden
+  size 28672
+open Home/.jupdate
+
+step In 2012 nobody had to click
+  look the Java warning, the Java update in Software Update, and the notification
+  | Later versions came from hacked websites and used a Java flaw. The newest ones needed no click and showed no warning at all.
+  | Flashback then sent clicks on search results through advertisers' addresses. Apple released a Java update and a removal tool in April 2012.
+page hacked-blog hacked-blog.example
+  title Garden Notes
+  heading My garden this spring
+  | A normal blog that was hacked. A hidden Java applet on this page tried to install Flashback.
+show flashback-java
+update Java for OS X
+  kb Flashback fix
+  size 63 MB
+  status available
+block 203.0.113.40 80
+notify browser Search results look different
+  | Clicks on search results now pass through an advertising address first.
+open hacked-blog
+# The step is about this window: it comes to the front, as a new pop-up does.
+show flashback-java
+
+lesson
+  | Macs get malware too. Install plug-ins and updates only from the maker's site or System Settings, never from a page that asks.
+  | Keep Java and the browser updated, or remove Java if you do not need it.

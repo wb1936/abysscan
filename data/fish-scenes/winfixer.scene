@@ -1,0 +1,154 @@
+# WinFixer (2004-2008). Scareware: a pop-up and a fake scan "found" errors, then a nagging program demanded payment to fix them.
+os windows
+about
+  | WinFixer pop-ups claimed a free scan had found hundreds of errors and threats, and offered to fix them for a fee.
+  | The "errors" were made up. In 2008 a US court fined the company behind it.
+
+# The pop-up that appears in the browser while Dana reads a news page.
+page scan winfixer.invalid/scan
+  title System scan results
+  heading WARNING: your computer may be infected!
+  | A free scan of your computer has found errors and threats.
+  | Download WinFixer now to remove them.
+  insecure
+  button Download WinFixer
+  button Cancel
+
+view wf-popup message
+  title Warning
+  app Browser pop-up
+  icon warning
+  | Your computer is infected! 3 trojans and 98 registry errors were found.
+  | Click OK to remove them now.
+  button OK -> none primary
+  button Cancel -> none
+
+# The installer: pages with the offers already ticked.
+view wf-setup wizard
+  title WinFixer Setup
+  app WinFixer Setup
+  publisher none
+  page Welcome to WinFixer
+  icon program
+  | WinFixer will find and repair problems on this computer.
+  button Next -> next primary
+  button Cancel -> close
+  page Extra software
+  icon info
+  | Install these extras for better protection.
+  section Included offers
+  check [x] Install the WinFixer toolbar
+  check [x] Run WinFixer every time Windows starts
+  check [x] Scan my computer for free when setup finishes
+  note All three boxes are already ticked.
+  button Next -> next primary
+  button Cancel -> close
+  page Setup complete
+  icon shield-ok
+  | WinFixer is installed. A scan will start now.
+  button Finish -> view:wf-scan primary
+
+# The fake scan: the numbers do not come from the computer.
+view wf-scan scan
+  title WinFixer: system scan
+  app WinFixer
+  publisher none
+  icon shield-bad
+  heading 117 problems found
+  | WinFixer scanned your computer and found these problems.
+  section Scan results
+  progress 100
+  columns Problem | Count | Risk
+  cells Registry errors | 98 | High
+  cells Privacy risks | 19 | Medium
+  cells Trojans | 3 | Critical
+  note No real scan took place. The same numbers appear on every computer.
+  button Fix all problems -> view:wf-buy primary
+  button Close -> close
+
+# The nag window and the "buy the full version" pitch.
+view wf-buy panel
+  title WinFixer: register now
+  app WinFixer
+  publisher none
+  icon money
+  heading Register WinFixer to remove 117 problems
+  | The free version can only find problems. To fix them you must buy the full version.
+  section Price
+  row Full version = 49.95 USD
+  row Problems found = 117
+  row Problems fixed = 0
+  tone bad
+  note Nothing was ever repaired. The alerts came back until the victim paid.
+  button Buy full version -> none primary
+  button Remind me later -> close
+
+# The setup file Dana downloads from the pop-up. Its publisher is unknown.
+program winfixer WinFixerSetup.exe
+  publisher none
+  signed no
+  prompt open-warning
+  prompt elevation
+  description WinFixer installer
+  process WinFixer.exe
+  cpu 9
+  mem 42
+  parent WinFixerSetup.exe
+  command C:\Program Files\WinFixer\WinFixer.exe
+  startup WinFixer C:\Program Files\WinFixer\WinFixer.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  notify settings Your PC is at risk!
+  | 117 errors found. Click to fix now. (Fake: no scan took place.)
+  view wf-setup
+
+step A pop-up says the computer is infected
+  look the browser pop-up and the "Not secure" address
+  | While Dana reads a web page, a pop-up claims a free scan found 98 registry errors, 19 privacy risks and 3 trojans.
+  | A web page cannot scan a computer. The numbers are made up to scare her into downloading a "fixer".
+attack scareware
+  | 98 registry errors
+  | 19 privacy risks
+  | 3 trojans
+  | pay 49.95 USD
+open scan
+show wf-popup
+
+step She downloads the fixer
+  look the Open File warning: Publisher "Unknown Publisher"
+  when prompt winfixer
+  | The pop-up offers a download. Dana saves WinFixerSetup.exe and opens it.
+  | Windows warns that the publisher is unknown. Many people clicked Run anyway.
+file Downloads/WinFixerSetup.exe
+  program winfixer
+  size 2097152
+open Downloads/WinFixerSetup.exe
+
+step The installer has offers already ticked
+  look the WinFixer Setup window, page 2
+  when page wf-setup 2
+  | Windows asks twice, to run the file and to allow changes. Dana clicks Run each time.
+  | The setup then offers a toolbar and start-up with Windows, with every box already ticked.
+answer run
+answer run
+press wf-setup next
+
+step A scan that finds everything
+  look the WinFixer scan: 117 problems, and the notification
+  when page wf-setup 3
+  | When setup finishes, WinFixer "scans" the computer. It finds 117 problems, the same on every computer.
+  | The scan never looked at the files. Fixing them costs money.
+press wf-setup next
+show wf-scan
+
+step Pay to remove them
+  look Task Manager: WinFixer.exe, and the register window
+  | Fix all problems opens a page asking for 49.95 USD. WinFixer starts with Windows and keeps showing alerts until the victim pays.
+  | Paying fixed nothing, because nothing was broken.
+show wf-buy
+open taskmanager
+# The step is about this window: it comes to the front, as a new pop-up does.
+show wf-buy
+
+lesson
+  | A web page cannot scan your computer. Alarming numbers with a price attached mean scareware.
+  | Do not run a program from a pop-up. Use the security software that came with your system, and close pages like this.

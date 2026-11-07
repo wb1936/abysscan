@@ -1,0 +1,146 @@
+# CoolWebSearch (2003-2006). A browser hijacker that changed the home page and search and kept coming back.
+os windows
+about
+  | CoolWebSearch was not one program but a family of them. It got in through browser flaws and "free" downloads, often with no window at all.
+  | It then took over the home page, the search page and the error pages, opened pop-ups, and put itself back when removed.
+
+# Pop-ups and the browser's locked settings, as program windows.
+view cws-popup-1 message
+  title Message from the web
+  app Browser
+  icon warning
+  | You have been selected! Claim your free prize now.
+  | This is a training copy of the kind of pop-up CoolWebSearch opened.
+  button Claim now -> none primary
+  button Close -> close
+
+view cws-popup-2 message
+  title Hot links
+  app Browser
+  icon info
+  | Cheap pills, casino bonus, fast loans.
+  | A pop-up that opens again and again.
+  button Open -> none primary
+  button Close -> close
+
+view cws-options panel
+  title Browser settings: Home page
+  app Browser
+  icon gear
+  heading Home page and search
+  section On start
+    row Home page = http://coolwebsearch.invalid
+    row Search engine = CoolWebSearch
+    note This setting is greyed out and set by a program on this PC. Changing it does not stick.
+  button Use a blank page -> none
+  button Close -> close primary
+
+# The installer the drive-by page left behind. Most variants asked for nothing; a few showed one prompt.
+view cws-installer message
+  title Smiley Cursors Plus
+  app Smiley Cursors Plus
+  icon info
+  | Thank you for installing Smiley Cursors Plus.
+  button OK -> close primary
+
+program cws SmileyCursorsPlus-setup
+  publisher none
+  signed no
+  prompt open-warning
+  description Free cursors and screensavers
+  process msconfd.exe
+  cpu 5
+  mem 21
+  parent iexplore.exe
+  command C:\Windows\System32\msconfd.exe
+  startup msconfd C:\Windows\System32\msconfd.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  view cws-installer
+  notify browser Home page changed
+    | The home page and the search page are now coolwebsearch.invalid.
+
+# The pages the hijacker shows.
+page cws coolwebsearch.invalid
+  title CoolWebSearch
+  heading CoolWebSearch
+  toolbar CoolBar
+  | Search the web
+  section Hot links
+    item Casino bonus
+    item Pharmacy online
+    item Fast loans
+    item Free screensavers
+    note Sponsored results. This is a training copy.
+
+page cws-lure free-cursors.invalid
+  title Free cursors and screensavers
+  heading Smiley Cursors Plus
+  | Free animated cursors. Click Download, then run the file.
+  section Download
+    row File = SmileyCursorsPlus-setup.exe
+    row Publisher = Unknown
+    note The page also uses a browser flaw, so on an unpatched PC the program could install with no click at all.
+
+page cws-error no-such-site.invalid
+  title CoolWebSearch: did you mean
+  heading Did you mean one of these?
+  toolbar CoolBar
+  | The address you typed was not found, so here are sponsored results instead.
+  section Instead of the browser's own error page
+    item Casino bonus
+    item Pharmacy online
+    note A dead link now lands on the hijacker, not on the browser's "can't reach this site" page.
+
+step A free download
+  look the page free-cursors.invalid and the file in Downloads
+  | Dana wanted free cursors. The page offers a small program, SmileyCursorsPlus-setup.exe. Many victims never saw even this: on an unpatched browser the page could install CoolWebSearch by itself.
+file Downloads/SmileyCursorsPlus-setup.exe
+  program cws
+  size 214016
+open cws-lure
+
+step Windows asks first
+  look the Open File - Security Warning: Publisher "Unknown Publisher"
+  when prompt cws
+  | When the file is opened, Windows asks whether to run a program from an unknown publisher. This warning was the last chance to stop it.
+open Downloads/SmileyCursorsPlus-setup.exe
+
+step It installs and hides
+  look Task Manager: msconfd.exe, and the start-up entry in the Run key
+  when run cws
+  | A short thank-you box and nothing else. In the background it starts msconfd.exe, a name made to look like part of Windows, and adds itself to the Run list so it starts every time Dana signs in.
+answer run
+open taskmanager
+
+step The browser is no longer hers
+  look the new home page, the CoolBar toolbar and the pop-ups
+  | The home page and the search page are now CoolWebSearch, with a toolbar nobody asked for. Pop-ups open on their own, even with the browser closed.
+homepage cws
+show cws-popup-1
+show cws-popup-2
+open cws
+
+step It will not go away
+  look the greyed-out setting, the dead-link page and the hosts file
+  | Dana tries to set her old home page back. The setting is locked, and a program puts it back within minutes. Mistyped addresses land on CoolWebSearch, and security sites would not load because the hosts file pointed them elsewhere.
+file Documents/hosts.txt
+  | Copy of C:\Windows\System32\drivers\etc\hosts
+  | 203.0.113.7 security-vendor.example
+  | 203.0.113.7 bank.example
+  | 203.0.113.7 www.security-vendor.example
+show cws-options
+open cws-error
+attack spyware-surveillance
+  | the home page
+  | the search page
+  | pop-ups
+  | reinstalled itself
+notify browser Home page changed
+  | A hidden program reset the home page to coolwebsearch.invalid after it was changed.
+# The step is about this window: it comes to the front, as a new pop-up does.
+show cws-options
+
+lesson
+  | Keep the browser and Windows updated: most of these installed through flaws that updates had already fixed.
+  | Do not run free-download programs from unknown publishers; Windows warns you for a reason.
+  | If the home page keeps changing back, a program is resetting it: use a cleanup tool or ask IT, and do not only change the setting.

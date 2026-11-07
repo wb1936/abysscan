@@ -1,0 +1,119 @@
+# CryptoShuffler (2016-2017). It watched the clipboard and swapped any copied crypto address for the attacker's.
+os windows
+about
+  | CryptoShuffler arrived inside free or cracked software. It has no window at all: it just watches what you copy.
+  | When you copy a wallet address, it swaps it for the attacker's address, so your payment goes to the wrong person.
+
+# The wallet window Dana pays from. Page 1 is the payment, page 2 is the confirmation.
+view training-wallet panel
+  title Training Wallet
+  app Training Wallet
+  publisher Example Coin Tools
+  size 560x520
+  heading Send bitcoin
+  icon money
+  | You copied the supplier's address from the invoice mail and pasted it here. Check what actually arrived in the box.
+  section Payment
+  row Amount = 0.25 BTC
+  row Pay to (pasted) = 1TrainAttacker4hJf8LsYt6aNcQ1uVo9f4
+  section You copied
+  tone good
+  code 1TrainSupplier7q3kZc9WmP2xRvB5nDe7e1
+  section What was pasted
+  tone bad
+  code 1TrainAttacker4hJf8LsYt6aNcQ1uVo9f4
+  note The first and last characters are different. Nothing on screen warned Dana. (Fictional training addresses.)
+  button Send 0.25 BTC -> next primary
+  button Cancel -> close
+  page Sent
+  icon warning
+  heading Payment sent
+  | 0.25 BTC was sent to 1TrainAttacker4hJf8LsYt6aNcQ1uVo9f4.
+  | A bitcoin payment cannot be taken back.
+  section History
+  columns When | To | Amount
+  cells Just now | 1TrainAttacker4hJf8LsYt6aNcQ1uVo9f4 | 0.25 BTC
+  button Close -> close primary
+
+# The hidden program. Nothing is shown when it runs: that is the point.
+program cryptoshuffler free-wallet-tools-setup
+  publisher none
+  signed no
+  prompt open-warning
+  description Free wallet tools
+  process svchost32.exe
+  cpu 1
+  mem 6
+  parent explorer.exe
+  command C:\Users\Dana\AppData\Roaming\svchost32.exe
+  startup svchost32 C:\Users\Dana\AppData\Roaming\svchost32.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  selfdelete
+
+step A free tool from a download site
+  look the Open File - Security Warning: Publisher "Unknown Publisher", Type "Application"
+  when prompt cryptoshuffler
+  | Dana downloaded a free "wallet tools" installer from a site that shares cracked software. Cracked and free downloads were how CryptoShuffler spread.
+  | Double-click it and Windows warns that the publisher is unknown. Most people click Run.
+file Downloads/free-wallet-tools-setup.exe
+  program cryptoshuffler
+  size 612352
+open Downloads/free-wallet-tools-setup.exe
+
+step Nothing seems to happen
+  look Task Manager: svchost32.exe, a name close to the real svchost.exe
+  when run cryptoshuffler
+  | The setup shows no window. It copies itself to svchost32.exe in the AppData folder, deletes the installer and adds a Run entry so it starts with Windows.
+  | A real svchost.exe lives in the System32 folder and never starts from AppData.
+answer run
+open taskmanager
+
+step Dana copies the supplier's address
+  look the wallet address in the mail
+  | The supplier replies with their bitcoin address. Dana copies it. This is the moment CryptoShuffler is waiting for: it sees an address on the clipboard.
+  | This desktop has no clipboard, so the swap is shown in the next step.
+mail supplier-invoice
+  from Kestrel Components <billing@kestrel-supply.example>
+  subject Invoice 4471: our bitcoin address
+  | Hello Dana,
+  |
+  | Please pay invoice 4471 (0.25 BTC) to this address:
+  |
+  | 1TrainSupplier7q3kZc9WmP2xRvB5nDe7e1
+  |
+  | Thanks,
+  | Kestrel Components
+open supplier-invoice
+
+step She pastes it and pays
+  look the Pay to box: the two addresses do not match
+  | Dana pastes the address into her wallet. CryptoShuffler has swapped it for another one, and nothing warned her.
+  | The only clue is the address itself: the characters at the start and the end are different.
+attack wallet-drain
+  | address copied
+  | address swapped
+  | 0.25 BTC to the attacker
+show training-wallet
+notify files Clipboard changed
+  | A copied wallet address was replaced with another one.
+
+step The money is gone
+  look the confirmation and the supplier's reply
+  when page training-wallet 1
+  | Once Dana presses Send, the payment goes to the attacker. Bitcoin payments cannot be reversed.
+  | A few days later the supplier writes to say nothing arrived.
+press training-wallet next
+mail supplier-late
+  from Kestrel Components <billing@kestrel-supply.example>
+  subject Invoice 4471: payment not received
+  | Hello Dana,
+  |
+  | We have not received your 0.25 BTC payment. Could you check the address you sent it to?
+  |
+  | Kestrel Components
+open supplier-late
+
+lesson
+  | After you paste a payment address, compare the first and last few characters with the one you copied.
+  | For a large payment, send a small test amount first and wait until the other side confirms it arrived.
+  | Do not run cracked or free "tool" downloads: this is how the clipboard watcher got onto the PC.

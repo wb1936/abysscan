@@ -1,0 +1,77 @@
+# jdbgmgr.exe "teddy bear" hoax (2002). The file was a real Windows part; the chain email about it was the problem.
+os windows
+about
+  | In 2002 a chain email told people a virus with a teddy-bear icon, jdbgmgr.exe, was hiding on their PC. It told them to delete it and warn everyone they knew.
+  | There was no virus. jdbgmgr.exe was a genuine Windows file (a Java debugger). The only harm came from people following the email.
+
+step A virus warning from a friend
+  look the email from Sam, and the three steps in it
+  | Sam, a friend Dana trusts, says his antivirus cannot see the virus but he found it by hand. The email asks her to search for jdbgmgr.exe, delete it, and warn her whole address book.
+  | It sounds helpful, and it comes from someone she knows. But it asks her to delete a file by hand and forward the message: that is how a hoax spreads.
+mail warning
+  from Sam Patel <sam.patel@mailbox.example>
+  subject VIRUS WARNING - please read and pass on!!
+  | I just found this virus on my computer, it came from my address book. It is not detected by antivirus!
+  |
+  | 1. Search your computer for jdbgmgr.exe (it has a little teddy bear icon)
+  | 2. DELETE IT. Do not open it.
+  | 3. Warn everyone in your address book, you have probably sent it to them too.
+open warning
+
+# The genuine file. Properties shows a signed publisher and the type "Application".
+program jdbgmgr Java Debug Manager
+  publisher Harbor Systems Corporation
+  signed yes
+  description Java Debug Manager (part of Windows)
+
+step The "virus" is a Windows file
+  look the Properties box: Application, with a signed publisher
+  | Dana searches and finds the file exactly where the email said. Its Properties show the type "Application" and a signed publisher, the same as any other part of Windows.
+  | A virus is not signed by the maker of the system. This file has been on millions of PCs since Windows was installed. The teddy-bear icon is just its normal icon.
+folder Documents/Search
+file Documents/Search/jdbgmgr.exe
+  program jdbgmgr
+  size 28672
+open Documents/Search
+dialog properties Documents/Search/jdbgmgr.exe
+
+step Dana deletes it and passes it on
+  look the notification, and the forwarded email in Sent
+  | The email is very sure of itself, so she deletes the file and forwards the warning to Priya and Marcus. Each of them may do the same.
+  | The hoax spreads through kind people, and everyone who deletes the file removes a working part of Windows.
+attack mass-mail-worm
+  | to Priya
+  | to Marcus
+  | and on from them
+delete Documents/Search/jdbgmgr.exe
+mail forward
+  folder sent
+  from Dana Okafor <dana.okafor@northwind.example>
+  to Priya Shah <priya.shah@northwind.example>, Marcus Lee <marcus.lee@northwind.example>
+  subject FW: VIRUS WARNING - please read and pass on!!
+  | Please check your PCs, see below.
+notify files jdbgmgr.exe moved to the Recycle Bin
+  | That was the Java debugger, a normal Windows file. Nothing here was ever infected.
+open forward
+
+step Checking a hoax list
+  look the hoax-reference page: "jdbgmgr.exe is a normal file"
+  | Dana's colleague Marcus does what the email never suggested: he searches the name. A hoax-reference page lists the email as a known hoax.
+  | It says the file is harmless, that no virus has a teddy-bear icon, and that you should never forward a warning like this.
+page hoaxlist hoax-reference.example/jdbgmgr
+  title Hoax reference: the teddy bear email
+  brand Hoax Reference
+  heading The "jdbgmgr.exe teddy bear" email is a hoax
+  | Status: hoax. Spread by chain email since 2002.
+  | jdbgmgr.exe is the Java Debug Manager, a normal Windows file. It is not a virus.
+  | Deleting it does not help you, and forwarding the warning only helps the hoax spread.
+  section What to do instead
+  item Do not delete the file. If you already did, restore it from the Recycle Bin.
+  item Do not forward the email to your address book.
+  item Send the email to your IT team or look the claim up on a hoax-reference page.
+  button Back to results
+open hoaxlist
+
+lesson
+  | A virus warning that tells you to delete a file and "tell everyone" is itself the hoax. Do not act on it and do not forward it.
+  | Before you delete anything, check Properties and search the claim on a hoax-reference page. Send the email to IT instead.

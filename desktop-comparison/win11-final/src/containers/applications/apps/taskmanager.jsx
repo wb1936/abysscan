@@ -39,11 +39,15 @@ const TaskManagerApp = () => {
 
   const appRows = Object.values(
     world.windows.reduce((acc, w) => {
-      (acc[w.app] = acc[w.app] || { key: `app:${w.app}`, name: (APP_META[w.app] || {}).name || w.app, app: w.app, wins: [] }).wins.push(w);
+      // A program window is its own app row, named by its view (docs/desktop-parity/PROGRAMS.md).
+      const view = w.app === "program" ? (world.data.views || {})[w.payload.view] || {} : null;
+      const id = view ? `program:${w.payload.view}` : w.app;
+      (acc[id] = acc[id] || { key: `app:${id}`, name: view ? view.title || "Program" : (APP_META[w.app] || {}).name || w.app, app: w.app,
+        iconSrc: view ? window.OceanProgramUI.fileIcon("program", "windows") : (getApp(w.app) || {}).iconSrc, wins: [] }).wins.push(w);
       return acc;
     }, {}),
   ).map((r) => ({ ...r, cpu: jitter(r.key, tick, r.wins.some((w) => w.mode !== "minimized") ? 1.6 : 0.1, 2), mem: jitter(r.key, 0, 60, 80), status: r.wins.every((w) => w.mode === "minimized") ? "Suspended" : "" }));
-  const sceneRows = (world.data.processes || []).map((p) => ({ key: `proc:${p.id}`, id: p.id, name: p.name, cpu: jitter(p.id, tick, p.cpu != null ? p.cpu : 2, 3), mem: p.mem != null ? p.mem : jitter(p.id, 0, 40, 30), suspicious: !!p.suspicious, publisher: p.publisher, endChoice: p.endChoice }));
+  const sceneRows = (world.data.processes || []).map((p) => ({ key: `proc:${p.id}`, id: p.id, name: p.name, cpu: jitter(p.id, tick, p.cpu != null ? p.cpu : 2, 3), mem: p.mem != null ? p.mem : jitter(p.id, 0, 40, 30), suspicious: !!p.suspicious, publisher: p.publisher, endChoice: p.endChoice, parent: p.parent, command: p.command, net: p.net }));
   const sysRows = SYSTEM.map(([name, cpu, mem]) => ({ key: `sys:${name}`, name, cpu: jitter(name, tick, cpu, 0.6), mem, system: true }));
   const all = [...appRows, ...sceneRows, ...sysRows];
   const cpuTotal = Math.min(100, all.reduce((a, r) => a + r.cpu, 0) + 3);
@@ -67,7 +71,7 @@ const TaskManagerApp = () => {
   const Row = ({ r }) => (
     <div className="tk-row" data-sel={r.key === selKey} data-suspicious={!!r.suspicious} onClick={() => setSelKey(r.key)} onDoubleClick={() => r.app && emit({ kind: "focus-window", id: r.wins[0].id })} title={r.name}>
       <span className="tk-name oc-row">
-        {r.app ? <img src={getApp(r.app).iconSrc} width={16} height={16} alt="" /> : <Fa i={r.suspicious ? "faTriangleExclamation" : "faGear"} className="tk-picon" />}
+        {r.app ? <img src={r.iconSrc} width={16} height={16} alt="" /> : <Fa i={r.suspicious ? "faTriangleExclamation" : "faGear"} className="tk-picon" />}
         <span className="oc-ellipsis">
           {r.name}
           {r.app && r.wins.length > 1 ? ` (${r.wins.length})` : ""}
@@ -167,10 +171,14 @@ const TaskManagerApp = () => {
               <span>Startup impact</span>
             </div>
             {(world.data.startup || []).map((s) => (
-              <div key={s.id} className="tk-row tk-3" data-suspicious="true" data-startup-id={s.id} title={s.command}>
+              <div key={s.id} className="tk-row tk-3 tk-startup" data-suspicious="true" data-startup-id={s.id} title={s.command}>
                 <span className="tk-name oc-row">
                   <Fa i="faTriangleExclamation" className="tk-picon" />
-                  <span className="oc-ellipsis">{s.name}</span>
+                  <span className="oc-col oc-ellipsis">
+                    <span className="oc-ellipsis">{s.name}</span>
+                    <span className="oc-faint tk-sub oc-ellipsis">{s.publisher || "Unknown publisher"} · {s.command}</span>
+                    {s.location ? <span className="oc-faint tk-sub oc-ellipsis">{s.location}</span> : null}
+                  </span>
                 </span>
                 <span>Enabled</span>
                 <span className="oc-faint">High</span>
@@ -221,6 +229,15 @@ const TaskManagerApp = () => {
                 <span>{Math.round(r.mem * 1024).toLocaleString("en-US")} K</span>
               </div>
             ))}
+            {sel && (sel.parent || sel.command || sel.net) ? (
+              <div className="oc-card tk-detail" data-testid="process-detail">
+                <div className="oc-h3">{sel.name}</div>
+                {sel.parent ? <div><span className="oc-faint">Parent process</span> {sel.parent}</div> : null}
+                {sel.command ? <div><span className="oc-faint">Command line</span> <code>{sel.command}</code></div> : null}
+                {sel.net ? <div><span className="oc-faint">Network</span> {sel.net}</div> : null}
+                <div><span className="oc-faint">Publisher</span> {sel.publisher || "Unknown publisher"}</div>
+              </div>
+            ) : null}
           </div>
         )}
       </div>

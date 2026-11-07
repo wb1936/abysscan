@@ -1,0 +1,85 @@
+# Sophos updater (2012). A bad definition update made an antivirus flag its own updater as malware ("Shh/Updater-B"). Shown here with a fictional vendor, Harbor Shield.
+os windows
+about
+  | In 2012 a faulty Sophos definition update flagged the product's own updater, and other normal update programs, as malware (it called the threat "Shh/Updater-B"). The antivirus quarantined or deleted them, so it could no longer fetch updates. Nothing malicious was running. Here the product is a fictional one called Harbor Shield.
+
+view hs-update-failed message
+  title Harbor Shield
+  icon error
+  | Harbor Shield could not check for updates. The update component is missing.
+  button OK -> done primary
+
+program hs-updater Harbor Shield Updater
+  publisher Harbor Shield Software
+  signed yes
+  description Harbor Shield update component
+  detected Shh/Updater-B (training label)
+
+program hs-agent Harbor Shield Update Agent
+  publisher Harbor Shield Software
+  signed yes
+  description Harbor Shield background update agent
+  detected Shh/Updater-B (training label)
+
+step A routine update lands
+  look the Harbor Shield folder in the home folder, and the notification
+  | Dana's antivirus, Harbor Shield, fetches its usual definition update. Nothing looks different yet.
+  | The update contains a mistake. Its new rule matches the antivirus's own update programs.
+folder Home/HarborShield
+file Home/HarborShield/hs-updater.exe
+  program hs-updater
+  size 912384
+file Home/HarborShield/hs-update-agent.exe
+  program hs-agent
+  size 655360
+notify settings Harbor Shield
+  | Definitions updated.
+open Home/HarborShield
+
+step The antivirus attacks itself
+  look the threat alert: Shh/Updater-B, on a Harbor Shield file
+  when detected hs-updater
+  | A threat alert appears. The "threat" is the antivirus's own updater, signed by the same vendor that made the antivirus.
+  | More alerts follow for the other update files. A flood of alerts about a product's own files is a clue that the detection may be wrong.
+open Home/HarborShield/hs-updater.exe
+
+step The updates stop working
+  look the Harbor Shield error, and the folder with the files gone
+  | Following the alert's advice, Remove, sends the updater to the Recycle Bin. The second file is flagged too, and so the antivirus has no update component left.
+  | Harbor Shield cannot update itself now. No virus did this: the antivirus broke itself.
+answer trash
+dialog detected Home/HarborShield/hs-update-agent.exe
+  threat Shh/Updater-B (training label)
+answer trash
+show hs-update-failed
+open Home/HarborShield
+# The step is about this window: it comes to the front, as a new pop-up does.
+show hs-update-failed
+
+step The fix comes from the vendor
+  look the mail from Harbor Shield support, and the notice page
+  | Hours later the vendor admits the mistake and publishes a fixed update and a notice. The notice is on the vendor's own site, and the same message goes to customers by mail.
+  | Do not trust a search result or a "fix" from a stranger. During any antivirus mishap, crooks post fake fixes that are real malware.
+page hs-notice support.harborshield.example/notice
+  title Harbor Shield: update problem
+  brand Harbor Shield
+  heading Update problem: what we know
+  | A faulty definition update wrongly flagged our own update files as Shh/Updater-B. It was a false alarm.
+  | A corrected update is out. Restore the files from Quarantine if you can, or run our repair tool from this page.
+  button Get the repair tool
+mail hs-mail
+  from Harbor Shield Support <support@harborshield.example>
+  subject Update problem: how to fix it
+  link hs-notice
+  | Dear customer,
+  |
+  | A faulty definition update wrongly flagged our update files. The detection was a false alarm.
+  | Please read our notice for the fix. We will never ask for your password.
+  |
+  | Harbor Shield Support
+open hs-mail
+
+lesson
+  | A security tool can make mistakes, even break itself. A flood of alerts about the antivirus's own files is a sign to pause.
+  | Look for the vendor's own notice, from the address you already use, before you delete or restore anything.
+  | Never download a "fix" from a stranger or from an advert. Those are the real malware.

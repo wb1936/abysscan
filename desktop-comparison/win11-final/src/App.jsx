@@ -14,6 +14,7 @@ import {
   TaskView,
 } from "./components/ocean";
 import { Creature } from "./components/ocean/creature";
+import { Dialogs } from "./components/ocean/programs";
 import Taskbar from "./components/taskbar";
 import {
   Background,
@@ -99,7 +100,7 @@ function App() {
   const world = useWorld();
   const dispatch = useDispatch();
   const store = useStore();
-  const fullscreen = world.windows.some((w) => w.mode == "fullscreen" && world.installed.includes(w.app));
+  const fullscreen = world.windows.some((w) => w.mode == "fullscreen" && (world.installed.includes(w.app) || w.app == "program"));
   useShortcuts(world);
 
   useEffect(() => {
@@ -164,6 +165,7 @@ function App() {
           <TaskView />
           <Switcher />
           <Banners />
+          <Dialogs />
           <ActMenu />
         </div>
       </ErrorBoundary>

@@ -1,0 +1,55 @@
+# Pegasus (2016). A text message with a link silently installed spyware on an iPhone; this desktop shows the text, the click and the fix.
+os macos
+about
+  | Pegasus was spyware sold by a company called NSO Group. In 2016 it reached a human-rights activist's iPhone as a text message with a link.
+  | The infected device was the iPhone, not this Mac. The desktop shows what the victim saw: the text, the click and then nothing.
+
+step A text from a number nobody knows
+  look the banner and the Messages app: an unsaved number, urgent bait, a short link
+  | The text came from a number that was not in the contacts. It promised "new secrets" about people held in prison, bait made for someone who cared about that subject.
+  | The link was the whole attack. The phone's own text messages reached the Mac through Text Message Forwarding.
+page lure news-leaks.example/a7Fq
+  title Loading
+  brand News
+  heading Loading
+  | One moment please.
+notify messages +1 555 0142
+  | New secrets about the detainees in the state prisons. Details here: https://news-leaks.example/a7Fq
+open messages
+
+step One tap, and the page looks empty
+  look the browser: a blank page that says only "Loading"
+  | Tapping the link opened the browser on a nearly blank page. For a second or two, hidden code in the page used three flaws in iOS (called Trident) to break into the phone.
+  | The victim saw nothing wrong: no warning, no download, no password box.
+open lure
+
+step An ordinary page, and no sign at all
+  look the plain article, and how little there is to see
+  | The browser then went on to a normal-looking page, so the victim thought it was only a dull website. By then the spyware was installed and could read messages, calls and location, and could switch on the microphone.
+  | Nothing on screen showed this. That is why the attack was so hard to notice.
+page story news-leaks.example/story
+  title Prison conditions: a report
+  brand News
+  heading A report on prison conditions
+  | An ordinary article with no pictures and no links.
+  | The page is harmless. Its only job was to make the earlier click look normal.
+attack spyware-surveillance
+  | a silent browser flaw
+  | the phone broken into
+  | messages and calls readable
+open story
+
+step The fix was a software update
+  look the Software Update item
+  | Security researchers found the attack and told Apple. About ten days later Apple released updates that closed all three flaws.
+  | Anyone who installed the update promptly was safe from this text. The same flaws existed on the Mac, so Apple fixed those too.
+update Security update for iPhone, iPad and Mac (Trident flaws)
+  kb Security fix
+  size 14 MB
+  status available
+open updates
+
+lesson
+  | Do not tap links in texts from numbers you do not know, even when the bait is something you care about.
+  | Install system updates as soon as they appear: the fix for this attack came ten days after it was found.
+  | If you are at high risk, turn on Lockdown Mode on your iPhone, and keep suspicious texts so experts can check them.

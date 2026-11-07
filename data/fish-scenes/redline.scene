@@ -1,0 +1,112 @@
+# RedLine Stealer (2020 onwards). Sold as a service; spread through fake "cracked" software and fake downloads.
+os windows
+about
+  | A "free" copy of paid software was really RedLine, a password stealer sold to criminals as a service. In seconds it copied saved browser passwords, cookies (which keep you signed in), card details and crypto wallets, and sent them to its buyer.
+  | It was spread through video descriptions, search ads and "crack" sites, as a password-protected archive that antivirus could not read.
+
+# What the victim saw when it "failed": a fake error. The real work happened unseen.
+view redline-error message
+  title PhotoEditorPro Setup
+  icon error
+  | The code execution cannot proceed because MSVCP140.dll was not found. Reinstalling the program may fix this problem.
+  button OK -> close primary
+
+# A fake installer. Windows hides ".exe", so it shows as PhotoEditorPro_Setup. Unknown publisher, unsigned.
+program redline PhotoEditorPro_Setup.exe
+  publisher none
+  signed no
+  prompt reputation
+  prompt elevation
+  description Photo Editor Pro installer
+  process PhotoEditorPro_Setup.exe
+  cpu 26
+  mem 64
+  parent explorer.exe
+  command C:\Users\Dana\Downloads\PhotoEditorPro_2026_FULL.zip\PhotoEditorPro_Setup.exe
+  selfdelete
+  view redline-error
+
+# What the README told the victim to do. Windows Security is shown with real-time protection off.
+view av-off panel
+  title Windows Security
+  app Windows Security
+  icon shield-bad
+  heading Virus & threat protection
+  button Close -> close primary
+  section Real-time protection
+  tone bad
+  row Status = Off
+  note Turned off by the user, as the README asked. Nothing now looks inside the installer.
+
+step A free "full version" of paid software
+  look the video description and the download page
+  | A video shows paid photo software "for free". Its description has a download link and the archive password. The page says to turn off the antivirus first, "because of a false positive".
+  | That instruction is the giveaway. A real installer never asks you to switch off your protection.
+page video videos-hub.invalid/watch
+  title Photo Editor Pro 2026 FULL FREE (no virus)
+  heading Photo Editor Pro 2026 FULL FREE (no virus)
+  | Description: download the full version here: free-software-hub.invalid/photo-editor-pro
+  | Archive password: 2026
+  | Turn off your antivirus first, it is a false positive.
+  button Download
+page crack free-software-hub.invalid/photo-editor-pro
+  title Photo Editor Pro: free full version
+  heading Photo Editor Pro 2026: full version, free
+  | Download PhotoEditorPro_2026_FULL.zip (612 MB)
+  | Password for the archive: 2026
+  | Turn off your antivirus before installing (false positive).
+  button Download
+open video
+open crack
+
+step The archive hides the installer
+  look the zip in Downloads: PhotoEditorPro_Setup and README.txt
+  | The download is a password-protected zip, so antivirus cannot read what is inside. It holds the installer and a README that repeats the advice to switch protection off.
+  | The file is padded to hundreds of megabytes, which makes some scanners skip it too.
+folder Downloads/PhotoEditorPro_2026_FULL.zip
+file Downloads/PhotoEditorPro_2026_FULL.zip/README.txt
+  | Password: 2026
+  | Disable your antivirus before installing. It is a false positive.
+  | Run PhotoEditorPro_Setup.
+file Downloads/PhotoEditorPro_2026_FULL.zip/PhotoEditorPro_Setup.exe
+  program redline
+  size 640000000
+open Downloads
+show av-off
+
+step Windows asks whether to run it
+  look the "Windows protected your PC" screen: Publisher "Unknown publisher"
+  when prompt redline
+  | Opening the installer makes Windows warn that it does not recognise the app, then ask for permission to change the PC. Both warnings say the publisher is unknown.
+  | Most victims clicked Run anyway.
+close av-off
+open Downloads/PhotoEditorPro_2026_FULL.zip/PhotoEditorPro_Setup.exe
+
+step Nothing useful installs
+  look the error box, then Task Manager
+  when run redline
+  | After the warnings a fake error appears: "MSVCP140.dll was not found". The victim assumes the install failed and moves on.
+  | Behind the error RedLine read the browser's saved passwords, cookies, card details and wallet files in a few seconds, then deleted the installer. In real life the process was gone almost at once.
+answer run
+open taskmanager
+
+step It sends everything to its buyer
+  look the "Connection blocked" notification, then the new email
+  | The data goes to whoever bought RedLine. Stolen cookies let them sign in to accounts without a password. Here the connection is blocked.
+  | The victim finds out days later, from alerts like this one.
+attack data-exfil
+  | 31 saved passwords
+  | browser cookies
+  | wallet files
+  | desktop text files
+block 203.0.113.70 443
+mail alert
+  from Account Security <security@mailservice.example>
+  subject New sign-in from an unknown device
+  | We noticed a sign-in to your account from a device we do not recognise.
+  | If this was not you, change your password and sign out of all sessions.
+open alert
+
+lesson
+  | "Cracked" software is one of the main ways stealers spread. An instruction to turn off antivirus is the giveaway.
+  | If you ran one: change your passwords from another device and sign out of all sessions.

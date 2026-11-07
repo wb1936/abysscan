@@ -5,6 +5,7 @@ import { appById } from "../../utils/apps";
 import { Icon } from "../../utils/general";
 import { emit, isDimmed, useWorld } from "../../utils/ocean";
 import { playSound } from "../../utils/sounds";
+import { programMeta } from "./programs";
 
 // Windows from world.windows. Rects are virtual 1000×600 and scale to the desktop area.
 // Drag and resize are local until pointer-up, then commit one set-rect / tile / maximize.
@@ -92,7 +93,10 @@ const HANDLES = [
 
 const WindowFrame = ({ win, z, focused }) => {
   const world = useWorld();
-  const app = appById(win.app);
+  // A program window (PROGRAMS.md) is a system window drawing data.views; its frame follows the view's layout.
+  const app = win.app == "program" ? programMeta(world, win) : appById(win.app);
+  const layout = win.app == "program" ? app.layout : null;
+  const compact = layout == "message";
   const [live, setLive] = useState(null); // {box, snap} while dragging/resizing
   const [snapOpen, setSnapOpen] = useState(false);
   const [, setTick] = useState(0);
@@ -183,7 +187,7 @@ const WindowFrame = ({ win, z, focused }) => {
   };
 
   // File/folder/message windows keep the world title (item name); app windows use the Windows name.
-  const title = win.payload && !win.payload.url && win.title ? win.title : app.name;
+  const title = win.app == "program" ? app.name : win.payload && !win.payload.url && win.title ? win.title : app.name;
   const snapPreview = live && live.snap;
 
   return (
@@ -204,7 +208,8 @@ const WindowFrame = ({ win, z, focused }) => {
         data-focused={focused}
         data-live={!!live}
         data-tiled={!!win.tile}
-        data-dim={isDimmed(world, win.app)}
+        data-dim={win.app == "program" ? false : isDimmed(world, win.app)}
+        data-layout={layout || undefined}
         style={{ ...box, zIndex: 20 + z }}
         onPointerDownCapture={focus}
       >
@@ -212,9 +217,12 @@ const WindowFrame = ({ win, z, focused }) => {
           <Icon src={app.iconSrc} ext width={16} />
           <div className="oceanTitleText">{title}</div>
           <div className="oceanCtl" onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()}>
+            {compact ? null : (
             <button aria-label="Minimise" onClick={() => emit({ kind: "minimize", id: win.id })}>
               <Icon src="minimize" ui width={10} />
             </button>
+            )}
+            {compact ? null : (
             <div className="snapbox" onMouseEnter={() => setSnapOpen(true)} onMouseLeave={() => setSnapOpen(false)}>
               <button
                 aria-label={maximized ? "Restore" : "Maximise"}
@@ -224,6 +232,7 @@ const WindowFrame = ({ win, z, focused }) => {
               </button>
               {snapOpen && !fullscreen ? <SnapFlyout win={win} onDone={() => setSnapOpen(false)} /> : null}
             </div>
+            )}
             <button
               className="oceanClose"
               aria-label="Close"
@@ -256,7 +265,7 @@ export const WindowLayer = () => {
   return (
     <>
       {world.windows
-        .filter((w) => world.installed.includes(w.app))
+        .filter((w) => world.installed.includes(w.app) || w.app == "program")
         .map((w) => (
           <WindowFrame key={w.id} win={w} z={Math.max(0, order.indexOf(w.id))} focused={world.focusedId == w.id} />
         ))}

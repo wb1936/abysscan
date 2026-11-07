@@ -1,0 +1,103 @@
+# Morris worm (2 November 1988). The first internet worm: no click, no file, only a Unix machine that slowed to a crawl.
+os macos
+about
+  | The Morris worm reached Unix servers over the network in 1988. Nobody opened anything: an admin only saw the machine get slower and slower.
+  | It was meant to be quiet, but a bug made it copy itself again and again. This is how that looked in a Terminal on a modern Unix desktop.
+
+# What the admin typed and saw. The Terminal app cannot script output yet, so the console window stands in for it.
+view morris-uptime console
+  title Terminal: admin@lab-unix: uptime
+  app Terminal
+  size 560x300
+  line $ uptime
+  line 10:42  up 3 days,  2 users,  load averages: 1.02 0.88 0.75
+  line $ uptime
+  line 10:51  up 3 days,  2 users,  load averages: 9.40 4.12 1.90
+  line $ uptime
+  line 11:04  up 3 days,  2 users,  load averages: 27.80 21.30 11.05
+  line $ ls
+  line sh: fork: Resource temporarily unavailable
+
+view morris-ps console
+  title Terminal: admin@lab-unix: ps
+  app Terminal
+  size 560x300
+  line $ ps aux | grep sh
+  line daemon   2214  88.1  0.4  sh
+  line daemon   2231  76.5  0.4  sh
+  line daemon   2246  71.0  0.4  sh
+  line daemon   2259  64.2  0.4  sh
+  line daemon   2270  58.9  0.4  sh
+  line daemon   2284  52.3  0.4  sh
+  line $ kill 2214
+  line (a new sh starts a moment later)
+
+step Nothing was clicked, and the machine slows
+  look the Terminal: the load average climbs from 1 to almost 28
+  | The admin never opened a file or a mail. The worm came in over the network and began to run.
+  | The "load average" is how many jobs are waiting for the processor. A healthy machine shows about 1. Here it climbs to 27.8, and new commands fail with "Resource temporarily unavailable".
+show morris-uptime
+
+step Dozens of copies, all named sh
+  look Activity Monitor: the sh rows from the user daemon, each using most of a processor
+  | The worm renamed itself sh, the name of the ordinary Unix shell, so it looked normal in a process list. It also deleted its own files.
+  | A bug let it copy itself onto a machine that was already infected, about one time in seven. The copies piled up until the machine had no room left.
+run sh
+  cpu 88
+  mem 6
+  parent init
+  command sh
+run sh
+  cpu 76
+  mem 6
+  parent init
+  command sh
+run sh
+  cpu 71
+  mem 6
+  parent init
+  command sh
+run sh
+  cpu 64
+  mem 6
+  parent init
+  command sh
+run sh
+  cpu 59
+  mem 6
+  parent init
+  command sh
+show morris-ps
+open taskmanager
+
+step The warning that arrives late
+  look Mail: the message that warns of a virus on the internet
+  | Admins at other sites sent warnings by email, but mail itself was slow or switched off. Many people read the warning after they were infected.
+  | The advice was to turn off sendmail's debug mode and replace the finger service, the two holes the worm used.
+mail warning
+  from Ira Kessler <ira.kessler@campus-it.example>
+  subject There may be a virus loose on the internet
+  | Colleagues,
+  |
+  | A program is copying itself between our Unix machines. It uses the debug mode of sendmail and a flaw in the finger service.
+  |
+  | Turn off sendmail debug mode, replace fingerd with the patched copy, and change any weak passwords.
+  |
+  | Ira Kessler, Campus IT (a training message)
+open warning
+
+step How it spread
+  look the "Connection blocked" notifications for mail (port 25) and finger (port 79)
+  | The worm tried every machine it could find. It used three ways in: sendmail debug mode, a buffer overflow in the finger service, and guessed passwords from a short list of common words.
+  | About 6,000 machines, roughly one tenth of the internet at the time, were hit. It deleted nothing: it slowed them until they were useless. Here the connections are blocked.
+attack network-worm
+  | finger
+  | sendmail
+  | weak password
+  | the next machine
+block 192.0.2.41 79
+block 192.0.2.42 25
+
+lesson
+  | Patch network services and switch off ones you do not use: the worm needed old holes that had known fixes.
+  | Use strong passwords. If a machine suddenly crawls with many copies of one process, tell your admin and disconnect it from the network.

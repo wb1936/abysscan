@@ -1,0 +1,109 @@
+# user32.dll false alarm (November 2008). An antivirus update called a core Windows file a banking trojan and offered to remove it.
+os windows
+about
+  | In November 2008 a virus-list update for a popular antivirus (here called Harbourlight) wrongly matched the genuine Windows file user32.dll and called it the PSW.Banker4.APSA trojan.
+  | The file was clean, and Windows cannot start without it. People who accepted the offer to remove it had PCs that would not start or kept restarting.
+
+# The drive and folders where the real file lives. The platform has no C: drive kind, so it is shown as a drive.
+drive Local Disk (C:)
+  kind share
+  as C
+folder C/Windows
+folder C/Windows/System32
+
+# What the "program" is: the genuine, signed Windows library, which the antivirus flags. Opening it raises the detection.
+program avg-user32 user32.dll
+  publisher Contoso Windows
+  signed yes
+  description Multi-User Windows USER API Client Library
+  detected PSW.Banker4.APSA (Trojan horse)
+file C/Windows/System32/user32.dll
+  program avg-user32
+  size 811008
+
+# The vendor's fix notice, shown at the end.
+view avg-fix panel
+  title Harbourlight Antivirus: important notice
+  app Harbourlight Antivirus
+  publisher Harbourlight Software
+  icon info
+  heading Virus list 270.9.0 was wrong
+  | Our update wrongly flagged the Windows file user32.dll as PSW.Banker4.APSA. It is a false alarm. A corrected virus list, 270.9.1, is out now.
+  section If the file was already removed
+  tone warn
+  item Windows will not start, or restarts again and again.
+  item Start the PC from a rescue disc and copy a good user32.dll back into the System32 folder.
+  item Then install virus list 270.9.1 and restart.
+  section If you have not removed it
+  tone good
+  item Do nothing. Install virus list 270.9.1 and the alert will stop.
+  button Close -> close primary
+
+# The result for people who removed it: a Windows stop screen, then a restart, again and again.
+view avg-boot screen
+  title Windows could not start
+  bg #000080
+  fg #ffffff
+  page
+  heading A problem has been detected and Windows has been shut down
+  icon error
+  | STOP: c000021a {Fatal System Error}
+  | The Windows Subsystem system process terminated unexpectedly with a status of 0xc0000034.
+  | A file Windows needs to start is missing: C:\Windows\System32\user32.dll
+  | The system has been shut down.
+  button Restart -> next primary
+  page
+  heading Restarting...
+  icon bug
+  | Windows starts, cannot find user32.dll, stops and restarts. This repeats until the file is put back.
+  button Restart again -> page:0 primary
+  button Close training view -> done
+
+step Harbourlight updates its virus list
+  look Software Update: virus list 270.9.0
+  | Dana's antivirus updates its list of known viruses, as it does every day. Nothing looks unusual.
+  | The new list contains a mistake that nobody has noticed yet.
+update Harbourlight virus list 270.9.0
+  kb HL-270.9
+  size 2 MB
+  status installed
+open updates
+
+step It flags a Windows file
+  look the notification and the Defender alert: PSW.Banker4.APSA in user32.dll
+  when detected avg-user32
+  | The next scan reports a "Trojan horse" in user32.dll, inside the Windows folder. It looks like any real detection and it recommends removal.
+  | Open the file from This PC, Local Disk (C:), Windows, System32 to see the alert.
+notify settings Harbourlight: Trojan horse found
+  | PSW.Banker4.APSA in C:\Windows\System32\user32.dll. Recommended action: remove.
+open C/Windows/System32/user32.dll
+
+step Check what the file is
+  look the file's Properties: Publisher "Contoso Windows", valid signature, Type "Application extension"
+  | Before removing anything, look at the file. It is called user32.dll and sits in System32, where Windows keeps its own files.
+  | It is a library, an "Application extension", with a valid signature from the Windows publisher. That is the real file, not a trojan.
+  | An unsigned file hiding in System32 would be different. This one is signed, so the alert is more likely wrong than right.
+dialog properties C/Windows/System32/user32.dll
+
+step Dana clicks Remove
+  look the full-screen Windows stop message, then the restart loop
+  | Dana trusts the alert and chooses Remove. The antivirus deletes user32.dll and asks for a restart.
+  | Windows needs that file to draw its windows and sign in. It cannot start. Many PCs sat in a restart loop until someone repaired them.
+answer ok
+answer trash
+notify settings File removed. Restart required
+  | user32.dll was removed. Restart to finish cleaning.
+show avg-boot
+
+step The vendor admits the mistake
+  look the notice from Harbourlight
+  | Within hours the company withdrew the list and issued a corrected one, 270.9.1. People who had not yet removed the file were safe.
+  | People who had removed it had to repair Windows by hand from a rescue disc. The file itself was never infected.
+close avg-boot
+notify settings Harbourlight: false alarm, list withdrawn
+  | Virus list 270.9.0 wrongly flagged user32.dll. Install 270.9.1.
+show avg-fix
+
+lesson
+  | Before removing a detection in a system file, check what the file is. If it sits in the Windows folder and has a valid Windows signature, press Dismiss or Keep and ask IT.
+  | Antivirus makes mistakes too. A big false alarm is usually fixed within hours by a corrected update, so wait for it.

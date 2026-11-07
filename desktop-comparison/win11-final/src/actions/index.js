@@ -46,6 +46,8 @@ export const showDesktop = () => {
 export const openNode = (id) => {
   const node = world().fs.nodes[id];
   if (!node) return;
+  // Files open the way Windows opens them (the parent's model decides: prompt, run, viewer or "can't open").
+  if (node.kind == "file") return emit({ kind: "open-file", fileId: node.id });
   const app = openerOf(world(), node);
   if (!app) {
     playSound("error", world().sys);

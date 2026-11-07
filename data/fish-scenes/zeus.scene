@@ -1,0 +1,81 @@
+# Zeus (2007 onwards). A banking trojan that edited the bank's own login page inside the victim's browser.
+os windows
+about
+  | Zeus usually arrived as an email attachment: a program dressed up as a PDF. Inside the browser it added extra fields to real bank pages, asking for card details and PINs that the bank never asks for, and sent them to the attackers.
+
+# The attachment: a program with a PDF icon. Windows hides the .exe, so it shows as invoice-88213.pdf.
+program zeus invoice-88213.pdf
+  publisher none
+  signed no
+  prompt open-warning
+  description Invoice viewer
+  process sdra64.exe
+  cpu 4
+  mem 38
+  parent winlogon.exe
+  command C:\Windows\System32\sdra64.exe
+  startup Userinit C:\Windows\System32\userinit.exe, C:\Windows\System32\sdra64.exe
+  location HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon
+  selfdelete
+
+step An overdue invoice
+  look the attachment: invoice-88213.pdf, with a PDF icon
+  | An invoice from a supplier Dana does not know. The attachment looks like a PDF, but Windows hides the end of its name: it is really invoice-88213.pdf.exe, a program. Right-click it and choose Properties to see "Application".
+file Downloads/invoice-88213.pdf.exe
+  icon pdf
+  program zeus
+  size 148480
+mail invoice
+  from Accounts <billing@supplier-invoices.invalid>
+  subject Invoice 88213 overdue
+  attach Downloads/invoice-88213.pdf.exe
+  | Dear customer,
+  |
+  | Please find the overdue invoice attached and pay today to avoid a late fee.
+  |
+  | Accounts Receivable
+open invoice
+
+step The warning almost nobody reads
+  look the Open File - Security Warning: Publisher "Unknown Publisher", Type "Application"
+  when prompt zeus
+  | Opening the "PDF" makes Windows ask whether to run a program from an unknown publisher. A real PDF never asks this.
+  | Most victims clicked Run.
+open Downloads/invoice-88213.pdf.exe
+
+step Nothing seems to happen
+  look Task Manager: sdra64.exe, and the start-up entry beside userinit.exe
+  when run zeus
+  | No window opens: that is the point. Zeus copies itself to sdra64.exe, deletes the attachment and adds itself to the Winlogon start-up entry, so it starts every time Windows does.
+answer run
+open taskmanager
+
+step The bank's page asks for more
+  look the extra fields under the sign-in box
+  | On the real bank site, Zeus adds fields inside the browser: card number, PIN, mother's maiden name. The address and the padlock are genuine; the bank never asks for these.
+page bank bank.example/login
+  title Online banking: sign in
+  brand Bank
+  heading Sign in to online banking
+  | User ID and password, as always.
+  section For your security, please also confirm
+  tone injected
+  row Card number = •••• •••• •••• ••••
+  row Card PIN = ••••
+  row Mother's maiden name = ••••••••
+  note The bank's real page has no such fields. Zeus wrote them into the page inside the browser.
+  button Continue
+open bank
+
+step The details go to the attackers
+  look the "Connection blocked" notification
+  | Whatever Dana types is sent to the attackers, who empty the account. Here the connection is blocked.
+attack credential-phish
+  | card number
+  | card PIN
+  | mother's maiden name
+block 203.0.113.50 443
+
+lesson
+  | An "invoice" that asks to run a program is not a document. Check Properties: Type "Application" means a program.
+  | Your bank never asks for your PIN on its website. Stop, and call the bank on a number you know.

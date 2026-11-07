@@ -1,0 +1,89 @@
+# SULFNBK.EXE hoax (2001). A chain email told people a virus hid as a Windows file called SULFNBK.EXE, and to delete it.
+os windows
+about
+  | In 2001 a chain email warned that a virus called SULFNBK.EXE was hiding on your computer and would strike on 1 June. It told people to find the file, delete it and warn everyone they knew.
+  | There was no virus. SULFNBK.EXE was a real Windows utility, a small tool that restores long file names. The only harm was the panic and the deleted file.
+
+# The file the email named. It is a genuine, signed Windows tool, so it is not malicious and nothing flags it.
+program sulfnbk SULFNBK.EXE
+  publisher Halyard Software Corporation
+  signed yes
+  description Restores long file names (a Windows utility)
+
+view sulfnbk-confirm message
+  title Confirm File Delete
+  icon question
+  | Are you sure you want to move 'SULFNBK.EXE' to the Recycle Bin?
+  button Yes -> done primary
+  button No -> close
+
+step A virus alert from a friend
+  look the email: "FW: FW: VIRUS WARNING"
+  | Ana forwards a warning she got from someone else. It says a virus named SULFNBK.EXE is on your computer and that antivirus programs cannot see it.
+  | It tells you to search for the file, delete it, empty the Recycle Bin and forward the warning to everyone you know. Warnings that tell you to pass them on are a red flag.
+mail alert
+  from Ana Ruiz <ana.ruiz@northwind.example>
+  subject FW: FW: FW: VIRUS WARNING - READ NOW
+  | PLEASE READ AND PASS ON. A new virus is on many computers and your antivirus will NOT find it.
+  |
+  | Click Start, then Search, and look for a file called SULFNBK.EXE. If you find it, DO NOT OPEN IT. Delete it and empty the Recycle Bin.
+  |
+  | It wakes up on 1 June and destroys your hard disk. Send this to everyone in your address book.
+  |
+  | Ana
+open alert
+
+step The file is really there
+  look the Properties box: Type "Application", a named, signed publisher
+  | Dana searches and finds the file inside the Windows folder, just as the email said. That makes the email feel true.
+  | Right-click the file and choose Properties. Windows calls it an Application from a named publisher with a valid digital signature. A virus would not carry a trusted signature.
+folder Home/Windows
+folder Home/Windows/Command
+file Home/Windows/Command/SULFNBK.EXE
+  program sulfnbk
+  size 29696
+open Home/Windows/Command
+dialog properties Home/Windows/Command/SULFNBK.EXE
+
+step Delete it, the email says
+  look the Confirm File Delete box
+  | The email gave an order and a deadline, so Dana feels she must act now. Windows asks if she is sure.
+  | Pressing Yes sends a genuine Windows tool to the Recycle Bin on the strength of one forwarded email.
+show sulfnbk-confirm
+
+step The tool is gone
+  look the folder, which is now empty, and the notification
+  when done sulfnbk-confirm
+  | Dana presses Yes. Nothing bad happens, because there was no virus to stop. She has only lost a tool that Windows sometimes uses to restore long file names.
+  | Millions of people did the same, and many then forwarded the warning to everyone they knew, which is why the hoax spread.
+press sulfnbk-confirm done
+delete Home/Windows/Command/SULFNBK.EXE
+notify files SULFNBK.EXE moved to the Recycle Bin
+  | Dana deleted a Windows utility because of a chain email.
+open Home/Windows/Command
+
+step Checking before acting
+  look the hoax-reference page
+  | A quick search on a hoax-reference site would have shown the warning is a known hoax. It lists the file, what it is for and what the email gets wrong.
+  | Checking first costs a minute. Deleting and forwarding costs trust, and the file.
+page hoaxcheck hoax-reference.example/sulfnbk
+  title Hoax reference: SULFNBK.EXE warning
+  brand Hoax Reference
+  heading The SULFNBK.EXE virus warning is a hoax
+  | A chain email says a virus named SULFNBK.EXE is on your computer and tells you to delete it. This is false.
+  section What the file really is
+  row File = SULFNBK.EXE
+  row Part of = Windows (the Command folder)
+  row What it does = Restores long file names after a repair
+  row Signed by = A named publisher, with a valid signature
+  note The file is genuine. Deleting it is not needed and does not make your computer safer.
+  section Why the email is a hoax
+  item It says antivirus cannot find the virus, so you cannot check it
+  item It tells you to delete a file instead of scanning
+  item It tells you to forward it to everyone you know
+  item It gives a date to scare you into acting now
+open hoaxcheck
+
+lesson
+  | Do not delete a file because an email tells you to, and do not forward virus warnings. Search the warning on a hoax-reference site first.
+  | Ask your IT team. Real security alerts come from your security software or from IT, not from chain emails.

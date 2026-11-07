@@ -1,0 +1,83 @@
+# Panda antivirus (March 2015). A definition update made the antivirus quarantine its own .dll files. Shown here with a fictional vendor, Marten Antivirus.
+os windows
+about
+  | In March 2015 an update to Panda antivirus told the product that its own .dll files, and some normal Windows files, were malware. It moved them into quarantine and stopped working.
+  | Nothing malicious happened. The harm came from the false alarm itself: the PC was left with no protection, and the vendor asked users not to restart until a fix arrived.
+
+# The shortcut to the antivirus. The vendor is fictional: Marten Antivirus by Marten Software.
+view marten-panel panel
+  title Marten Antivirus
+  app Marten Antivirus
+  publisher Marten Software
+  size 560x420
+  page Protection status
+  icon shield-bad
+  heading Your PC is not protected
+  bar Real-time protection is off. The scan engine could not start. -> Fix now -> next
+  tone bad
+  section Status
+  row Real-time shield = Off
+  row Scan engine = Not loaded: mtnengine.dll is missing
+  row Last update = Today, 09:12
+  row Files in quarantine = 9
+  button Quarantine -> next primary
+  button Close -> close
+  page Quarantine
+  icon bug
+  heading Quarantined files
+  | Every item below was flagged by the new update.
+  section Marten's own files and two Windows files
+  columns File | Reported as | Action
+  cells C:\Program Files\Marten\mtnengine.dll | Generic malware (update 2015.03) | Quarantined
+  cells C:\Program Files\Marten\mtnui.dll | Generic malware (update 2015.03) | Quarantined
+  cells C:\Program Files\Marten\mtnhook.dll | Generic malware (update 2015.03) | Quarantined
+  cells C:\Windows\System32\wbem\wbemcomn.dll | Generic malware (update 2015.03) | Quarantined
+  note The product's own files are on the list. This is a false alarm, not an infection.
+  button Back -> back
+  button Close -> close primary
+
+program marten Marten Antivirus
+  publisher Marten Software
+  signed yes
+  description Antivirus
+  view marten-panel
+  notify settings 9 threats found, protection off
+  | Marten Antivirus quarantined 9 files. Real-time protection is now off.
+
+step The update turns the antivirus against itself
+  look the Marten Antivirus window: "Your PC is not protected"
+  | A new definition update arrives. A moment later a banner says nine threats were found and quarantined.
+  | Opening the antivirus shows the real problem. Protection is off, and the scan engine cannot start because its file, mtnengine.dll, is gone.
+file Desktop/Marten Antivirus.exe
+  program marten
+  size 2461696
+open Desktop/Marten Antivirus.exe
+
+step The quarantine list names its own files
+  look the Quarantine page: three Marten .dll files and one Windows file
+  | Open the quarantine list. The "malware" is mostly the antivirus itself, plus a few normal Windows files.
+  | A bad update told the product that its own parts were dangerous, and it obeyed. Damaged files like these can stop the PC from working properly.
+press marten-panel next
+
+step The vendor says: do not restart
+  look the mail from Marten Support
+  | The vendor sends a notice to every customer. It asks people not to restart until a fixed update is ready.
+  | A restart could load the damaged system files and leave the PC unable to start. Waiting for the official fix is safer than trying your own repairs.
+mail vendor-notice
+  from Marten Support <support@marten-av.example>
+  subject Important: please do not restart your PC
+  | Dear customer,
+  |
+  | A faulty update may have moved some of your files into quarantine, including Marten Antivirus's own files.
+  |
+  | Please do not restart your computer. We are preparing a fixed update and will send the steps to restore the files.
+  |
+  | We are sorry for the trouble.
+  |
+  | Marten Support
+open vendor-notice
+
+lesson
+  | Antivirus programs make mistakes. A "threat" list that names the antivirus itself is a false alarm, not an infection.
+  | Follow the vendor's own notice and wait for its official fix. Do not delete system files or run a "repair tool" from a link you were sent.
+  | Until protection is back, be careful with downloads and attachments.

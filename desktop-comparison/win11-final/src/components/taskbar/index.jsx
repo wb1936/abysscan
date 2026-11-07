@@ -5,6 +5,7 @@ import { installedApps, badgeOf, pinnedApps } from "../../utils";
 import { Icon } from "../../utils/general";
 import { emit, isDimmed, isFocusApp, toggleOverlay, useWorld } from "../../utils/ocean";
 import Battery from "../shared/Battery";
+import { programMeta } from "../ocean/programs";
 import "./taskbar.scss";
 
 const audioLevel = (sys) =>
@@ -55,6 +56,26 @@ const TaskApp = ({ app, world, onActivate }) => {
         pr
       />
       {badge ? <span className="taskBadge">{badge > 99 ? "99+" : badge}</span> : null}
+    </div>
+  );
+};
+
+// A program window (docs/desktop-parity/PROGRAMS.md) has its own taskbar button, titled by its view.
+const ProgramTask = ({ win, world }) => {
+  const meta = programMeta(world, win);
+  const focused = win.id == world.focusedId && win.mode != "minimized";
+  return (
+    <div className="taskAppWrap" title={meta.name} data-testid={"task-program-" + win.payload.view}>
+      <Icon
+        className="tsIcon"
+        width={24}
+        open={true}
+        active={focused}
+        onClick={() => emit(focused ? { kind: "minimize", id: win.id } : { kind: "focus-window", id: win.id })}
+        src={meta.iconSrc}
+        ext
+        pr
+      />
     </div>
   );
 };
@@ -117,6 +138,7 @@ const Taskbar = () => {
   const running = installedApps(world).filter(
     (app) => !pinned.includes(app) && world.windows.some((w) => w.app == app.id),
   );
+  const programs = world.windows.filter((w) => w.app == "program" && w.payload);
   const unread = world.notifications.history.length;
 
   const trayRef = useRef(null);
@@ -137,7 +159,7 @@ const Taskbar = () => {
   });
 
   const strip = [...pinned, ...running];
-  const fit = fitStrip({ ...layout, centred: tasks.align != "left", search: tasks.search, count: strip.length });
+  const fit = fitStrip({ ...layout, centred: tasks.align != "left", search: tasks.search, count: strip.length + programs.length });
   let shown = strip.slice(0, fit.visible);
   let hidden = strip.slice(fit.visible);
   // Keep the focused app on the taskbar even when the strip overflows.
@@ -192,6 +214,9 @@ const Taskbar = () => {
               <TaskApp key={app.id} app={app} world={world} />
             ))}
             {hidden.length ? <Overflow apps={hidden} world={world} /> : null}
+            {programs.map((win) => (
+              <ProgramTask key={win.id} win={win} world={world} />
+            ))}
           </div>
         </div>
         <div className="taskright" ref={trayRef}>

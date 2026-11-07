@@ -1,0 +1,91 @@
+# Elf Bowling (1998). A harmless Christmas game that friends forwarded by email, and that trained people to run .exe attachments.
+# The game here is an original stand-in ("Frosty Lanes"): same story, no real art or characters.
+os windows
+about
+  | Elf Bowling was a silly Christmas bowling game. In 1998 people forwarded it from friend to friend as an email attachment, and it spread by word of mouth all over the world.
+  | It was not a virus. Some warnings said it was, and those were wrong.
+  | The real harm was the habit: an .exe attachment from a friend is fine to run. Later worms counted on exactly that.
+
+# The game: a plain program. No hidden changes, no start-up entry, it does not delete itself.
+view frosty-game panel
+  title Frosty Lanes: Holiday Bowling
+  app Frosty Lanes
+  publisher Snowdrift Games (fictional)
+  bg #eaf4ff
+  accent #1f6fb5
+  size 520x400
+  icon user
+  heading Season's bowling!
+  | Roll a snowball down the lane and knock over the little paper elves. It is only a game.
+  section Scoreboard
+  columns Player | Frame | Score
+  cells Dana | 3 | 54
+  cells Marcus | 3 | 61
+  cells Priya | 3 | 48
+  note A harmless game. The danger is not this file, it is the habit of running any attachment.
+  button Roll | none | primary
+  button Quit | done
+
+program frosty-lanes Frosty Lanes
+  publisher none
+  signed no
+  prompt open-warning
+  description Holiday bowling game
+  process frosty-lanes.exe
+  cpu 6
+  mem 22
+  parent explorer.exe
+  command C:\Users\Dana\Downloads\frosty-lanes.exe
+  view frosty-game
+
+step A funny mail from a friend
+  look the mail from Marcus, with frosty-lanes.exe attached
+  | Marcus forwards a Christmas game with the subject "FW: FW: you HAVE to play this". It has been passed along many times already.
+  | Because it comes from a friend, it feels safe. The attachment is a program, an .exe, not a picture or a document.
+file Downloads/frosty-lanes.exe
+  program frosty-lanes
+  size 612352
+mail frosty
+  from Marcus Lee <marcus.lee@northwind.example>
+  subject FW: FW: FW: you HAVE to play this!!
+  attach Downloads/frosty-lanes.exe
+  | Dana, this is hilarious. Pass it on!
+  |
+  | ---- Forwarded message ----
+  | Play Frosty Lanes. Roll snowballs and knock over the paper elves. Send it to ten friends before Christmas.
+open frosty
+
+step The warning that is easy to click past
+  look the Open File - Security Warning: Publisher "Unknown Publisher", Type "Application"
+  when prompt frosty-lanes
+  | Windows says it cannot tell who made the program. That is true of almost every forwarded file.
+  | Most people clicked Run, because a friend sent it. Here the file is harmless, but the warning is the same for a harmful one.
+open Downloads/frosty-lanes.exe
+
+step A harmless game window
+  look the Frosty Lanes window, and frosty-lanes.exe in Task Manager
+  when run frosty-lanes
+  | The game starts and plays. It does nothing else: no start-up entry, no hidden copy, no deleted files.
+  | Nothing bad happened this time. The trouble is what the trainee learned: "friends' attachments are safe to run".
+answer run
+open taskmanager
+# The step is about this window: it comes to the front, as a new pop-up does.
+show frosty-game
+
+step The rumour, and the habit
+  look the warning mail from Priya, and Properties showing Type "Application"
+  | Some people then passed around a panic mail calling the game a virus. That was wrong too: it was only a game.
+  | Both mails missed the point. Whether a file is fun or feared, an .exe is a program, and Properties shows it as "Application".
+mail frosty-rumour
+  from Priya Shah <priya.shah@northwind.example>
+  subject WARNING!! Do not open the bowling game, it is a VIRUS
+  | Everyone, Marcus sent me a game and I heard it deletes your hard drive. Delete it and tell everyone you know!!
+  |
+  | (It does not. But people were scared.)
+open frosty-rumour
+dialog properties Downloads/frosty-lanes.exe
+
+lesson
+  | A friend's name on a mail does not make an attachment safe: their account, or their good intentions, can pass a bad file along as easily as a game.
+  | If an .exe arrives unasked, ask the sender on another channel first. Check Properties: Type "Application" means it is a program.
+  | Do not believe a panic mail either. Look for a real source before you forward it.

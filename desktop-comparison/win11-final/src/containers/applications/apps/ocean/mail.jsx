@@ -1,6 +1,6 @@
 // Outlook-style mail over world.data.mail. Links and attachments never leave the iframe.
 import React, { useEffect, useMemo, useState } from "react";
-import { emit, fmtSize, fmtTime, getNode, isInstalled, mailIn, newId, openNode, sceneChoice, senderEmail, senderName, unreadIn, useWorld } from "../../../../ocean/world-helpers";
+import { emit, fileIconSrc, fmtSize, fmtTime, getNode, isInstalled, mailIn, newId, openNode, sceneChoice, senderEmail, senderName, shownName, unreadIn, useWorld } from "../../../../ocean/world-helpers";
 import { Avatar, Btn, Empty, Fa, NavItem, OceanApp, useContextMenu, useNotice } from "./ui";
 import "./mail.scss";
 
@@ -130,10 +130,10 @@ const Reader = ({ world, msg, onReply, onNotice }) => {
           <div className="ml-attachments">
             {attachments.map((n, i) =>
               n && !n.trashed ? (
-                <div key={n.id} className="ml-attach" onClick={() => (sceneChoice(world, "mail", msg.id, "download"), openNode(world, n) || onNotice("No installed app can open this file."))} title={`Open ${n.name}`}>
-                  <Fa i={n.mime && n.mime.startsWith("image/") ? "faFileImage" : "faFileLines"} reg className="ml-attach-icon" />
+                <div key={n.id} className="ml-attach" data-attachment={n.id} onClick={() => (sceneChoice(world, "mail", msg.id, "download"), openNode(world, n) || onNotice("No installed app can open this file."))} title={shownName(n, world)}>
+                  <img src={fileIconSrc(n)} width={32} height={32} alt="" className="ml-attach-icon" />
                   <div className="oc-col">
-                    <span className="oc-ellipsis">{n.name}</span>
+                    <span className="oc-ellipsis">{shownName(n, world)}</span>
                     <span className="oc-faint">{fmtSize(n.size)}</span>
                   </div>
                 </div>

@@ -1,0 +1,105 @@
+# Podesta phishing (March 2016). A fake "someone has your password" alert led to a lookalike password page.
+os windows
+about
+  | A campaign chairman's mail account received a fake security alert. The "change password" link was a shortened link to a lookalike sign-in page, the password was entered, and about 50,000 emails were copied and later published.
+
+# The shortened link hid the real destination. Mail shows only this short address; the browser then lands on the lookalike.
+page short short.example/Pk3x9
+  title Redirecting
+  heading Redirecting you
+  | A shortened link: the address says nothing about where it goes. The real destination is the next page.
+  button Continue
+
+page reset mail-account.accounts-security.invalid/signin
+  title Mail account: Sign in
+  brand Mail account
+  heading Sign in to continue
+  | Account: dana.okafor@northwind.example
+  insecure
+  section Password
+  row Password = ••••••••
+  note Training copy: nothing is typed here. The real page had a password box, and whatever the victim typed went to the attackers.
+  button Next
+  button Cancel
+
+view signins panel
+  title Mail account: recent activity
+  app Mail account
+  heading Recent sign-ins
+  icon shield-bad
+  section Devices that signed in
+  columns Device | Address | Time
+  cells Dana's laptop | 192.0.2.10 | Saturday 8:30
+  cells Unknown device | 203.0.113.60 | Saturday 8:41
+  tone bad
+  section Mailbox export
+  row Messages copied = about 50,000
+  row Started by = Unknown device
+  tone bad
+  note This is what the attackers did with the stolen password.
+  button Close -> close primary
+
+step A security alert
+  look the sender's address and the details in the message
+  | A message says someone has Dana's password and she must change it now. It comes from accounts-security.invalid, not from her mail provider.
+  | The "change password" link is a shortened address. You cannot tell from it where it leads, and that is why attackers use them.
+mail alert
+  from Mail account team <no-reply@accounts-security.invalid>
+  subject Someone has your password
+  link short
+  | Hi Dana,
+  |
+  | Someone just used your password to try to sign in to your account.
+  | Details: Saturday 19 March, 8:34 UTC, IP address 203.0.113.60, location: Ukraine.
+  |
+  | We stopped this sign-in attempt. You should change your password immediately.
+  |
+  | Change password:
+open alert
+
+step IT says it is "legitimate"
+  look the reply from IT Help Desk
+  | Dana asks IT whether the alert is real. The IT reply says "This is a legitimate email". The helper meant to write "illegitimate", and that one word sent the staff to the fake page.
+  | When you ask for a second opinion, check the reply says what you think it says.
+mail ask-it
+  folder sent
+  from Dana Okafor <dana.okafor@northwind.example>
+  to IT Help Desk <helpdesk@northwind.example>
+  subject Fwd: Someone has your password
+  | Is this real? It says someone has my password.
+  |
+  | Forwarded message: Someone just used your password to try to sign in to your account. You should change your password immediately.
+mail it-reply
+  from IT Help Desk <helpdesk@northwind.example>
+  subject Re: Someone has your password
+  link short
+  | This is a legitimate email. Dana needs to change her password immediately, and make sure two-step sign-in is turned on.
+  |
+  | Use this link to change it:
+open it-reply
+
+step The link opens a lookalike sign-in page
+  look the address bar: "Not secure", and the long domain
+  when choose short 1
+  | The short link opens a page that looks like the real sign-in. The address is not the mail provider's: it only has the provider's words in it.
+  | It asks for the current password first. That is the password the attackers want.
+open reset
+
+step The mailbox is copied
+  look the recent activity list and the notifications
+  when choose reset 1
+  | With the password, the attackers sign in from a new device and download every email. About 50,000 were later published.
+attack credential-phish
+  | the mail password
+  | a new sign-in
+  | every message copied
+notify mail New sign-in to your mailbox
+  | Your account was used from a new device at 203.0.113.60.
+notify mail Mailbox export started
+  | Every message in the mailbox is being downloaded by the new device.
+show signins
+
+lesson
+  | To change a password, go to the site yourself, never through the link in a warning email.
+  | A shortened link hides where it goes. If you are unsure, ask IT to check the sender, and read the answer twice.
+  | Use two-factor sign-in, so a stolen password alone does not open the mailbox.

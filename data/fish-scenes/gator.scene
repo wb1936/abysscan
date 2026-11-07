@@ -1,0 +1,137 @@
+# Gator / GAIN (1998-2006). Came bundled with a free form-filling wallet; showed pop-up ads on top of competitors' websites.
+os windows
+about
+  | Gator's free "eWallet" filled in forms and remembered passwords for you. Its installer also added an ad network that watched the sites you visited and covered them with competitors' pop-up ads.
+
+# The wizard: a long licence and a pre-ticked partner offer.
+view gator-setup wizard
+  title Wallet Freeware Setup
+  app Wallet Freeware Setup
+  publisher Wallet Freeware Inc.
+  page Welcome to the Free eWallet Setup
+  icon program
+  | This wizard installs the free eWallet. It fills in web forms and remembers your passwords for you.
+  button Next -> next primary
+  button Cancel -> close
+  page License Agreement
+  icon info
+  | Please read the licence below. It is 14 pages long.
+  section End User License Agreement
+  tone warn
+  code 9.4 You agree that the Software may install and run partner software on your computer, and that the partner software may display advertisements and may collect information about the websites you visit.
+  note The partner software is described only here, in the middle of the licence. Almost nobody scrolls this far.
+  button Back -> back
+  button I Agree -> next primary
+  button Cancel -> close
+  page Optional components
+  icon gear
+  | Choose what to install. The box below was ticked for you.
+  section Components
+  check [x] Free eWallet (form filler and password wallet)
+  check [x] GAIN ad partner software (recommended)
+  note Unticking the second box would have stopped the ad program. It was ticked already, and its name hides what it does.
+  button Back -> back
+  button Install -> next primary
+  button Cancel -> close
+  page Setup complete
+  icon shield
+  | The eWallet is installed and sits in the tray beside the clock.
+  | The ad partner software was installed with it and starts with Windows.
+  button Finish -> done primary
+
+# The tray app people wanted: it really did fill in forms.
+view gator-wallet panel
+  title eWallet
+  app eWallet
+  publisher Wallet Freeware Inc.
+  icon user
+  heading Your saved details
+  | The eWallet remembers your forms and passwords. This part was real, and it was the bait.
+  section Saved on this computer
+  row Name = Dana Okafor
+  row Email = dana.okafor@northwind.example
+  row Passwords = 14 saved
+  button Close -> close primary
+
+# The rival's pop-up that Gator opens over another site.
+view gator-ad panel
+  title Advertisement
+  app Advertisement
+  icon web
+  heading Wait! Save 40% on flights
+  | Before you book: a competing travel site has cheaper fares.
+  button Show me the deal -> notify:gator-ad
+  button Close -> close
+
+# The ad program installed beside it. It runs with the eWallet and starts with Windows.
+program gator-setup ewallet-setup
+  publisher Wallet Freeware Inc.
+  signed no
+  prompt open-warning
+  description Free eWallet Setup
+  process trickler.exe
+  cpu 3
+  mem 22
+  parent explorer.exe
+  command C:\Program Files\Gator\trickler.exe
+  startup Trickler C:\Program Files\Gator\trickler.exe
+  location HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  view gator-setup
+
+step A free form filler
+  look Downloads: ewallet-setup.exe
+  | Dana wants a free program that fills in web forms and remembers her passwords. She downloads its setup file from a download site.
+  | The program is genuinely useful, and free. Free software has to be paid for somehow.
+file Downloads/ewallet-setup.exe
+  program gator-setup
+  size 1048576
+open Downloads
+
+step The warning
+  look the Open File - Security Warning: Publisher "Wallet Freeware Inc."
+  when prompt gator-setup
+  | Windows asks whether to run the setup. It names a publisher Dana has never heard of.
+  | Nothing here says that an ad program is inside.
+open Downloads/ewallet-setup.exe
+
+step Setup with a pre-ticked box
+  look the setup wizard: the long licence, and the ticked partner software
+  | Dana clicks Next, I Agree and Install. Clause 9.4 of the licence, deep in the text, allows ads and tracking. The partner box was ticked already.
+  | Clicking Next without reading is what the bundle relied on.
+answer run
+press gator-setup next
+press gator-setup next
+show gator-wallet
+
+step Two programs now start with Windows
+  look Task Manager: trickler.exe, and the Trickler start-up entry
+  | The wallet is in the tray. Beside it, trickler.exe loads the ad program and starts again every time Windows does.
+  | Dana will never notice it until the pop-ups begin.
+run gator.exe
+  cpu 2
+  mem 31
+  parent trickler.exe
+  command C:\Program Files\Gator\gator.exe
+open taskmanager
+
+step A rival's ad covers the page
+  look the pop-up window on top of the airline's site
+  | Dana opens an airline's site to book a flight. Gator sees the site and opens a competitor's ad on top of it.
+  | It watched every site she visited to choose the ad.
+page shop airline-tickets.example
+  title Cheap flights
+  heading Cheap flights to everywhere
+  | Search and book your next trip.
+  button Search flights
+open shop
+attack spyware-surveillance
+  | the site Dana visits
+  | a rival's pop-up
+  | the next site
+show gator-ad
+notify browser Pop-up advertisement
+  | Save 40% with a competing travel site! (shown on top of the page you chose)
+
+lesson
+  | Free programs that come with "partner software" pay for themselves with your attention and data. Read the options page and untick what you did not ask for.
+  | Pop-ups that know which site you are on mean adware is installed: uninstall it from Settings, Apps.

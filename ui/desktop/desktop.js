@@ -11,7 +11,8 @@
     macos: '/previews/macos-final/index.html?oceanShell=1',
   });
   const DEFAULT_SHELL_ORIGIN = 'http://127.0.0.1:4189';
-  const SHELL_ORIGIN_RE = /^http:\/\/127\.0\.0\.1:\d{2,5}$/;
+  // The local shell server's origin, or on the live site a path on this origin (/s/<token>) the app serves the shells from.
+  const SHELL_ORIGIN_RE = /^(?:http:\/\/127\.0\.0\.1:\d{2,5}|\/s\/[A-Za-z0-9_-]{16,64})$/;
   const DEPTH_IDS = Object.freeze(['sunlight', 'twilight', 'midnight', 'abyss', 'trench']);
   const WORLD_VERSION = 3;
   const CREATURE_MAX_BYTES = 1_500_000;
@@ -55,11 +56,16 @@
     sandboxRun: 'none',
     sandboxSignature: 'null',
     sandboxListeners: new Set(),
+    replayEvents: [],
+    // The step-by-step guide of a fish run (/api/desktop/guide): at -1 before sign-in, 0 the introduction, 1..n the steps
+    // applied so far, n + 1 the end. base is the world right after sign-in, which Back rebuilds from.
+    guide: { data: null, at: -1, base: null, hidden: false, frames: [], fx: null },
   };
   const dom = Object.fromEntries([
     'ocean-stage', 'template-shell-host', 'windows-shell-frame', 'macos-shell-frame', 'ocean-status',
     'ocean-fx-layer', 'ocean-fx-caption', 'ocean-hint', 'ocean-debrief', 'ocean-showed', 'ocean-intro', 'intro-title', 'intro-line', 'intro-next',
-    'intro-dismiss', 'ocean-brief',
+    'intro-dismiss', 'ocean-brief', 'ocean-guide', 'guide-eyebrow', 'guide-count', 'guide-hide', 'guide-title', 'guide-step', 'guide-dots',
+    'guide-back', 'guide-next', 'guide-all', 'ocean-guide-toggle', 'gate-points', 'gate-back', 'ocean-exit',
     'ocean-unavailable', 'unavailable-title', 'unavailable-detail', 'unavailable-proof',
     'ocean-gate', 'gate-title', 'gate-summary', 'gate-mode', 'gate-opt-in', 'gate-enter',
     'ocean-chrome', 'os-windows', 'os-macos', 'ocean-chip', 'ocean-chip-detail', 'ocean-chip-creature',
@@ -262,11 +268,15 @@
     // A scenario scene shows the profile's creature in the wallpaper and starts on the OS its real victim used.
     if (state.scene.attackKind) state.scene.creature = { family: profile.familyId, depth: profile.depthId, sprite: profile.assetUrl };
     if (state.scene.os) state.osMode = state.scene.os;
+    // A replay can start on the OS its victim used (?os=windows|macos, from the ocean's creature panel).
+    const replayOs = new URLSearchParams(window.location.search).get('os');
+    if (state.replay && (replayOs === 'windows' || replayOs === 'macos')) state.osMode = replayOs;
     state.baseWorld = await loadWorld(profile);
     if (!state.baseWorld) {
       showUnavailable('The desktop world did not load', 'The local server did not return a valid desktop world, so no desktop is started. Restart the local server, then reload.');
       return;
     }
+    if (state.replay) await loadGuide();
     state.optedIn = readOptIn(profile.id);
     state.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     state.desk = window.OceanDesktopModel.createState(profile, state.scene, { reducedMotion: state.reducedMotion });
@@ -286,7 +296,8 @@
     }
     state.creatureSrc = await creature;
     state.shellsReady = true;
-    subscribeWorldEvents();
+    // A fish with a guide plays step by step; every other replay streams its events.
+    if (!state.guide.data) subscribeWorldEvents();
     // Both shells start from the same world; afterwards only the visible one is kept current.
     for (const os of ['windows', 'macos']) {
       postToShell(os, worldMessage());
@@ -296,6 +307,7 @@
     dom['ocean-status'].hidden = true;
     dom['ocean-chrome'].hidden = !state.optedIn;
     syncBrief();
+    renderGuide();
     document.body.dataset.sessionState = 'profile-scene';
     document.body.dataset.auth = state.desk.auth;
     if (state.optedIn) announce(`${profile.creature} desktop ready at ${profile.depth}. This is a fictional local training simulation. ${AUTH_ANNOUNCEMENTS.locked}`);
@@ -320,14 +332,46 @@
       ? 'Open the separate local OAuth consent exercise.'
       : 'Open the gated OAuth worker proof. It needs its own explicit opt-ins.';
     dom['ocean-proof-link'].href = PROOF_URL;
+    // A replay comes from the ocean: back there, or nothing when it is shown inside the ocean's creature panel (it has Close).
+    if (state.replay) {
+      const embedded = window.top !== window.self;
+      for (const link of [dom['gate-back'], dom['ocean-exit']]) {
+        link.hidden = embedded;
+        link.href = '/';
+      }
+      dom['gate-back'].textContent = 'Back to the ocean';
+    }
   }
+
+  // What a replay's gate says: a fish is a guided illustration, a job replay is the sandbox's evidence. The scenario wording in
+  // index.html (lure, choice, creature animation) does not apply to either.
+  const REPLAY_POINTS = Object.freeze({
+    fish: (name, user = 'Dana Okafor') => [
+      ['What happens.', `You sign in as ${user}, a pretend office worker. A guide then plays what ${name} did, one step at a time, and says where to look.`],
+      ['You stay in control.', 'Go back a step, show it all at once, hide the guide, restart, or switch between Windows and macOS. The desktop is the same on both.'],
+      ['An illustration.', 'A simplified retelling, not a recording. Nothing on this desktop is real, and it has no network.'],
+    ],
+    job: () => [
+      ['What happens.', 'You sign in as Dana Okafor, a pretend user. What the file did in the sandbox then appears on her desktop: files it changed, programs it started and connections it tried.'],
+      ['You stay in control.', 'Restart, or switch between Windows and macOS at any time. The desktop is the same on both.'],
+    ],
+  });
 
   function openGate(profile) {
     const gate = dom['ocean-gate'];
-    dom['gate-title'].textContent = state.replay ? 'Enter the replay desktop' : `Enter the ${profile.creature} desktop`;
-    dom['gate-summary'].textContent = state.replay
-      ? 'A fictional desktop that replays what the uploaded file did in the sandbox. Nothing on it is real.'
-      : `${profile.family} · ${profile.depth}. Inspired by ${anchorLabel(profile)}: ${profile.anchor.victimAction}.`;
+    const fish = state.guide.data;
+    dom['gate-title'].textContent = fish ? `Watch ${fish.name}, step by step` : state.replay ? 'Enter the replay desktop' : `Enter the ${profile.creature} desktop`;
+    dom['gate-summary'].textContent = fish ? String(fish.about).replace(/\n/g, ' ')
+      : state.replay ? 'A fictional desktop that replays what the uploaded file did in the sandbox. Nothing on it is real.'
+        : `${profile.family} · ${profile.depth}. Inspired by ${anchorLabel(profile)}: ${profile.anchor.victimAction}.`;
+    if (state.replay) {
+      dom['gate-points'].replaceChildren(...REPLAY_POINTS[fish ? 'fish' : 'job'](fish?.name, state.baseWorld?.user?.name).map(([lead, text]) => {
+        const item = element('li');
+        item.append(element('strong', '', lead), ` ${text}`);
+        return item;
+      }));
+      dom['gate-enter'].textContent = fish ? 'Start' : 'Enter the desktop';
+    }
     dom['gate-mode'].textContent = state.profileSimulationEnabled
       ? 'Runs entirely in this browser tab against the local server.'
       : `Local simulation only: this server is in ${state.profileExecutionMode} mode and no in-process session or cloud worker is used.`;
@@ -347,6 +391,7 @@
     dom['ocean-gate'].hidden = true;
     dom['template-shell-host'].inert = false;
     renderShowed();
+    renderGuide();
     if (state.shellsReady) {
       dom['ocean-chrome'].hidden = false;
       dom['os-' + state.osMode].focus({ preventScroll: true });
@@ -444,6 +489,7 @@
     const world = applyWorldIntents(projected.world, projected.intents);
     if (world !== state.world) setWorld(world);
     syncIntro(previous);
+    syncGuide(previous);
     renderHint();
     renderDebrief();
     syncEffect();
@@ -480,6 +526,8 @@
     state.world = { ...clone(state.baseWorld), revision: state.world.revision + 1 };
     adoptDesk(window.OceanDesktopModel.restart(state.desk));
     setWorld(state.world);
+    // A streamed replay is not sent again: re-apply what arrived. (A guided fish replays from its guide at sign-in.)
+    for (const event of state.replayEvents) applyStreamEvent(event);
     announce(`Restarting the training scene. ${AUTH_ANNOUNCEMENTS.locked}`);
   }
 
@@ -517,6 +565,225 @@
     syncBrief();
     if (state.desk.auth !== 'desktop') dom['ocean-intro'].hidden = true;
     else if (previous.auth !== 'desktop') openIntro();
+  }
+
+  // ---- the step-by-step guide (fish runs from the ocean's creature panel) --------------------------------------------
+
+  async function loadGuide() {
+    const run = pageRunId();
+    const authored = run.startsWith('author-');
+    if (!run.startsWith('fish-') && !authored) return;
+    try {
+      const data = await request(`/api/desktop/guide?run=${run}`);
+      if (isRecord(data) && boundedText(data.name) && Array.isArray(data.steps) && data.steps.length) {
+        if (authored) {
+          if (!window.OceanWorldModel.validate(data.initialWorld).ok || data.initialWorld.phase !== 'lock') return;
+          state.baseWorld = clone(data.initialWorld);
+        }
+        state.guide.data = data;
+      }
+    } catch {
+      // No guide: the run streams its events like any replay.
+    }
+    if (!state.guide.data) return;
+    dom['ocean-chip-detail'].textContent = `${state.guide.data.name} · illustration`;
+    litCreatureFrames(state.guide.data.creature?.sprite);
+  }
+
+  // The fish's creature, lit with its normal map (pixel sprites are always lit): one data URL per frame of its sheet, which
+  // is a row of square frames. The attack animation shows frame 0 and the guide cycles the rest.
+  async function litCreatureFrames(sprite) {
+    if (typeof sprite !== 'string' || !/^\/ui\/abyss\/pixel\/[a-z0-9/_-]+\.png$/.test(sprite) || !window.PixelLit) return;
+    try {
+      const sheet = await window.PixelLit.sheet(sprite);
+      const count = Math.max(1, Math.min(32, Math.round(sheet.w / sheet.h)));
+      state.guide.frames = Array.from({ length: count }, (_, f) => window.PixelLit.relight(sheet, f * sheet.h, 0, sheet.h, sheet.h, sheet.h, sheet.h).toDataURL('image/png'));
+    } catch {
+      // No creature: the animation draws its own pixel fish.
+    }
+  }
+
+  // A step with an attack plays the creature's animation (OceanFx.playAttack) over the desktop. Its beats come from the scene,
+  // one at a time, through the animation's sandbox feed; the badge says "simulated". Any other move of the guide stops it.
+  const BEAT_START_MS = 2600;
+  const BEAT_MS = 1100;
+  function stopGuideAttack() {
+    const fx = state.guide.fx;
+    if (!fx) return;
+    state.guide.fx = null;
+    fx.timers.forEach(clearTimeout);
+    clearInterval(fx.frameTimer);
+    try { fx.run?.stop?.(); } catch { /* A broken animation must not block the guide. */ }
+    dom['ocean-fx-layer'].replaceChildren();
+    dom['ocean-fx-caption'].hidden = true;
+    document.body.classList.remove('guide-attack');
+  }
+
+  function playGuideAttack(step) {
+    stopGuideAttack();
+    const attack = step?.attack;
+    if (!attack || typeof window.OceanFx?.playAttack !== 'function') return;
+    const { frames } = state.guide;
+    const beats = attack.beats.length ? attack.beats : [step.title];
+    const sandbox = { mode: 'simulated', status: 'running', events: [] };
+    const listeners = new Set();
+    const fx = { run: null, timers: [], frameTimer: null };
+    state.guide.fx = fx;
+    const push = event => {
+      sandbox.events = [...sandbox.events, { seq: sandbox.events.length + 1, ...event }];
+      for (const listener of listeners) listener(clone(sandbox));
+    };
+    beats.forEach((label, n) => fx.timers.push(setTimeout(() => push({ kind: 'beat', label, count: n + 1, total: beats.length }), BEAT_START_MS + n * BEAT_MS)));
+    fx.timers.push(setTimeout(() => {
+      sandbox.status = 'done';
+      push({ kind: 'summary', label: beats.at(-1), count: beats.length, total: beats.length });
+    }, BEAT_START_MS + beats.length * BEAT_MS));
+    const creature = state.guide.data.creature;
+    dom['ocean-fx-caption'].textContent = creature ? `The ${creature.name.toLowerCase()} attacks` : step.title;
+    dom['ocean-fx-caption'].hidden = false;
+    // Beside the guide card, not under it (desktop.css body.guide-attack).
+    document.body.classList.toggle('guide-attack', !dom['ocean-guide'].hidden);
+    try {
+      fx.run = window.OceanFx.playAttack({
+        attackKind: attack.kind,
+        creature: { sprite: frames[0] ?? null },
+        container: dom['ocean-fx-layer'],
+        targets: [],
+        reducedMotion: state.reducedMotion,
+        timeoutMs: BEAT_START_MS + (beats.length + 4) * BEAT_MS,
+        getSandbox: () => clone(sandbox),
+        subscribe: listener => {
+          listeners.add(listener);
+          return () => listeners.delete(listener);
+        },
+        onDone: () => { if (state.guide.fx === fx) stopGuideAttack(); },
+      });
+    } catch {
+      stopGuideAttack();
+      return;
+    }
+    // The creature swims while it attacks: cycle its lit frames on the animation's sprite.
+    if (frames.length > 1 && !state.reducedMotion) {
+      let frame = 0;
+      fx.frameTimer = setInterval(() => {
+        const img = dom['ocean-fx-layer'].querySelector('[data-ocean-fx] img');
+        if (img) img.src = frames[frame = (frame + 1) % frames.length];
+      }, 110);
+    }
+  }
+
+  // A step's patch carries only its new banners; the ones still on screen stay.
+  function withBanners(patch, banners) {
+    if (!patch?.notifications) return patch;
+    return { ...patch, notifications: { ...patch.notifications, banners: [...banners, ...patch.notifications.banners].slice(-8) } };
+  }
+
+  function applyGuidePatch(patch) {
+    if (!patch || !Object.keys(patch).length) return;
+    const result = patchWorld(withBanners(patch, state.world.notifications.banners));
+    if (!result.ok) console.warn(`Guide step refused: ${result.error}`);
+  }
+
+  // Sign-in plays the setup and opens the introduction; locking again (Restart) goes back to the sign-in card.
+  function syncGuide(previous) {
+    const { guide } = state;
+    if (!guide.data) return;
+    if (state.desk.auth === 'desktop' && previous.auth !== 'desktop') {
+      applyGuidePatch(guide.data.setup);
+      guide.base = clone(state.world);
+      guide.at = 0;
+    } else if (state.desk.auth !== 'desktop') {
+      stopGuideAttack();
+      guide.at = -1;
+    }
+    renderGuide();
+  }
+
+  function guideGo(target) {
+    const { guide } = state;
+    const steps = guide.data.steps;
+    const to = Math.max(0, Math.min(target, steps.length + 1));
+    if (guide.at < 0 || to === guide.at) return;
+    stopGuideAttack();
+    const oneForward = to === guide.at + 1;
+    if (to > guide.at) {
+      for (let k = guide.at + 1; k <= Math.min(to, steps.length); k++) applyGuidePatch(steps[k - 1].patch);
+    } else {
+      // Back: the world after sign-in plus steps 1..to; only the last of them shows its banners again.
+      let world = guide.base;
+      try {
+        for (let k = 1; k <= to; k++) world = window.OceanWorldModel.createWorld(world, withBanners(steps[k - 1].patch, k === to ? world.notifications.banners : []));
+        setWorld({ ...world, revision: state.world.revision + 1 });
+      } catch (error) {
+        console.warn(`Guide step refused: ${error.message}`);
+      }
+    }
+    guide.at = to;
+    renderGuide();
+    const step = steps[to - 1];
+    if (oneForward && step) playGuideAttack(step);
+    announce(to === 0 ? `Back to the start of ${guide.data.name}.` : step ? `Step ${to} of ${steps.length}: ${step.title}. ${step.text}` : `End of the guide. ${guide.data.lesson}`);
+  }
+
+  function setGuideHidden(hidden) {
+    state.guide.hidden = hidden;
+    renderGuide();
+    (hidden ? dom['ocean-guide-toggle'] : dom['guide-next']).focus({ preventScroll: true });
+  }
+
+  function renderGuide() {
+    const { guide } = state;
+    const data = guide.data;
+    const toggle = dom['ocean-guide-toggle'];
+    toggle.hidden = !data;
+    if (!data) return;
+    const visible = state.optedIn && state.shellsReady && !guide.hidden;
+    dom['ocean-guide'].hidden = !visible;
+    toggle.setAttribute('aria-expanded', String(visible));
+    const n = data.steps.length;
+    toggle.textContent = guide.at > 0 && guide.at <= n ? `Guide ${guide.at}/${n}` : 'Guide';
+    if (!visible) return;
+    const at = guide.at;
+    const step = at >= 1 && at <= n ? data.steps[at - 1] : null;
+    const paragraphs = text => String(text ?? '').split('\n').filter(Boolean).map(line => element('p', '', line));
+    dom['guide-eyebrow'].textContent = data.name;
+    dom['guide-count'].textContent = step ? `· Step ${at} of ${n}` : at === 0 ? `· ${n} steps` : '';
+    let title;
+    let body = [];
+    let look = '';
+    if (at < 0) {
+      title = 'Sign in to start';
+      const user = state.world?.user?.name || 'the training user';
+      body = paragraphs(state.osMode === 'macos'
+        ? `Click "Click to log in" on the lock screen. You are ${user}, a fictional user; no password is needed.`
+        : `Click the lock screen, then Sign in. You are ${user}, a fictional user; no password is needed.`);
+    } else if (at === 0) {
+      title = `What ${data.name} did`;
+      body = paragraphs(data.about);
+      look = 'Press Start to play it, one step at a time.';
+    } else if (step) {
+      title = step.title;
+      body = paragraphs(step.text);
+      look = step.look;
+    } else {
+      title = data.lesson ? 'How to stay safe' : 'That is the whole illustration';
+      body = paragraphs(data.lesson);
+      look = `Everything ${data.name} did is now on the desktop. Look around, or switch to ${state.osMode === 'windows' ? 'macOS' : 'Windows'}: it is the same desktop.`;
+    }
+    dom['guide-title'].textContent = title;
+    if (look) {
+      const note = element('p', 'guide-look');
+      if (step) note.append(element('b', '', 'Look at:'), ` ${look}`);
+      else note.textContent = look;
+      body.push(note);
+    }
+    dom['guide-step'].replaceChildren(...body);
+    dom['guide-dots'].replaceChildren(...data.steps.map((_, k) => element('li', k < at ? 'done' : '')));
+    dom['guide-dots'].hidden = at < 0;
+    dom['guide-back'].hidden = at <= 0;
+    dom['guide-next'].hidden = at < 0;
+    dom['guide-next'].textContent = at === 0 ? 'Start' : at === n ? 'Finish' : at > n ? 'Play again' : 'Next';
+    dom['guide-all'].hidden = at < 0 || at >= n;
   }
 
   // ---- the debrief window (parent-drawn, above the active shell) ------------------------------------------------
@@ -763,10 +1030,28 @@
       return;
     }
     if (result.changed) setWorld(result.world);
+    // Only a scene choice goes to the scene model; program and view events may move the fish guide on.
+    const forward = result.forward?.kind === 'choose' ? result.forward : null;
     const intents = window.OceanSceneWorld.sceneIntents({
-      before, after: state.world, intent: parsed.intent, forward: result.forward, desk: state.desk, scene: state.scene,
+      before, after: state.world, intent: parsed.intent, forward, desk: state.desk, scene: state.scene,
     });
     for (const intent of intents) reduceScene(intent);
+    if (result.forward) guideFollow(result.forward);
+  }
+
+  // A fish step with `when` (PROGRAMS.md §5) plays itself when the trainee does that: opens the program (its prompt
+  // appears), runs it, cancels it, turns a view's page or finishes it. Only the next step is checked.
+  const WHEN_EVENTS = Object.freeze({ 'program-prompt': 'prompt', 'program-run': 'run', 'program-cancelled': 'cancel',
+    'program-detected': 'detected', 'view-page': 'page', 'view-done': 'done', choose: 'choose' });
+  function guideFollow(forward) {
+    const { guide } = state;
+    if (!guide.data || guide.at < 0 || guide.at >= guide.data.steps.length) return;
+    const when = guide.data.steps[guide.at]?.when;
+    if (!when || WHEN_EVENTS[forward.kind] !== when.kind) return;
+    const ref = forward.programId ?? forward.view ?? forward.choiceId ?? null;
+    if (when.ref && when.ref !== ref) return;
+    if (when.kind === 'page' && Number.isInteger(when.page) && when.page !== forward.page) return;
+    guideGo(guide.at + 1);
   }
 
   function handleShellMessage(os, message) {
@@ -836,6 +1121,7 @@
     postToShell(os, { type: 'world-active', version: WORLD_VERSION, active: true });
     postToShell(from, { type: 'world-active', version: WORLD_VERSION, active: false });
     setShellOs(os);
+    renderGuide();
     dom['os-' + os].focus({ preventScroll: true });
     announce(`Switched to ${os === 'windows' ? 'Windows' : 'macOS'}. The desktop and scene are unchanged.`);
   }
@@ -879,6 +1165,12 @@
     return [params.get('run'), params.get('job')].find(value => /^[a-z0-9-]{1,40}$/.test(value ?? '')) ?? 'local';
   }
 
+  function applyStreamEvent(message) {
+    return message?.type === 'patch' && isRecord(message.patch) ? patchWorld(message.patch)
+      : message?.type === 'replace' && isRecord(message.world) ? replaceWorld(message.world)
+        : { ok: false, error: 'unknown-event' };
+  }
+
   function subscribeWorldEvents() {
     if (typeof window.EventSource !== 'function') return;
     const runId = pageRunId();
@@ -890,9 +1182,8 @@
         lastId = event.lastEventId || lastId;
         let message = null;
         try { message = JSON.parse(event.data); } catch { /* Refused below. */ }
-        const result = message?.type === 'patch' && isRecord(message.patch) ? patchWorld(message.patch)
-          : message?.type === 'replace' && isRecord(message.world) ? replaceWorld(message.world)
-            : { ok: false, error: 'unknown-event' };
+        const result = applyStreamEvent(message);
+        if (result.ok && state.replay && message.type === 'patch') state.replayEvents.push(message);
         if (!result.ok) console.warn(`Desktop world event ${event.lastEventId || '?'} refused: ${result.error}`);
       };
       // The browser retries a dropped stream by itself; a refused one (CLOSED) is reopened here, resuming after lastId.
@@ -916,10 +1207,28 @@
   dom['ocean-restart'].addEventListener('click', restartScene);
   dom['ocean-brief'].addEventListener('click', () => { if (dom['ocean-intro'].hidden) openIntro(); else closeIntro(); });
   dom['intro-dismiss'].addEventListener('click', closeIntro);
+  dom['guide-next'].addEventListener('click', () => guideGo(state.guide.at > state.guide.data.steps.length ? 0 : state.guide.at + 1));
+  dom['guide-back'].addEventListener('click', () => guideGo(state.guide.at - 1));
+  dom['guide-all'].addEventListener('click', () => guideGo(state.guide.data.steps.length + 1));
+  dom['guide-hide'].addEventListener('click', () => setGuideHidden(true));
+  dom['ocean-guide-toggle'].addEventListener('click', () => setGuideHidden(!state.guide.hidden));
+  // Arrow keys step the guide while the page (not a desktop) has focus.
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || dom['ocean-intro'].hidden) return;
+    if (dom['ocean-guide'].hidden || state.guide.at < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowRight' && state.guide.at <= state.guide.data.steps.length) guideGo(state.guide.at + 1);
+    else if (event.key === 'ArrowLeft') guideGo(state.guide.at - 1);
+    else return;
     event.preventDefault();
-    closeIntro();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (!dom['ocean-intro'].hidden) {
+      event.preventDefault();
+      closeIntro();
+    } else if (window.top !== window.self) {
+      // Shown inside the ocean's creature panel (ui/abyss/creature-panel.js): Esc goes back to its fish list.
+      window.parent.postMessage({ type: 'ocean-desktop-escape' }, window.location.origin);
+    }
   });
   dom['gate-opt-in'].addEventListener('change', () => { dom['gate-enter'].disabled = !dom['gate-opt-in'].checked; });
   dom['gate-enter'].addEventListener('click', acceptGate);

@@ -1,0 +1,100 @@
+# Celebgate (2014). Fake cloud-account security emails collected passwords; private photo backups were downloaded.
+os macos
+about
+  | Celebgate began with emails that looked like the cloud provider's security team and said an account was locked. The sign-in page behind the link was a copy, and it collected the passwords.
+  | With a password, the attackers downloaded a full phone backup, private photos included. The owner saw nothing happen on their own screen.
+
+step A "security" email
+  look the sender's address and the deadline
+  | The message says the account is locked and must be verified within 24 hours, or the photos are lost.
+  | It comes from cloud-account-verify.invalid, not from the cloud provider.
+page verify cloud-account-verify.invalid
+  title Verify your account
+  brand Cloud account
+  heading Sign in to keep your photos
+  | Your account will be locked in 24 hours unless you confirm your details.
+  insecure
+  section Sign in
+  row Account = dana.okafor@northwind.example
+  row Password = ••••••••
+  note Training copy: the real page asked for the password in a box. Here it is only shown, never typed.
+  button Sign in
+  button Forgot password?
+page verified cloud-account-verify.invalid/done
+  title Account verified
+  brand Cloud account
+  heading Thank you, your account is verified
+  | You can close this window.
+  insecure
+  button Close
+mail locked
+  from Cloud account security <security@cloud-account-verify.invalid>
+  subject Your account has been locked for security reasons
+  link verify
+  | Dear customer,
+  |
+  | We detected an unusual sign-in to your account.
+  |
+  | To keep your photos and backups, verify your account within 24 hours: use the link below.
+  |
+  | Cloud account security team
+open locked
+
+step The link opens a lookalike page
+  look the address bar: "Not Secure", and the domain
+  | The page copies the provider's sign-in. Only the address gives it away: it is not the provider's, and the connection is not secure.
+  | Press Sign in: the password goes to the attackers.
+open verify
+
+step The page says "verified"
+  look the thank-you page: nothing looks wrong
+  when choose verify 1
+  | Typing the password here sends it to the attackers. The page then says "verified", so the victim suspects nothing.
+open verified
+
+step The provider's own alert
+  look the new mail: a device you do not know
+  | A while later, a mail says a new device signed in to the account. Many victims never saw it, or took it for spam.
+  | The attackers now hold the password and sign in from their own computer.
+mail alert
+  from Cloud account <no-reply@cloud-account-alerts.invalid>
+  subject A new device signed in to your account
+  | A new device signed in to your account.
+  |
+  | Device: Windows PC
+  | Location: 203.0.113.45
+  |
+  | If this was not you, change your password now.
+  |
+  | Training copy: not a real provider.
+open alert
+
+view backup panel
+  title Backup downloads
+  app Cloud account
+  heading Backup downloaded to a new device
+  icon warning
+  | A full backup of this account was downloaded.
+  section Download
+  row Device = Windows PC
+  row Address = 203.0.113.45
+  row Photos = 2,431
+  row Status = Complete
+  tone bad
+  note The photos are now on the attackers' computer. Changing the password later does not take them back.
+  button OK -> done primary
+
+step The password opens the backups
+  look the notification and the backup window
+  | With the password, the attackers download the phone's full backup to their own computer, private photos included.
+attack credential-phish
+  | the cloud password
+  | the phone backup
+  | every private photo
+notify photos Backup downloaded to a new device
+  | A full backup, including every photo, was downloaded to an unknown computer.
+show backup
+
+lesson
+  | Never sign in from a link in an email. Open the app, or type the address yourself.
+  | Turn on two-factor sign-in: a stolen password alone is then not enough.

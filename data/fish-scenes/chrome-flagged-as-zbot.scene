@@ -1,0 +1,95 @@
+# Chrome flagged as Zbot (2011). An antivirus update wrongly named a trusted web browser as the Zbot banking trojan.
+# The browser and the antivirus here are fictional stand-ins: Lumen Browser and Sentrix Antivirus.
+os windows
+about
+  | In 2011 an antivirus definition update wrongly flagged the Chrome web browser as Zbot, a banking trojan, and removed it. Users found their browser gone.
+  | Nothing was infected. The antivirus made a mistake, called a false positive. This illustration uses a made-up browser (Lumen Browser) and a made-up antivirus (Sentrix Antivirus).
+  | The skill it teaches is how to judge an alert about a program you already trust.
+
+view sentrix-report panel
+  title Sentrix Antivirus
+  app Sentrix Antivirus
+  publisher Sentrix Security (fictional)
+  size 560x420
+  heading Threat found and removed
+  icon shield-bad
+  | The latest update flagged a program on this computer.
+  section What was found
+  row Threat = Trojan-Banker.Zbot.gen
+  row File = Lumen Browser
+  row Action = Moved to quarantine
+  row Update = Definitions 11.4.2
+  note The alert came right after a definitions update, on a program Dana has used for years.
+  button Close -> close
+
+view sentrix-quarantine panel
+  title Sentrix Quarantine
+  app Sentrix Antivirus
+  publisher Sentrix Security (fictional)
+  size 560x420
+  heading Quarantined items
+  icon shield
+  | Items the antivirus has set aside. Restoring one puts it back where it was.
+  section Quarantine
+  columns Name | Threat | Status
+  cells Lumen Browser | Trojan-Banker.Zbot.gen | Restore available
+  note The vendor says this item was a false alarm. Restore it, then update the definitions.
+  button Restore -> done primary
+  button Close -> close
+
+program lumen Lumen Browser
+  publisher Lumen Software Ltd (fictional)
+  signed yes
+  description Lumen Browser
+  detected Trojan-Banker.Zbot.gen (false alarm in this illustration)
+
+step A new definitions update arrives
+  look the Sentrix notification and its report window
+  | A routine antivirus update installs overnight. Soon after, a notification says a banking trojan was found.
+  | The report names the browser Dana has used for years. That is surprising, so it is worth checking before acting.
+file Desktop/Lumen-Browser.exe
+  program lumen
+  size 1843200
+notify settings Sentrix Antivirus
+  | Threat found: Trojan-Banker.Zbot.gen in Lumen Browser.
+show sentrix-report
+
+step Check what the program really is
+  look Properties: Type "Application", and the digital signature
+  | Right-click the file and choose Properties. The publisher is Lumen Software Ltd, and the file carries a valid digital signature.
+  | A signature shows who made the file and that it has not been changed. A real banking trojan is almost never signed by a well-known maker.
+dialog properties Desktop/Lumen-Browser.exe
+
+step The antivirus blocks the browser
+  look the Windows Security alert naming Trojan-Banker.Zbot.gen
+  when detected lumen
+  | Dana opens the browser as usual. The antivirus steps in and names the banking trojan again.
+  | One alert from one tool is not proof. A trusted, signed program that suddenly turns "malicious" right after an update points to a mistake.
+open Desktop/Lumen-Browser.exe
+
+step The browser disappears
+  look Desktop: the Lumen Browser shortcut is gone
+  | Removing the file sends it to quarantine, and the shortcut stops working. Dana has no browser until it comes back.
+  | Nothing else changed: there is no new process and no start-up entry. The only damage is the missing program.
+answer trash
+open Desktop
+open taskmanager
+
+step Check the vendor, then restore
+  look the vendor notice and the Quarantine list
+  | Dana opens a second browser and reads the vendor's notice. Sentrix confirms the update was wrong and a fix is ready.
+  | Dana restores Lumen Browser from quarantine. The steps that matter are: confirm with the vendor, update the definitions, then restore.
+page sentrix-notice support.sentrix.example/false-positive
+  title Sentrix: false positive notice
+  brand Sentrix
+  heading False positive in definitions 11.4.2
+  | Our definitions update 11.4.2 wrongly flagged Lumen Browser as Trojan-Banker.Zbot.gen.
+  | We have withdrawn the update. Update your definitions, then restore Lumen Browser from quarantine.
+  button Download fix
+open sentrix-notice
+show sentrix-quarantine
+
+lesson
+  | An alert is a clue, not a verdict. If it names a program you trust, check the file's Properties and its signature before you act.
+  | Look for a notice on the vendor's own website. Type the address yourself, or use a bookmark, rather than a link in an alert.
+  | If it was a mistake, update the definitions and restore the item from quarantine. If you cannot tell, ask your IT team.

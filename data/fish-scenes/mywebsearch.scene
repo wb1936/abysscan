@@ -1,0 +1,110 @@
+# MyWebSearch / Smiley Central (2004-2012). Free email smileys that replaced your search engine and home page.
+os windows
+about
+  | Smiley Central offered free animated smileys for email. The download was an installer that also added the MyWebSearch toolbar, changed the search engine and home page, and was hard to remove.
+
+view smc-wizard wizard
+  title Smiley Central Setup
+  app Smiley Central
+  publisher Smiley Central Media (fictional)
+  page Welcome to Smiley Central
+  icon program
+  | This will install 10,000 free smileys for your email.
+  button Next -> next primary
+  button Cancel -> close
+  page Special offers
+  icon info
+  | We recommend these free extras. They are already ticked for you.
+  section Recommended
+  check [x] Install the MyWebSearch toolbar
+  check [x] Make mywebsearch.invalid my home page
+  check [x] Make MyWebSearch my default search engine
+  note Each box was ticked before the installer showed the page. Unticking all three was easy to miss.
+  button Next -> next primary
+  button Back -> back
+  page Installing
+  icon gear
+  section Progress
+  progress 100
+  | Smileys installed. Toolbar installed. Home page changed.
+  button Finish -> done primary
+
+# The installer: a program with an ordinary installer name.
+program smc SmileyCentralSetup.exe
+  publisher none
+  signed no
+  prompt open-warning
+  prompt reputation
+  description Smiley Central installer
+  process mwsbar.exe
+  cpu 2
+  mem 24
+  parent explorer.exe
+  command C:\Program Files\MyWebSearch\bar\mwsbar.exe
+  startup MyWebSearch C:\Program Files\MyWebSearch\bar\mwsbar.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  view smc-wizard
+
+step Free smileys for email
+  look the "Download now" button and the file in Downloads
+  | Smiley Central offered 10,000 free animated smileys for email.
+  | Dana clicks "Download now" and gets a small installer. The download itself is not a smiley pack; it is a program.
+page smileys smiley-central.example
+  title Free smileys
+  heading 10,000 free smileys for your email!
+  | Animated smileys for every message. Free. Download in one click.
+  button Download now
+file Downloads/SmileyCentralSetup.exe
+  program smc
+  size 912384
+open smileys
+
+step Windows asks before it runs
+  look the Open File - Security Warning: Publisher "Unknown Publisher", Type "Application"
+  when prompt smc
+  | Windows warns that this is a program from an unknown publisher.
+  | Many people clicked Run, because they only wanted smileys.
+open Downloads/SmileyCentralSetup.exe
+
+step The installer ticks the boxes for you
+  look the installer's offers page: three boxes already ticked
+  when run smc
+  | The installer offers "recommended extras" and has already ticked them: the toolbar, a new home page and a new search engine.
+  | Click Next and the offers go in with the smileys. Reading this page was the only defence.
+answer run
+answer run
+
+step The browser is taken over
+  look the toolbar across the top, and the home page
+  | The MyWebSearch toolbar now sits across every page, and the home page is MyWebSearch.
+  | Every search goes through MyWebSearch, which fills the results with its own adverts and tracks what Dana searches for.
+attack spyware-surveillance
+  | the home page
+  | every search
+  | the adverts
+page msearch mywebsearch.invalid
+  title My Web Search
+  heading My Web Search
+  toolbar MyWebSearch
+  toolbar Smiley Central
+  | Search the web · Smileys · Screensavers
+  section Sponsored results
+  tone injected
+  item Cheap flights: compare 500 airlines
+  item Free screensavers: download now
+  item Clean your PC: free scan
+  note These adverts are added by MyWebSearch on top of the results.
+homepage msearch
+open msearch
+notify browser Search engine changed
+  | Searches and the home page now go to mywebsearch.invalid.
+
+step It starts with Windows, and it is hard to remove
+  look Task Manager: mwsbar.exe, and the MyWebSearch start-up entry
+  | The toolbar runs all the time as mwsbar.exe and starts again every time Windows does.
+  | Changing the home page back did not last: the program put it back at the next start. Removing it took Settings > Apps, and even then bits were left behind.
+open taskmanager
+
+lesson
+  | Read each installer page before clicking Next, and untick any extras you did not ask for.
+  | If your search engine or home page changes after an install, uninstall that program in Settings > Apps.

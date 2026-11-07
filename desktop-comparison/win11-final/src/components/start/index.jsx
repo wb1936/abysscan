@@ -183,7 +183,7 @@ export const DesktopApp = () => {
                 onPointerDown={(e) => e.stopPropagation()}
               />
             ) : (
-              <div className="dskName">{node.name}</div>
+              <div className="dskName">{node.kind == "app" ? node.name : window.OceanWorldModel.displayName(node, "windows", !!world.sys.showExtensions)}</div>
             )}
           </div>
         );

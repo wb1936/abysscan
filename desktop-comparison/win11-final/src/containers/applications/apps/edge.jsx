@@ -84,10 +84,31 @@ const HistoryPage = ({ history, go }) => (
   </div>
 );
 
-// Scene page: { title, url, body, choices: [{ label, choiceId, style? }], brand?, heading?, insecure? }.
-// No inputs: choices are buttons only.
-const ScenePage = ({ page, onChoice, reader }) => (
+// A shared page part (toolbars and issuer strip, sections, or the full-page warning), drawn by OceanProgramUI so
+// Safari shows the same thing (docs/desktop-parity/PROGRAMS.md §3b).
+const PagePart = ({ part, page, dark, onProceed }) => {
+  const ref = useRef(null);
+  const key = JSON.stringify([part, page, dark]);
+  useEffect(() => {
+    if (ref.current) window.OceanProgramUI.renderPagePart(ref.current, part, { page, os: "windows", dark }, onProceed);
+  }, [key]);
+  return <div ref={ref} data-testid={"page-" + part} />;
+};
+
+// Scene page: { title, url, body, choices: [{ label, choiceId, style? }], brand?, heading?, insecure?, sections?,
+// toolbars?, issuer?, warning? }. No inputs: choices are buttons only. Proceeding past a warning is per tab view state.
+const ScenePage = ({ page, onChoice, reader, dark }) => {
+  const [proceeded, setProceeded] = useState(null);
+  if (page.warning && proceeded !== page.url) {
+    return (
+      <div className="br-site br-warning">
+        <PagePart part="warning" page={page} dark={dark} onProceed={() => setProceeded(page.url)} />
+      </div>
+    );
+  }
+  return (
   <div className="br-site" data-reader={reader}>
+    {page.toolbars || page.issuer ? <PagePart part="top" page={page} dark={dark} /> : null}
     <div className="br-site-bar oc-row">
       <b>{page.brand || page.title}</b>
     </div>
@@ -99,6 +120,7 @@ const ScenePage = ({ page, onChoice, reader }) => (
           .map((p, i) => (
             <p key={i} style={{ whiteSpace: "pre-line" }}>{p}</p>
           ))}
+        {page.sections ? <PagePart part="sections" page={page} dark={dark} /> : null}
         <div className="oc-row br-choices">
           {page.choices.map((c) => (
             <button key={c.choiceId} type="button" className={`br-choice ${c.style === "secondary" ? "secondary" : ""}`} onClick={() => onChoice(c.choiceId)}>
@@ -110,7 +132,8 @@ const ScenePage = ({ page, onChoice, reader }) => (
       <div className="oc-faint br-foot">Simulated page · training desktop</div>
     </div>
   </div>
-);
+  );
+};
 
 const ErrorPage = ({ page }) => (
   <div className="br-error">
@@ -282,7 +305,7 @@ const BrowserApp = ({ win }) => {
           ) : page.kind === "history" ? (
             <HistoryPage history={browser.history} go={go} />
           ) : page.kind === "scene" ? (
-            <ScenePage page={page} reader={reader} onChoice={(c) => (emit({ kind: "scene-choice", choiceId: c }), c === "close-tab" && tab && close(tab.id, true))} />
+            <ScenePage page={page} reader={reader} dark={world.sys.theme == "dark"} onChoice={(c) => (emit({ kind: "scene-choice", choiceId: c }), c === "close-tab" && tab && close(tab.id, true))} />
           ) : (
             <ErrorPage page={page} />
           )}

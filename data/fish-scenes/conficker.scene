@@ -1,0 +1,128 @@
+# Conficker (late 2008). A worm that spread through an unpatched Windows network service and USB sticks.
+os windows
+about
+  | Conficker spread from PC to PC through a Windows network flaw, with no click, and through USB sticks with a fake AutoPlay entry.
+  | It switched off updates and security tools, blocked security websites and waited for orders.
+
+# The worm itself. It hides inside svchost.exe, loaded from a DLL with a random name. It shows no window.
+program conficker Open folder to view files
+  publisher none
+  process svchost.exe -k netsvcs
+  cpu 19
+  mem 31
+  parent services.exe
+  command C:\Windows\System32\svchost.exe -k netsvcs
+  startup qxlvhs rundll32.exe C:\Windows\System32\qxlvhs.dll,ServiceMain
+  location HKLM\SYSTEM\CurrentControlSet\Services\qxlvhs\Parameters
+  notify settings Automatic Updates turned off
+  | The Windows Update service was stopped and disabled.
+
+step A USB stick with two identical choices
+  look the AutoPlay box: two rows both called "Open folder to view files"
+  | Dana plugs in a USB stick that a colleague used on an infected PC. Conficker copied itself onto it and wrote an autorun.inf file.
+  | AutoPlay lists two rows with the same name. The first is the worm's; the second is the real one. Windows could not tell them apart.
+drive USB DRIVE
+  kind usb
+  as USB
+file USB/report-draft.docx
+  | Draft report. Training copy.
+folder USB/RECYCLER
+  hidden
+folder USB/RECYCLER/S-5-3-42-2819952290-8240758988-879315005-3665
+  hidden
+file USB/RECYCLER/S-5-3-42-2819952290-8240758988-879315005-3665/jwgkvsq.vmx
+  program conficker
+  hidden
+  size 164352
+file USB/autorun.inf
+  hidden
+  | [autorun]
+  | action=Open folder to view files
+  | shellexecute=rundll32 .\RECYCLER\S-5-3-42-2819952290-8240758988-879315005-3665\jwgkvsq.vmx
+  | icon=%SystemRoot%\system32\shell32.dll,4
+dialog autoplay USB
+  option Open folder to view files -> run:conficker
+  option Open folder to view files -> open:fs-drive-usb-drive
+  option Take no action -> close
+
+step It hides inside svchost.exe
+  look Task Manager: svchost.exe -k netsvcs, and the start-up entry for a DLL with a random name
+  when run conficker
+  | The first row ran the worm. Then the folder opened as normal, so nothing looked wrong.
+  | The worm loads from a hidden DLL named jwgkvsq.vmx, hides inside svchost.exe, a name Windows uses many times, and adds a start-up entry so it returns after every restart.
+  | The other route needed no click at all: an unpatched network service let it in from another PC.
+answer option:0
+open taskmanager
+
+step It turns off the defences
+  look Windows Security: protection off, and Windows Update that will not start
+  | Conficker stops Windows Update and the security tools, so the flaw is never fixed and nothing removes it.
+  | Trying to turn them back on fails with a service error.
+notify settings Security Center turned off
+  | Real-time protection was switched off.
+view wu-error message
+  title Windows Update
+  icon error
+  | Windows Update cannot currently check for updates because the service is not running. Error 0x80070422.
+  button OK -> close primary
+view sec-center panel
+  title Windows Security
+  app Windows Security
+  icon shield-bad
+  heading Your device is at risk
+  bar Windows Update service is not running. -> Retry -> view:wu-error
+  section Protection status
+  tone bad
+  row Virus & threat protection = Service stopped
+  row Windows Update = Disabled
+  row Background Intelligent Transfer Service = Disabled
+  row Error Reporting = Disabled
+  note Conficker stopped these services and set them to Disabled.
+  section Security update never installed
+  tone warn
+  row KB958644 = MS08-067, the fix for the flaw Conficker uses
+  button Dismiss -> close
+update Security Update for Windows (KB958644)
+  kb KB958644
+  size 224 KB
+  status available
+show sec-center
+open updates
+# The step is about this window: it comes to the front, as a new pop-up does.
+show sec-center
+
+step It blocks the security websites
+  look the browser: "This site can't be reached" for the cleaner download
+  | Dana tries to download a cleaner. Conficker drops the answers for the names of security companies, so their sites never load. Microsoft's update site fails the same way.
+page avsite security-vendor.example
+  title This site can't be reached
+  heading This site can't be reached
+  | security-vendor.example's server IP address could not be found.
+  | DNS_PROBE_FINISHED_NXDOMAIN
+  button Reload
+open avsite
+
+step It spreads to the next PCs
+  look the Event Viewer list and the "Connection blocked" notifications
+  | It tries every other PC on the network: first through the same flaw, then by guessing the Administrator password on the ADMIN$ share. Here those connections are blocked.
+view event-log console
+  title Event Viewer: Security
+  line Audit Failure  4625  Logon failure: unknown user name or bad password.
+  line   Account: Administrator   Share: \\*\ADMIN$   Source: 192.0.2.41
+  line Audit Failure  4625  Logon failure: unknown user name or bad password.
+  line   Account: Administrator   Share: \\*\ADMIN$   Source: 192.0.2.41
+  line Audit Failure  4625  Logon failure: unknown user name or bad password.
+  line   Account: Administrator   Share: \\*\ADMIN$   Source: 192.0.2.42
+attack network-worm
+  | 192.0.2.41
+  | 192.0.2.42
+  | the next PC
+  | the next network
+block 192.0.2.41 445
+block 192.0.2.42 445
+show event-log
+
+lesson
+  | Install security updates promptly: the fix for Conficker's flaw came out weeks before it spread.
+  | Turn off AutoPlay for USB sticks, and never pick an AutoPlay row you cannot tell apart from another.
+  | If updates or your antivirus switch off by themselves, tell IT straight away.

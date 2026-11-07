@@ -1,0 +1,94 @@
+# ILOVEYOU (May 2000). A love-letter email whose attachment was a script; it overwrote files and mailed itself on.
+os windows
+about
+  | In May 2000 millions of people opened an email called ILOVEYOU. Its attachment looked like a text file but was a script, a small program that Windows ran without showing anything.
+  | It overwrote pictures and music with copies of itself, set itself to start with Windows, and mailed itself to everyone in the address book.
+
+# Dana's music, so the worm has songs to overwrite.
+file Music/summer-mix.mp3
+file Music/road-trip.mp3
+
+# The attachment: a script. Windows hides the .vbs, so it reads LOVE-LETTER-FOR-YOU.TXT, but its icon is a script icon.
+program loveletter LOVE-LETTER-FOR-YOU.TXT
+  publisher none
+  signed no
+  prompt open-warning
+  description VBScript Script File
+  process wscript.exe
+  cpu 23
+  mem 9
+  parent explorer.exe
+  command C:\Windows\System32\wscript.exe C:\Windows\System32\MSKernel32.vbs
+  startup MSKernel32 wscript.exe C:\Windows\System32\MSKernel32.vbs
+  location HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+
+step A love letter from a colleague
+  look the attachment: LOVE-LETTER-FOR-YOU.TXT, with a script icon instead of a text icon
+  | The email comes from Priya, so it feels safe. The worm sent it from her PC without her knowing.
+  | The attachment looks like a text file, but Windows hides the end of its name: it is really LOVE-LETTER-FOR-YOU.TXT.vbs, a script. The icon is the only clue. Right-click it and choose Properties to see the real type.
+file Downloads/LOVE-LETTER-FOR-YOU.TXT.vbs
+  program loveletter
+  size 10240
+mail loveletter
+  from Priya Shah <priya.shah@northwind.example>
+  subject ILOVEYOU
+  attach Downloads/LOVE-LETTER-FOR-YOU.TXT.vbs
+  | kindly check the attached LOVELETTER coming from me.
+open loveletter
+
+step Windows asks before it runs
+  look the Open File - Security Warning: Publisher "Unknown Publisher", Type "VBScript Script File"
+  when prompt loveletter
+  | Opening the "text file" makes Windows ask whether to run it. A real text file never asks this.
+  | In 2000 there was no warning at all, and almost everyone clicked. Today Run is still the click that does the damage.
+open Downloads/LOVE-LETTER-FOR-YOU.TXT.vbs
+
+step Nothing seems to happen
+  look Task Manager: wscript.exe, and the new MSKernel32 start-up entry
+  when run loveletter
+  | No window opens. Windows Script Host runs the script silently, so the victim sees nothing at all.
+  | The script copies itself into the Windows folder and adds a start-up entry called MSKernel32, so it runs again every time Windows starts.
+answer run
+startup Win32DLL wscript.exe C:\Windows\System32\Win32DLL.vbs
+  location HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunServices
+open taskmanager
+
+step It overwrites pictures and music
+  look the Pictures folder: holiday-01.png and holiday-02.png now have a script icon
+  | Dana's pictures and songs are replaced by copies of the script. The names still end in .png and .mp3 on screen, but the files are now scripts, and the originals are gone.
+  | Only the icon changed. Turn on File name extensions in the Explorer View menu to see the hidden .vbs.
+rename Pictures/holiday-01.png holiday-01.png.vbs
+rename Pictures/holiday-02.png holiday-02.png.vbs
+rename Music/summer-mix.mp3 summer-mix.mp3.vbs
+rename Music/road-trip.mp3 road-trip.mp3.vbs
+open Pictures
+
+step It mails itself to everyone and changes the home page
+  look the notification, Sent in Mail, and the browser home page
+  | From Dana's account, it sends the same love letter to every contact, so each of them gets a message from someone they trust.
+  | It also set the browser's home page to a "bug fix" download, which was a second program that stole passwords. Within days it had reached tens of millions of PCs.
+attack mass-mail-worm
+  | to Priya
+  | to Marcus
+  | to every contact
+  | tens of millions of PCs
+mail sent1
+  folder sent
+  from Dana Okafor <dana.okafor@northwind.example>
+  to Priya Shah <priya.shah@northwind.example>, Marcus Lee <marcus.lee@northwind.example>
+  subject ILOVEYOU
+  attach Downloads/LOVE-LETTER-FOR-YOU.TXT.vbs
+  | kindly check the attached LOVELETTER coming from me.
+page bugfix win-bugsfix.example
+  title Bug fix download
+  heading Download the WIN-BUGSFIX update
+  | A training copy of the fake page the worm set as the home page. The real file was a password stealer.
+  button Download WIN-BUGSFIX
+homepage bugfix
+notify mail Sent to everyone in your contacts
+  | The script mailed itself to every address in the address book, from your account.
+open sent1
+
+lesson
+  | A message from someone you know can still be malware: their PC may be the one sending it.
+  | Turn on File name extensions in File Explorer. A "text file" that has a script icon, or ends in .vbs, .js, .exe or .scr, is a program: do not open it.

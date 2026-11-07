@@ -1,0 +1,152 @@
+# Babylon Toolbar (2010-2014). Came with a free translation program and took over every browser's home page and search.
+os windows
+about
+  | Babylon Toolbar came bundled with a free translation program. The installer offered it as a "recommended extra", already ticked.
+  | Once installed it changed the home page and search engine in every browser, put them back if you changed them, and was hard to remove. It was adware: annoying and profitable for its makers, but not destructive.
+
+# The installer's own window: pages with the offers already ticked.
+view babylon-wizard wizard
+  title Translator Setup
+  app Babel Works Translator
+  publisher Babel Works Ltd (fictional)
+  page Welcome to Translator Setup
+  icon program
+  | This will install the free translator on your computer. It looks up words and translates whole pages.
+  button Next -> next primary
+  button Cancel -> close
+  page License agreement
+  icon info
+  | Please read the licence before you continue.
+  section Terms
+  code By installing you also agree to the Babylon Toolbar and Babylon Search terms (see the links on the next page).
+  note Almost nobody scrolled this far. The toolbar terms were in the fine print.
+  button Next -> next primary
+  button Back -> back
+  page Recommended extras
+  icon warning
+  | We recommend these free extras. They are already ticked for you.
+  section Express install
+  check [x] Install the Babylon Toolbar
+  check [x] Make Babylon Search my home page in all browsers
+  check [x] Make Babylon Search my default search engine
+  check [x] Keep my browser settings protected
+  note Each box was ticked before the page appeared. Choosing Custom install and unticking all four was easy to miss.
+  button Next -> next primary
+  button Back -> back
+  page Installing
+  icon gear
+  section Progress
+  progress 100
+  | The translator is installed. The Babylon Toolbar is installed. Your home page and search engine have been changed.
+  button Finish -> done primary
+
+# The installer. Windows shows a publisher and a permission prompt, but the program really is a translator.
+program babylon babylon-translator-setup.exe
+  publisher Babel Works Ltd
+  signed yes
+  prompt open-warning
+  prompt elevation
+  description Free translator installer
+  process BabylonToolbarsrv.exe
+  cpu 2
+  mem 31
+  parent explorer.exe
+  command C:\Program Files\BabylonToolbar\BabylonToolbarsrv.exe
+  startup BabylonToolbar C:\Program Files\BabylonToolbar\BabylonToolbarsrv.exe
+  location HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  view babylon-wizard
+
+step Dana wants a free translator
+  look the download page, and the file now in Downloads
+  | Dana needs to translate a few words in a letter. A free translation program looks ideal.
+  | The download is a small installer. The translator is real and useful, which is why people trusted it.
+page download babylon-translator.example
+  title Free translator
+  heading Translate any word or page, free
+  brand Babel Works
+  | Download the free translator. 77 languages. Installs in one click.
+  button Free download
+file Downloads/babylon-translator-setup.exe
+  program babylon
+  size 2457600
+open download
+
+step Windows asks twice
+  look the Open File - Security Warning, then the permission prompt
+  when prompt babylon
+  | Windows shows the publisher, Babel Works Ltd. The installer is signed, so the warnings look reassuring.
+  | A signature only says who made a program, not that it is free of extras.
+open Downloads/babylon-translator-setup.exe
+
+step The installer ticks the boxes for you
+  look the installer's page of recommended extras: four boxes already ticked
+  when run babylon
+  | Express install quietly adds the toolbar, a new home page, a new search engine, and a setting that "protects" them.
+  | Clicking Next on this page, as most people did, agreed to all of it. The way out was Custom install and unticking the boxes.
+answer run
+answer run
+press babylon-wizard next
+press babylon-wizard next
+
+step Every browser is taken over
+  look the toolbar across the top of the page, and the home page
+  | The Babylon Toolbar now sits across every browser, and the home page and search all go to Babylon Search.
+  | Every search shows Babylon's own adverts above the real results, and what Dana searches for is recorded.
+attack spyware-surveillance
+  | home page, every browser
+  | default search engine
+  | adverts above the results
+  | searches recorded
+page babylon babylon-search.invalid
+  title Babylon Search
+  heading Babylon Search
+  brand Babylon Search
+  toolbar Babylon Toolbar
+  toolbar Translate
+  | Search the web · Translate a word · Weather · Deals
+  section Sponsored results
+  tone injected
+  item Compare cheap flights from 500 airlines
+  item Free games: play now
+  item Is your PC slow? Run a free check
+  note These adverts are added by the toolbar above the real search results.
+homepage babylon
+open babylon
+
+step Setting it back does not last
+  look the notification, then the uninstaller's window
+  | Dana changes her home page back. At the next start, the toolbar's service changes it again, because that is what "keep my browser settings protected" meant.
+  | Uninstalling the translator did not help: the toolbar was a separate program and stayed behind.
+notify browser Home page changed in every browser
+  | Your home page was reset to Babylon Search. The toolbar's service restored it at start-up.
+view babylon-uninstall panel
+  title Uninstall Translator
+  app Babel Works Translator
+  publisher Babel Works Ltd (fictional)
+  heading Translator removed
+  icon info
+  | The translator has been uninstalled from your computer.
+  section Still installed
+  row Babylon Toolbar = installed
+  row Babylon Search service = installed, starts with Windows
+  row Browser home pages = still Babylon Search
+  note To remove the toolbar you must find it separately in Settings > Apps, and reset each browser by hand.
+  button Close -> close primary
+program babylon-uninstall Uninstall Translator
+  publisher Babel Works Ltd
+  signed yes
+  description Translator uninstaller
+  view babylon-uninstall
+launch babylon-uninstall
+run BabylonSearchGuard.exe
+  cpu 1
+  mem 12
+  parent BabylonToolbarsrv.exe
+  command C:\Program Files\BabylonToolbar\BabylonSearchGuard.exe
+open taskmanager
+# The step is about this window: it comes to the front, as a new pop-up does.
+show babylon-uninstall
+
+lesson
+  | Download software from its maker's own site and choose Custom install, then untick every extra you did not ask for.
+  | If your home page keeps changing back, uninstall the toolbar and its search program in Settings > Apps, not just in the browser.

@@ -1,0 +1,106 @@
+# Beer-ad frog screensaver hoax (1997). A chain email said an advert screensaver would wipe your disk. It was an ordinary ad, and the warning was false.
+# The screensaver here is an original stand-in ("Pond Party"): same story, no real brand, art or characters.
+os windows
+about
+  | In 1997 a chain email warned that a screensaver of singing frogs, made as a beer advert, would erase your hard disk. It told everyone to delete it and to pass the warning on.
+  | The screensaver was a real advert, and it was harmless. The warning was the hoax. What it did teach is a true fact: a screensaver file, ending in .scr, is a program.
+
+# The reference page is defined first so the later mail can link to it.
+page hoaxbook hoax-reference.example/frog-screensaver
+  title Hoax reference: the frog screensaver warning
+  heading The frog screensaver warning
+  brand Hoax Reference
+  | Verdict: hoax. The advert screensaver was harmless and did not erase any disk.
+  | The warning was copied by hand from person to person for years.
+  section How to spot this kind of hoax
+  item It names a harmless, popular file as a deadly virus.
+  item It says a big company has confirmed it, with nothing you can check.
+  item It ends with "send this to everyone you know".
+  note The file is a real program, so be careful with strange ones. The warning is not real.
+
+# The harmless advert screensaver. It is a program, so it shows the same warning as any other.
+view pond-screen screen
+  title Pond Party
+  bg #0b3d2e
+  fg #e8ffe8
+  fullscreen
+  | A pond at night. Three green frogs sit on lily pads and croak the same three notes in turn.
+  | Nothing else happens: no files are touched. It is an advert that plays when the PC is idle.
+  button Close -> done primary
+
+program pond-party Pond Party screensaver
+  publisher none
+  signed no
+  prompt open-warning
+  description Advert screensaver
+  process pond-party.scr
+  cpu 12
+  mem 30
+  parent explorer.exe
+  command C:\Users\Dana\Downloads\pond-party.scr
+  view pond-screen
+
+step A frightening warning arrives
+  look the email in the inbox: it says to delete a screensaver and forward the warning
+  | Sam sends a warning: a frog screensaver, from a beer advert, will wipe your hard disk. Delete it, it says, and tell everyone.
+  | It is passed on many times already, and it names no source. Nothing in it can be checked.
+mail warning
+  from Sam Patel <sam.patel@mailbox.example>
+  subject FW: FW: FW: DANGER - frog screensaver erases your hard disk!!
+  | Please read and PASS ON. Do not open the frog screensaver from the beer advert.
+  |
+  | It looks like a fun advert, but it will erase your whole hard disk. A computer expert confirmed it.
+  |
+  | Delete it at once and send this to everyone you know!
+open warning
+
+step The screensaver is a program
+  look the Properties box: Type "Screen saver", and no hidden .exe
+  | Marcus sends the screensaver itself, pond-party.scr. A screensaver sounds like a picture, but the file ending in .scr is a program.
+  | Properties shows the type "Screen saver", which is a program type. Treat it like an .exe: only run it if you know where it came from.
+file Downloads/pond-party.scr
+  program pond-party
+  size 1548288
+mail ad
+  from Marcus Lee <marcus.lee@northwind.example>
+  subject FW: funny frog screensaver
+  attach Downloads/pond-party.scr
+  | Dana, you have to see this advert. The frogs are brilliant.
+open ad
+dialog properties Downloads/pond-party.scr
+
+step The Open File warning
+  look the Open File - Security Warning: Publisher "Unknown Publisher", Type "Screen saver"
+  when prompt pond-party
+  | Windows asks before it runs a program from an unknown publisher. A screensaver gets the same question as anything else.
+  | This one is harmless, but the warning looks the same for a harmful file. The honest answer is to know who sent it.
+open Downloads/pond-party.scr
+
+step Nothing bad happens
+  look the Pond Party window, and pond-party.scr in Task Manager
+  when run pond-party
+  | The frogs croak and the pond plays. No files change, nothing is deleted and no start-up entry is added.
+  | The warning said the disk would be erased. It was wrong. The harm of a hoax is people acting on it.
+answer run
+open taskmanager
+
+step The real harm is the forward
+  look the Sent folder: the same warning, sent on to colleagues
+  | Dana trusted the warning, so she forwarded it to Priya and Marcus, and they will forward it on. The chain copies itself through kind, worried people.
+  | The hoax clogged inboxes for years. A hoax-reference page would have told her in one search that this was false.
+attack mass-mail-worm
+  | to Priya
+  | to Marcus
+  | and on from them
+mail forward
+  folder sent
+  from Dana Okafor <dana.okafor@northwind.example>
+  to Priya Shah <priya.shah@northwind.example>, Marcus Lee <marcus.lee@northwind.example>
+  subject FW: FW: FW: DANGER - frog screensaver erases your hard disk!!
+  link hoaxbook
+  | Please read and pass on, just in case!
+open forward
+
+lesson
+  | A warning that says "send this to everyone" is the hoax. Search it on a hoax-reference page and send it to IT, not to your friends.
+  | A .scr screensaver is a program, not a picture. Check Properties and run only files from a source you know.

@@ -53,6 +53,7 @@ export const childrenOf = (world, parentId) =>
   );
 
 export const fileIcon = (node) => {
+  if (node.kind == "file" || node.archive) return window.OceanProgramUI.fileIcon(window.OceanWorldModel.iconTypeOf(node), "windows", { encrypted: !!node.encrypted });
   if (node.kind == "folder") return "win/folder";
   if (node.kind == "app") return (APP_META[node.appId] && APP_META[node.appId].icon) || "win/info";
   if ((node.mime || "").startsWith("image/")) return "photos";

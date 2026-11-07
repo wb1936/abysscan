@@ -6,6 +6,8 @@ import {
   ancestry,
   childrenOf,
   emit,
+  fileIconSrc,
+  fileTypeLabel,
   fmtSize,
   fileText,
   fmtTime,
@@ -16,12 +18,16 @@ import {
   openNode,
   resolveWinPath,
   sceneChoice,
+  shownName,
   trashedItems,
   uniqueName,
   useWorld,
   winPath,
 } from "../../../ocean/world-helpers";
 import { Btn, Dialog, Fa, OceanApp, useContextMenu, useNotice } from "./ocean/ui";
+import { setSys } from "../../../utils/ocean";
+
+const itemCount = (n) => `${n} ${n === 1 ? "item" : "items"}`;
 import { imageSrc } from "./ocean/photos";
 import "./ocean/explorer.scss";
 
@@ -36,15 +42,16 @@ const SIDEBAR = [
 ];
 const MOVE_TYPE = "text/x-ocean-fs";
 
+// The Type column: the registered type name (PROGRAMS.md §1), "Application" for invoice.pdf.exe.
 const typeLabel = (n) => {
-  if (n.kind === "folder") return "File folder";
   if (n.kind === "app") return "Shortcut";
-  const ext = (n.name.split(".").pop() || "").toUpperCase();
-  if ((n.mime || "").startsWith("text/")) return "Text Document";
-  return ext && ext !== n.name.toUpperCase() ? `${ext} File` : "File";
+  return fileTypeLabel(n);
 };
 
 const NodeIcon = ({ world, node, size }) => {
+  // Archives and drives, and every file that is not a picture: the icon of its real (or disguised) type.
+  if ((node.kind === "folder" && node.archive) || (node.kind === "file" && !isImage(node)))
+    return <img className="fx-icon" src={fileIconSrc(node)} width={size} height={size} alt="" draggable={false} data-encrypted={node.encrypted || undefined} />;
   if (node.kind === "folder" || node.id === "trash") {
     const src = node.id === "trash" ? (trashedItems(world).length ? "win/bin" : "win/bin-em") : FOLDER_ICONS[node.id] || "win/folder";
     return <img className="fx-icon" src={`img/icon/${src}.png`} width={size} height={size} alt="" draggable={false} />;
@@ -81,7 +88,7 @@ const Preview = ({ world, node, big }) => {
   return (
     <div className="fx-pv-empty">
       <NodeIcon world={world} node={node} size={64} />
-      <div className="oc-faint">{node.kind === "folder" ? `${childrenOf(world, node.id).length} items` : "No preview available."}</div>
+      <div className="oc-faint">{node.kind === "folder" ? itemCount(childrenOf(world, node.id).length) : "No preview available."}</div>
     </div>
   );
 };
@@ -103,7 +110,14 @@ const FilesApp = ({ win }) => {
   const [query, setQuery] = useState("");
   const [renaming, setRenaming] = useState(null);
   const [clip, setClip] = useState(null);
-  const [props, setProps] = useState(null);
+  const [props, setPropsLocal] = useState(null);
+  const [showHidden, setShowHidden] = useState(false);
+  // Properties of a file is a world dialog (it shows the type, publisher and signature on both OSes); folders keep the local panel.
+  const setProps = (id) => {
+    const n = id && id !== "trash" ? getNode(world, id) : null;
+    if (n && n.kind === "file") emit({ kind: "file-properties", fileId: n.id });
+    else setPropsLocal(id);
+  };
   const [editPath, setEditPath] = useState(null);
   const [dropTarget, setDropTarget] = useState(null);
   const [openMenu, menu] = useContextMenu();
@@ -146,11 +160,11 @@ const FilesApp = ({ win }) => {
   const items = useMemo(() => {
     // Shortcuts to apps that are not installed stay hidden (WORLD-CONTRACT §7).
     const list = (inTrash ? trashedItems(world) : childrenOf(world, cwd)).filter(
-      (n) => (n.kind !== "app" || isInstalled(world, n.appId)) && (!query || n.name.toLowerCase().includes(query.toLowerCase())),
+      (n) => (n.kind !== "app" || isInstalled(world, n.appId)) && (showHidden || !n.hidden) && (!query || n.name.toLowerCase().includes(query.toLowerCase())),
     );
     const key = { name: (n) => n.name.toLowerCase(), modified: (n) => n.modified, size: (n) => n.size || 0, type: (n) => typeLabel(n) }[sort];
     return [...list].sort((a, b) => (a.kind === "folder" ? 0 : 1) - (b.kind === "folder" ? 0 : 1) || (key(a) < key(b) ? (sort === "name" || sort === "type" ? -1 : 1) : key(a) > key(b) ? (sort === "name" || sort === "type" ? 1 : -1) : 0));
-  }, [world, cwd, query, sort, inTrash]);
+  }, [world, cwd, query, sort, inTrash, showHidden]);
 
   const sel = selected.map((id) => getNode(world, id)).filter(Boolean);
   const one = sel.length === 1 ? sel[0] : null;
@@ -410,6 +424,8 @@ const FilesApp = ({ win }) => {
               </select>
               <div className="oc-grow" />
               <Btn subtle icon="faTableColumns" onClick={() => setPreviewPane(!previewPane)} title="Preview pane (Alt+P)" className={previewPane ? "fx-on" : ""} />
+              <Btn subtle icon="faFileCode" onClick={() => setSys({ showExtensions: !world.sys.showExtensions })} title={world.sys.showExtensions ? "Hide file name extensions" : "Show file name extensions"} className={world.sys.showExtensions ? "fx-on" : ""} />
+              <Btn subtle icon={showHidden ? "faEye" : "faEyeSlash"} onClick={() => setShowHidden(!showHidden)} title={showHidden ? "Hide hidden items" : "Show hidden items"} className={showHidden ? "fx-on" : ""} />
               <Btn subtle icon="faCircleInfo" onClick={() => setProps(one ? one.id : cwd)} title="Properties" />
             </>
           )}
@@ -428,6 +444,14 @@ const FilesApp = ({ win }) => {
               <img src="img/icon/win/thispc-sm.png" width={16} height={16} alt="" />
               <span className="oc-nav-label">This PC</span>
             </div>
+            {childrenOf(world, "root")
+              .filter((d) => d.kind === "folder" && d.archive)
+              .map((d) => (
+                <div key={d.id} className="oc-nav-item fx-side-item" data-active={cwd === d.id} data-drive={d.archive} onClick={() => go(d.id)}>
+                  <img src={fileIconSrc(d)} width={16} height={16} alt="" />
+                  <span className="oc-nav-label">{d.name}</span>
+                </div>
+              ))}
             <div className="oc-nav-item fx-side-item" data-active={inTrash} onClick={() => go("trash")} {...dropProps("trash")}>
               <img src={`img/icon/${trashedItems(world).length ? "win/bin" : "win/bin-em"}.png`} width={16} height={16} alt="" />
               <span className="oc-nav-label">Recycle Bin</span>
@@ -469,7 +493,7 @@ const FilesApp = ({ win }) => {
                       onKeyDown={(e) => (e.key === "Enter" ? e.target.blur() : e.key === "Escape" ? setRenaming(null) : null)}
                     />
                   ) : (
-                    <span className="fx-label">{n.name}</span>
+                    <span className="fx-label" data-hidden-file={n.hidden || undefined}>{shownName(n, world)}</span>
                   )}
                 </span>
                 {view === "details" ? (
@@ -490,7 +514,7 @@ const FilesApp = ({ win }) => {
           ) : null}
         </div>
         <div className="fx-status oc-row">
-          <span>{items.length} items</span>
+          <span>{itemCount(items.length)}</span>
           {sel.length ? (
             <span>
               {sel.length} item{sel.length > 1 ? "s" : ""} selected {one && one.kind === "file" ? fmtSize(one.size) : ""}
@@ -513,7 +537,7 @@ const FilesApp = ({ win }) => {
             <span>Location</span>
             <span>{propNode.id === "root" ? "This PC" : winPath(world, propNode.parentId)}</span>
             <span>Size</span>
-            <span>{propNode.kind === "file" ? fmtSize(propNode.size) : `${(propNode.id === "trash" ? trashedItems(world) : childrenOf(world, propNode.id)).length} items`}</span>
+            <span>{propNode.kind === "file" ? fmtSize(propNode.size) : itemCount((propNode.id === "trash" ? trashedItems(world) : childrenOf(world, propNode.id)).length)}</span>
             <span>Modified</span>
             <span>{fmtTime(propNode.modified, { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }) || "—"}</span>
             {propNode.trashed ? (

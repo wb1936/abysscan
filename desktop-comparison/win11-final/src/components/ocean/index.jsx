@@ -5,8 +5,9 @@ import { Icon } from "../../utils/general";
 import { emit, formatTime, setSys, toggleOverlay, useWorld } from "../../utils/ocean";
 import { playSound } from "../../utils/sounds";
 
+// A program window (app "program", PROGRAMS.md) shows the generic program icon.
 export const AppIcon = ({ id, width }) => (
-  <Icon src={(appById(id) || {}).iconSrc || "img/icon/settings.png"} ext width={width} />
+  <Icon src={id == "program" ? window.OceanProgramUI.fileIcon("program", "windows") : (appById(id) || {}).iconSrc || "img/icon/settings.png"} ext width={width} />
 );
 export const XIcon = () => (
   <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">

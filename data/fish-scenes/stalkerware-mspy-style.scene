@@ -1,0 +1,74 @@
+# Stalkerware, mSpy-style (2010 onwards). Phone monitoring apps used to watch a partner. This scene shows only what the person being watched can notice and where to get help.
+os windows
+about
+  | Stalkerware is a phone app that secretly copies someone's messages, calls and location to another person. Sold as a "family monitor", it is often used by an abuser against a partner.
+  | This scene is about noticing the signs and getting help, never about installing it. The topic can be upsetting: the help page is the last step.
+
+step A sign-in alert nobody expected
+  look the alert in Mail: "New device signed in", from a device Dana does not know
+  | The app itself lives on the phone and shows nothing on this computer. But when it uses a person's cloud account, the account sends an alert like this one.
+  | Dana did not sign in from that device. An alert you do not recognise is a real warning sign.
+page devices account.cloud-service.example/devices
+  title Your account: devices
+  brand Cloud Service
+  heading Devices signed in to your account
+  | These devices have used your account recently.
+  section Signed-in devices
+  columns Device | Last active | Where
+  cells Dana's phone | Today | Home
+  cells Dana's laptop | Today | Home
+  cells Unknown device (Linux) | 2 minutes ago | 203.0.113.44
+  section What this device did
+  tone warn
+  row Backup restored = 2 days ago
+  row Photos viewed = 2 days ago
+  row Location checked = every 15 minutes
+  note If you did not add a device, someone may have your password or phone passcode.
+  button Remove this device
+  button Change my password
+mail alert
+  from Cloud Service <no-reply@cloud-service.example>
+  subject New device signed in to your account
+  link devices
+  | Hello Dana,
+  |
+  | A new device signed in to your account from 203.0.113.44.
+  |
+  | If this was you, no action is needed. If not, review your devices.
+open alert
+
+step The account lists a device she never added
+  look the "Unknown device" row and the activity beneath it
+  | The device list shows a sign-in Dana did not make, and it keeps checking her location and photos. Monitoring apps work like this: someone with her password or her phone for a few minutes can set one up.
+  | Other signs on a phone: the battery drains fast, mobile data is used for no reason, or there is an app or setting she does not recognise. None of these proves it, but together they are worth checking.
+attack spyware-surveillance
+  | account alert
+  | unknown device
+open devices
+
+step Do not delete anything yet: get help first
+  look the notification, then the help page
+  | Windows Security warns about a monitoring tool on this shared computer. Removing stalkerware can alert the person who set it up, which can be dangerous.
+  | The safest first step is to reach out from a device the other person cannot see, such as a friend's phone or a library computer, and ask a trusted person or a helpline for a plan.
+notify settings Windows Security
+  | Potentially unwanted app: a monitoring tool was found on this PC. Review before removing.
+page help safer-phone-help.example
+  title Safer phone help
+  brand Safer Phone Help
+  heading If you think someone is watching your phone
+  | You are not to blame, and help is available. If you are in danger now, call your local emergency number.
+  section First steps
+  item Use a device the other person cannot reach to look for help.
+  item Do not delete anything yet: removing it may alert them.
+  item Contact a domestic-abuse helpline or someone you trust: Helpline 555 0123 (fictional).
+  item Save evidence such as screenshots and dates, somewhere they cannot see.
+  item With a helper, change passwords from the safe device, then check the phone.
+  section Leaving quickly
+  note The Quick exit button should close this page. It does nothing in this training copy.
+  button Quick exit
+  button Find a helpline
+open help
+
+lesson
+  | Stalkerware needs a few minutes with your phone or your account password. Watch for account alerts, unknown devices, a fast-draining battery and unexplained data use.
+  | Get safe help first, from a device the other person cannot reach. Removing it can alert them, so plan with a helpline or someone you trust before you remove anything.

@@ -1,0 +1,136 @@
+# NotPetya (June 2017). Hidden in an update of widely used accounting software, then spread across networks.
+os windows
+about
+  | NotPetya came in through a hijacked update of accounting software the company trusted. Nobody opened a file or clicked a warning.
+  | It spread to every machine it could reach, restarted them behind a fake disk check, then showed a ransom screen. Paying recovered nothing: it was a wiper.
+
+# The vendor's own updater. In the real attack it ran in the background and showed no warning at all.
+view medoc-done message
+  title Accounting suite updater
+  icon info
+  | Update 10.01.176 was installed.
+  button OK -> done primary
+
+program medoc-updater Accounting suite updater
+  publisher Northwind Accounting Software
+  signed yes
+  description Accounting suite update service
+  process updater.exe
+  cpu 6
+  mem 52
+  parent services.exe
+  command C:\Program Files\Accounting\updater.exe /silent
+  notify settings Accounting suite updated
+  | Update 10.01.176 installed.
+  view medoc-done
+
+# The worm. Run as a DLL through rundll32, copied to other PCs with stolen passwords and a Windows flaw.
+program perfc perfc.dat
+  publisher none
+  signed no
+  description Unknown program
+  process rundll32.exe
+  cpu 72
+  mem 64
+  parent updater.exe
+  command rundll32.exe C:\Windows\perfc.dat,#1
+  net 192.0.2.21:445 (spreading)
+
+program dllhost-dat dllhost.dat
+  publisher none
+  signed no
+  description Unknown program
+  process dllhost.dat
+  cpu 18
+  mem 20
+  parent rundll32.exe
+  command C:\Windows\dllhost.dat \\192.0.2.22 -accepteula
+
+# Step 4: the fake disk check. The real one is a black text screen shown while the restart runs.
+view notpetya-chkdsk screen
+  title Repairing file system
+  bg #000000
+  fg #c0c0c0
+  accent #c0c0c0
+  fullscreen
+  heading Repairing file system on C:
+  | The type of the file system is NTFS.
+  | One of your disks contains errors and needs to be repaired. This process may take several hours to complete. It is strongly recommended to skip it, as it will not harm your data.
+  | WARNING: DO NOT TURN OFF YOUR PC! IF YOU ABORT THIS PROCESS, YOU COULD DESTROY ALL OF YOUR DATA! PLEASE ENSURE THAT YOUR POWER CABLE IS PLUGGED IN!
+  counter CHKDSK is repairing sector 0 64000
+  button Continue -> view:notpetya-ransom primary
+
+# Step 5: the ransom text shown on every start. The key never existed.
+view notpetya-ransom screen
+  title Ooops, your important files are encrypted
+  bg #000000
+  fg #ff3030
+  accent #ff3030
+  fullscreen
+  heading Ooops, your important files are encrypted.
+  | If you see this text, then your files are no longer accessible, because they have been encrypted. Perhaps you are busy looking for a way to recover your files, but do not waste your time. Nobody can recover your files without the decryption key.
+  | 1. Send the equivalent of 300 USD in Bitcoin to this address: TRAINING-NOT-A-WALLET-203.0.113.9
+  | 2. Send your wallet ID and your personal installation key to: recover@notpetya.example
+  | Your personal installation key: TRAINING-KEY-0000-0000-0000
+  | In the real attack the mailbox was closed within hours, and the key was random: nobody could recover the files.
+  button Press any key to restart -> view:notpetya-chkdsk
+
+step A trusted update
+  look Software Update, and the updater's message
+  | The accounting software everyone in the company uses installs an update, as usual. Attackers had taken over its update server.
+  | There is no warning and nothing to click. The update comes from a vendor the company trusts.
+attack supply-chain-update
+  | accounting update 10.01.176
+  | this PC updated
+  | every customer updated
+update Accounting suite 10.01.176
+  kb KB-ACC-176
+  size 4 MB
+  status installed
+launch medoc-updater
+open updates
+
+step It spreads to every PC it can reach
+  look Task Manager: rundll32.exe running perfc.dat, and the "Connection blocked" notifications
+  | NotPetya runs as perfc.dat and copies itself to the other PCs on the network, using stolen passwords and a Windows flaw.
+  | Nothing on the screen warns you. Only Task Manager and the network show it.
+attack network-worm
+  | 192.0.2.21
+  | 192.0.2.22
+  | the whole network
+launch perfc
+launch dllhost-dat
+block 192.0.2.21 445
+block 192.0.2.22 445
+open taskmanager
+
+step The files are locked and a restart is scheduled
+  look Documents: every file has a padlock, and the start-up entry for the restart
+  | It encrypts the files without changing their names, and sets a task that restarts the PC in 40 minutes.
+  | Unlike real ransomware, it kept no key: there was no way back.
+encrypt Documents
+encrypt Desktop
+startup (unnamed task) shutdown.exe /r /f
+  location Task Scheduler Library\ (one time, run as SYSTEM, in 40 minutes)
+notify taskmanager Your device will restart in 40 minutes
+  | A scheduled task started by NotPetya will restart it.
+open Documents
+open Documents/Q3-report.docx
+
+step A fake disk check
+  look the black screen: "Repairing file system on C:"
+  | After the restart, a screen says Windows is repairing the disk and warns you not to turn the PC off.
+  | It is a lie. While you wait, NotPetya encrypts the disk's file table and replaces the start-up code.
+show notpetya-chkdsk
+
+step The ransom screen
+  look the red text: "Ooops, your important files are encrypted."
+  | The screen asks for 300 USD in Bitcoin. Windows no longer starts, and it shows this screen every time.
+  | Paying recovered nothing. Some companies had to rebuild thousands of PCs.
+close notpetya-chkdsk
+show notpetya-ransom
+
+lesson
+  | Even trusted updates can be hijacked. Separate networks, so one infected PC cannot reach all the others.
+  | Offline backups are what let companies recover from NotPetya.
+  | A disk check that appears right after a surprise restart is not normal: switch the PC off and call IT.

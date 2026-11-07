@@ -1,0 +1,156 @@
+# WannaCry (May 2017). A worm: it arrived over the network (SMBv1, EternalBlue), with no click from the victim.
+os windows
+about
+  | WannaCry arrived over the network with no click: an unpatched Windows file-sharing service let it in.
+  | It encrypted the documents, changed the wallpaper, opened its "Wana Decrypt0r" window and demanded bitcoin, then tried to spread to the next machines.
+
+# The messages the ransom window's buttons raise.
+view wana-nopay message
+  title Wana Decrypt0r 2.0
+  icon error
+  | You did not pay or we did not confirm your payment yet.
+  | (Training copy: no payment exists here.)
+  button OK -> close primary
+
+view wana-nodecrypt message
+  title Wana Decrypt0r 2.0
+  icon warning
+  | Your files are still encrypted. No key exists on this training desktop.
+  button OK -> close primary
+
+# The ransom window, opened by @WanaDecryptor@.exe. The real one reopened itself every few seconds if closed.
+view wana-ransom ransom
+  title Wana Decrypt0r 2.0
+  app Wana Decrypt0r 2.0
+  bg #f2f2f2
+  fg #202020
+  accent #b00000
+  header #a40000
+  size 760x470
+  heading Ooops, your important files are encrypted.
+  icon lock
+  | Your documents, photos and other files are no longer accessible because they have been encrypted.
+  | Send $300 worth of bitcoin to the address below. The price doubles when the first timer ends. When the second timer ends, the files are lost for ever.
+  section Payment will be raised in
+  timer Time left = 259200
+  section Your files will be lost in
+  timer Time left = 604800
+  section Send $300 worth of bitcoin to this address
+  row Bitcoin address = bc1q-training-example-not-a-real-address
+  section Encrypted files
+  columns File | State
+  cells Q3-report.docx.WNCRY | encrypted
+  cells budget.xlsx.WNCRY | encrypted
+  cells notes.txt.WNCRY | encrypted
+  cells photos-list.csv.WNCRY | encrypted
+  note Nothing here is real. A training copy: no payment is taken and no key exists.
+  button Check Payment -> view:wana-nopay primary
+  button Decrypt -> view:wana-nodecrypt
+  button Copy -> none
+  button About bitcoin -> none
+  button How to buy bitcoins? -> none
+  button Contact Us -> none
+
+# The worm itself: installed as a Windows service, with no file the user ever sees.
+program mssecsvc Microsoft Security Center (2.0) Service
+  publisher Microsoft Security Center (fake)
+  signed no
+  process mssecsvc.exe
+  cpu 18
+  mem 46
+  parent services.exe
+  command C:\Windows\mssecsvc.exe -m security
+  startup Microsoft Security Center (2.0) Service C:\Windows\mssecsvc.exe -m security
+  location HKLM\SYSTEM\CurrentControlSet\Services\mssecsvc2.0
+
+# The encryptor it drops and starts.
+program tasksche tasksche.exe
+  publisher none
+  signed no
+  process tasksche.exe
+  cpu 64
+  mem 58
+  parent mssecsvc.exe
+  command C:\Windows\tasksche.exe /i
+
+# The ransom program: a red lock icon, no warning, its window opens by itself.
+program wanadecryptor @WanaDecryptor@.exe
+  publisher none
+  signed no
+  description Wana Decrypt0r 2.0
+  process @WanaDecryptor@.exe
+  cpu 6
+  mem 31
+  parent tasksche.exe
+  command C:\ProgramData\wnry\WanaDecryptor.exe co
+  view wana-ransom
+
+step No click: a worm comes in over the network
+  look Task Manager: mssecsvc.exe, started by services.exe
+  | An unpatched Windows file-sharing service lets WannaCry in from the network. Dana does nothing: no email, no download, no click.
+  | It installs itself as a service called "Microsoft Security Center (2.0) Service", a name chosen to look harmless. First it checks one web address and stops if it answers. Registering that address ended the outbreak.
+block killswitch-check.invalid 80
+launch mssecsvc
+open taskmanager
+
+step Every document gets a new ending
+  look Documents: every file now ends in .WNCRY, and none will open
+  | tasksche.exe encrypts the documents, then drops a copy of the ransom program and a note in each folder.
+  | The files keep their names but gain .WNCRY. Opening one only says Windows cannot open it.
+attack ransomware-encrypt
+  | Q3-report.docx
+  | budget.xlsx
+  | notes.txt
+  | photos-list.csv
+launch tasksche
+encrypt Documents .WNCRY
+encrypt Desktop .WNCRY
+file Documents/@Please_Read_Me@.txt
+  | Q:  What's wrong with my files?
+  | A:  Ooops, your important files are encrypted.
+  |
+  | Q:  Is there a way to recover my files?
+  | A:  Yes. Send $300 worth of bitcoin to the address shown in the Wana Decrypt0r window.
+  |     The price doubles after 3 days. After 7 days the files are lost for ever.
+  |
+  | (Fictional training copy. Nothing on this desktop is real.)
+file Documents/@WanaDecryptor@.exe
+  program wanadecryptor
+  size 245760
+open Documents
+
+step The Wana Decrypt0r window
+  look the ransom window with two countdowns, and the dark wallpaper
+  when run wanadecryptor
+  | The ransom window opens by itself, and comes back if you close it. Double-click @WanaDecryptor@.exe if it is not on screen.
+  | It asks for $300 in bitcoin, with one timer for the price rising and one for the files being lost. Check Payment and Decrypt do nothing without a payment.
+file Desktop/@Please_Read_Me@.txt
+  | Ooops, your important files are encrypted.
+  | (Fictional training copy. Nothing on this desktop is real.)
+file Desktop/@WanaDecryptor@.exe
+  program wanadecryptor
+  size 245760
+wallpaper #0b0b0b
+  | Ooops, your important files are encrypted.
+  | If you see this text, but don't see the "Wana Decrypt0r" window,
+  | then your antivirus removed the decrypt software
+  | or you deleted it from your computer.
+  | (Training illustration)
+open Desktop/@WanaDecryptor@.exe
+
+step It looks for the next PCs
+  look the "Connection blocked" notifications, and the network use in Task Manager
+  | The worm tries the same flaw on every machine it can reach, on port 445. A patched machine, or one with the old protocol turned off, is safe.
+  | Here those connections are blocked. Hospitals, factories and railways had no such block and were hit within hours.
+attack network-worm
+  | 192.0.2.10
+  | 192.0.2.11
+  | the next PC
+  | the next network
+block 192.0.2.10 445
+block 192.0.2.11 445
+open taskmanager
+
+lesson
+  | Install security updates: Microsoft had fixed this flaw two months before WannaCry.
+  | Turn off old services you do not need (here SMBv1), and keep offline backups.

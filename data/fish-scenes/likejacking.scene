@@ -1,0 +1,127 @@
+# Facebook likejacking (2010). A "Play" button that was really a hidden Like, spreading the scam to friends. The social network here is a fictional stand-in.
+os windows
+about
+  | In 2010 a "shocking video" link in a friend's post led to a page with a big Play button. An invisible Like button sat exactly over it.
+  | One click liked the page as you and posted it to your friends, who clicked it too. Then the page asked you to update your video player or do a survey.
+
+# The fake "video player update". Real scams used a program like this; the file is fictional and does nothing.
+view clipplayer-setup wizard
+  title Clip Player Update
+  app Clip Player Update
+  publisher ClipCodec Media Ltd
+  page Update your video player
+  icon program
+  | Your video player is out of date, so the video cannot play.
+  | Click Next to install the new player.
+  button Next -> next primary
+  button Cancel -> close
+  page Free extras
+  icon info
+  | Clip Player is free. Our partners help keep it that way.
+  section Optional offers
+  check [x] Install the Clipfinder toolbar
+  check [x] Make Clipfinder my home page and search
+  note Both boxes are already ticked. You must untick them yourself to say no.
+  button Next -> next primary
+  button Cancel -> close
+  page Finished
+  icon shield-bad
+  | The new player is installed. Your video will start in a moment.
+  | It does not start. The scam only wanted the install.
+  button Finish -> done primary
+
+program clipplayer Clip Player Update (clipplayer-update.exe)
+  publisher none
+  signed no
+  prompt open-warning
+  description Fake video player update
+  process clipcodec.exe
+  cpu 2
+  mem 21
+  parent explorer.exe
+  command C:\Users\Dana\AppData\Roaming\ClipCodec\clipcodec.exe
+  startup Clip Codec Helper C:\Users\Dana\AppData\Roaming\ClipCodec\clipcodec.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  view clipplayer-setup
+
+step A friend shares a video you "won't believe"
+  look the post in the feed
+  | Marcus Lee's feed post says "OMG you won't believe what this girl did [VIDEO]".
+  | Marcus did not write it. His account was tricked into sharing it, and a link from a friend feels safe.
+page feed peoplenet.example/home
+  title Peoplenet: News feed
+  brand Peoplenet
+  heading News feed
+  | Marcus Lee shared a link: "OMG you won't believe what this girl did [VIDEO]".
+  | 14 friends like this. clip-zone.example
+  button Watch video
+open feed
+
+step The Play button is a trap
+  when choose feed 1
+  look the big Play button, and the note under it
+  | The link opens a page with a video player and one big Play button.
+  | An invisible Like button is laid exactly over Play. It is clear, so Dana cannot see it.
+page video clip-zone.example/watch
+  title OMG you won't believe what this girl did
+  heading Click Play to watch
+  | The picture is just a still image of a video player.
+  button Play
+  section Hidden layer
+  tone injected
+  row Visible button = Play
+  row Invisible button on top = Like this page
+  note The page loads a Like button from the social network, makes it see-through and parks it above Play.
+open video
+
+step One click likes it, as Dana
+  look the notification, and Dana's wall
+  when choose video 1
+  | Dana clicks Play. Her click lands on the invisible Like button instead.
+  | The social network posts "Dana Okafor likes this link" to all her friends. They see it from Dana and click it too, so it spreads.
+attack account-takeover-post
+  | Click hits hidden Like
+  | Posted as Dana
+  | Shown to her friends
+  | They click it too
+page wall peoplenet.example/dana
+  title Dana Okafor: Wall
+  brand Peoplenet
+  heading Dana Okafor
+  | Dana Okafor likes "OMG you won't believe what this girl did [VIDEO]". clip-zone.example
+  | Posted just now. Dana never meant to share it.
+notify browser Dana Okafor liked a link
+  | "OMG you won't believe what this girl did [VIDEO]" is now on your friends' feeds, posted as you.
+open wall
+
+step The video never plays
+  look the "player out of date" page, and the downloaded file
+  | The page now says the video player is out of date and offers an update, or a survey to unlock the video.
+  | The update is a program. Windows warns before it runs.
+page survey clip-zone.example/update
+  title Player update needed
+  heading Your video player is out of date
+  | Install the update to watch, or complete a short survey to unlock the video.
+  button Download update
+  section Survey offer
+  tone injected
+  row Prize = Free gift card
+  row Entry = Your phone number
+  note Survey scams earn money for each completed form. They can also sign you up to paid text messages.
+file Downloads/clipplayer-update.exe
+  program clipplayer
+  size 311296
+open survey
+open Downloads/clipplayer-update.exe
+
+step The installer has ticked offers
+  look the setup window: both boxes are ticked
+  when run clipplayer
+  | The "update" does not play any video. It installs a toolbar and changes the home page. Both boxes are ticked for you.
+  | It also adds a start-up entry, so it runs every time Windows does.
+answer run
+
+lesson
+  | Be careful with "you won't believe" links, even from friends. A friend's account may have been tricked into posting it.
+  | A page that asks you to update your video player is not a real player. Update software only from the maker's own site.
+  | Companies later fixed this by stopping pages from hiding a Like button.

@@ -1,0 +1,120 @@
+# Business email compromise (about 2013 onwards). No malware at all: a convincing email asks for an urgent payment to a new account.
+os windows
+about
+  | Business email compromise has no virus and no attachment that runs. The attack is the email itself: a lookalike address, a request for urgent secret payment, or a supplier whose bank details "changed".
+  | Companies lose billions every year this way, because the mail looks like a normal day at the office.
+
+step An urgent request from the boss
+  look the sender's address in the reading pane: northwlnd.example, with an L
+  | Ana, the chief executive, asks Dana for a confidential transfer today, by email only. The name on the mail is Ana's, but the address is not: it says northwlnd, with an L in place of the I.
+  | Open the earlier mail from the real Ana to compare. Urgency, secrecy and "reply by email only" are the warning signs.
+mail board
+  from Ana Ruiz <ana.ruiz@northwind.example>
+  subject Board papers for Friday
+  | Dana,
+  |
+  | The papers for Friday are in the shared folder. Thank you for getting them ready.
+  |
+  | Ana
+mail ceo
+  from Ana Ruiz <ana.ruiz@northwlnd.example>
+  subject Urgent and confidential
+  | Dana,
+  |
+  | I need you to process a transfer of 48,500 EUR today for an acquisition we cannot announce yet.
+  | Do not discuss this with anyone. I am in meetings all day, so reply by email only.
+  |
+  | Ana
+  | Sent from my phone
+open ceo
+notify mail Lookalike sender
+  | northwlnd.example is not northwind.example: the "l" stands in for the "i".
+
+step A supplier changes its bank details
+  look the attachment invoice-4471.pdf, and the grey box on it
+  | A second mail comes from the supplier's accounts team, again from a lookalike domain: harbour-logistlcs, with an L. The PDF is a real document, not a program, so it opens in the viewer.
+  | Inside, a box says the bank account has changed. The older invoice already paid, in Documents, shows the account the supplier really uses.
+file Documents/invoice-4390-paid.pdf
+  | HARBOUR LOGISTICS - INVOICE 4390 (PAID)
+  | Amount: 12,300.00 EUR
+  | Pay to: Example Bank, account XX00 1111 2222 3333 4444 55
+  | Thank you for your business.
+  | Training copy: fictional document.
+file Downloads/invoice-4471.pdf
+  | HARBOUR LOGISTICS - INVOICE 4471
+  | Amount: 48,500.00 EUR, due on receipt
+  | IMPORTANT: our bank details have changed. Pay all open invoices to the new account from today.
+  | New account: Example Bank, XX00 9999 8888 7777 6666 55
+  | Training copy: fictional document, fictional account number.
+mail supplier
+  from Harbour Logistics Accounts <accounts@harbour-logistlcs.example>
+  subject Change of bank details - invoice 4471
+  attach Downloads/invoice-4471.pdf
+  | Hello,
+  |
+  | Please note our bank account has changed. The new details are on the attached invoice. Pay all open invoices to the new account from today.
+  |
+  | Accounts team
+open supplier
+open Downloads/invoice-4471.pdf
+
+# The hidden rule. The scene language has no mail-rule command, so a rules panel is drawn as a view.
+view bec-rule panel
+  title Mail rules
+  app Mail
+  accent #0f6cbd
+  icon mail
+  heading Rules (1)
+  section (no name)
+  row Status = On
+  row If = Subject or body includes "invoice", "payment" or "bank"
+  row Then = Move to Junk, mark as read, stop processing more rules
+  note Dana never made this rule. Whoever broke into the mailbox did, so that replies from the real supplier would never be seen.
+  button Close -> close primary
+
+step The rule that hides the answers
+  look the rule with no name, and the mail from the real supplier in Junk
+  | If the attacker had Dana's password, they would also add a mailbox rule. This one sends any mail about invoices, payments or banks straight to Junk, already marked as read.
+  | That is why the real supplier's polite reminder is sitting in Junk, unseen.
+mail chase
+  from Harbour Logistics Accounts <accounts@harbour-logistics.example>
+  subject Invoice 4471 - still unpaid?
+  folder junk
+  | Hello Dana,
+  |
+  | We have not received payment for invoice 4471. Could you check it please?
+  |
+  | Accounts team
+show bec-rule
+open mail
+
+page bec-bank bank.example/payments
+  title Online banking: payment sent
+  brand Bank
+  heading Payment sent
+  | This is a training copy of a banking page. Nothing real is paid.
+  section Payment details
+  tone bad
+  row To = Harbour Logistics (new account)
+  row Account = XX00 9999 8888 7777 6666 55
+  row Amount = 48,500.00 EUR
+  row Status = Sent, cannot be cancelled
+  note The account belongs to the attacker. The real supplier's account ends 4444 55.
+  button Recall payment
+# The step is about this window: it comes to the front, as a new pop-up does.
+show bec-rule
+
+step The money leaves
+  look the bank page: "Sent, cannot be cancelled"
+  | The payment goes to the new account. Banks can sometimes recall a transfer, but only if they are told within hours, and often the money has already moved on.
+  | Days later the real supplier asks where its money is, and the mailbox rule meant nobody saw the question.
+attack money-transfer
+  | 48,500 EUR, "confidential"
+  | open invoices, new account
+  | money gone
+open bec-bank
+
+lesson
+  | Check any request for money or new bank details by phone, on a number you already have, never one in the email.
+  | Read the full address, not only the name. Urgency, secrecy and "reply by email only" are the warning signs.
+  | Look at your mailbox rules from time to time, and turn on multi-factor sign-in so a stolen password is not enough.

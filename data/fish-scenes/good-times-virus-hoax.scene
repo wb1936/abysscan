@@ -1,0 +1,81 @@
+# Good Times virus hoax (1994 onwards). A chain email warned that reading a message titled "Good Times" would wipe your disk.
+os windows
+about
+  | A chain email warned that any message titled "Good Times" would erase your hard disk just by being read, and begged everyone to forward the warning.
+  | There was no such virus, and a plain email cannot do that. The only harm was the panic and the flood of forwards.
+
+# The reference page is defined first so the later mail can link to it.
+page hoaxbook hoax-reference.example/good-times
+  title Hoax reference: "Good Times"
+  heading Good Times virus warning
+  brand Hoax Reference
+  | Verdict: hoax. No virus called "Good Times" has ever existed.
+  | Reading a plain-text email cannot run a program or erase a disk.
+  section How to spot this kind of hoax
+  item It warns of a terrible virus that works just by reading a message.
+  item It says a famous company or agency has confirmed it, with no way to check.
+  item It ends with "send this to everyone you know".
+  note The warning itself is the thing that spreads. Do not forward it.
+
+step A frightening warning arrives
+  look the email in the inbox: it says to forward the warning to everyone
+  | Sam sends a warning: an email titled "Good Times" will erase your whole disk if you read it.
+  | It sounds urgent and official. It even says experts have confirmed it. Nothing in it can be checked.
+mail warning
+  from Sam Patel <sam.patel@mailbox.example>
+  subject VIRUS ALERT: Do NOT read any email called "Good Times"
+  | WARNING! Please read and pass this on to everyone you know.
+  |
+  | A new virus is going round. If you receive an email called "Good Times", do NOT open it.
+  | It will erase everything on your hard disk just by being read. Experts have confirmed it.
+  |
+  | Forward this to everyone you can, right away!
+open warning
+
+step A "Good Times" email, harmlessly read
+  look the email called "Good Times": it is just a message, and nothing happens
+  | A real message with that title turns up from a friend's mailing list. It is only a message about a pub night.
+  | Dana reads it, and nothing happens to her files. Plain email cannot erase a disk.
+mail goodtimes
+  from Tom Reyes <tom.reyes@mailbox.example>
+  subject Good Times
+  | Hi all, Friday drinks are on at 6. See you there!
+  |
+  | Tom
+open goodtimes
+notify mail Good Times opened
+  | Nothing happened. The message is only text, and the files in Documents are all still there.
+
+step Dana forwards the warning
+  look the Sent folder: the same warning, sent on to colleagues
+  | Dana does what the warning asks and forwards it to her colleagues. They forward it on to theirs.
+  | The hoax copies itself through kind, worried people, so it spreads like a worm even though there is no virus.
+attack mass-mail-worm
+  | to Priya
+  | to Marcus
+  | and on from them
+mail forward
+  folder sent
+  from Dana Okafor <dana.okafor@northwind.example>
+  to Priya Shah <priya.shah@northwind.example>, Marcus Lee <marcus.lee@northwind.example>
+  subject FW: VIRUS ALERT: Do NOT read any email called "Good Times"
+  | Please read this and pass it on, just in case!
+open forward
+
+step Checking a hoax reference
+  look the hoax reference page: verdict "hoax"
+  | Before forwarding anything, Dana could have searched for it. A hoax reference page says plainly that this is a hoax.
+  | It also lists the signs: a scary claim, a vague authority and "send this to everyone".
+mail it
+  from Northwind IT <servicedesk@northwind.example>
+  subject About the "Good Times" email
+  link hoaxbook
+  | The "Good Times" warning is a hoax. You cannot catch a virus by reading plain email.
+  | Please do not forward it. If you are unsure about a warning, send it to the service desk.
+  |
+  | Northwind IT
+open hoaxbook
+
+lesson
+  | A virus warning that says "send this to everyone" is the hoax. Search the title on a hoax-reference site before you forward anything.
+  | Send virus warnings to IT, not to your friends: real alerts come from your security software or IT, not chain emails.

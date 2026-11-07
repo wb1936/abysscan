@@ -47,13 +47,76 @@
   const OVERLAYS = Object.freeze(['launcher', 'search', 'quick', 'centre', 'taskView', 'switcher']);
   const FIXED_FOLDERS = Object.freeze(['root', 'home', 'desktop', 'documents', 'downloads', 'pictures', 'music', 'trash']);
   const NODE_KINDS = Object.freeze(['folder', 'file', 'app']);
+  // System windows that are not apps a trainee launches: 'program' draws data.views (a scene program's own window).
+  // They are always available, never in the dock, launcher, store or `installed`.
+  const SYSTEM_APPS = Object.freeze(['program']);
+  // ---- file types (PROGRAMS.md §1): what a file is, from its name. Both shells use these for icon, label and open. ----
+  // [type, label]. Windows hides the extension of every type listed here (x.pdf.exe shows as x.pdf); macOS shows them
+  // all except .app. An unlisted extension is 'unknown': shown in full, and opening it asks how to open it.
+  const FILE_TYPES = Object.freeze(Object.fromEntries([
+    ...['exe', 'com'].map(ext => [ext, ['program', 'Application']]), ['scr', ['program', 'Screen saver']], ['pif', ['program', 'Shortcut to MS-DOS Program']],
+    ['vbs', ['script', 'VBScript Script File']], ['vbe', ['script', 'VBScript Encoded File']], ['js', ['script', 'JScript Script File']],
+    ['jse', ['script', 'JScript Encoded File']], ['wsf', ['script', 'Windows Script File']], ['bat', ['script', 'Windows Batch File']],
+    ['cmd', ['script', 'Windows Command Script']], ['ps1', ['script', 'Windows PowerShell Script']], ['hta', ['script', 'HTML Application']],
+    ['sh', ['script', 'Shell script']], ['command', ['script', 'Terminal shell script']], ['reg', ['script', 'Registration Entries']],
+    ['msi', ['installer', 'Windows Installer Package']], ['pkg', ['installer', 'Installer package']], ['mpkg', ['installer', 'Installer package']],
+    ['app', ['macapp', 'Application']], ['dmg', ['diskimage', 'Disk Image']], ['iso', ['diskimage', 'Disc Image File']], ['img', ['diskimage', 'Disc Image File']],
+    ['zip', ['archive', 'Compressed (zipped) Folder']], ['rar', ['archive', 'RAR archive']], ['7z', ['archive', '7-Zip archive']],
+    ['gz', ['archive', 'GZ archive']], ['tgz', ['archive', 'Compressed archive']], ['tar', ['archive', 'TAR archive']],
+    ['lnk', ['shortcut', 'Shortcut']], ['url', ['shortcut', 'Internet Shortcut']],
+    ['dll', ['library', 'Application extension']], ['sys', ['library', 'System file']], ['ocx', ['library', 'ActiveX control']],
+    ['dat', ['data', 'DAT File']], ['bin', ['data', 'BIN File']], ['tmp', ['data', 'TMP File']],
+    ['jar', ['java', 'Executable Jar File']], ['class', ['java', 'Java class file']],
+    ...['doc', 'docx', 'rtf', 'odt'].map(ext => [ext, ['word', ext === 'rtf' ? 'Rich Text Format' : 'Word Document']]),
+    ['docm', ['word-macro', 'Word Macro-Enabled Document']], ['dotm', ['word-macro', 'Word Macro-Enabled Template']],
+    ...['xls', 'xlsx', 'ods'].map(ext => [ext, ['sheet', 'Excel Worksheet']]), ['xlsm', ['sheet-macro', 'Excel Macro-Enabled Worksheet']],
+    ['csv', ['sheet', 'CSV File']], ...['ppt', 'pptx'].map(ext => [ext, ['slides', 'PowerPoint Presentation']]),
+    ['pdf', ['pdf', 'PDF Document']],
+    ...['txt', 'log', 'ini', 'cfg', 'md', 'json', 'xml', 'nfo'].map(ext => [ext, ['text', ext === 'txt' ? 'Text Document' : `${ext.toUpperCase()} File`]]),
+    ...['html', 'htm', 'mht'].map(ext => [ext, ['web', 'HTML Document']]), ['eml', ['mail', 'Email message']],
+    ...['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'svg', 'ico'].map(ext => [ext, ['image', `${ext.toUpperCase()} image`]]),
+    ...['mp3', 'wav', 'm4a', 'ogg', 'wma'].map(ext => [ext, ['audio', `${ext.toUpperCase()} audio`]]),
+    ...['mp4', 'mov', 'avi', 'wmv', 'webm', 'mkv'].map(ext => [ext, ['video', `${ext.toUpperCase()} video`]]),
+    ...['cer', 'crt', 'pem'].map(ext => [ext, ['certificate', 'Security Certificate']]),
+  ]));
+  const FILE_KINDS = Object.freeze(['program', 'script', 'installer', 'macapp', 'diskimage', 'archive', 'shortcut', 'library', 'data', 'java',
+    'word', 'word-macro', 'sheet', 'sheet-macro', 'slides', 'pdf', 'text', 'web', 'mail', 'image', 'audio', 'video', 'certificate', 'folder', 'unknown']);
+  // Types that run code when opened.
+  const RUNNABLE = Object.freeze(['program', 'script', 'installer', 'macapp', 'java']);
+  const extOf = name => (String(name).includes('.') ? String(name).slice(String(name).lastIndexOf('.') + 1).toLowerCase() : '');
+  // { type, label, ext } for a file name (or a node: a folder, an archive folder or an encrypted file).
+  function fileTypeOf(nodeOrName) {
+    const node = typeof nodeOrName === 'string' ? null : nodeOrName;
+    const name = node ? node.name : nodeOrName;
+    const ext = extOf(name);
+    if (node?.kind === 'folder' && !node.archive) return { type: 'folder', label: 'File folder', ext: '' };
+    if (node?.kind === 'folder') {
+      const labels = { zip: 'Compressed (zipped) Folder', rar: 'RAR archive', dmg: 'Disk Image', iso: 'Disc Image File', img: 'Disc Image File', usb: 'USB Drive', cd: 'CD Drive', share: 'Network location' };
+      return { type: ['zip', 'rar'].includes(node.archive) ? 'archive' : 'diskimage', label: labels[node.archive], ext: ['usb', 'cd', 'share'].includes(node.archive) ? '' : ext };
+    }
+    const known = FILE_TYPES[ext];
+    if (known) return { type: known[0], label: known[1], ext };
+    return { type: 'unknown', label: ext ? `${ext.toUpperCase()} File` : 'File', ext };
+  }
+  // The name a file manager shows: Windows hides a known extension (the double-extension trick); macOS hides .app only.
+  // showAll: the trainee turned on file name extensions (sys.showExtensions), so nothing is hidden.
+  function displayName(nodeOrName, os, showAll = false) {
+    const name = typeof nodeOrName === 'string' ? nodeOrName : nodeOrName.name;
+    if (showAll) return name;
+    if (typeof nodeOrName !== 'string' && nodeOrName.kind === 'folder' && !nodeOrName.archive) return name;
+    const ext = extOf(name);
+    const hide = os === 'macos' ? ext === 'app' : Object.hasOwn(FILE_TYPES, ext);
+    return hide && name.length > ext.length + 1 ? name.slice(0, -(ext.length + 1)) : name;
+  }
+  // The icon a file shows: its own type, or the type its author disguised it as (node.icon: an .exe drawn as a PDF).
+  const iconTypeOf = node => (node?.icon && FILE_KINDS.includes(node.icon) ? node.icon : fileTypeOf(node).type);
   const FS_OPS = Object.freeze(['mkdir', 'touch', 'rename', 'move', 'trash', 'restore', 'empty-trash', 'write', 'set-desktop-pos']);
   const MULTI_WINDOW_APPS = Object.freeze(['files', 'texteditor', 'stickies']);
   // Apps a profile may never remove: the desktop needs a file manager and a settings app.
   const CORE_APPS = Object.freeze(['files', 'settings']);
   // Synced app stores (SYNC-AUDIT.md §4): optional, absent means empty.
   const SYNCED_DATA = Object.freeze(['browser', 'media', 'photos', 'whiteboard', 'calculator', 'clock', 'terminal', 'stickies']);
-  const OPTIONAL_DATA = Object.freeze(['alarms', 'updates', 'mfa', 'processes', 'startup', 'screenshots', 'web', ...SYNCED_DATA]);
+  const OPTIONAL_DATA = Object.freeze(['alarms', 'updates', 'mfa', 'processes', 'startup', 'screenshots', 'web', 'programs', 'views', ...SYNCED_DATA]);
   const UPDATE_STATUSES = Object.freeze(['available', 'installed']);
   const WINDOW_ID_INTENTS = Object.freeze(['close-window', 'focus-window', 'minimize', 'restore', 'maximize', 'fullscreen']);
   const DATA_OPS = Object.freeze({
@@ -97,7 +160,7 @@
     notes: [150, 60, 700, 440], texteditor: [210, 70, 580, 420], calendar: [120, 50, 760, 480], reminders: [200, 70, 600, 420],
     contacts: [220, 70, 560, 420], photos: [130, 50, 740, 480], media: [150, 60, 700, 460], calculator: [400, 120, 240, 360],
     clock: [260, 90, 480, 380], store: [120, 40, 780, 500], taskmanager: [180, 70, 640, 420], stickies: [640, 60, 240, 220],
-    whiteboard: [110, 40, 780, 500],
+    whiteboard: [110, 40, 780, 500], program: [250, 110, 500, 330],
   });
   // Neutral display names; each shell may show its native name instead.
   const APP_NAMES = Object.freeze({
@@ -146,6 +209,8 @@
     if (hasExactKeys(payload, ['fileId'])) return isId(payload.fileId);
     if (hasExactKeys(payload, ['messageId'])) return isId(payload.messageId);
     if (hasExactKeys(payload, ['url'])) return typeof payload.url === 'string' && SCENE_URL_RE.test(payload.url);
+    // A program window: the view it draws and, for a view with pages (a wizard, a document's stages), the page shown.
+    if (hasKeys(payload, ['view'], ['page'])) return isId(payload.view) && (!Object.hasOwn(payload, 'page') || isIntIn(payload.page, 0, 11));
     return false;
   }
 
@@ -164,9 +229,11 @@
     dockAutohide: isBool, showBatteryPercent: isBool, increaseContrast: isBool,
     wifiNetwork: value => isLine(value, 40) && value.trim() !== '',
     locationServices: isBool, shareAnalytics: isBool, personalizedAds: isBool,
+    // Explorer View > Show > File name extensions; Finder View > Show All Filename Extensions.
+    showExtensions: isBool,
   });
   const SYS_OPTIONAL = Object.freeze(['wallpaperUrl', 'dockAutohide', 'showBatteryPercent', 'increaseContrast', 'wifiNetwork',
-    'locationServices', 'shareAnalytics', 'personalizedAds']);
+    'locationServices', 'shareAnalytics', 'personalizedAds', 'showExtensions']);
   const SYS_REQUIRED = Object.keys(SYS_CHECKS).filter(key => !SYS_OPTIONAL.includes(key));
 
   function sysProblem(sys) {
@@ -175,8 +242,15 @@
   }
 
   function nodeProblem(node, id, nodes, installed) {
-    if (!hasKeys(node, ['id', 'parentId', 'name', 'kind', 'mime', 'size', 'modified', 'trashed'], ['appId', 'contentId', 'desktopPos', 'encrypted'])) return 'fs-node';
+    if (!hasKeys(node, ['id', 'parentId', 'name', 'kind', 'mime', 'size', 'modified', 'trashed'], ['appId', 'contentId', 'desktopPos', 'encrypted', 'icon', 'program', 'hidden', 'archive', 'drive'])) return 'fs-node';
     if (Object.hasOwn(node, 'encrypted') && !(isBool(node.encrypted) && node.kind === 'file')) return 'fs-node';
+    // PROGRAMS.md §1: a disguised icon, the program a file runs, a hidden (system) file, a folder that is an archive or disk.
+    if (Object.hasOwn(node, 'icon') && !(node.kind === 'file' && FILE_KINDS.includes(node.icon))) return 'fs-node';
+    if (Object.hasOwn(node, 'program') && !(node.kind === 'file' && isId(node.program))) return 'fs-node';
+    if (Object.hasOwn(node, 'hidden') && !isBool(node.hidden)) return 'fs-node';
+    if (Object.hasOwn(node, 'archive') && !(node.kind === 'folder' && ARCHIVE_KINDS.includes(node.archive))) return 'fs-node';
+    // A drive (USB stick, CD, network share) sits at the top of the computer and has a short label: E:, USB, \\fileserver.
+    if (Object.hasOwn(node, 'drive') && !(node.kind === 'folder' && node.parentId === 'root' && ['usb', 'cd', 'share'].includes(node.archive) && isLine(node.drive, 40))) return 'fs-node';
     if (node.id !== id || !isId(id) || !NODE_KINDS.includes(node.kind) || !isBool(node.trashed) || !isTime(node.modified) ||
         !isIntIn(node.size, 0, 1e9) || !nullable(node.mime, value => isLine(value, 80))) return 'fs-node';
     if (id === 'root' ? node.parentId !== null || node.name !== '' : !isFileName(node.name) || !isId(node.parentId) || !nodes[node.parentId]) return 'fs-node';
@@ -252,18 +326,91 @@
   const mfaPromptOk = item => hasExactKeys(item, ['id', 'app', 'account', 'location', 'device', 'time', 'number']) && isId(item.id) &&
     isLine(item.app, 80) && isLine(item.account, 120) && fictionalAddresses(item.account) && isLine(item.location, 120) &&
     isLine(item.device, 80) && isTime(item.time) && nullable(item.number, value => isIntIn(value, 0, 999));
-  const processOk = item => hasKeys(item, ['id', 'name'], ['cpu', 'mem', 'publisher', 'suspicious', 'endChoice']) && isId(item.id) &&
+  const processOk = item => hasKeys(item, ['id', 'name'], ['cpu', 'mem', 'publisher', 'suspicious', 'endChoice', 'parent', 'command', 'net', 'disk']) && isId(item.id) &&
+    optional(item, 'parent', value => isLine(value, 80)) && optional(item, 'command', value => isLine(value, 300) && fictionalAddresses(value)) &&
+    optional(item, 'net', value => isLine(value, 80) && fictionalAddresses(value)) && optional(item, 'disk', value => isLine(value, 40)) &&
     isLine(item.name, 80) && (!Object.hasOwn(item, 'cpu') || (typeof item.cpu === 'number' && item.cpu >= 0 && item.cpu <= 100)) &&
     (!Object.hasOwn(item, 'mem') || (typeof item.mem === 'number' && item.mem >= 0 && item.mem <= 1e6)) &&
     (!Object.hasOwn(item, 'publisher') || isLine(item.publisher, 80)) && (!Object.hasOwn(item, 'suspicious') || isBool(item.suspicious)) &&
     (!Object.hasOwn(item, 'endChoice') || isId(item.endChoice));
   // Items the sandbox replay shows (SPEC §9.1): a startup or login item, and a screenshot the program drew under Wine.
-  const startupOk = item => hasExactKeys(item, ['id', 'name', 'command']) && isId(item.id) && isLine(item.name, 80) && isLine(item.command, 200);
+  // location: where it is registered (a Run key, a service, a scheduled task, a login item).
+  const startupOk = item => hasKeys(item, ['id', 'name', 'command'], ['location', 'publisher']) && isId(item.id) && isLine(item.name, 80) && isLine(item.command, 200) &&
+    optional(item, 'location', value => isLine(value, 160)) && optional(item, 'publisher', value => isLine(value, 80));
+
+  // ---- programs, views and dialogs (PROGRAMS.md) ----
+  // A view is a program's own window, drawn from data: a message box, a panel of rows and tables, a setup wizard, a ransom
+  // note with timers, a console, a document with a Protected View bar, a full-screen boot screen, a fake scan, a desktop
+  // character. Buttons carry actions the parent applies (view-action). No view has an input field.
+  const VIEW_LAYOUTS = Object.freeze(['message', 'panel', 'wizard', 'ransom', 'console', 'document', 'screen', 'scan', 'character']);
+  const VIEW_ICONS = Object.freeze(['none', 'error', 'warning', 'info', 'question', 'shield', 'shield-ok', 'shield-bad', 'lock', 'program', 'gear', 'bug', 'disk', 'web', 'mail', 'money', 'user', 'character']);
+  const ACTION_RE = /^(close|next|back|none|done|page:\d{1,2}|run:[a-z0-9-]{1,40}|view:[a-z0-9-]{1,40}|open:[a-z0-9-]{1,40}|choice:[a-z0-9-]{1,40}|notify:[a-z0-9-]{1,40})$/;
+  const PROMPT_KINDS = Object.freeze(['open-warning', 'reputation', 'elevation']);
+  const DIALOG_KINDS = Object.freeze([...PROMPT_KINDS, 'cant-open', 'properties', 'detected', 'autoplay', 'message']);
+  const ARCHIVE_KINDS = Object.freeze(['zip', 'rar', 'iso', 'img', 'dmg', 'usb', 'cd', 'share']);
+  const isColour = value => typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value);
+  const isAction = value => typeof value === 'string' && ACTION_RE.test(value);
+  const prose = (value, max) => isText(value, max) && fictionalAddresses(value);
+  const lineOf = max => value => isLine(value, max) && fictionalAddresses(value);
+  const listOf = (max, test) => value => Array.isArray(value) && value.length <= max && value.every(test);
+  const buttonOk = item => hasKeys(item, ['label'], ['action', 'primary']) && isLine(item.label, 40) && optional(item, 'action', isAction) && optional(item, 'primary', isBool);
+  const sectionOk = item => hasKeys(item, [], ['heading', 'text', 'rows', 'table', 'items', 'checks', 'progress', 'timer', 'code', 'tone', 'note']) &&
+    optional(item, 'heading', lineOf(160)) && optional(item, 'text', value => prose(value, 4000)) &&
+    optional(item, 'rows', listOf(40, row => Array.isArray(row) && row.length === 2 && isLine(row[0], 80) && lineOf(300)(row[1]))) &&
+    optional(item, 'table', value => hasExactKeys(value, ['columns', 'rows']) && listOf(6, lineOf(40))(value.columns) && value.columns.length > 0 &&
+      listOf(60, row => listOf(6, lineOf(300))(row) && row.length === value.columns.length)(value.rows)) &&
+    optional(item, 'items', listOf(40, lineOf(300))) &&
+    optional(item, 'checks', listOf(12, check => hasExactKeys(check, ['label', 'checked']) && lineOf(160)(check.label) && isBool(check.checked))) &&
+    optional(item, 'progress', value => isIntIn(value, 0, 100)) &&
+    optional(item, 'timer', value => hasExactKeys(value, ['label', 'seconds']) && isLine(value.label, 80) && isIntIn(value.seconds, 1, 30 * 86400)) &&
+    optional(item, 'code', value => prose(value, 4000)) && optional(item, 'tone', value => ['normal', 'good', 'bad', 'warn', 'injected'].includes(value)) &&
+    optional(item, 'note', lineOf(200));
+  const VIEW_PAGE_KEYS = ['heading', 'text', 'icon', 'sections', 'buttons', 'bar', 'lines', 'counter', 'image', 'balloon'];
+  const viewPageOk = page => optional(page, 'heading', lineOf(200)) && optional(page, 'text', value => prose(value, 4000)) &&
+    optional(page, 'icon', value => VIEW_ICONS.includes(value)) && optional(page, 'sections', listOf(12, sectionOk)) &&
+    optional(page, 'buttons', listOf(6, buttonOk)) &&
+    optional(page, 'bar', value => hasKeys(value, ['text'], ['button', 'action', 'tone']) && lineOf(240)(value.text) && optional(value, 'button', v => isLine(v, 40)) &&
+      optional(value, 'action', isAction) && optional(value, 'tone', v => ['info', 'warn', 'bad'].includes(v))) &&
+    optional(page, 'lines', listOf(60, lineOf(160))) &&
+    optional(page, 'counter', value => hasExactKeys(value, ['label', 'from', 'to']) && isLine(value.label, 160) && isIntIn(value.from, 0, 1e9) && isIntIn(value.to, 0, 1e9)) &&
+    optional(page, 'image', value => typeof value === 'string' && WALLPAPER_URL_RE.test(value) && !value.includes('..')) &&
+    optional(page, 'balloon', lineOf(300));
+  const viewOk = view => hasKeys(view, ['layout', 'title'], ['app', 'theme', 'size', 'fullscreen', 'pages', 'publisher', ...VIEW_PAGE_KEYS]) &&
+    VIEW_LAYOUTS.includes(view.layout) && isLine(view.title, 120) && optional(view, 'app', value => isLine(value, 60)) &&
+    optional(view, 'publisher', value => isLine(value, 80)) &&
+    optional(view, 'theme', value => hasKeys(value, [], ['bg', 'fg', 'accent', 'header']) && Object.values(value).every(isColour)) &&
+    optional(view, 'size', value => hasExactKeys(value, ['w', 'h']) && isIntIn(value.w, MIN_SIZE.w, WORK.w) && isIntIn(value.h, MIN_SIZE.h, WORK.h)) &&
+    optional(view, 'fullscreen', isBool) && viewPageOk(view) &&
+    optional(view, 'pages', listOf(12, page => hasKeys(page, [], VIEW_PAGE_KEYS) && viewPageOk(page)));
+  // A program: what opening a file does. prompts are the OS warnings shown first; then it may be caught by the antivirus
+  // (detected), or it runs: a process, a start-up entry, its own window (view), a notification, and it may delete itself.
+  const programOk = item => hasKeys(item, ['name', 'publisher', 'signed', 'prompts'], ['view', 'process', 'startup', 'selfDelete', 'notify', 'detected', 'description']) &&
+    isLine(item.name, 80) && nullable(item.publisher, value => isLine(value, 80)) && isBool(item.signed) &&
+    Array.isArray(item.prompts) && item.prompts.length <= 3 && item.prompts.every(kind => PROMPT_KINDS.includes(kind)) &&
+    optional(item, 'view', isId) && optional(item, 'selfDelete', isBool) && optional(item, 'detected', value => isLine(value, 80)) &&
+    optional(item, 'description', value => isLine(value, 120)) &&
+    optional(item, 'process', value => hasKeys(value, ['name'], ['cpu', 'mem', 'parent', 'command', 'net']) && isLine(value.name, 80) &&
+      optional(value, 'cpu', v => typeof v === 'number' && v >= 0 && v <= 100) && optional(value, 'mem', v => typeof v === 'number' && v >= 0 && v <= 1e6) &&
+      optional(value, 'parent', v => isLine(v, 80)) && optional(value, 'command', lineOf(300)) && optional(value, 'net', lineOf(80))) &&
+    optional(item, 'startup', value => hasKeys(value, ['name', 'command'], ['location']) && isLine(value.name, 80) && isLine(value.command, 200) && optional(value, 'location', v => isLine(v, 160))) &&
+    optional(item, 'notify', value => hasExactKeys(value, ['app', 'title', 'body']) && CANONICAL_APPS.includes(value.app) && isLine(value.title, 120) && prose(value.body, 600));
+  const dialogOptionOk = item => hasKeys(item, ['label', 'action'], ['sub']) && isLine(item.label, 80) && isAction(item.action) && optional(item, 'sub', value => isLine(value, 120));
+  const dialogOk = (item, world) => hasKeys(item, ['id', 'kind'], ['fileId', 'programId', 'step', 'threat', 'options', 'view']) && isId(item.id) &&
+    DIALOG_KINDS.includes(item.kind) && optional(item, 'fileId', id => isId(id) && Boolean(world.fs.nodes[id])) &&
+    optional(item, 'programId', id => isId(id) && Boolean(world.data.programs?.[id])) && optional(item, 'step', value => isIntIn(value, 0, 2)) &&
+    optional(item, 'threat', value => isLine(value, 80)) && optional(item, 'options', listOf(4, dialogOptionOk)) &&
+    optional(item, 'view', id => isId(id) && Boolean(world.data.views?.[id])) &&
+    (!PROMPT_KINDS.includes(item.kind) || Object.hasOwn(item, 'fileId') || Object.hasOwn(item, 'programId')) &&
+    (item.kind !== 'message' || Object.hasOwn(item, 'view'));
   const screenshotOk = item => hasExactKeys(item, ['id', 'caption', 'image']) && isId(item.id) && isLine(item.caption, 160) &&
     typeof item.image === 'string' && WALLPAPER_URL_RE.test(item.image) && !item.image.includes('..');
   const webChoiceOk = choice => hasKeys(choice, ['label', 'choiceId'], ['style']) && isLine(choice.label, 60) && isId(choice.choiceId) &&
     (!Object.hasOwn(choice, 'style') || choice.style === 'primary' || choice.style === 'secondary');
-  const pageOk = page => hasKeys(page, ['title', 'url', 'body', 'choices'], ['brand', 'heading', 'insecure']) && isLine(page.title, 120) &&
+  // sections: content on the page (tone 'injected' marks what malware added); toolbars: adware toolbars; issuer: the
+  // certificate issuer shown under the address bar; warning: the browser's full-page warning (PROGRAMS.md §3b).
+  const pageOk = page => hasKeys(page, ['title', 'url', 'body', 'choices'], ['brand', 'heading', 'insecure', 'sections', 'toolbars', 'issuer', 'warning']) && isLine(page.title, 120) &&
+    optional(page, 'sections', listOf(8, sectionOk)) && optional(page, 'toolbars', listOf(4, value => isLine(value, 40))) &&
+    optional(page, 'issuer', value => isLine(value, 80)) && optional(page, 'warning', value => ['cert', 'deceptive', 'malware'].includes(value)) &&
     typeof page.url === 'string' && WEB_URL_RE.test(page.url) && isText(page.body, 4000) && fictionalAddresses(page.body) &&
     (!Object.hasOwn(page, 'brand') || isLine(page.brand, 60)) && (!Object.hasOwn(page, 'heading') || isLine(page.heading, 160)) &&
     (!Object.hasOwn(page, 'insecure') || isBool(page.insecure)) && Array.isArray(page.choices) && page.choices.length <= 6 && page.choices.every(webChoiceOk);
@@ -389,6 +536,10 @@
         listOk(data.mfa.prompts, mfaPromptOk))) return 'data-mfa';
     if (Object.hasOwn(data, 'processes') && !listOk(data.processes, processOk)) return 'data-processes';
     if (Object.hasOwn(data, 'startup') && !listOk(data.startup, startupOk)) return 'data-startup';
+    const record = (value, max, test) => isRecord(value) && Object.keys(value).length <= max && Object.entries(value).every(([id, item]) => isId(id) && test(item));
+    if (Object.hasOwn(data, 'programs') && !record(data.programs, 64, programOk)) return 'data-programs';
+    if (Object.hasOwn(data, 'views') && !record(data.views, 64, viewOk)) return 'data-views';
+    if (Object.hasOwn(data, 'programs') && Object.values(data.programs).some(item => item.view && !data.views?.[item.view])) return 'data-programs';
     if (Object.hasOwn(data, 'screenshots') && !(Array.isArray(data.screenshots) && data.screenshots.length <= 8 && listOk(data.screenshots, screenshotOk))) return 'data-screenshots';
     if (Object.hasOwn(data, 'web') && !(hasKeys(data.web, ['pages'], ['favorites', 'homepage']) && isRecord(data.web.pages) &&
         Object.keys(data.web.pages).length <= 64 && Object.entries(data.web.pages).every(([id, page]) => isId(id) && pageOk(page)) &&
@@ -445,7 +596,7 @@
 
   function worldProblem(world) {
     if (!hasKeys(world, ['v', 'revision', 'phase', 'user', 'sys', 'fs', 'windows', 'order', 'focusedId', 'overlays',
-      'notifications', 'dock', 'installed', 'data', 'scene'], ['sandbox'])) return 'shape';
+      'notifications', 'dock', 'installed', 'data', 'scene'], ['sandbox', 'dialogs'])) return 'shape';
     if (world.v !== 3 || !isCounter(world.revision) || !PHASES.includes(world.phase)) return 'header';
     const { user } = world;
     if (!hasExactKeys(user, ['id', 'name', 'short', 'email', 'avatar']) || !isId(user.id) || !isLine(user.name, 80) ||
@@ -461,8 +612,10 @@
     const ids = [];
     for (const win of world.windows) {
       if (!hasExactKeys(win, ['id', 'app', 'title', 'rect', 'mode', 'tile', 'payload']) || !isId(win.id) || ids.includes(win.id) ||
-          !world.installed.includes(win.app) || !isLine(win.title, 120) || rectProblem(win.rect) || !MODES.includes(win.mode) ||
+          !(world.installed.includes(win.app) || SYSTEM_APPS.includes(win.app)) || !isLine(win.title, 120) || rectProblem(win.rect) || !MODES.includes(win.mode) ||
           !nullable(win.tile, tile => TILES.includes(tile)) || !payloadOk(win.payload)) return 'window';
+      // A program window draws a view that exists; no other window carries a view.
+      if ((win.app === 'program') !== Object.hasOwn(win.payload ?? {}, 'view') || (win.app === 'program' && !world.data?.views?.[win.payload.view])) return 'window';
       ids.push(win.id);
     }
     if (!Array.isArray(world.order) || world.order.length !== ids.length || new Set(world.order).size !== ids.length ||
@@ -487,6 +640,9 @@
     if (Object.hasOwn(scene, 'creature') && !nullable(scene.creature, creatureOk)) return 'scene-creature';
     if (Object.hasOwn(scene, 'intro') && !nullable(scene.intro, introOk)) return 'scene-intro';
     if (Object.hasOwn(world, 'sandbox') && !nullable(world.sandbox, sandboxOk)) return 'sandbox';
+    // world.dialogs: OS prompts and modal boxes over the desktop (PROGRAMS.md §3), oldest first; synced across an OS swap.
+    if (Object.hasOwn(world, 'dialogs') && !(Array.isArray(world.dialogs) && world.dialogs.length <= 6 && uniqueIds(world.dialogs) &&
+        world.dialogs.every(item => dialogOk(item, world)))) return 'dialogs';
     return byteSize(world) <= WORLD_MAX_BYTES ? null : 'size';
   }
 
@@ -521,7 +677,7 @@
     const has = app => world.installed.includes(app);
     world.dock.pins = world.dock.pins.filter(has);
     world.dock.badges = Object.fromEntries(Object.entries(world.dock.badges).filter(([app]) => has(app)));
-    world.windows = world.windows.filter(win => has(win.app));
+    world.windows = world.windows.filter(win => has(win.app) || SYSTEM_APPS.includes(win.app));
     const ids = world.windows.map(win => win.id);
     world.order = world.order.filter(id => ids.includes(id));
     if (!ids.includes(world.focusedId)) world.focusedId = topWindowId(world);
@@ -686,6 +842,13 @@
     }
     if (kind === 'install' || kind === 'uninstall') return only(['app']) && app(value.app) ? { kind, app: value.app } : null;
     if (kind === 'scene-choice') return only(['choiceId']) && isId(value.choiceId) ? { kind, choiceId: value.choiceId } : null;
+    // PROGRAMS.md §4: open a file the way the OS would, show its properties, answer a dialog, press a button in a view.
+    if (kind === 'open-file' || kind === 'file-properties') return only(['fileId']) && isId(value.fileId) ? { kind, fileId: value.fileId } : null;
+    if (kind === 'dialog-answer') {
+      return only(['id', 'answer']) && isId(value.id) && typeof value.answer === 'string' && /^(run|cancel|ok|trash|option:[0-3])$/.test(value.answer)
+        ? { kind, id: value.id, answer: value.answer } : null;
+    }
+    if (kind === 'view-action') return only(['windowId', 'action']) && isId(value.windowId) && isAction(value.action) ? { kind, windowId: value.windowId, action: value.action } : null;
     return null;
   }
 
@@ -746,6 +909,7 @@
     if (payload.folderId) return world.fs.nodes[payload.folderId]?.kind === 'folder' ? null : 'no-such-folder';
     if (payload.fileId) return world.fs.nodes[payload.fileId]?.kind === 'file' ? null : 'no-such-file';
     if (payload.messageId) return world.data.mail.messages.some(item => item.id === payload.messageId) ? null : 'no-such-message';
+    if (payload.view) return 'system-window';
     return null;
   }
 
@@ -1172,6 +1336,190 @@
     return null;
   }
 
+  // ---- programs, views and dialogs (PROGRAMS.md §4) ----
+
+  // Opens (or focuses) the program window that draws a view, centred and sized by the view; a screen covers the desk.
+  function openView(world, viewId) {
+    const view = world.data.views?.[viewId];
+    if (!view) return 'no-such-view';
+    // A full-screen takeover (a fake CHKDSK, a ransom boot screen) replaces everything the OS was showing, its
+    // dialogs included: nothing from before the 'restart' stays on top of it.
+    if (view.layout === 'screen' || view.fullscreen) delete world.dialogs;
+    const existing = world.windows.find(win => win.app === 'program' && win.payload.view === viewId);
+    if (existing) {
+      focusWindow(world, existing);
+      return null;
+    }
+    if (world.windows.length >= MAX_WINDOWS) return 'too-many-windows';
+    const id = nextId('w-program', candidate => world.windows.some(win => win.id === candidate));
+    const size = view.size ?? ({ message: { w: 420, h: 200 }, character: { w: 300, h: 260 }, screen: { w: WORK.w, h: WORK.h } })[view.layout] ?? { w: 560, h: 380 };
+    const offset = (world.windows.filter(win => win.app === 'program').length % 4) * 22;
+    const rect = clampRect({ x: (WORK.w - size.w) / 2 + offset, y: (WORK.h - size.h) / 2 - 30 + offset, w: size.w, h: size.h });
+    const win = { id, app: 'program', title: view.title, rect, mode: view.fullscreen || view.layout === 'screen' ? 'fullscreen' : 'normal', tile: null, payload: { view: viewId } };
+    world.windows.push(win);
+    focusWindow(world, win);
+    return null;
+  }
+
+  // A dialog joins the stack (newest last); the same prompt for the same file replaces the old one.
+  function pushDialog(world, dialog) {
+    const rest = (world.dialogs ?? []).filter(item => !(item.kind === dialog.kind && item.fileId && item.fileId === dialog.fileId));
+    world.dialogs = [...rest, { id: nextId('dlg', candidate => rest.some(item => item.id === candidate)), ...dialog }].slice(-6);
+  }
+
+  // A program runs: the antivirus may catch it first; otherwise its process, start-up entry, window and notification
+  // appear, and it may delete its own file. forward tells the parent a program ran (the fish guide may move on).
+  function runProgram(world, programId, fileId, stamp) {
+    const program = world.data.programs?.[programId];
+    if (!program) return { problem: 'no-such-program' };
+    if (program.detected) {
+      pushDialog(world, { kind: 'detected', programId, threat: program.detected, ...(fileId ? { fileId } : {}) });
+      return { forward: { kind: 'program-detected', programId, fileId: fileId ?? null } };
+    }
+    if (program.process) {
+      const processes = world.data.processes ??= [];
+      if (!processes.some(item => item.name === program.process.name)) {
+        const extra = Object.fromEntries(['parent', 'command', 'net'].filter(key => program.process[key]).map(key => [key, program.process[key]]));
+        processes.push({ id: nextId('p-run', candidate => processes.some(item => item.id === candidate)), name: program.process.name,
+          cpu: program.process.cpu ?? 3, mem: program.process.mem ?? 24, publisher: program.publisher ?? 'Unknown publisher', suspicious: true, ...extra });
+      }
+    }
+    if (program.startup) {
+      const startup = world.data.startup ??= [];
+      if (!startup.some(item => item.name === program.startup.name)) {
+        startup.push({ id: nextId('s-run', candidate => startup.some(item => item.id === candidate)), ...program.startup,
+          ...(program.publisher ? { publisher: program.publisher } : {}) });
+      }
+    }
+    if (program.notify && world.installed.includes(program.notify.app)) {
+      const item = { id: nextId('n-run', candidate => world.notifications.history.some(entry => entry.id === candidate)), ...program.notify, time: stamp };
+      world.notifications.history = [...world.notifications.history, item].slice(-MAX_HISTORY);
+      world.notifications.banners = [...world.notifications.banners, item].slice(-MAX_BANNERS);
+    }
+    if (program.selfDelete && fileId && world.fs.nodes[fileId]) world.fs.nodes[fileId].trashed = true;
+    if (program.view) {
+      const problem = openView(world, program.view);
+      if (problem) return { problem };
+    }
+    return { forward: { kind: 'program-run', programId, fileId: fileId ?? null } };
+  }
+
+  // Prompts first (PROGRAMS.md §2), then the program.
+  function startProgram(world, programId, fileId, stamp) {
+    const program = world.data.programs?.[programId];
+    if (!program) return { problem: 'no-such-program' };
+    if (program.prompts.length) {
+      pushDialog(world, { kind: program.prompts[0], programId, step: 0, ...(fileId ? { fileId } : {}) });
+      return { forward: { kind: 'program-prompt', programId, fileId: fileId ?? null } };
+    }
+    return runProgram(world, programId, fileId, stamp);
+  }
+
+  // Double-click: what the OS does with this file. Returns { problem } or { forward }.
+  function openFile(world, fileId, stamp) {
+    const node = world.fs.nodes[fileId];
+    if (!node || node.trashed || node.kind === 'app') return { problem: 'no-such-file' };
+    if (node.kind === 'folder') return { problem: reduceOpenApp(world, { app: 'files', payload: { folderId: node.id } }) };
+    if (node.program && world.data.programs?.[node.program]) return startProgram(world, node.program, node.id, stamp);
+    const { type } = fileTypeOf(node);
+    if (node.encrypted || ['unknown', 'library', 'data', 'certificate', 'diskimage', 'archive'].includes(type)) {
+      pushDialog(world, { kind: 'cant-open', fileId: node.id });
+      return {};
+    }
+    if (RUNNABLE.includes(type) || type === 'shortcut') {
+      // A program with no scene behaviour: the OS still warns about a downloaded program; then it only starts.
+      if (type !== 'script' && type !== 'shortcut' && node.parentId === 'downloads') {
+        pushDialog(world, { kind: 'open-warning', fileId: node.id, step: 0 });
+        return {};
+      }
+      return { forward: { kind: 'program-run', programId: null, fileId: node.id } };
+    }
+    // A PDF opens read-only in the document viewer (Edge on Windows, Preview on macOS), never in a text editor.
+    if (type === 'pdf') {
+      const viewId = `pdf-${node.id}`.slice(0, 40);
+      const text = (node.contentId && world.data.contents[node.contentId]?.text) || '';
+      const views = world.data.views ??= {};
+      if (!views[viewId] && Object.keys(views).length >= 64) return { problem: 'store-full' };
+      views[viewId] ??= { layout: 'document', title: node.name.slice(0, 120), app: 'PDF', icon: 'none', text: text.slice(0, 4000) };
+      return { problem: openView(world, viewId) };
+    }
+    const app = type === 'image' ? 'photos' : type === 'audio' || type === 'video' ? 'media' : 'texteditor';
+    return { problem: reduceOpenApp(world, { app, payload: { fileId: node.id } }) };
+  }
+
+  function answerDialog(world, intent, stamp) {
+    const dialog = (world.dialogs ?? []).find(item => item.id === intent.id);
+    if (!dialog) return { problem: 'no-such-dialog' };
+    world.dialogs = world.dialogs.filter(item => item !== dialog);
+    const node = dialog.fileId ? world.fs.nodes[dialog.fileId] : null;
+    if (PROMPT_KINDS.includes(dialog.kind)) {
+      if (intent.answer !== 'run') return { forward: { kind: 'program-cancelled', programId: dialog.programId ?? null, fileId: dialog.fileId ?? null } };
+      const program = dialog.programId ? world.data.programs[dialog.programId] : null;
+      const step = (dialog.step ?? 0) + 1;
+      if (program && step < program.prompts.length) {
+        pushDialog(world, { kind: program.prompts[step], programId: dialog.programId, step, ...(dialog.fileId ? { fileId: dialog.fileId } : {}) });
+        return {};
+      }
+      if (program) return runProgram(world, dialog.programId, dialog.fileId, stamp);
+      return { forward: { kind: 'program-run', programId: null, fileId: dialog.fileId ?? null } };
+    }
+    if (dialog.kind === 'detected' && intent.answer === 'trash' && node && !FIXED_FOLDERS.includes(node.id)) node.trashed = true;
+    if (dialog.kind === 'autoplay' && intent.answer.startsWith('option:')) {
+      const option = dialog.options?.[Number(intent.answer.slice(7))];
+      if (option) {
+        const result = viewAction(world, null, option.action, stamp);
+        return result.problem === 'unchanged' ? { forward: result.forward } : result;
+      }
+    }
+    return {};
+  }
+
+  // A button in a view (or an AutoPlay choice). win is the program window, or null.
+  function viewAction(world, win, action, stamp) {
+    const at = action.indexOf(':');
+    const verb = at < 0 ? action : action.slice(0, at);
+    const arg = at < 0 ? '' : action.slice(at + 1);
+    const view = win ? world.data.views?.[win.payload.view] : null;
+    const pages = view?.pages?.length ?? 0;
+    switch (verb) {
+      case 'none': return { problem: 'unchanged' };
+      case 'close':
+      case 'done':
+        if (!win) return { problem: 'unchanged' };
+        world.windows = world.windows.filter(item => item !== win);
+        world.order = world.order.filter(id => id !== win.id);
+        if (world.focusedId === win.id) world.focusedId = topWindowId(world);
+        return verb === 'done' ? { forward: { kind: 'view-done', view: win.payload.view } } : {};
+      case 'next':
+      case 'back':
+      case 'page': {
+        if (!win || !pages) return { problem: 'unchanged' };
+        const current = win.payload.page ?? 0;
+        const page = verb === 'page' ? Number(arg) : current + (verb === 'next' ? 1 : -1);
+        if (page < 0 || page >= pages || page === current) return { problem: 'unchanged' };
+        win.payload = page ? { view: win.payload.view, page } : { view: win.payload.view };
+        return { forward: { kind: 'view-page', view: win.payload.view, page } };
+      }
+      case 'run': return runProgram(world, arg, null, stamp);
+      case 'view': return { problem: openView(world, arg) };
+      case 'open': {
+        if (world.data.web?.pages?.[arg]) {
+          const problem = reduceOpenApp(world, { app: 'browser', payload: { url: `scene:${arg}` } });
+          if (!problem) openBrowserTab(world, `scene:${arg}`);
+          return { problem };
+        }
+        if (world.fs.nodes[arg]) return openFile(world, arg, stamp);
+        if (world.data.mail.messages.some(item => item.id === arg)) return { problem: reduceOpenApp(world, { app: 'mail', payload: { messageId: arg } }) };
+        if (CANONICAL_APPS.includes(arg)) return { problem: reduceOpenApp(world, { app: arg }) };
+        return { problem: 'no-such-target' };
+      }
+      case 'choice': return { forward: { kind: 'choose', choiceId: arg }, problem: 'unchanged' };
+      case 'notify': return { forward: { kind: 'view-notify', id: arg }, problem: 'unchanged' };
+      default: return { problem: 'invalid-intent' };
+    }
+  }
+
+
   // Applies one shell intent. `now` is the parent clock in ms. Returns the next world (revision + 1) when it changed.
   // A scene choice never edits the world; it is returned as `forward` for the CONTRACT-V2 scene model.
   function applyIntent(world, rawIntent, now) {
@@ -1186,6 +1534,7 @@
     if (intent.kind === 'scene-choice') return noop(world, { kind: 'choose', choiceId: intent.choiceId });
     const draft = clone(world);
     let problem = null;
+    let forward = null;
     switch (intent.kind) {
       case 'open-app':
         problem = reduceOpenApp(draft, intent);
@@ -1231,15 +1580,36 @@
           filterInstalled(draft);
         }
         break;
+      case 'open-file':
+      case 'dialog-answer':
+      case 'view-action': {
+        let result;
+        if (intent.kind === 'open-file') result = openFile(draft, intent.fileId, stamp);
+        else if (intent.kind === 'dialog-answer') result = answerDialog(draft, intent, stamp);
+        else {
+          const win = draft.windows.find(item => item.id === intent.windowId && item.app === 'program');
+          result = win ? viewAction(draft, win, intent.action, stamp) : { problem: 'no-such-window' };
+        }
+        problem = result.problem ?? null;
+        forward = result.forward ?? null;
+        break;
+      }
+      case 'file-properties': {
+        const node = draft.fs.nodes[intent.fileId];
+        if (!node || node.kind === 'app' || node.id === 'root') problem = 'no-such-file';
+        else pushDialog(draft, { kind: 'properties', fileId: node.id, ...(node.program && draft.data.programs?.[node.program] ? { programId: node.program } : {}) });
+        break;
+      }
       default: problem = reduceWindow(draft, intent);
     }
-    if (problem === 'unchanged') return noop(world);
+    if (problem === 'unchanged') return noop(world, forward);
     if (problem) return reject(world, problem);
+    if (draft.dialogs && !draft.dialogs.length) delete draft.dialogs;
     resetClosedApps(draft);
     const next = worldProblem(draft);
     if (next) return reject(world, `invalid-result:${next}`);
     draft.revision = world.revision + 1;
-    return { ok: true, changed: true, world: draft, reason: null, forward: null };
+    return { ok: true, changed: true, world: draft, reason: null, forward };
   }
 
   // ---- canonical projection ------------------------------------------------------------------------------
@@ -1250,7 +1620,7 @@
   // It tolerates partial input: an absent store is empty and an absent optional setting takes its default.
 
   const SYS_DEFAULTS = Object.freeze({ wallpaperUrl: null, dockAutohide: false, showBatteryPercent: false, increaseContrast: false,
-    wifiNetwork: 'Northwind-Staff', locationServices: true, shareAnalytics: false, personalizedAds: false });
+    wifiNetwork: 'Northwind-Staff', locationServices: true, shareAnalytics: false, personalizedAds: false, showExtensions: false });
   const canonicalTime = time => (typeof time === 'string' && !Number.isNaN(Date.parse(time)) ? new Date(Date.parse(time)).toISOString() : null);
   const sortedKeys = record => Object.fromEntries(Object.entries(record ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
   const pick = (item, keys) => Object.fromEntries(keys.map(key => [key, item[key]]));
@@ -1341,6 +1711,11 @@
   const api = Object.freeze({
     CANONICAL_APPS, CULLED_APPS, CORE_APPS, APP_NAMES, WORK, WORLD_MAX_BYTES, PHASES, ACCENTS, WALLPAPERS, OVERLAYS, TILES, FIXED_FOLDERS, FS_OPS,
     CREATURE_STATES, ATTACK_KINDS, SANDBOX_MODES, SANDBOX_STATUSES, SANDBOX_MAX_EVENTS,
+    SYSTEM_APPS, FILE_TYPES, FILE_KINDS, RUNNABLE, VIEW_LAYOUTS, VIEW_ICONS, PROMPT_KINDS, DIALOG_KINDS, ARCHIVE_KINDS,
+    fileTypeOf, displayName, iconTypeOf,
+    // For authoring tools (the fish-scene compiler): the reducer steps a trainee's gesture runs, applied to a draft the
+    // caller owns and validates. Shells never call these; they send intents.
+    ops: Object.freeze({ openView, runProgram, startProgram, pushDialog, openFile, viewAction, openBrowserTab }),
     createWorld, validate, applyIntent, parseIntent, parseIntentMessage, mergeProfile,
     SYNCED_DATA, SYS_DEFAULTS, normalise, normaliseStore, emptyStore: store => EMPTY_SYNCED[store](),
   });

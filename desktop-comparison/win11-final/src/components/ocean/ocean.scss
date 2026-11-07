@@ -1228,3 +1228,18 @@ body[data-reduce-motion="true"] .creatureVignette {
 .taskAppWrap[data-focus="true"] {
   filter: drop-shadow(0 0 7px rgb(140 210 255 / 75%));
 }
+
+/* Program windows and OS dialogs (PROGRAMS.md); the content is drawn by src/ocean/program-ui.js. */
+.oceanProgram { height: 100%; }
+.oceanWin[data-layout="character"] { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+.oceanWin[data-layout="character"] .oceanTitle { opacity: 0; height: 18px; min-height: 18px; }
+.oceanWin[data-layout="character"]:hover .oceanTitle { opacity: .9; }
+.oceanWin[data-layout="character"] .oceanWinBody { background: transparent !important; }
+.oceanWin[data-layout="screen"] .oceanTitle { display: none; }
+.oceanWin[data-layout="screen"] { border-radius: 0 !important; z-index: 900 !important; }
+.oceanDialogs { position: fixed; inset: 0; z-index: 950; pointer-events: none; }
+.oceanDialogBackdrop { position: absolute; inset: 0; pointer-events: auto; background: rgba(0, 0, 0, .08); }
+.oceanDialogBackdrop[data-dim="true"] { background: rgba(0, 0, 0, .55); }
+.oceanDialogSlot { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); pointer-events: auto; }
+.oceanDialogSlot[data-top="false"] { filter: brightness(.96); }
+.oceanDialogSlot[data-corner="true"] { left: auto; top: auto; right: 14px; bottom: 62px; transform: none; }

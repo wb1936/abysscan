@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import worldReducer, { OCEAN_WORLD_APPLY } from "../reducers/world";
 import { CANONICAL_APPS } from "./appRegistry";
 import "./world-model.js"; // defines window.OceanWorldModel
+import "./program-ui.js"; // defines window.OceanProgramUI (views, dialogs, file icons; shared with macOS)
 
 export const FIXED_FOLDERS = ["root", "home", "desktop", "documents", "downloads", "pictures", "music", "trash"];
 
@@ -114,6 +115,12 @@ export const isImage = (n) => !!n && n.kind === "file" && String(n.mime || "").s
 export const isMedia = (n) =>
   !!n && n.kind === "file" && (/^(audio|video)\//.test(n.mime || "") || n.parentId === "music");
 
+// File types (PROGRAMS.md §1): Windows hides known extensions, so invoice.pdf.exe shows as invoice.pdf with its icon.
+// Known extensions are hidden unless the trainee turned on File name extensions (world.sys.showExtensions).
+export const shownName = (node, world) => (node && node.kind !== "app" ? window.OceanWorldModel.displayName(node, "windows", !!world?.sys?.showExtensions) : node ? node.name : "");
+export const fileIconSrc = (node) => window.OceanProgramUI.fileIcon(window.OceanWorldModel.iconTypeOf(node), "windows", { encrypted: !!node.encrypted });
+export const fileTypeLabel = (node) => window.OceanWorldModel.fileTypeOf(node).label;
+
 // Default handler for a node, limited to installed apps.
 export const openWithApp = (world, node) => {
   if (!node) return null;
@@ -122,9 +129,16 @@ export const openWithApp = (world, node) => {
 };
 
 export const openNode = (world, node, app) => {
+  if (node && node.kind === "file" && !app) {
+    emit({ kind: "open-file", fileId: node.id });
+    return true;
+  }
   const target = app || openWithApp(world, node);
   if (!target || !isInstalled(world, target)) return false;
   if (node.kind === "app") emit({ kind: "open-app", app: target });
+  // A double-click on a file goes through the OS (the parent's model): programs prompt and run, PDFs open read-only,
+  // locked or unknown files cannot open. "Open with" (an explicit app) still opens that app.
+  else if (node.kind === "file" && !app) emit({ kind: "open-file", fileId: node.id });
   else emit({ kind: "open-app", app: target, payload: node.kind === "folder" ? { folderId: node.id } : { fileId: node.id } });
   return true;
 };

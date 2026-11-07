@@ -1,0 +1,189 @@
+# Cambridge Analytica (data taken 2014, revealed 2018). A personality quiz app took its users' and their friends' data.
+# Not a program: nothing is installed. The attack is a consent screen, so there is no process and no start-up item.
+os windows
+about
+  | About 270,000 people took a paid personality quiz that asked to log in with their social account. The app also took the data of their friends, about 87 million profiles in all, which was used to target political ads. The social network here is the fictional Friendnet.
+
+# The quiz page. Its button does nothing in a scene; the consent window below is what the button opened.
+page quiz quiz-app.example/this-is-your-digital-life
+  title This Is Your Digital Life: personality quiz
+  heading Discover your personality
+  | A 10-minute research quiz. Log in with your Friendnet account to start, then answer the questions to claim your payment.
+  button Log in with Friendnet
+  button Cancel
+
+# The consent window: the real login dialog, with the friends' group set apart.
+view consent panel
+  title Friendnet Login
+  app Friendnet
+  publisher This Is Your Digital Life (quiz-app.example)
+  size 460x520
+  heading This Is Your Digital Life wants to access your Friendnet account
+  icon shield
+  section This app will receive
+  item Your public profile
+  item Your email address
+  item Your birthday
+  item Your current city
+  item Your page likes
+  section Also: your friends' information
+  tone warn
+  item Your friends' birthdays
+  item Your friends' current cities
+  item Your friends' page likes
+  note Your friends did not see this screen and were not asked.
+  button Continue as Dana -> done primary
+  button Cancel -> close
+
+# The quiz itself: clicked answers only, about 120 questions.
+view quiz panel
+  title This Is Your Digital Life
+  app Personality quiz
+  size 520x440
+  page Question 1 of 120
+  heading I am the life of the party.
+  button Strongly disagree -> next
+  button Disagree -> next
+  button Neutral -> next
+  button Agree -> next
+  button Strongly agree -> next
+  page Question 2 of 120
+  heading I get stressed out easily.
+  button Strongly disagree -> next
+  button Disagree -> next
+  button Neutral -> next
+  button Agree -> next
+  button Strongly agree -> next
+  page Your result
+  heading You are curious and organised
+  icon user
+  | Thank you for taking part. Your payment code is QZ-4471.
+  | The questions measured five traits: openness, conscientiousness, extraversion, agreeableness and neuroticism.
+  button Finish -> done primary
+
+# What the app collected, as an illustration.
+view collected panel
+  title What the quiz app received
+  app Illustration
+  size 560x460
+  heading Sent to data.gsr-research.example (203.0.113.40)
+  icon bug
+  section Dana
+  row Profile = public profile, email
+  row Birthday and city = 14 June, Lakeside
+  row Page likes = 212 pages
+  section Her friends (340 in all)
+  columns Friend | Birthday | City | Page likes
+  cells Priya Shah | 3 March | Lakeside | 96
+  cells Marcus Lee | 22 August | Harbour Bay | 141
+  cells Aisha Bello | 9 January | Northfield | 58
+  cells Tomas Reyes | 30 November | Lakeside | 203
+  cells Mei Tanaka | 17 May | Eastgate | 77
+  tone bad
+  note Only Dana took the quiz. Her 340 friends never opened it. Across all quiz takers, about 87 million profiles were collected.
+  button Close -> close primary
+
+# The result years later: what Dana's feed showed.
+page feed friendnet.example/home
+  title Friendnet: Home
+  brand Friendnet
+  heading Your feed
+  | Priya Shah shared a photo. Marcus Lee commented on a post.
+  section Sponsored: Civic Alliance Party
+  tone warn
+  | Roads, not taxes. Protect your town's budget this election.
+  note Why am I seeing this? You score high on neuroticism and like the page "Quiet Evenings". Advertisers chose people like you.
+  section Sponsored: Together Forward
+  tone warn
+  | Your neighbours are afraid for your street. Be ready to act.
+  note Why am I seeing this? You live in Lakeside and like pages about local safety. Different people saw different adverts from the same campaign.
+  section Sponsored: Fresh Basket groceries
+  | Free delivery on your first order.
+  note Why am I seeing this? Ordinary adverts use the same tools. The difference here is that the personality profile came from a quiz that took friends' data.
+
+# 2018: the notice and the connected apps list.
+page notice friendnet.example/protecting-your-information
+  title Friendnet: Protecting your information
+  brand Friendnet
+  heading Protecting your information
+  | Some of your Friendnet information may have been shared with Cambridge Analytica by an app called This Is Your Digital Life.
+  section What may have been shared
+  row Public profile = yes
+  row Birthday and city = yes
+  row Page likes = yes
+  note You did not take the quiz. A friend of yours did, and the app could read your information through their login.
+  button See how you were affected
+  button Remove the app
+
+view apps panel
+  title Settings: Apps and Websites
+  app Friendnet
+  size 560x400
+  heading Apps and Websites
+  icon gear
+  section Connected apps
+  columns App | Can see | Last used
+  cells This Is Your Digital Life | Profile, birthday, city, likes, friends' data | 2014
+  cells Photo Collage Maker | Profile, photos | last week
+  tone warn
+  note Remove apps you no longer use. Removing an app stops it reading your account from then on; it does not delete data it already took.
+  button Remove This Is Your Digital Life -> done primary
+  button Close -> close
+
+step A paid survey and a quiz
+  look the message from the survey site, and its link
+  | Dana is offered a small payment for a 10-minute "research" quiz. The sender is a survey site, not Friendnet. This is how about 270,000 people were recruited.
+  | The quiz is real and does what it says. The problem is what it asks for when you log in.
+mail survey
+  from Paid Surveys <jobs@survey-jobs.example>
+  subject Earn 1 USD for a 10-minute research quiz
+  link quiz
+  | Hi Dana,
+  |
+  | Academic researchers are paying volunteers a small fee to take a personality quiz. It takes about 10 minutes. You will need a Friendnet account.
+  |
+  | Start the quiz:
+open survey
+
+step Log in with Friendnet
+  look the list in the login window, and the group "Also: your friends' information"
+  | The quiz page asks Dana to log in with her Friendnet account. A window lists what the app will receive.
+  | Read the second group. The app asks for her friends' birthdays, cities and likes too. Her friends will never see this screen.
+  | Cancel is the only moment anyone could stop this. Continue is what happened.
+open quiz
+show consent
+
+step Answering the questions
+  look the quiz window, then the list of what the app received
+  when done consent
+  | The quiz is 120 clicked answers, and it scores five personality traits. Dana gets a result and a payment code.
+  | Behind it, the app has already sent Dana's profile and those of her 340 friends to the researchers' server. Only one of them took the quiz.
+press consent done
+show quiz
+show collected
+attack oauth-consent
+  | Dana's profile
+  | her birthday and city
+  | her page likes
+  | 340 friends' profiles
+notify browser The quiz app received your friends' data
+  | The quiz app received the profiles of your 340 friends, who never used it.
+
+step Years later: adverts made for her
+  look the three "Sponsored" posts and the "Why am I seeing this?" notes
+  | The profiles were turned into personality scores and used to target political adverts. Different people saw different messages from the same campaign, chosen by what frightened or persuaded them.
+  | Dana cannot tell why she sees an advert unless she opens the explanation.
+close collected
+open feed
+
+step The reveal, and the clean-up
+  look the "Protecting your information" notice, then Apps and Websites
+  | In 2018 the news broke and Friendnet told users whether their data was affected. Dana did not take the quiz, but her friend did.
+  | The real defence is in Settings: Apps and Websites. Remove apps you no longer use.
+open notice
+show apps
+
+lesson
+  | Read what an app asks for before you log in with a social account. A quiz does not need your friends' data.
+  | Review Apps and Websites in your accounts and remove the ones you no longer use.
+  | Your friends' choices can expose you too, so ask which apps your account is connected to.

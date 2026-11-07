@@ -1,0 +1,103 @@
+# Agent Tesla (2014 onwards). A keylogger and password stealer sold as a "monitoring tool", usually sent as a purchase-order attachment.
+os windows
+about
+  | Agent Tesla usually arrived as a "purchase order" email. The attachment was a program in a zip file, dressed up as a PDF. When run, it showed almost nothing, then recorded keys, copied text and screenshots, and mailed them to the attacker.
+
+# The error box shown right after the program starts. Real campaigns often showed a fake "corrupt file" message.
+view tesla-error message
+  title Windows
+  icon error
+  | PO-2291.pdf could not be opened. The file is damaged.
+  button OK -> done primary
+
+# What the attacker's log holds. Fictional data only, shown for training.
+view tesla-report panel
+  title Attacker's log (training copy)
+  app Agent Tesla report
+  icon bug
+  heading Report mailed to the attacker
+  section Keys typed, grouped by window
+  tone bad
+  row Mail - Dana Okafor = Hi Priya, the bank transfer is ready for approval
+  row Browser - bank.example = dana.okafor and the password she typed
+  note Every key press is written to the log, with the title of the window it went into.
+  section Copied text
+  tone bad
+  item Account number 55-0123-4567 (copied from a spreadsheet)
+  section Screenshots and saved logins
+  tone bad
+  row Screenshots = 12 taken, one every few minutes
+  row Saved browser logins = 3 sites and their stored passwords
+  row Saved mail account = 1 (stored password)
+  note Training copy: invented data. Real Agent Tesla also took logins saved in browsers, mail programs and FTP tools.
+  button Close -> close primary
+
+# The program. It hollows into a trusted Microsoft process, so Task Manager shows RegAsm.exe, not the order.
+program tesla PO-2291.pdf
+  publisher none
+  signed no
+  prompt open-warning
+  description Purchase order viewer
+  process RegAsm.exe
+  cpu 6
+  mem 54
+  parent PO-2291.pdf.exe
+  command C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe
+  net smtp.harbour-trading.invalid:587
+  startup Adobe Updater C:\Users\Dana\AppData\Roaming\Adobe Updater\updater.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  selfdelete
+  view tesla-error
+
+step A purchase order arrives
+  look the attachment: PO-2291.zip, then the "PDF" inside it
+  | An unexpected order from a supplier Dana does not know, with a zip file. Inside is a file that looks like PO-2291.pdf. Windows hides the end of its name: it is really PO-2291.pdf.exe, a program.
+  | Zip files are popular with attackers because some mail filters cannot look inside them.
+folder Downloads/PO-2291.zip
+file Downloads/PO-2291.zip/PO-2291.pdf.exe
+  icon pdf
+  program tesla
+  size 612352
+mail po
+  from Purchasing <purchasing@harbour-trading.invalid>
+  subject New order PO-2291, please confirm
+  attach Downloads/PO-2291.zip
+  | Dear Dana,
+  |
+  | Please confirm the attached purchase order and the delivery date. The zip is protected for security: the password is 2291.
+  |
+  | Purchasing Department
+open po
+
+step Windows asks before it runs
+  look the Open File - Security Warning: Publisher "Unknown publisher", Type "Application"
+  when prompt tesla
+  | Opening the "PDF" makes Windows ask whether to run a program from an unknown publisher. A real PDF never asks this.
+  | This is the last place the attack can be stopped. Many victims clicked Run.
+open Downloads/PO-2291.zip/PO-2291.pdf.exe
+
+step Only an error box
+  look the "file is damaged" message, then Task Manager
+  when run tesla
+  | The program shows a fake "damaged file" message, so Dana thinks the PDF is just broken and moves on. Behind it, Agent Tesla hides inside RegAsm.exe, a real Windows program, so the name looks safe.
+  | It adds itself as "Adobe Updater" in the Run list, so it starts again with Windows.
+answer run
+open taskmanager
+# The step is about this window: it comes to the front, as a new pop-up does.
+show tesla-error
+
+step It records and reports
+  look the training log, then the "Connection blocked" notification
+  | From now on Agent Tesla writes down every key Dana presses and everything she copies, takes screenshots and collects saved passwords. Every few minutes it mails the log to the attacker. Here the mail server is unreachable: the desktop has no network.
+attack spyware-surveillance
+  | every key typed
+  | everything copied
+  | a screenshot
+  | the log, mailed out
+show tesla-report
+block smtp.harbour-trading.invalid 587
+
+lesson
+  | Turn on "File name extensions" in File Explorer, so you see the real ending: .pdf.exe is a program, not a document.
+  | An unexpected order in a zip file is a reason to check, not to open. Use Properties: Type "Application" means a program.
+  | Change passwords from a clean device if you ever ran a file like this, and turn on two-step sign-in.

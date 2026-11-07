@@ -1,0 +1,134 @@
+# SolarWinds SUNBURST (2020). A backdoor hidden in a signed update of IT monitoring software used by 18,000 organisations.
+os windows
+about
+  | The attackers got into the vendor's build system and hid a backdoor in a genuine, signed product update.
+  | Customers installed it as usual, nothing looked wrong, and it waited about two weeks before it called out disguised as normal product traffic.
+
+# The hotfix installer. The real one was a Windows Installer patch (.msp); the desktop's closest type is .msi.
+# The publisher is a fictional stand-in for the vendor, and the signature is valid: that is the whole point.
+view orion-setup wizard
+  title Orion Platform 2019.4 HF5 Setup
+  app Orion Platform Hotfix
+  publisher Northwind Monitoring Software, LLC
+  size 520x360
+  page Welcome
+  icon shield-ok
+  | This hotfix updates the monitoring platform from the vendor. It is signed by the vendor.
+  button Next -> next primary
+  button Cancel -> close
+  page Installing
+  icon gear
+  section Applying hotfix
+  progress 100
+  row Files updated = 41
+  row Signature check = passed
+  button Next -> next primary
+  button Cancel -> close
+  page Finished
+  icon shield-ok
+  | Orion Platform 2019.4 HF5 is installed. The monitoring service has restarted.
+  button Finish -> done primary
+
+# The malicious DLL runs inside the vendor's own service host. Nothing is shown: no window, no alert.
+program orion-host Orion Module Engine
+  publisher Northwind Monitoring Software, LLC
+  signed yes
+  description Vendor monitoring service (signed)
+  process SolarWinds.BusinessLayerHost.exe
+  cpu 1
+  mem 212
+  parent services.exe
+  command C:\Program Files\Northwind Monitoring\Orion\SolarWinds.BusinessLayerHost.exe
+  startup Orion Module Engine C:\Program Files\Northwind Monitoring\Orion\SolarWinds.BusinessLayerHost.exe
+  location HKLM\SYSTEM\CurrentControlSet\Services\SolarWindsOrionModuleEngine
+
+program orion-hf5 OrionPlatform-2019.4-HF5
+  publisher Northwind Monitoring Software, LLC
+  signed yes
+  prompt elevation
+  description Orion Platform hotfix (signed)
+  view orion-setup
+
+view orion-dns console
+  title Network log: DNS lookups from the monitoring server
+  app DNS log
+  size 640x340
+  line 09:02:11  orion01  lookup  updates.orion-vendor.example  ->  203.0.113.20   (vendor, as usual)
+  line 09:02:14  orion01  lookup  api.orion-vendor.example      ->  203.0.113.20   (vendor, as usual)
+  line 09:14:52  orion01  lookup  q9x4.avsvmcloud.invalid  CNAME  ->  203.0.113.45
+  line 09:14:53  orion01  https   203.0.113.45:443  allowed  tagged "Orion Improvement Program"
+  line 09:14:53  Security  nothing flagged
+  button Close -> close primary
+
+page orion orion.northwind.example/console
+  title Orion console: All nodes
+  heading Monitoring: all nodes up
+  | Everything is green. The footer reads: Orion Platform 2019.4 HF5.
+  section Nodes
+  columns Node | Status | CPU
+  cells web-01 | Up | 12%
+  cells db-01 | Up | 31%
+  cells mail-01 | Up | 9%
+  cells dc-01 | Up | 18%
+  cells fw-01 | Up | 4%
+  note The IT team sees a healthy console for the whole two weeks.
+
+step A genuine update from the real vendor
+  look Software Update: Orion Platform 2019.4 HF5, and the installer in Downloads
+  | The IT team gets a hotfix for their monitoring software from the real vendor's own site. It is a normal update.
+  | Hidden inside it is a backdoor that the attackers planted in the vendor's build system.
+update Orion Platform 2019.4 HF5
+  kb ORION-HF5
+  size 86 MB
+  status available
+file Downloads/OrionPlatform-2019.4-HF5.msi
+  program orion-hf5
+  size 90177536
+open Downloads
+
+step Windows asks for permission, and the vendor is verified
+  look the permission box: Verified publisher
+  when prompt orion-hf5
+  | The admin opens the installer. Windows shows a blue box with a verified publisher, the good kind of warning.
+  | There is nothing suspicious to see. This is exactly how a real update looks.
+open Downloads/OrionPlatform-2019.4-HF5.msi
+
+step The signature is valid
+  look Properties: Digital signature, and the installer pages
+  when run orion-hf5
+  | The installer runs and finishes. The backdoor is a file inside the update, signed like everything else.
+  | Properties shows the vendor's signature is valid. A valid signature only proves who built the file.
+answer run
+update Orion Platform 2019.4 HF5
+  kb ORION-HF5
+  size 86 MB
+  status installed
+folder Home/Orion
+file Home/Orion/SolarWinds.Orion.Core.BusinessLayer.dll
+  program orion-host
+  size 1011712
+launch orion-host
+dialog properties Home/Orion/SolarWinds.Orion.Core.BusinessLayer.dll
+
+step Nothing happens for about two weeks
+  look Task Manager and the Orion console
+  | The service runs quietly. The backdoor waits 12 days before doing anything, so the admin sees nothing.
+  | The monitoring console stays green the whole time.
+open taskmanager
+notify taskmanager 12 days later: still nothing to see
+  | The backdoor stayed silent to avoid notice.
+open orion
+
+step It calls out, disguised as normal traffic
+  look the network log: the lookup ending avsvmcloud.invalid, marked allowed
+  | After the wait, the backdoor contacts its server. The traffic looks like the product's own and is not blocked.
+  | The attackers then chose a few targets, including government agencies, and went further inside.
+attack supply-chain-update
+  | Orion update HF5
+  | 18,000 customers
+  | a few chosen targets
+open orion-dns
+
+lesson
+  | A signature proves who built software, not that it is safe. Watch what trusted tools connect to.
+  | Give monitoring and admin tools only the network access they need, and keep network logs you actually read.

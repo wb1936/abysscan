@@ -206,6 +206,19 @@
     color: #fff;
     background: var(--oc-accent);
   }
+  // A full-page browser warning (PROGRAMS.md §3b) fills the view; OceanProgramUI draws it.
+  .br-site.br-warning {
+    display: flex;
+    flex-direction: column;
+    > div {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .opg {
+      flex: 1;
+    }
+  }
   .br-site {
     --br-brand: #1f4e8c;
     min-height: 100%;

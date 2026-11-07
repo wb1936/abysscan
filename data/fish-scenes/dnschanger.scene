@@ -1,0 +1,97 @@
+# DNSChanger (2007-2011). A fake video codec changed the PC's DNS servers, so the criminals chose where sites led.
+os windows
+about
+  | A website said a video needed a "codec" and offered a download. The download was DNSChanger.
+  | It quietly changed the computer's DNS servers, the phone book that turns site names into addresses, to ones run by criminals.
+  | Searches and ads were redirected, and security and update sites stopped loading. About four million PCs were affected until the FBI took the servers over.
+
+# The "codec": a plain program. Windows hides .exe, so it reads video-codec-setup. It shows no window when it runs.
+program dnschanger video-codec-setup
+  publisher none
+  signed no
+  prompt open-warning
+  prompt elevation
+  description Video codec setup
+  process video-codec-setup.exe
+  cpu 6
+  mem 12
+  parent explorer.exe
+  command C:\Users\Dana Okafor\Downloads\video-codec-setup.exe
+
+# What the Network settings show after the change (a read-only panel; there is no input).
+view dns-settings panel
+  title Ethernet properties
+  app Settings
+  heading Ethernet
+  icon gear
+  | Network and internet > Ethernet. These are the DNS settings of this PC.
+  section IP settings
+  row IP assignment = Automatic (DHCP)
+  section DNS server assignment
+  tone bad
+  row Mode = Manual
+  row Preferred DNS = 192.0.2.53
+  row Alternate DNS = 192.0.2.54
+  note It was Automatic before. video-codec-setup.exe changed it. Nobody was asked.
+  button Close -> close primary
+
+step A video that needs a codec
+  look the player: "This video needs a codec", and the Download codec button
+  | A page promises a video, but the player says a codec is missing and offers a download. Real video sites never ask for one.
+  | Press Download codec. The button is the lure.
+page video clips-now.example/watch
+  title Clips Now
+  heading This video needs a codec
+  | Your player is missing the required video codec. Download it to continue.
+  button Download codec
+open video
+
+step The "codec" is a program
+  look Downloads: video-codec-setup
+  when choose video 1
+  | The download is not a codec. video-codec-setup.exe is a program, and Windows hides the .exe at the end of its name.
+file Downloads/video-codec-setup.exe
+  program dnschanger
+  size 212992
+open Downloads
+
+step Windows asks, and it is easy to say yes
+  look the Open File - Security Warning, then the "Do you want to allow this app to make changes" box
+  when prompt dnschanger
+  | Opening the "codec" makes Windows warn about a program from an unknown publisher, then ask for permission to change the PC.
+  | Changing network settings needs that permission. A codec never does. Most victims clicked Run and Yes.
+open Downloads/video-codec-setup.exe
+
+step Nothing seems to happen, but the DNS changed
+  look Task Manager: video-codec-setup.exe, and Preferred DNS 192.0.2.53 in the network settings
+  when run dnschanger
+  | No player and no error: the video never plays. The program did its work in the background and Windows said nothing.
+  | DNS is the phone book that turns a site name into an address. The program replaced Windows' own with the criminals' two servers, so they choose where every site leads.
+answer run
+answer run
+open taskmanager
+open dns-settings
+
+step Searches and updates go the wrong way
+  look the sponsored result on top, and the update site that cannot be reached
+  | Searches pass through the criminals' sites first, and ads on pages are swapped for theirs. Both pay them for each visit.
+  | Antivirus and Windows Update sites are blocked on purpose, so the PC cannot be cleaned or fixed.
+page search search.example/results
+  title Search results
+  heading Results for "train times"
+  | The first result is not from the search engine. It was added on the way.
+  section Sponsored result
+  tone injected
+  row Opens first = ads-partner.invalid
+  row Then forwards to = 203.0.113.80
+  note Every click pays the attackers. Ads on other pages were replaced the same way.
+  section Security and update sites
+  tone bad
+  row windowsupdate.example = This site can't be reached (DNS_PROBE_FINISHED_NXDOMAIN)
+  row antivirus-vendor.example = This site can't be reached (DNS_PROBE_FINISHED_NXDOMAIN)
+  note The criminals' DNS servers answer with nothing, so updates and virus scanners cannot be downloaded.
+open search
+
+lesson
+  | Never install a "codec" or "player" that a website offers to play a video. Real sites do not need one.
+  | If searches, ads or update sites look strange on every site, check the DNS settings: set them back to Automatic and run a scan.

@@ -64,6 +64,12 @@ const PATCHES = [
   ['Activity Monitor: a refused quit (scene process without an end choice) shows no "terminated" notice',
     'const Q=()=>{a.kill(C.pid),C.kind==="app"', 'const Q=()=>{if(!a.kill(C.pid))return;C.kind==="app"', 1],
   ['file-open handlers only list installed apps', 'function mE(t){return _1.filter(a=>a.fileTypes?.includes(t))}', 'function mE(t){return qu().filter(a=>a.fileTypes?.includes(t))}', 1],
+  ['programs: opening a world file goes through the OS (prompts, programs, read-only PDFs; docs/desktop-parity/PROGRAMS.md)',
+    'Le("finder",{folderId:o.id,path:s.pathOf(o.id)});const c=xn(o.name);',
+    'Le("finder",{folderId:o.id,path:s.pathOf(o.id)});if(!a&&window.__oceanOpenFile?.(o.id))return null;const c=xn(o.name);', 1],
+  ['programs: Get Info on a world file opens the shared Properties dialog',
+    'r.push({label:"Get Info",shortcut:"⌘I",action:()=>ze.getState().setInfoNode(t.id)})',
+    'r.push({label:"Get Info",shortcut:"⌘I",action:()=>{window.__oceanGetInfo?.(t.id)||ze.getState().setInfoNode(t.id)}})', 1],
   ['mail: scene links and attachments under the body',
     'children:t.body.split(/\\n{2,}/).map((b,M)=>e.jsx("p",{"code-path":"src/apps/communication/mail/MailApp.tsx:490:13",className:"mb-3 whitespace-pre-wrap",children:b},M))',
     'children:[...t.body.split(/\\n{2,}/).map((b,M)=>e.jsx("p",{"code-path":"src/apps/communication/mail/MailApp.tsx:490:13",className:"mb-3 whitespace-pre-wrap",children:b},M)),window.__oceanMailExtras?.(t)]', 1],
@@ -170,8 +176,32 @@ const PATCHES = [
   ['replay: an encrypted file shows a padlock badge on its icon',
     'function Rs({node:t,size:a=48}){const s=xn(t.name);',
     'function Rs(q){const a=q.size??48;return q.node.encrypted?e.jsxs("div",{"data-encrypted":"true",title:"Encrypted",className:"relative",style:{display:"inline-block"},children:[e.jsx(Rs0,{...q}),e.jsx("span",{"data-lock-badge":"true",className:"absolute grid place-items-center",style:{right:-4,bottom:-4,width:Math.round(a*.4),height:Math.round(a*.4),borderRadius:"50%",background:"#FF453A",boxShadow:"0 1px 3px rgba(0,0,0,0.4)"},children:e.jsx(Ni("Lock"),{size:Math.round(a*.24),color:"#fff",strokeWidth:2.4})})]}):e.jsx(Rs0,{...q})}function Rs0({node:t,size:a=48}){const s=xn(t.name);', 1],
+  // After the padlock wrapper: the inner icon shows the shared type icon (a disguised program shows its disguise).
+  ['programs: file icons show the shared type icon',
+    'function Rs0({node:t,size:a=48}){const s=xn(t.name);',
+    'function Rs0({node:t,size:a=48}){const __oi=window.__oceanFileIconUrl?.(t.id);if(__oi)return e.jsx("img",{src:__oi,alt:"",draggable:!1,"data-file-icon":t.id,style:{width:a,height:a,objectFit:"contain"}});const s=xn(t.name);', 1],
+  ['programs: Activity Monitor\'s Inspect window shows a scene process\'s parent, command and network',
+    'className:"grid grid-cols-2 gap-x-4 gap-y-1 mt-3 text-[12px]",children:[',
+    'className:"grid grid-cols-2 gap-x-4 gap-y-1 mt-3 text-[12px]",children:[...(window.__oceanProcRows?.(t)??[]).flatMap(([l,v])=>[e.jsx("span",{className:"text-label-2",children:l},`l-${l}`),e.jsx("span",{className:"text-label break-all","data-proc-detail":l,children:v},`v-${l}`)]),', 1],
+  ['programs: Finder hides a hidden (system) file as it hides dot-files, until Show Hidden Files',
+    'function Bc(t){return t.name.startsWith(".")}', 'function Bc(t){return t.name.startsWith(".")||t.hidden===!0}', 1],
+  // Finder's own inspector (item menu, File menu, ⌘I): one selected world file opens the shared Properties dialog instead.
+  ['programs: Finder item menu Get Info',
+    'gt.label==="Get Info"&&(gt.action=()=>M({open:!0}))',
+    'gt.label==="Get Info"&&(gt.action=()=>{window.__oceanGetInfo?.($e.id)||M({open:!0})})', 1],
+  ['programs: Finder File > Get Info and ⌘I',
+    ',ot=()=>M({open:!0,fixedId:P.length?void 0:B??void 0}),',
+    ',ot=()=>{P.length===1&&window.__oceanGetInfo?.(P[0])||M({open:!0,fixedId:P.length?void 0:B??void 0})},', 1],
+  ['programs: Finder background menu Get Info (selection)',
+    'action:()=>M({open:!0,fixedId:P.length?void 0:B??void 0})',
+    'action:()=>{P.length===1&&window.__oceanGetInfo?.(P[0])||M({open:!0,fixedId:P.length?void 0:B??void 0})}', 1],
   ['replay: a new Safari tab opens the world homepage', 'function HO(t){const a=tF(t??"start:");', 'function HO(t){const a=tF(t??window.__oceanHomepage?.()??"start:");', 1],
   ['replay: Settings opens the Login Items pane', 'z=S=>{const[$,G]=S.split("/");switch($){case"account":', 'z=S=>{const[$,G]=S.split("/");switch($){case"loginitems":return e.jsx(window.__oceanLoginItems,{});case"account":', 1],
+  ['Dock: a full-screen window hides the Dock until the pointer reaches the edge (as macOS does; a ransom or boot screen covers it)',
+    'f=we(U=>U.dockAutohide),x=we(U=>U.dockPosition)', 'f=we(U=>U.dockAutohide)||Object.values(r).some(U=>U.fullscreen&&!U.minimized&&!U.hidden),x=we(U=>U.dockPosition)', 1],
+  ['Finder: View > Show All Filename Extensions toggles the shared setting (sys.showExtensions, as Explorer does)',
+    '{label:s?.showStatusBar?"Hide Status Bar":"Show Status Bar",shortcut:"⌘/",disabled:!a,action:()=>a?.toggleFlag("showStatusBar")}',
+    '{label:s?.showStatusBar?"Hide Status Bar":"Show Status Bar",shortcut:"⌘/",disabled:!a,action:()=>a?.toggleFlag("showStatusBar")},{label:window.__oceanWorld?.sys?.showExtensions?"Hide All Filename Extensions":"Show All Filename Extensions",action:()=>window.__oceanToggleExtensions?.()}', 1],
 ];
 
 function applyPatches(text) {
@@ -227,6 +257,7 @@ html[data-menubar-tone=dark] .glass-menubar > .menubar-item .menubar-text { text
 [code-path="src/os/components/NotificationCenter.tsx:276:7"] .glass-banner { width: 100% !important; }</style>
 <script src="./world-seed.js"></script>
 <script src="./world-model.js"></script>
+<script src="./program-ui.js"></script>
 <script>${PRELUDE}</script>
 <script type="module" crossorigin="" src="./${bundleFile}"></script>
 <link rel="stylesheet" crossorigin="" href="./assets/index-BqrKPhU7.css"/>
@@ -257,6 +288,7 @@ const generated = new Map([
   ['index.html', Buffer.from(INDEX('assets/macos-final.js'))],
   ['world-seed.js', Buffer.from(`// Generated from data/desktop-world-seed.json for standalone mode.\nwindow.__oceanWorldSeed = ${JSON.stringify(seed)};\n`)],
   ['world-model.js', fs.readFileSync(path.join(projectRoot, 'ui/desktop/world-model.js'))],
+  ['program-ui.js', fs.readFileSync(path.join(projectRoot, 'ui/desktop/program-ui.js'))],
   ...copies.map(file => [file, readVerified(file)]),
 ]);
 

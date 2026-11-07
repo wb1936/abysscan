@@ -1,0 +1,91 @@
+# Coinhive cryptojacking (2017-2019). Web pages mined cryptocurrency with the visitor's processor.
+os windows
+about
+  | Hacked or greedy websites ran a mining script in the visitor's browser. Nothing was installed and nothing asked permission, but the processor ran flat out for as long as the tab stayed open.
+
+step A normal news page
+  look the page: nothing on it looks wrong
+  | Dana reads a news site. The page looks like any other, and it shows no warning and no download. The mining script runs quietly inside the page.
+  | The panel under the article shows the line of script that the visitor never sees. It is shown here for training only.
+page news daily-headlines.example
+  title Daily Headlines
+  brand Daily Headlines
+  heading Today's headlines
+  | Markets steady · Weather warning for the coast · Local team wins
+  section Hidden in the page (visitors never see this)
+  tone injected
+  code new CoinHive.Anonymous('SITE-KEY-EXAMPLE').start();
+  note The script mines Monero for the site's owner using the visitor's processor. It is shown here for training.
+open news
+
+step The laptop gets slow and loud
+  look Task Manager: Microsoft Edge and its tab at about 97%
+  | Nothing seems wrong on the page, but the fan gets loud, the laptop gets hot and the battery drains. Task Manager shows the browser tab using almost all of the processor.
+run Microsoft Edge
+  publisher Microsoft Corporation
+  trusted yes
+  cpu 97
+  mem 940
+run Tab: Daily Headlines
+  publisher Microsoft Corporation
+  trusted yes
+  parent Microsoft Edge
+  cpu 94
+  mem 410
+notify taskmanager Battery draining fast
+  | Microsoft Edge is using most of the processor. The computer is running hot.
+open taskmanager
+
+view popunder panel
+  title Daily Headlines
+  app Microsoft Edge
+  publisher Microsoft Corporation
+  size 320x200
+  icon web
+  heading Daily Headlines
+  | This tiny window opened by itself and sits behind the taskbar. It keeps mining even after the news tab is closed.
+  button Close -> close
+
+step A hidden window keeps mining
+  look the small Daily Headlines window and the new Task Manager row
+  | Some sites opened a tiny pop-under window, hidden behind the taskbar. Dana closes the news tab, but the processor stays busy because this window is still open.
+  | Task Manager shows a second tab row at 90%.
+run Tab: Daily Headlines (pop-under)
+  publisher Microsoft Corporation
+  trusted yes
+  parent Microsoft Edge
+  cpu 90
+  mem 160
+show popunder
+open taskmanager
+# The step is about this window: it comes to the front, as a new pop-up does.
+show popunder
+
+step Close the window and the tab
+  look Task Manager: the processor drops to about 3%
+  | Dana closes the tiny window and the news tab. The processor drops at once. A content blocker or an up-to-date browser stops the script before it starts.
+close popunder
+run Microsoft Edge
+  publisher Microsoft Corporation
+  trusted yes
+  cpu 3
+  mem 310
+run Tab: Daily Headlines
+  publisher Microsoft Corporation
+  trusted yes
+  parent Microsoft Edge
+  cpu 1
+  mem 90
+run Tab: Daily Headlines (pop-under)
+  publisher Microsoft Corporation
+  trusted yes
+  parent Microsoft Edge
+  cpu 0
+  mem 20
+notify browser Mining script blocked
+  | The content blocker stopped a script from coinhive.example. It tried to use your processor.
+open taskmanager
+
+lesson
+  | A slow, hot computer with one busy browser tab is a sign: close the tab, and check for a small hidden window.
+  | Keep the browser up to date and use a content blocker. They stop most mining scripts.

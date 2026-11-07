@@ -1,0 +1,66 @@
+# Bill Gates email-tracking hoax (1997 onwards). A chain email promised money for forwarding. No tracking and no payment ever existed.
+os windows
+about
+  | The Bill Gates email-tracking hoax was a chain letter. It said a software company was testing an email tracker and would pay everyone who forwarded the message.
+  | There was no tracker and no payment. The harm was the flood of forwards, and the habit of trusting a long list of names.
+
+step The chain letter arrives
+  look the long list of forwards under the message
+  | A colleague forwards a message that says a software company is "beta-testing email tracking". It promises money for every person the message reaches.
+  | It has been forwarded so many times that the list of names is longer than the message. A long list looks like proof. It is not.
+mail chain
+  from Sam Patel <sam.patel@mailbox.example>
+  subject FW: FW: FW: FW: Get paid for forwarding this!!
+  | Hi Dana, this is real, my cousin's boss told him!
+  |
+  | The software company is beta-testing an email tracker. Every copy of this message is counted.
+  | If you forward it to 10 people you get $245. To 20 people, $243. To 30 people, $241.
+  | You will be sent a cheque within 2 weeks. Please do not break the chain!!
+  |
+  | > From: Jo Ellis <jo.ellis@chainmail.example>
+  | > To: Kim Larsen <kim.larsen@chainmail.example>, Lee Quinn <lee.quinn@chainmail.example>, and 38 more
+  | > Fwd: Fwd: Fwd: Fwd: Fwd: Fwd: Fwd: Fwd: Fwd: Fwd:
+  | > Forwarded by Pat Moreno <pat.moreno@chainmail.example>, Ana Reyes <ana.reyes@chainmail.example>,
+  | > Tom Hale <tom.hale@chainmail.example>, Ivy Chen <ivy.chen@chainmail.example>, and 61 more
+  | > I did it and a friend of mine got his money, so it works!
+open chain
+
+step Dana looks it up
+  look the hoax-reference page: "Chain letter, not true"
+  | A quick search finds a hoax-reference page. It lists this message as a known hoax, and says how to spot one.
+  | The giveaways: it promises a lot for doing nothing, it says "forward to everyone", and it names a company but gives no proof.
+page check hoax-check.example/chain-letters
+  title Hoax reference: "Get paid for forwarding"
+  brand Hoax Check
+  heading Chain letter, not true
+  | Verdict: hoax. First seen in 1997 and sent around again ever since.
+  | No company counts forwards or pays for them. There is no email tracker to test.
+  section How to spot it
+  item It promises money or prizes for doing something easy.
+  item It tells you to forward it to as many people as you can.
+  item It has a long list of names, but no way to check any of them.
+  item It names a famous company or person, but there is no link to a real announcement.
+  note The only real effect of this message is extra mail for everyone who gets it.
+open check
+
+step Forwarded anyway, and nothing arrives
+  look the Sent folder and the notification
+  | Many people did not check. Dana's colleague forwarded it to everyone, and Dana nearly did too.
+  | A week later no cheque and no money have arrived, and nothing ever will. The only thing that spread was the message itself.
+attack mass-mail-worm
+  | to Priya
+  | to Marcus
+  | and on from them
+mail forward
+  folder sent
+  from Sam Patel <sam.patel@mailbox.example>
+  to Priya Shah <priya.shah@northwind.example>, Marcus Lee <marcus.lee@northwind.example>
+  subject FW: FW: FW: FW: FW: Get paid for forwarding this!!
+  | Please read, it might be real! Do not break the chain.
+notify mail No payment has arrived
+  | It has been two weeks. No cheque, no money, and no reply from anyone. The tracker never existed.
+open forward
+
+lesson
+  | A message that offers money for forwarding it is a hoax. Do not forward it, and do not trust it because many people already did.
+  | If a story seems too good to be true, search for its headline first. Forwarded messages are the easiest ones to fake.

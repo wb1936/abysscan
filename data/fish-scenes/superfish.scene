@@ -1,0 +1,84 @@
+# Superfish (2015). Ad software preinstalled on some new laptops broke the security of every HTTPS website.
+os windows
+about
+  | New laptops shipped with an ad tool already installed. It added its own root certificate, with the same private key on every PC.
+  | It injected ads into secure pages while the padlock stayed green, and anyone with that key could impersonate any website.
+
+# The ad tool: nobody opened a file, it was there from the first boot.
+program visualdiscovery VisualDiscovery.exe
+  publisher Superfish, Inc.
+  signed yes
+  description Visual search shopping assistant
+  process VisualDiscovery.exe
+  cpu 7
+  mem 64
+  parent services.exe
+  command C:\Program Files\Lenovo\VisualDiscovery\VisualDiscovery.exe
+  startup VisualDiscovery C:\Program Files\Lenovo\VisualDiscovery\VisualDiscovery.exe
+  location HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+
+step A new laptop with extra software
+  look Task Manager: VisualDiscovery.exe, publisher "Superfish, Inc.", and its start-up entry
+  | The laptop came with an ad tool installed by its maker. Dana never chose it, never saw an installer, and it starts with Windows every time.
+  | Nothing asked her permission: it was part of the factory image.
+launch visualdiscovery
+open taskmanager
+
+step It vouches for every website
+  look the "Certificate" window: Issued to "Any website", Issued by "Superfish, Inc."
+  | The ad tool added its own root certificate to Windows, so Windows now trusts "Superfish, Inc." to vouch for any website.
+  | The same private key was on every laptop, so anyone who extracted it could fake any website to all of them.
+view superfish-cert message
+  title Certificate
+  app Windows
+  icon shield-bad
+  heading Superfish, Inc.
+  | Trusted Root Certification Authorities. Intended purpose: all purposes.
+  | Windows says: "This certificate is OK." It is not: the key is shared by every laptop.
+  button OK -> close primary
+show superfish-cert
+notify settings New trusted root certificate
+  | "Superfish, Inc." can now vouch for any website. Its private key is the same on every laptop.
+
+step Ads appear inside secure pages
+  look the green padlock, "Certificate issued by Superfish, Inc.", and the "Similar items" box
+  | Dana shops on a secure page. The padlock is green and the address is right, but the ad tool decrypts the page, adds its own suggestions and re-signs it.
+  | Only the certificate shows who really vouched for the page. Few people ever look.
+attack spyware-surveillance
+  | a secure page read
+  | ads injected
+  | every HTTPS site
+page shop shop.example/item/walking-boots
+  title Walking boots: Shop
+  brand Shop
+  issuer Superfish, Inc.
+  heading Waterproof walking boots
+  | 89.00 GBP. Free delivery.
+  button Add to basket
+  section Similar items you might like
+  tone injected
+  row Boots (sponsored) = 74.99 GBP
+  row Boots (sponsored) = 69.00 GBP
+  row Boots (sponsored) = 92.50 GBP
+  note Added by the ad tool, not by the shop. Powered by Visual Discovery.
+open shop
+
+step Removing it is a two-part job
+  look the "Trusted root certificates" list: Superfish, Inc. is still there
+  | Uninstalling the ad tool did not remove its certificate. The lock stayed open until the certificate was deleted by hand or by the maker's removal tool.
+  | Security tools later flagged the program as adware, and the maker released a fix.
+view superfish-roots panel
+  title Certificates: Trusted Root Certification Authorities
+  app Windows
+  section Trusted root certificates
+  columns Issued to | Issued by | Expires
+  cells Example Root CA | Example Root CA | 2035
+  cells Superfish, Inc. | Superfish, Inc. | 2034
+  tone warn
+  note Delete "Superfish, Inc." from this list after removing the program.
+  button Close -> close primary
+show superfish-roots
+
+lesson
+  | Remove software you did not choose from a new computer; a clean install is safest.
+  | A padlock means the connection is encrypted, not that nothing on your own PC is reading it. Check who issued the certificate if a page looks wrong.

@@ -1,0 +1,91 @@
+# Comet Cursor (1997-2004). Free animated mouse pointers that also sent a tracking ID with the pages you visited.
+os windows
+about
+  | Websites offered fun animated cursors. Accepting installed Comet Cursor, a small browser add-on that swapped the pointer on pages that used it.
+  | Each copy had its own unique ID, sent to the company whenever a page loaded its cursor. Spyware by later definitions, but not proven to do harm.
+
+# The offer came from a web page, not a file. In 2000 the browser asked "install and run this component?". The nearest honest match here is the Windows Open File warning for the add-on.
+view comet-install panel
+  title Comet Cursor (training copy)
+  app Comet Cursor Setup
+  publisher Comet Cursor Co
+  size 460x320
+  page Installing the cursor player
+  icon program
+  | Adding the free cursor player to your browser.
+  section
+  progress 100
+  note Nothing is installed: this is an illustration.
+  button Next -> next primary
+  page Your new pointer
+  icon info
+  | Pip the Spark: an orange comet with three fading dots that trail the mouse. Here the pointer over web pages would now look like Pip.
+  section Pip the Spark
+  item Head: small orange teardrop with a white glint
+  item Tail: three dots, each smaller and fainter
+  item Works on pages that ask for it, until you remove it
+  note On a real PC the pointer itself changes. This desktop cannot swap the system pointer, so it is described here.
+  button Close -> done primary
+
+program comet Comet Cursor player
+  publisher Comet Cursor Co
+  signed yes
+  prompt open-warning
+  description Free animated cursors for web pages
+  view comet-install
+  notify browser Comet Cursor installed
+    | The cursor player is added to the browser.
+
+step A site offers animated cursors
+  look the "Yes, install" button on the page
+  | A fan site says it uses custom cursors and offers a free player to see them. It looks harmless and fun, and that is how it spread.
+page cursors fun-cursors.example
+  title Pip's Cursor Club
+  heading Get animated cursors!
+  | This page uses custom cursors. Install the free cursor player to see them.
+  button Yes, install
+  button No thanks
+open cursors
+
+step The browser asks to install it
+  look the Open File - Security Warning: Publisher "Comet Cursor Co"
+  when prompt comet
+  | Back then the browser itself asked whether to install and run the add-on. Windows 11 shows the same question as the Open File warning.
+  | A box to always trust this publisher came ticked. Most people just clicked Yes.
+file Downloads/CometCursor-Setup.exe
+  program comet
+  size 212992
+open Downloads/CometCursor-Setup.exe
+
+step The pointer changes
+  look the Comet Cursor window, and the notification from the browser
+  when run comet
+  | After Yes, a short bar fills and the mouse pointer on that page becomes an animated trail. Cute, so nobody looked closer.
+  | It was added to the browser and listed in the installed programs, but it never said what else it did.
+answer run
+
+step It tells the company who you are
+  look the table of cursor requests: the same ID on both pages
+  | Every time a page loaded its cursor, the add-on sent its unique ID to Comet's servers. The ID is the same on every site, so one company could follow one person across many sites.
+  | It only covered pages that used the cursors, and nothing proves it stole anything. Here the connection is blocked.
+page cursor-log cursors.fun-cursors.invalid
+  title Cursor requests (illustration)
+  heading What the cursor player sent
+  | Two pages Dana visited, each asking for the cursor.
+  section Requests
+  tone bad
+  columns Page | Sent to | Cursor ID
+  cells fun-cursors.example | cursors.fun-cursors.invalid | 7f3a-example
+  cells kids-games.example | cursors.fun-cursors.invalid | 7f3a-example
+  note The same ID on both pages ties the visits to one person.
+open cursor-log
+attack spyware-surveillance
+  | a unique ID
+  | page 1 visited
+  | page 2 visited
+  | same ID on both pages
+block cursors.fun-cursors.invalid 80
+
+lesson
+  | A website never needs you to install a program to show its pages. Say no, and untick "always trust".
+  | Uninstall programs you do not remember choosing, in Settings > Apps.

@@ -1,0 +1,105 @@
+# svchost.exe antivirus false alarm (April 2010). A faulty definitions update, DAT 5958, flagged the genuine Windows file svchost.exe as a virus and quarantined it.
+os windows
+about
+  | In April 2010 a security vendor shipped a faulty definitions update, number 5958. It mistook svchost.exe, a genuine and digitally signed Windows file, for a virus and moved it to quarantine.
+  | PCs with the update lost their network, showed a shutdown countdown and restarted again and again. The file was clean; the antivirus was wrong. Here the antivirus is called Harbor Shield, a made-up name.
+
+# The alert the antivirus shows. Defined first, because the quarantine step opens it.
+view shield-alert message
+  title Harbor Shield: threat found
+  app Harbor Shield
+  publisher Harbor Shield Software
+  icon shield-bad
+  heading Virus found and quarantined
+  | W32/Wecorl.a was found in C:\Windows\System32\svchost.exe. The file was moved to quarantine.
+  button OK -> close primary
+
+# The genuine Windows file. It is signed by Microsoft, and it should never be removed.
+program svchost Generic Host Process for Windows Services
+  publisher Microsoft Windows
+  signed yes
+  description Host process for Windows services
+  process svchost.exe
+  cpu 1
+  mem 24
+  parent services.exe
+  command C:\Windows\System32\svchost.exe -k netsvcs
+
+# The shutdown countdown Windows showed once the file was gone.
+view shutdown-countdown screen
+  title Windows
+  bg #0b1f3a
+  fg #ffffff
+  fullscreen
+  icon warning
+  heading Windows will shut down in 60 seconds
+  | A critical system process, svchost.exe, ended unexpectedly. Windows must restart now.
+  timer Shutting down in = 60
+  | In 2010 this was the real message. Many PCs then restarted and showed it again, in a loop.
+  button Back to the guide -> done primary
+
+step An antivirus update
+  look Software Update: Antivirus definitions 5958
+  | Dana's antivirus installs its daily update of virus definitions, number 5958. These updates arrive every day and are normally safe.
+  | This one contains a mistake.
+update Antivirus definitions 5958
+  kb DAT-5958
+  size 3 MB
+  status installed
+open updates
+
+step It flags a Windows file as a virus
+  look the alert and the Quarantine folder; Properties says "Application", signed by Microsoft
+  | The update wrongly matches svchost.exe, the file that runs many of Windows' background services. The antivirus shows a scary alert and moves the file to quarantine.
+  | Open its Properties: Type "Application", and the publisher is Microsoft. A real virus would not be signed like this. The file is genuine and needed.
+folder Documents/Quarantine
+file Documents/Quarantine/svchost.exe
+  program svchost
+  size 20992
+notify settings Threat found and quarantined
+  | W32/Wecorl.a found in C:\Windows\System32\svchost.exe. The file was moved to quarantine.
+show shield-alert
+open Documents/Quarantine
+dialog properties Documents/Quarantine/svchost.exe
+# The step is about this window: it comes to the front, as a new pop-up does.
+show shield-alert
+
+step Windows loses its network and counts down
+  look the full-screen shutdown countdown, then the Connection blocked banner
+  | Without svchost.exe, Windows services cannot start. The network goes away, and Windows says it will shut down in 60 seconds.
+  | Restarting did not help, because the file was still missing. Many PCs restarted in a loop.
+block 192.0.2.10 443
+notify settings Network unavailable
+  | The network connection was lost: a system service stopped.
+notify settings Windows will restart in 60 seconds
+  | A critical system process ended unexpectedly.
+show shutdown-countdown
+
+step IT and the vendor give the fix
+  look the email from Northwind IT, and the vendor's support page
+  | The vendor withdrew the update within hours. But a PC with no network cannot fetch the fix, so many needed a technician to put the file back from a USB stick.
+  | Northwind IT tells everyone to leave their PC alone and wait.
+page vendor-fix support.harborshield.example/dat-5958
+  title Harbor Shield support: DAT 5958 problem
+  brand Harbor Shield
+  heading Update 5958 has been withdrawn
+  | Update 5958 wrongly flagged the Windows file svchost.exe. Do not restart the PC again and again.
+  section What to do
+  item Restore svchost.exe from quarantine, or copy it from another PC with the same Windows version.
+  item Install the corrected update, number 5959.
+  item Call your IT team if the PC has no network.
+  button Download the fix
+mail it
+  from Northwind IT <servicedesk@northwind.example>
+  subject Do not restart your PC: faulty antivirus update
+  link vendor-fix
+  | A faulty antivirus update removed svchost.exe on many PCs.
+  |
+  | Leave your PC as it is and do not restart it again and again. We will restore the file for you.
+  |
+  | Northwind IT, 555-0142
+open it
+
+lesson
+  | Antivirus can be wrong. If it flags a core Windows file, check Properties first: a file signed by Microsoft with Type "Application" in the Windows folder is probably genuine. Do not delete it; call IT.
+  | When many PCs fail at once after an update, wait for IT instead of restarting again and again.

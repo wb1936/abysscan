@@ -1,0 +1,147 @@
+# MacKeeper (2010 onwards). A Mac "cleaner" sold with pop-under ads; its free scan always found problems. A class action over the marketing was settled.
+os macos
+about
+  | MacKeeper was a real Mac cleaning app, sold through very aggressive advertising. Pop-up ads said "Your Mac may be infected" and offered a free scan.
+  | The scan always found hundreds of "issues", but fixing them cost money. This is exaggerated marketing and scare tactics, not a virus: the app did what it said, and it was the ads and scan results that misled people.
+
+# The installer: a few ordinary pages, with options already ticked.
+view mk-setup wizard
+  title MacKeeper Installer (training copy)
+  app Installer
+  publisher Keepwell Software
+  page Introduction
+  icon program
+  | Welcome to the MacKeeper installer. It will put a cleaning and protection app on this Mac.
+  button Continue -> next primary
+  button Cancel -> close
+  page Options
+  icon gear
+  | The installer helper needed the administrator password. These options came already ticked.
+  section Also do this
+  check [x] Open MacKeeper every time I log in
+  check [x] Run a free scan as soon as setup ends
+  check [x] Send usage data to the maker
+  note Each box is ticked for you. You must untick it yourself to say no.
+  button Go Back -> back
+  button Install -> next primary
+  button Cancel -> close
+  page Done
+  icon shield-ok
+  | MacKeeper is installed. A free scan starts now.
+  button Close -> done primary
+
+# The "free scan": the same alarming numbers on almost every Mac.
+view mk-scan scan
+  title MacKeeper: free scan (training copy)
+  app MacKeeper
+  publisher Keepwell Software
+  icon shield-bad
+  heading Your Mac is in critical condition: 1,264 issues found
+  | MacKeeper checked this Mac and lists the problems below.
+  section Scan results
+  progress 100
+  columns Problem | Count | Risk
+  cells Junk files | 842 | Medium
+  cells Privacy traces | 399 | Medium
+  cells Large old files | 23 | Low
+  cells Security | 0 | None
+  note Most of these are ordinary caches and browser history. The scan shows the same kind of alarming total on nearly every Mac.
+  button Fix all issues -> view:mk-buy primary
+  button Close -> close
+
+# The pitch: finding problems is free, fixing them is not.
+view mk-buy panel
+  title MacKeeper: activate to fix
+  app MacKeeper
+  publisher Keepwell Software
+  icon money
+  heading Activate the full version to fix 1,264 issues
+  | The free version can only find problems. To fix them you must buy a subscription.
+  section Price
+  row Full version = 59.95 USD a year
+  row Issues found = 1,264
+  row Issues fixed = 0
+  tone warn
+  note Nothing is fixed until you pay. The wording is built to make a normal Mac sound unsafe.
+  button Buy now -> none primary
+  button Not now -> close
+
+# The program: a real, signed installer app. Gatekeeper warns about a download from the Internet, then it asks for the admin password.
+program mackeeper MacKeeper.app
+  publisher Keepwell Software
+  signed yes
+  prompt open-warning
+  prompt elevation
+  description MacKeeper cleaner
+  process MacKeeper Helper
+  cpu 8
+  mem 140
+  parent launchd
+  command /Applications/MacKeeper.app/Contents/MacOS/MacKeeper Helper
+  startup MacKeeper-Helper /Applications/MacKeeper.app/Contents/MacOS/MacKeeper Helper
+  location System Settings > General > Login Items
+  view mk-setup
+
+step A pop-up says the Mac is infected
+  look the "Not Secure" address, the warning and the countdown
+  | An ad page claims to have found 3 viruses on Dana's Mac and starts a countdown. A web page cannot scan a computer, so the claim is made up to frighten her.
+  | The "Scan now" button leads to the MacKeeper download.
+page popup mac-alert.invalid
+  title Your Mac may be infected!
+  heading Your Mac may be infected with 3 viruses!
+  | Remove them now with a free scan.
+  insecure
+  section Warning
+  tone warn
+  timer Damage to your Mac in = 119
+  note This is an advert. It cannot see your Mac, and the countdown means nothing.
+  button Scan now
+  button Download MacKeeper
+open popup
+
+step The download and the warnings
+  look the "downloaded from the Internet" warning, then the password sheet
+  when choose popup 2
+  | Dana clicks, and Safari saves MacKeeper.dmg in Downloads. Opening it and starting the app brings the usual macOS warning for a download from the Internet.
+  | Then the installer asks for the administrator password so its helper can be set up. Both prompts are real macOS ones, and most people click through.
+folder Downloads/MacKeeper.dmg
+file Downloads/MacKeeper.dmg/MacKeeper.app
+  program mackeeper
+  size 52428800
+open Downloads/MacKeeper.dmg/MacKeeper.app
+
+step The installer has boxes already ticked
+  look the installer window: Options, with three ticked boxes
+  when page mk-setup 2
+  | Dana types the password (shown here only as a dialog) and the installer opens. One page offers to open MacKeeper at login, run a scan and send usage data, all ticked in advance.
+answer run
+answer run
+press mk-setup next
+
+step The scan finds 1,264 issues
+  look the scan window and the notification
+  when page mk-setup 3
+  | The free scan reports that the Mac is in critical condition. Most of the "issues" are ordinary caches and history files, and the same big number appears on almost any Mac.
+  | The company later settled a class action over its ads and scan results.
+press mk-setup next
+show mk-scan
+attack scareware
+  | 3 viruses
+  | 1,264 issues
+  | critical condition
+  | buy the full version
+notify settings 1,264 issues found
+  | Your Mac is in critical condition. Activate the full version to fix all issues.
+
+step Fixing costs money, and it stays at login
+  look the "activate" window, then Activity Monitor: MacKeeper Helper, and the login item
+  | The Fix button leads to a price. Nothing is repaired until Dana pays, which is the point of the scan.
+  | MacKeeper Helper keeps running in the background and starts at every login, so the reminders keep coming. It can be removed in Login Items and by deleting the app.
+show mk-buy
+open taskmanager
+# The step is about this window: it comes to the front, as a new pop-up does.
+show mk-buy
+
+lesson
+  | A web page cannot know if your computer is infected. Close the tab, and do not download what a scary ad offers.
+  | Get software from the App Store or the maker's own site, untick pre-ticked extras, and be wary of any "cleaner" that finds alarming problems for free and then asks for payment.

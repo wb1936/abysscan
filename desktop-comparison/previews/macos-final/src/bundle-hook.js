@@ -160,7 +160,7 @@
       e.jsx(Zt, { children: 'Login Items' }),
       e.jsx(ft, { children: 'OPEN AT LOGIN' }),
       e.jsx(We, { children: items.length
-        ? items.map((item, index) => e.jsx(tt, { label: item.name, sub: item.command, last: index === items.length - 1, icon: oceanGlyph('LogIn', 16, 'var(--accent)') }, item.id))
+        ? items.map((item, index) => e.jsx(tt, { label: item.name, sub: [item.publisher ?? 'Unknown publisher', item.command, item.location].filter(Boolean).join(' · '), last: index === items.length - 1, icon: oceanGlyph('LogIn', 16, 'var(--accent)') }, item.id))
         : e.jsx(tt, { label: 'No login items', last: !0 }) }),
     ] });
   }
@@ -168,7 +168,30 @@
   _h.splice(_h.findIndex(pane => pane.id === 'general') + 1, 0, { id: 'loginitems', title: 'Login Items', from: '#8E8E93', to: '#48484A',
     icon: e.jsx(Ni('LogIn'), { size: 13 }), keywords: ['login', 'startup', 'open at login', 'startup items'] });
 
+  // A program window (docs/desktop-parity/PROGRAMS.md): the world's data.views[payload.view] at payload.page, drawn by
+  // the shared DOM module OceanProgramUI, the same code the Windows shell uses. Buttons become view-action intents.
+  function OceanProgram({ winId, payload }) {
+    const world = oceanUseWorld();
+    const ref = y.useRef(null);
+    const view = world?.data.views?.[payload?.view] ?? null;
+    const page = payload?.page ?? 0;
+    const dark = world?.sys.theme === 'dark';
+    const key = JSON.stringify([view, page, dark]);
+    y.useEffect(() => { window.OceanProgramUI?.injectStyles(document); }, []);
+    y.useEffect(() => {
+      if (!ref.current || !window.OceanProgramUI) return;
+      window.OceanProgramUI.renderView(ref.current, { view, page, os: 'macos', dark }, action => {
+        const windowId = window.__oceanWorldWindowId?.(winId);
+        if (windowId) oceanEmit({ kind: 'view-action', windowId, action });
+      });
+    }, [key, winId]);
+    return e.jsx('div', { ref, className: 'oceanProgram', 'data-testid': 'program-view', 'data-view': payload?.view ?? '',
+      style: { position: 'absolute', inset: 0, overflow: 'auto' } });
+  }
+
   for (const entry of [
+    { id: 'oceanprogram', get name() { return window.__oceanProgramName || 'Program'; }, icon: { from: '#8E8E93', to: '#48484A', glyph: 'AppWindow' }, component: OceanProgram,
+      defaultSize: { w: 500, h: 330 }, minSize: { w: 260, h: 150 }, category: 'Utilities', keywords: [], hidden: !0 },
     { id: 'authenticator', name: 'Authenticator', icon: { from: '#34C759', to: '#1E8E3E', glyph: 'ShieldCheck' }, component: OceanAuthenticator,
       defaultSize: { w: 380, h: 520 }, minSize: { w: 320, h: 420 }, category: 'Utilities', keywords: ['mfa', '2fa', 'code', 'verification', 'authenticator'], allowMultiple: !1 },
     { id: 'softwareupdate', name: 'Software Update', icon: { from: '#A1A1A6', to: '#5E5E63', glyph: 'RefreshCw' }, component: OceanSoftwareUpdate,

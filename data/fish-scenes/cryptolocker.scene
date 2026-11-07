@@ -1,0 +1,117 @@
+# CryptoLocker (2013). Spread as a zipped email attachment posing as a parcel or invoice notice.
+os windows
+about
+  | CryptoLocker arrived as a "delivery failed" email with a zip file. Inside was a program with a PDF icon and a hidden .exe.
+  | Opening it said almost nothing, then quietly encrypted the documents and pictures and started a 72-hour countdown to pay.
+
+# The ransom window: a program window with a live countdown. The original asked for 300 USD by voucher or bitcoin.
+view cryptolocker-ransom ransom
+  title CryptoLocker
+  app CryptoLocker
+  bg #1a0000
+  fg #f2e6e6
+  accent #c01818
+  size 700x430
+  heading Your personal files are encrypted
+  icon lock
+  | Your documents, photos and databases were encrypted with a unique key. The private key is on a secret server.
+  | Pay 300 USD within the time below, or the key is destroyed for ever.
+  section Time left to pay
+  timer Private key will be destroyed in = 259200
+  section Encrypted files
+  columns File | State
+  cells Q3-report.docx | encrypted
+  cells budget.xlsx | encrypted
+  cells notes.txt | encrypted
+  cells holiday-01.png | encrypted
+  cells holiday-02.png | encrypted
+  section How the attackers asked to be paid
+  item Step 1: buy a prepaid voucher
+  item Step 2: send the voucher code to the attackers
+  item Or pay 2 bitcoin to the address on the next page
+  note Nothing here is real. A training copy: no payment is taken and no key exists.
+  button Pay with voucher -> none primary
+  button Pay with bitcoin -> none
+  button Show encrypted files -> none
+
+# The program: no window of its own when it starts. It copies itself, adds a Run entry and asks its server for a key.
+program cryptolocker shipment-4421.pdf
+  publisher none
+  signed no
+  prompt open-warning
+  description Parcel label
+  process qwzpvtr.exe
+  cpu 41
+  mem 52
+  parent explorer.exe
+  command C:\Users\dana\AppData\Roaming\qwzpvtr.exe
+  startup CryptoLocker C:\Users\dana\AppData\Roaming\qwzpvtr.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  selfdelete
+
+step A parcel could not be delivered
+  look the attachment: shipment-4421.zip
+  | The email asks Dana to print a delivery label. The attachment is a zip file, not a PDF.
+  | The mail came from a stranger, as part of a mass mailing.
+folder Downloads/shipment-4421.zip
+  archive zip
+file Downloads/shipment-4421.zip/shipment-4421.pdf.exe
+  icon pdf
+  program cryptolocker
+  size 164352
+mail parcel
+  from Parcel Delivery <tracking@parcel-notice.invalid>
+  subject Delivery failed: shipment 4421-889
+  attach Downloads/shipment-4421.zip
+  | Dear customer,
+  |
+  | We could not deliver your parcel. Print the attached label and bring it to your nearest depot.
+  |
+  | Parcel Delivery
+open parcel
+
+step The "label" is a program
+  look the file inside the zip: shipment-4421.pdf, with a PDF icon
+  when prompt cryptolocker
+  | Windows hides the end of the name, so the file reads shipment-4421.pdf. Properties shows its real type: Application.
+  | Opening it makes Windows ask whether to run a program from an unknown publisher. A real PDF never asks this.
+open Downloads/shipment-4421.zip/shipment-4421.pdf.exe
+
+step Nothing seems to happen
+  look Task Manager: a random-named process using the processor
+  when run cryptolocker
+  | Dana clicks Run and the window just closes. CryptoLocker copies itself to a hidden folder, adds a Run entry and deletes the attachment.
+  | It then asks its server for a key: a made-up web address that changes every day, so it is hard to block.
+answer run
+block qwzpvtr.invalid 443
+open taskmanager
+
+step Every file is locked
+  look Documents: a padlock on every file, with the same names
+  | CryptoLocker encrypted the documents and pictures in place. The names stay the same, so nothing looks different until you try to open one.
+  | Opening a locked file only says it cannot be opened.
+attack ransomware-encrypt
+  | Q3-report.docx
+  | budget.xlsx
+  | notes.txt
+  | holiday-01.png
+encrypt Documents
+encrypt Pictures
+open Documents
+
+step The ransom window
+  look the CryptoLocker window and its countdown
+  | A window with a clock says the files are held for 300 USD, and the private key will be destroyed when the time runs out.
+  | A note with the same message is saved in every folder it locked. The window comes back every time Windows starts.
+file Desktop/DECRYPT_INSTRUCTIONS.txt
+  | Your personal files are encrypted!
+  |
+  | Your documents, photos and databases were encrypted with a unique key.
+  | The private key is on a secret server. Pay 300 USD within 72 hours or it is destroyed.
+  |
+  | (Fictional training copy. Nothing on this desktop is real.)
+show cryptolocker-ransom
+
+lesson
+  | Keep a backup that ransomware cannot reach: an offline drive, or a cloud backup that keeps older versions.
+  | A delivery notice with a zip file is never a real label. Check parcels on the carrier's own site, and turn on "show file extensions" in Windows.

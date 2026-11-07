@@ -1,0 +1,97 @@
+# Heartbleed (April 2014). A flaw in OpenSSL let anyone read slices of a web server's memory. The home PC saw only the clean-up.
+os windows
+about
+  | Heartbleed was a bug in the software many websites used to make their connections private. A stranger could ask a server for a slice of its memory and get passwords and session cookies back, with no trace on the visitor's computer.
+  | What Dana's desktop saw was the clean-up: a notice on the site, a "please change your password" mail, and scammers copying that mail.
+
+step The leak happens on the server
+  look the forum page, with its normal padlock, and the attack counter
+  | Dana is signed in to Northwind Forum. The padlock is green and nothing looks wrong, because the flaw is on the website's computer, not hers.
+  | An attacker sends a tiny "heartbeat" message that claims to be 64 KB long. The server answers with 64 KB of its own memory, which can hold passwords and session cookies.
+page forum forum.example/home
+  title Northwind Forum: latest topics
+  brand Northwind Forum
+  issuer Example Certificate Authority
+  heading Latest topics
+  | Dana Okafor is signed in. Welcome back.
+  button New topic
+attack server-exploit-leak
+  | heartbeat: "send 64 KB"
+  | server replies with memory
+  | session cookie
+  | username and password
+open forum
+
+step The site posts a security notice
+  look the notice at the top of the page, and the new certificate line
+  | Days later the forum puts a notice on its site. It says it fixed the bug and has a new certificate, and it asks members to change their password.
+  | The padlock looks exactly as it did before. Nothing on the visitor's side shows that a server was leaking.
+page notice forum.example/security-notice
+  title Northwind Forum: security notice
+  brand Northwind Forum
+  issuer Example Certificate Authority
+  heading Security notice: we fixed a bug in OpenSSL (CVE-2014-0160)
+  | Our servers were affected by Heartbleed. We have installed the fix and a new security certificate. This is a training copy of a notice.
+  section What you should do
+  tone warn
+  item Wait until this notice says the fix is installed. It does.
+  item Then change your password. Use one you have not used anywhere else.
+  item Turn on two-step sign-in if you can.
+  note We have no evidence that any account was misused, but we cannot rule it out.
+  button Change my password
+  button What is Heartbleed?
+open notice
+
+step The "change your password" mail
+  look the sender address on each of the two mails, and the Junk folder
+  | Dana gets a mail from the forum. It points to the notice page, so it is safe to follow.
+  | Within days scammers copied it. A second mail in Junk says "reset now" and its link goes to a lookalike site. Check the address in the sender line, not the words.
+page lookalike forum-reset.invalid/heartbleed
+  title Reset your forum password
+  brand Northwind Forum
+  insecure
+  heading Your account is at risk from Heartbleed
+  | This is a training copy of a scam page. It asks for your password on a site that is not the forum.
+  button Reset now
+mail pw-notice
+  from Northwind Forum <security@forum.example>
+  subject Important: please change your password
+  link notice
+  | Hello Dana,
+  |
+  | We fixed a security bug called Heartbleed on our servers. We have no evidence your account was misused, but as a precaution please change your password.
+  |
+  | Open our security notice for the steps. We will never ask for your password in a mail.
+mail pw-scam
+  from Forum Account Team <account-team@forum-reset.invalid>
+  subject URGENT: Heartbleed has exposed your account, reset now
+  folder junk
+  link lookalike
+  | Your account was hacked through Heartbleed.
+  |
+  | Reset your password in the next hour or your account will be closed.
+open pw-notice
+
+step Check it, then act safely
+  look the checker result and the checklist file
+  | A site checker says whether the forum has been patched. Change your password only after it is patched; before that, you would hand a new password to a leaky server.
+  | Dana saves a short checklist so she follows the same steps on every site she reuses that password on.
+page checker checker.example/result
+  title Heartbleed checker
+  brand Site checker
+  issuer Example Certificate Authority
+  heading forum.example
+  | Patched on 9 April 2014. New certificate in use. Safe to change your password now.
+  button Check another site
+file Documents/heartbleed-checklist.txt
+  | 1. Wait until the site says it is patched.
+  | 2. Then change the password, and use a new one.
+  | 3. Change it everywhere you reused it.
+  | 4. Turn on two-step sign-in.
+  | 5. Mails that say "reset now" are scams: open the site yourself.
+open checker
+open Documents/heartbleed-checklist.txt
+
+lesson
+  | A flaw on a website's server can expose your password even when you did nothing wrong. Watch for the site's own notice.
+  | Change your password after the site says it is fixed, never reuse it, turn on two-step sign-in, and open the site yourself instead of using a link in a "reset now" mail.

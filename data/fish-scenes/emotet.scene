@@ -1,0 +1,141 @@
+# Emotet (2014 onwards). A loader spread by Word attachments in replies to real email threads; it installed other malware.
+os windows
+about
+  | Emotet replied to real email conversations it had stolen, with a Word file that asked the reader to turn on editing and content.
+  | Its macro downloaded Emotet, which stole more email threads and installed the next malware, often ransomware.
+
+# What the document shows. Page 1 is Protected View, page 2 is the macro warning. Enable Content starts the macro.
+view emotet-doc document
+  title Budget_Q4_0412.doc [Protected View] - Word
+  app Word
+  size 760x520
+  page
+  bar PROTECTED VIEW  Be careful: files from the Internet can contain viruses. Unless you need to edit, it is safer to stay in Protected View. -> Enable Editing -> next
+  icon lock
+  heading This document was created in an earlier version of Microsoft Office Word.
+  | To view or edit this document, please click the "Enable editing" button on the top bar, and then click "Enable content".
+  | Training copy: there is no budget in this file and no real macro.
+  page
+  bar SECURITY WARNING  Macros have been disabled. -> Enable Content -> run:emotet-powershell
+  icon lock
+  heading This document was created in an earlier version of Microsoft Office Word.
+  | To view or edit this document, please click the "Enable editing" button on the top bar, and then click "Enable content".
+  | Training copy: there is no budget in this file and no real macro.
+
+# The macro starts PowerShell hidden. Word is its parent. Nothing is downloaded here: the desktop has no network.
+program emotet-powershell Windows PowerShell
+  publisher Microsoft Corporation
+  signed yes
+  process powershell.exe
+  cpu 22
+  mem 74
+  parent WINWORD.EXE
+  command powershell.exe -w hidden -enc JABzAD0A...
+
+# Emotet itself, run by PowerShell. It copies itself to AppData and adds a Run key.
+program emotet-loader 581.exe
+  publisher none
+  signed no
+  process 581.exe
+  cpu 8
+  mem 19
+  parent powershell.exe
+  command C:\Users\Dana\AppData\Local\581.exe
+  startup 581 C:\Users\Dana\AppData\Local\581.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+
+# The Word attachment: a .doc with a macro. Opening it shows Protected View.
+program emotet-word Budget_Q4_0412.doc
+  publisher none
+  signed no
+  process WINWORD.EXE
+  cpu 3
+  mem 120
+  parent explorer.exe
+  command "C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE" "Budget_Q4_0412.doc"
+  view emotet-doc
+
+step A reply in a thread Dana knows
+  look the sender line: a name Dana knows, an address she does not
+  | Emotet stole real email conversations and replied to them, so the message reads like the next mail in a thread Dana started.
+  | The name is her colleague's, but the address behind it is a stranger's mailbox. Hover over a sender to check.
+  | The attachment is a Word file with a believable name.
+mail reply
+  from Marcus Lee <marcus.lee@mail-relay.invalid>
+  subject RE: Budget draft for Q4
+  attach Downloads/Budget_Q4_0412.doc
+  | Hi Dana, please see the updated figures attached.
+  |
+  | > From: Dana Okafor
+  | > Sent: Thursday 09:41
+  | > Subject: Budget draft for Q4
+  | > Marcus, here is my first draft. Can you check the travel line?
+file Downloads/Budget_Q4_0412.doc
+  program emotet-word
+  size 214016
+open reply
+
+step The document asks you to turn things on
+  look Word: the yellow Protected View bar and the "earlier version" picture
+  when run emotet-word
+  | Word opens the file in Protected View, which stops macros. The page shows no figures, only an excuse and an arrow to the bar.
+  | Click "Enable Editing", then "Enable Content". A real budget never needs either to be read.
+open Downloads/Budget_Q4_0412.doc
+
+step The macro starts PowerShell
+  look Task Manager: WINWORD.EXE, then powershell.exe under it, and the "Connection blocked" notification
+  when run emotet-powershell
+  | "Enable Content" runs the macro hidden in the file. It starts PowerShell with an encoded command (-enc), so nobody reading it sees what it does.
+  | The command downloads Emotet. Here that download is blocked: the training desktop has no network.
+attack macro-dropper
+  | the document
+  | the macro
+  | PowerShell
+  | Emotet downloaded
+press emotet-doc next
+press emotet-doc run:emotet-powershell
+open taskmanager
+block cdn-files.invalid 443
+
+step Emotet installs itself
+  look 581.exe in Task Manager and in the start-up list
+  | On a real PC the download works: 581.exe lands in AppData and starts.
+  | It adds itself to the Run key, so a restart does not remove it.
+folder Home/AppData
+folder Home/AppData/Local
+file Home/AppData/Local/581.exe
+  program emotet-loader
+  size 392192
+launch emotet-loader
+open taskmanager
+
+step It steals Dana's email threads
+  look the Sent folder: three new replies Dana never wrote
+  | Emotet reads the inbox and sends whole conversations to the attackers. It then mails the same Word file to Dana's contacts, as replies to real threads.
+  | Then it sells the access: on real networks the next program was often ransomware.
+notify mail Mail threads copied
+  | Emotet read the inbox and sent the conversations to the attackers, to reuse in its next emails.
+mail sent-1
+  folder sent
+  from Dana Okafor <dana.okafor@northwind.example>
+  to Priya Shah <priya.shah@northwind.example>
+  subject RE: Q3 report review
+  | Hi Priya, please see the updated figures attached.
+mail sent-2
+  folder sent
+  from Dana Okafor <dana.okafor@northwind.example>
+  to Marcus Lee <marcus.lee@northwind.example>
+  subject RE: Holiday photos list
+  | Hi Marcus, please see the updated figures attached.
+mail sent-3
+  folder sent
+  from Dana Okafor <dana.okafor@northwind.example>
+  to Priya Shah <priya.shah@northwind.example>
+  subject RE: Notes from Monday
+  | Hi Priya, please see the updated figures attached.
+open mail
+block 203.0.113.61 8080
+
+lesson
+  | A reply in a thread you know can still come from an attacker. Check the address behind the name.
+  | Never click "Enable Editing" or "Enable Content" to read a document. If an attachment is unexpected, ask the sender another way: phone them or write a new message.

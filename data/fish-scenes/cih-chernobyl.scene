@@ -1,0 +1,85 @@
+# CIH / Chernobyl (1998). A Windows 95/98 virus that hid inside ordinary programs and, on 26 April, wiped the start of the disk.
+os windows
+about
+  | CIH hid inside ordinary Windows programs, often pirated games and tools passed between friends. The infected program still ran normally and kept the same file size, so nobody noticed.
+  | On 26 April it overwrote the start of the hard disk, and on some PCs the BIOS chip too, so the computer would not start. Windows 11 cannot catch it; this is an illustration in a modern skin.
+
+view cih-game message
+  title Block Rush demo
+  app Block Rush demo
+  icon program
+  | Welcome to the Block Rush level 1 demo. Press Start to play.
+  button Start -> none primary
+  button Quit -> done
+
+view cih-dead screen
+  title Operating system not found
+  bg #000000
+  fg #c0c0c0
+  fullscreen
+  | Operating system not found.
+  | Insert a system disk and press any key.
+  | Some PCs showed nothing at all, because CIH also erased the BIOS chip.
+  button Back to the guide -> done primary
+
+program cih Block Rush demo
+  publisher none
+  signed no
+  prompt open-warning
+  description Game demo
+  process blockrush.exe
+  cpu 6
+  mem 22
+  parent explorer.exe
+  command C:\Users\Dana\Downloads\game-demo.exe
+  view cih-game
+
+step A free game demo from a friend
+  look the attachment game-demo.exe in the email
+  | Priya forwards a game demo she found on a free-software disc. It is a program, and this copy carries CIH. In 1998 such discs and downloads spread it to millions of PCs.
+file Downloads/game-demo.exe
+  program cih
+  size 412672
+mail demo
+  from Priya Shah <priya.shah@northwind.example>
+  subject Try this level before the shop has it
+  attach Downloads/game-demo.exe
+  | Hi Dana,
+  |
+  | A friend gave me this demo on a disc. Level 1 is great, try it.
+  |
+  | Priya
+open demo
+
+step The warning, then a game that works
+  look the Open File - Security Warning, then the Block Rush window
+  when prompt cih
+  | Opening the file asks whether to run a program from an unknown publisher. A real game demo from a trusted maker would name its publisher.
+  | If Dana clicks Run, the game starts and looks fine: that is how CIH stays hidden.
+open Downloads/game-demo.exe
+
+step It infects the other programs
+  look Task Manager and the Downloads folder
+  when run cih
+  | While the game runs, CIH slips a copy of itself into every other program it can reach. The files keep the same size and icon, so nothing looks different.
+answer run
+file Downloads/photo-tool.exe
+  program cih
+  size 212480
+file Downloads/disk-cleaner.exe
+  program cih
+  size 98304
+open taskmanager
+open Downloads
+
+step 26 April: the PC will not start
+  look the full-screen black message
+  | On 26 April every infected program that runs sets off CIH. It overwrites the start of the disk, and on some PCs the BIOS chip, so the computer will not start at all.
+  | Files can be recovered from the disk, but only by an expert. A backup on another disk would have saved everything.
+notify taskmanager Restarting
+  | Windows is restarting.
+show cih-dead
+
+lesson
+  | Do not run programs from discs or friends you cannot vouch for. Check that the publisher is named in the warning.
+  | Keep a recent backup on a separate disk, and keep your system updated: Windows 11 is not affected, but old PCs were.

@@ -1,0 +1,145 @@
+# Bonzi Buddy (1999-2004). A free talking desktop assistant that came with pre-ticked offers, a changed home page and ads.
+# The mascot here is an original, fictional character ("Pip"); the real product's artwork is not copied.
+os windows
+about
+  | Bonzi Buddy was a free "talking desktop buddy" with jokes and songs. Its installer came with pre-ticked offers: a new home page, a toolbar and special offers.
+  | It was adware rather than a virus: the helper was the bait, and the ads and tracking were the price. Here a made-up helper, Pip, acts it out.
+
+# The animated assistant on the desktop, with a speech balloon.
+view pip-buddy character
+  title Pip
+  app Pip Buddy
+  icon character
+  balloon Hi! I'm Pip, your new friend. Want to hear a joke?
+  button Tell me a joke -> none primary
+  button Search the web -> open:browser
+  button Hide Pip -> close
+
+# The banner ad that said the clock was wrong.
+view pip-clock-ad message
+  title Pip Special Offer
+  app Pip Buddy
+  icon warning
+  | Your PC clock is wrong! Click here to fix it now.
+  button Fix my clock -> none primary
+  button Close -> close
+
+# The program that is Pip once installed: it runs at start-up and shows the character.
+program pip-buddy Pip Buddy
+  publisher Pip Fun Software (made up)
+  signed no
+  process PipBDY.exe
+  cpu 6
+  mem 52
+  command C:\Program Files\PipBuddy\PipBDY.exe
+  startup PipBuddy C:\Program Files\PipBuddy\PipBDY.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  description Talking desktop buddy
+  view pip-buddy
+
+# The installer: pages with pre-ticked offers.
+view pip-setup wizard
+  title Pip Buddy Setup
+  app Pip Buddy Setup
+  page Welcome
+  icon program
+  | Welcome to Pip Buddy. Pip tells jokes, sings and helps you search the web, for free.
+  button Next -> next primary
+  button Cancel -> close
+  page Licence agreement
+  | By installing, you agree that Pip may show offers and may collect the web pages you visit to choose them.
+  button Back -> back
+  button I agree, Next -> next primary
+  button Cancel -> close
+  page Choose your options
+  section Recommended for you
+  check [x] Make pipbuddy.example my home page
+  check [x] Install the Pip toolbar in my browser
+  check [x] Send me special offers
+  check [x] Start Pip every time Windows starts
+  note These boxes are already ticked. Most people click Next without reading them.
+  button Back -> back
+  button Install -> next primary
+  button Cancel -> close
+  page Finished
+  icon shield-ok
+  | Pip Buddy is installed. Pip will say hello now.
+  button Finish -> run:pip-buddy primary
+
+# The downloaded installer: an unknown program. Windows shows the Open File warning and SmartScreen.
+program pip-setup Pip Buddy Setup
+  publisher none
+  signed no
+  prompt open-warning
+  prompt reputation
+  description Pip Buddy installer
+  view pip-setup
+
+# The browser after install: home page, toolbar and ads.
+page download pipbuddy.example/download
+  title Meet your new best friend!
+  heading Free talking desktop buddy
+  | Pip walks, talks, sings, tells jokes and helps you search the internet. 100% free!
+  button Download free
+
+page home pipbuddy.example/home
+  title Pip home
+  heading Hi, I'm Pip!
+  toolbar Pip Toolbar
+  | Want to hear a joke? Search the web with me! Special offers today only.
+  section Sponsored
+  tone injected
+  item Your PC clock is wrong! Click here to fix it
+  item You are visitor number 1,000,000: claim your prize
+  item Free screensavers and games
+  note These ads are part of the page Pip set as the home page.
+  button Search with Pip
+
+step A free talking buddy
+  look the download page, then the Downloads folder
+  | The ad promised a free talking helper. The download is a program, PipBuddySetup.exe.
+  | Nothing about it is hidden or disguised: the trap is that "free" has a price.
+file Downloads/PipBuddySetup.exe
+  program pip-setup
+  size 2457600
+open download
+
+step Windows asks first
+  look the Open File - Security Warning and the SmartScreen screen
+  when prompt pip-setup
+  | Windows warns that the publisher is unknown. This is the moment to stop and ask who made it.
+  | Plenty of people clicked Run, because the helper looked friendly.
+open Downloads/PipBuddySetup.exe
+
+step The pre-ticked offers
+  look the setup wizard, page 3: four ticked boxes
+  when run pip-setup
+  | The installer offers a new home page, a toolbar, special offers and start-up with Windows. All are ticked already.
+  | Clicking Next, Next, Install accepts all of it.
+answer run
+answer run
+press pip-setup next
+press pip-setup next
+
+step Pip arrives, and so do the ads
+  look Pip on the desktop, the changed home page and the clock banner
+  | Pip appears on the desktop and starts every time Windows does. The browser now opens Pip's page, with a toolbar and adverts.
+  | A banner claims the PC clock is wrong. It is an ad, not a message from Windows.
+attack spyware-surveillance
+  | the home page
+  | the toolbar
+  | the pages Dana visits
+press pip-setup next
+launch pip-buddy
+homepage home
+show pip-clock-ad
+open home
+notify browser Hi, I'm Pip!
+  | I'll be your friend and companion as you explore the internet.
+# The step is about this window: it comes to the front, as a new pop-up does.
+show pip-buddy
+
+lesson
+  | A free helper pays for itself with ads and tracking. Ask what it gets in return before you install it.
+  | Read the installer pages. Untick the offers, or cancel if you cannot.
+  | If the home page or toolbar changes after an install, the new program is the cause: uninstall it in Settings > Apps.

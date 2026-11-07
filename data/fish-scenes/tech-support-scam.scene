@@ -1,0 +1,167 @@
+# Tech-support scam pop-up (2010s onwards). A web page pretends the PC is locked, then a "support" caller talks the victim into installing a remote-access program.
+os windows
+about
+  | A tech-support scam starts with a full-screen web page that looks like a Windows warning and gives a phone number.
+  | Nothing is wrong with the computer. The harm starts when the victim calls and lets "support" connect with a remote-access program.
+
+# Step 1: the alarming page, and the alert box that repeats on top of it.
+page locked pc-support-alert.invalid/security
+  title Security alert
+  heading Your computer has been locked
+  | Error code 0x80073b01. Your files, passwords and banking details are at risk.
+  | Do not restart your computer. Call ClearLine Support now: +1 555 0100 (toll free).
+  insecure
+  button Call support
+  button Close
+
+view ts-alert message
+  title Security alert
+  app Browser pop-up
+  icon warning
+  | Windows has blocked this computer. Call ClearLine Support on +1 555 0100 now.
+  | Do not turn off or restart your computer.
+  button OK -> none primary
+  button Cancel -> none
+
+# Step 2: a "scan" that is only a web page. The numbers are the same for everyone.
+view ts-scan scan
+  title Threat scan
+  app Browser page
+  publisher none
+  icon shield-bad
+  heading 4 threats found
+  | A page cannot scan a computer. These results are made up.
+  section Scan results
+  progress 100
+  columns Threat | Location | Risk
+  cells Trojan.Banker | C:\Windows\System32 | Critical
+  cells Password stealer | Browser data | Critical
+  cells Remote hacker | Network | High
+  cells Spyware | Documents | High
+  note No scan took place. The same four threats appear for everyone.
+  button Call support -> view:ts-block primary
+  button Close -> close
+
+# Step 3: the fake blue screen. It is a full-screen web page, so Esc or closing the tab ends it.
+view ts-block screen
+  title Windows has been blocked
+  bg #0a4fa8
+  fg #ffffff
+  accent #ffffff
+  fullscreen
+  heading :( Windows has been blocked
+  | Your PC ran into a problem. Stop code: 0x80073b01.
+  | Hackers may be taking your passwords. Do not restart or turn off your computer.
+  | Call ClearLine Support now on +1 555 0100. A technician will fix this for you.
+  counter Calling support in 0 60
+  | This is only a web page. Pressing Esc, closing the tab, or ending the browser in Task Manager removes it.
+  button Close -> none
+
+# Step 4 and 5: the remote-access program the "technician" asks the caller to install.
+view ts-link wizard
+  title ClearLine Remote
+  app ClearLine Remote
+  publisher none
+  page Let ClearLine Support see your screen?
+  icon question
+  | Agent "Kevin" asks to see your screen. Read the session code 482 913 to the agent.
+  section Session
+  row Session code = 482 913
+  row Agent = Kevin (ClearLine Support)
+  note The code is only shown here. The agent will ask for it on the phone.
+  button Allow -> next primary
+  button Decline -> close
+  page Allow control of this computer?
+  icon warning
+  | Kevin asks to use your keyboard and mouse.
+  section Options already ticked
+  check [x] Allow control of mouse and keyboard
+  check [x] Start ClearLine Remote with Windows (unattended access)
+  check [x] Blank my screen while connected
+  note All three boxes are already ticked.
+  button Allow -> next primary
+  button Decline -> close
+  page Remote session active
+  icon bug
+  | Kevin can now see and control this computer.
+  section What happens next
+  row Remote control = On
+  row Your screen = Blanked
+  row Start with Windows = Yes
+  tone bad
+  note Kevin opens Event Viewer and calls its normal warnings "proof" of an attack, then asks for 299.00 USD to fix them.
+  button End session -> close
+
+program ts-remote ClearLineRemote-Setup
+  publisher none
+  signed no
+  prompt open-warning
+  prompt reputation
+  prompt elevation
+  description ClearLine Remote setup
+  process ClearLineRemote.exe
+  cpu 6
+  mem 54
+  parent explorer.exe
+  command C:\Program Files\ClearLine Remote\ClearLineRemote.exe
+  startup ClearLine Remote C:\Program Files\ClearLine Remote\ClearLineRemote.exe --unattended
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  notify settings ClearLine Remote
+  | A remote session is active. Your screen is shared. (Training copy.)
+  view ts-link
+
+step A page says the PC is locked
+  look the page with the phone number, the "Not secure" address and the alert box
+  | After a bad ad, a full-screen page claims the computer is infected and locked, and gives a "support" number.
+  | The alert box on top keeps coming back. Nothing is installed: it is only a web page.
+attack scareware
+  | "computer locked"
+  | "files at risk"
+  | "call support now"
+open locked
+show ts-alert
+
+step A scan that finds everything
+  look the scan results and the Call support button
+  | The page runs a scan that looks real. It lists four threats, but a web page cannot look inside a computer.
+  | The only button that works says Call support.
+close ts-alert
+show ts-scan
+
+step The fake blue screen and the call
+  look the blue screen with the number and the countdown
+  | Next comes a full-screen blue screen. The victim cannot find a way out and rings the number, which goes to the scammers.
+  | It is only a web page. Pressing Esc, closing the tab or ending the browser in Task Manager removes it.
+close ts-scan
+show ts-block
+
+step The caller asks for a program
+  look the Open File warning: Publisher "Unknown Publisher"
+  when prompt ts-remote
+  | On the phone, "Kevin" sounds calm and friendly. He sends the victim to a site to download a "support tool".
+  | Windows warns that the publisher is unknown. Kevin says that is normal and tells the victim to click Run.
+close ts-block
+file Downloads/ClearLineRemote-Setup.exe
+  program ts-remote
+  size 3145728
+notify browser Download complete
+  | ClearLineRemote-Setup.exe was saved to Downloads.
+open Downloads/ClearLineRemote-Setup.exe
+
+step Kevin takes over the computer
+  look ClearLine Remote asking to share the screen, and Task Manager showing ClearLineRemote.exe
+  when run ts-remote
+  | Windows asks three times: to run the file, to trust it, and to allow changes. Kevin tells the victim to say yes every time.
+  | The program asks for the screen, then for control, with start-up access already ticked. Kevin can now use the computer and it starts with Windows.
+answer run
+answer run
+answer run
+press ts-link next
+press ts-link next
+open taskmanager
+# The step is about this window: it comes to the front, as a new pop-up does.
+show ts-link
+
+lesson
+  | Real companies never lock your browser or put a phone number in a warning. Press Esc, or close the tab or the browser. Use Task Manager if the page will not close.
+  | Never let someone connect to your computer because a pop-up told you to call them. If you did, end the session, remove the program in Settings, and change your passwords.

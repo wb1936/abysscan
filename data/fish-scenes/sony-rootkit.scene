@@ -1,0 +1,148 @@
+# Sony BMG copy-protection rootkit (2005). Music CDs installed hidden software when played on a Windows PC.
+os windows
+about
+  | In 2005 some Sony BMG music CDs installed copy-protection software on any Windows PC that played them. The software hid itself with a rootkit: any file or process whose name began with $sys$ became invisible.
+  | The licence never said so, and the software could not be removed in the normal way. Other malware soon used the same trick to hide.
+
+# The player installer on the disc. It ran from AutoRun and showed a licence first. The wizard has no Back button on the licence page.
+view sony-nodisc message
+  title Music CD player
+  icon warning
+  | This disc cannot be played without the player. Insert the disc again to accept the licence.
+  button OK -> close primary
+
+view sony-eula wizard
+  title Music CD player: setup
+  app Music CD player
+  publisher Sample Music Co.
+  size 560x400
+  page Licence agreement
+  heading End user licence agreement
+  icon program
+  | To play this disc you must install the included player software. The player may limit how many copies you can make.
+  | Please read the licence, then choose Agree to install or Disagree to stop.
+  button I Disagree -> view:sony-nodisc
+  button I Agree -> next primary
+  page Installing
+  heading Installing the music player
+  icon gear
+  section Copying files
+  progress 100
+  note The licence did not say that this setup also installs a driver that hides files.
+  button Next -> next primary
+  page Finished
+  heading The player is installed
+  icon shield-ok
+  | You can now play the disc. Setup has finished.
+  button Finish -> done primary
+
+# The hidden software. The files are marked hidden on the desktop: the closest the platform has to a rootkit.
+program sony-setup Music CD player setup
+  publisher Sample Music Co.
+  signed no
+  view sony-eula
+
+program sony-xcp $sys$DRMServer.exe
+  publisher Sample Music Co.
+  signed no
+  detected Trojan:Win32/Sony-XCP (training label)
+
+view sony-scan panel
+  title Hidden Items Check
+  app Hidden Items Check
+  publisher Training copy
+  size 640x420
+  heading Compare what Windows shows with what is on the disk
+  icon bug
+  section Windows lists 0 of these
+  tone bad
+  columns Name | Type | Shown by Windows?
+  cells $sys$filesystem | Folder | No, hidden by a driver
+  cells $sys$aries.sys | Driver | No, hidden by a driver
+  cells $sys$DRMServer.exe | Program | No, hidden by a driver
+  note The driver hides every name that starts with $sys$ from File Explorer and Task Manager. A scanner that compares two views can still see them.
+  button Show hidden items -> open:files primary
+  button Close -> close
+
+view sony-copy message
+  title Music CD player
+  icon warning
+  | Copy limit reached. This disc allows 3 copies. The player sent a note about this play to a Sample Music Co. server at 203.0.113.40.
+  button OK -> done primary
+
+view sony-activex message
+  title Internet Explorer: security warning
+  icon shield-bad
+  | Do you want to install this ActiveX control from Unknown publisher? It was found on cd-player.example.
+  button Install -> done
+  button Don't install -> close primary
+
+step A music CD asks for a licence
+  look the new drive in the file list, and its AutoPlay box
+  | Dana puts a music CD in her PC. Windows asks what to do with it, and the first choice installs the disc's own player.
+  | The disc itself is an ordinary music disc; the extra player is what causes the trouble.
+drive SAMPLE MUSIC CD
+  kind cd
+  as CD
+file CD/autorun.inf
+  hidden
+  size 164
+folder CD/Player
+file CD/Player/setup.exe
+  program sony-setup
+  size 524288
+file CD/Track01.wav
+  size 40960
+dialog autoplay CD
+  option Install and play with Music CD player -> run:sony-setup
+  option Open folder to view files -> open:files
+  option Do nothing -> close
+open CD
+
+step The licence nobody reads
+  look the Music CD player licence window
+  when run sony-setup
+  | The player's setup shows a licence with Agree and Disagree. Agree installs the player; Disagree leaves the disc unplayable.
+  | Nowhere does the licence say that the software hides itself or cannot be uninstalled.
+answer option:0
+
+step The player hides itself
+  look Task Manager and File Explorer: no $sys$ files, then the Hidden Items Check list
+  | Once installed, the hidden driver makes everything named $sys$ invisible. Task Manager and File Explorer show nothing odd, which is the point.
+  | Only a scanner that compares two views can reveal them. It lists a folder, a driver and a program that Windows says do not exist.
+folder Documents/System32
+  hidden
+folder Documents/System32/$sys$filesystem
+  hidden
+file Documents/System32/$sys$filesystem/$sys$aries.sys
+  hidden
+  size 17408
+file Documents/System32/$sys$filesystem/$sys$DRMServer.exe
+  hidden
+  program sony-xcp
+  size 98304
+open taskmanager
+show sony-scan
+
+step Copying is limited
+  look the copy-limit message
+  | The player limits copies of the tracks, and reports each play to a Sony server. After the outcry, the discs were recalled.
+show sony-copy
+
+step Removing it opens a new hole
+  look the uninstall page, the ActiveX warning, then Windows Security
+  | Sony's first fix only un-hid the files. A later web uninstaller asked for an email address, then installed a web control that was itself exploitable.
+  | Later Microsoft's security tools began to detect and remove the software.
+page uninstall cd-player.example/uninstall
+  title Uninstall the music player
+  heading Uninstall the player
+  | To remove the player, we need to ask you a few questions. Then a small web control will be installed.
+  button Continue
+open uninstall
+dialog message sony-activex
+dialog detected Documents/System32/$sys$filesystem/$sys$DRMServer.exe
+  threat Trojan:Win32/Sony-XCP (training label)
+
+lesson
+  | Read licences that ask to install software, especially from media that should just play.
+  | Hidden software that cannot be uninstalled is a security risk, whoever made it.

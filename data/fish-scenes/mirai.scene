@@ -1,0 +1,78 @@
+# Mirai (2016). A botnet of hacked cameras and routers flooded a DNS provider, and half the web vanished for ordinary users.
+os windows
+about
+  | Mirai never ran on a PC. It took over internet cameras and home routers that still used their factory passwords, then used them to flood a company that runs part of the internet's phone book.
+  | Dana's computer is clean. What she saw was the result: well-known sites that would not load, on 21 October 2016.
+
+step The web goes dark
+  look the browser: "This site can't be reached". Press Reload
+  | Dana opens a social site and it says the server could not be found. Video sites and shops say the same, while other pages still open, so her internet is working.
+  | The sites are not down. Her computer simply cannot look up where they are.
+page social-down social-feed.example
+  title social-feed.example
+  heading This site can't be reached
+  | social-feed.example's server IP address could not be found.
+  |
+  | Try checking the connection, then checking the proxy, firewall and DNS configuration.
+  |
+  | ERR_NAME_NOT_RESOLVED
+  button Reload
+open social-down
+
+step Not her computer
+  when choose social-down 1
+  look the Network troubleshooter message and the notification
+  | Windows tests the connection and finds nothing wrong on Dana's side. The server that answers name lookups (DNS: the phone book that turns names into addresses) is not responding.
+  | Task Manager shows no strange program. There is nothing to remove from this PC.
+view dns-diag message
+  title Network troubleshooter
+  icon info
+  | Your computer appears to be correctly configured, but the device or resource (192.0.2.53) is not responding.
+  button Close -> close primary
+dialog message dns-diag
+notify settings DNS server not responding
+  | Connected to the network, but 192.0.2.53 did not answer the lookup for social-feed.example.
+open taskmanager
+
+step A flood from hacked cameras
+  look the news page
+  | The attackers had taken over hundreds of thousands of cameras and routers and told them all to send traffic to one DNS provider at once. It could not keep up, and so many sites became unreachable.
+  | The first Mirai code was published online about a month earlier, so anyone could copy it.
+page news-outage news.example/dns-outage
+  title News: Websites hit by DNS attack
+  heading Major websites unreachable
+  | A provider of DNS, the internet's phone book, was flooded with traffic from a botnet called Mirai. The sites themselves were fine, but computers could not find them.
+  section What Mirai controlled
+  row Devices = Internet cameras, video recorders and home routers
+  row How it got in = Factory login names and passwords, left unchanged
+  row What they did = Sent a flood of traffic at the DNS provider
+  note None of the devices were Windows or Mac computers.
+attack botnet-ddos
+  | hacked cameras and routers
+  | one DNS provider flooded
+  | popular sites unreachable
+open news-outage
+
+step Where the botnet came from
+  look the camera's settings page: "Password unchanged since install"
+  | This is the kind of device Mirai took over. Its owner would see nothing wrong. Mirai tried about sixty factory logins such as admin and admin, and the camera let it in.
+  | Restarting the camera removed the bot, but with the same password it was back within minutes.
+page camera-admin cam-lobby.example/status
+  title Lobby camera: status
+  heading Lobby camera
+  | The web settings page of a small internet camera, as its owner would see it.
+  section Device status
+  row Firmware = 1.0.3 (2013)
+  row Remote access (telnet) = On
+  row Login = admin, password unchanged since install
+  row Uptime = 412 days
+  tone warn
+  button Change password
+  button Turn off remote access
+  button Restart
+open camera-admin
+
+lesson
+  | Change the factory password on every camera, router and smart device, and turn off remote access you do not use.
+  | Keep their firmware updated, and do not leave them reachable from the internet.
+  | When sites will not load but your connection looks fine, the fault may be far away. Waiting is usually the only fix.

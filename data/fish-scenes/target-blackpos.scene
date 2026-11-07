@@ -1,0 +1,138 @@
+# Target / BlackPOS (2013). Hackers phished an air-conditioning contractor, used its login to reach a retailer's network, and planted a card-stealing program on the tills.
+os windows
+about
+  | Illustration: the real BlackPOS ran on checkout tills, which have no desktop. Here a back-office PC stands in for the contractor's PC, the tills and the security console of a fictional retailer, Harbourline Stores.
+  | The attackers began with a phishing email to a supplier, not to the retailer. The supplier's stolen login opened the retailer's supplier portal, and from there the attackers reached the tills and copied about 40 million card numbers.
+
+# Step 1: the supplier's PC. A program dressed as a PDF. Windows hides the .exe.
+view scan-damaged message
+  title Document viewer
+  icon error
+  | The file is damaged and could not be opened.
+  button OK -> done primary
+
+program citadel shared-scan.pdf
+  publisher none
+  signed no
+  prompt open-warning
+  description Scanned document
+  process svchost32.exe
+  cpu 3
+  mem 31
+  parent explorer.exe
+  command C:\Users\Public\svchost32.exe
+  startup Windows Service Host C:\Users\Public\svchost32.exe
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  selfdelete
+  view scan-damaged
+
+step A phishing email to a supplier
+  look the attachment: shared-scan.pdf, with a PDF icon
+  | Harbourline Stores hires Coldair Mechanical to look after the heating and cooling in its shops. A Coldair clerk gets an email with a "scanned document". It looks like a PDF, but Windows hides the end of its name: it is really shared-scan.pdf.exe, a program.
+  | Training copy: this is the stand-in for the Citadel banking trojan. It cannot do anything real.
+file Downloads/shared-scan.pdf.exe
+  icon pdf
+  program citadel
+  size 212992
+mail scan
+  from Coldair Accounts <accounts@coldair-mech.example>
+  subject Shared document: site scan
+  attach Downloads/shared-scan.pdf.exe
+  | Hello,
+  |
+  | The site scan you asked for is attached.
+  |
+  | Coldair Mechanical
+open scan
+
+step The warning that was ignored
+  look the Open File - Security Warning: Publisher "Unknown Publisher", Type "Application"
+  when prompt citadel
+  | Opening the "PDF" makes Windows ask whether to run a program from an unknown publisher. A real PDF never asks this.
+  | The contractor's PC was only protected by a free scanner that is run by hand. Nothing watched it as it ran.
+open Downloads/shared-scan.pdf.exe
+
+step A "damaged file", and a quiet thief
+  look the error box, then Task Manager: svchost32.exe
+  when run citadel
+  | The error box is a decoy: the file was never a document. Behind it, Citadel copied itself, deleted the attachment and started stealing every saved login on the PC.
+  | One of those logins was Coldair's account on the retailer's supplier portal.
+answer run
+open taskmanager
+# The step is about this window: it comes to the front, as a new pop-up does.
+show scan-damaged
+
+step The supplier's login opens the portal
+  look the portal page: signed in as Coldair Mechanical, from an unusual address
+  | The attackers sign in to the retailer's portal as the contractor. Only a billing and project account, but the retailer's network let it reach far more than that.
+page portal portal.harbourline.example/suppliers
+  title Supplier portal: signed in as Coldair Mechanical
+  brand Harbourline Suppliers
+  heading Supplier portal
+  | Billing, project tracker and contract downloads for approved suppliers.
+  button Billing
+  button Project tracker
+  button Download contract
+  section Sign-in notice
+  tone warn
+  row Account = Coldair Mechanical
+  row Sign-in from = 203.0.113.45 (new country)
+  row Password = ••••••••••
+  note The real password was copied from the contractor's PC. Nobody was asked for a second proof of identity.
+open portal
+
+step The tills start copying card numbers
+  look Task Manager: POSWDS.exe, and the folder on the staging server
+  | From the portal the attackers moved across the network and installed a service on the tills. It reads the checkout program's memory, where each card number is briefly plain text, even though it travels encrypted.
+  | Every few hours it drops what it found into a file on a staging server inside the retailer, ready to be sent out.
+program poswds POSWDS
+  publisher none
+  signed no
+  process POSWDS.exe
+  cpu 18
+  mem 42
+  parent services.exe
+  command C:\Windows\System32\POSWDS.exe
+  startup Till Management Agent C:\Windows\System32\POSWDS.exe
+  location HKLM\SYSTEM\CurrentControlSet\Services\TillMgmtAgent
+launch poswds
+drive Staging server
+  kind share
+  as STAGING
+file STAGING/winxml.dll
+  hidden
+  size 9437184
+  | Training copy: stands in for the stolen card data.
+open taskmanager
+open STAGING
+
+step The alert nobody acted on
+  look the security console: High alert, "Escalated: no action", and the "Connection blocked" notification
+  | The retailer's security tool spotted the malware and raised an alert. It was passed on twice and still nobody removed it.
+  | The stolen card data went out to servers abroad. Here the connection is blocked.
+view soc-console panel
+  title Security console
+  app Threat monitor
+  publisher Harbourline Stores
+  icon warning
+  heading Alerts
+  section Open alerts
+  columns Severity | Alert | Hosts | Status
+  cells High | Malware.Binary: POSWDS.exe | 1,800 | Escalated: no action
+  cells Medium | Unusual FTP transfer from staging server | 1 | New
+  tone bad
+  note The alert was raised and sent to the security team. Nobody decided to act.
+  button Acknowledge -> none primary
+  button Escalate -> none
+  button Dismiss -> none
+show soc-console
+attack data-exfil
+  | dump copied to staging share
+  | sent out every few hours
+  | about 40 million cards
+block 203.0.113.60 21
+
+lesson
+  | A supplier's login is only as safe as the supplier's PC. Give suppliers access to one system, never the whole network, and ask for a second proof of identity.
+  | Run real-time antivirus on every PC. An alert is not protection until a person acts on it.
+  | Encrypt card data from the moment the card is read, so a memory scraper finds nothing.

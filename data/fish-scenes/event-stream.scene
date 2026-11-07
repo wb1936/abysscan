@@ -1,0 +1,132 @@
+# event-stream (2018). A popular open-source package was handed to a new maintainer, who added code to steal wallets.
+os macos
+about
+  | A developer installed a widely used package as usual. Its new maintainer had added a dependency (flatmap-stream) whose hidden code looked for one bitcoin wallet app and sent its keys away.
+  | Nothing ever appeared on the developer's screen, and nothing appeared for the wallet's users either. That is why it lasted for weeks.
+
+# The developer's Terminal. The desktop has no live shell, so this is a scripted console window.
+view npm-install console
+  title Terminal: wallet-app
+  app Terminal
+  size 640x360
+  line wallet-app % npm install event-stream
+  line
+  line added 3 packages, and audited 54 packages in 2s
+  line
+  line found 0 vulnerabilities
+  line wallet-app % npm ls flatmap-stream
+  line wallet-app 1.0.0 /Users/dana/wallet-app
+  line └─┬ event-stream 3.3.6
+  line   └── flatmap-stream 0.1.1
+  line wallet-app %
+
+# The build. The hidden code is encrypted and only wakes up inside the one wallet app it targets.
+view wallet-build console
+  title Terminal: wallet-app
+  app Terminal
+  size 640x360
+  line wallet-app % npm run build
+  line > wallet-app 1.0.0 build
+  line > node build.js
+  line
+  line bundling 212 modules...
+  line done in 6.4s
+  line wallet-app %
+
+# The wallet app that the build produces. Fictional stand-in for the real wallet that was targeted.
+view sample-wallet panel
+  title Sample Wallet
+  app Sample Wallet
+  publisher Example Wallet Team
+  size 520x340
+  heading Your wallet
+  icon money
+  section Balance
+  row Bitcoin = 0.00 BTC (training copy)
+  row Status = Synced
+  note The app looks and works normally. Its users cannot tell that the build carried hidden code.
+  button Send -> none
+  button Receive -> none
+  button Close -> close primary
+
+view npm-audit console
+  title Terminal: wallet-app
+  app Terminal
+  size 640x360
+  line wallet-app % npm audit
+  line # npm audit report
+  line
+  line flatmap-stream  *
+  line Severity: critical
+  line Malware in flatmap-stream
+  line fix available via `npm uninstall flatmap-stream`
+  line
+  line 1 critical severity vulnerability
+  line wallet-app %
+
+# The build tool. It starts with no prompt because Dana's own command launched it.
+program wallet-build node (wallet build)
+  publisher none
+  process node
+  cpu 34
+  mem 210
+  parent Terminal
+  command node build.js
+  view wallet-build
+
+step A routine install
+  look the Terminal: a normal "added 3 packages" and "found 0 vulnerabilities"
+  | Dana adds event-stream, a package that millions of projects use. The install looks exactly like every other install.
+  | The new line is at the bottom: npm ls shows flatmap-stream@0.1.1 hiding under event-stream. Nobody asked for it.
+show npm-install
+
+step One new name in the lockfile
+  look package-lock.txt: the added flatmap-stream lines
+  | The only trace is in the project files. A new maintainer took over event-stream and added flatmap-stream in version 3.3.6.
+  | The hidden part is an encrypted file inside flatmap-stream. Nobody reading the lockfile can see what it does.
+folder Documents/wallet-app
+file Documents/wallet-app/package-lock.txt
+  | "event-stream": {
+  |   "version": "3.3.6",
+  |   "requires": { "flatmap-stream": "0.1.1" }
+  | },
+  | + "flatmap-stream": {
+  | +   "version": "0.1.1",
+  | +   "resolved": "https://registry.example/flatmap-stream-0.1.1.tgz"
+  | + }
+open Documents/wallet-app/package-lock.txt
+
+step The build wakes the hidden code
+  look Activity Monitor: node, and the quiet build in Terminal
+  | When the wallet app is built, the encrypted code decrypts itself. It works only for this one wallet app, so every other project that used the package saw nothing.
+  | The build finishes with no warning. The only trace is a short burst of work by node.
+launch wallet-build
+open taskmanager
+attack supply-chain-update
+  | event-stream 3.3.6
+  | flatmap-stream 0.1.1
+  | the wallet app's build
+
+step The wallet looks normal, and sends keys away
+  look the "Connection blocked" notification, and the wallet window beside it
+  | The wallet's users see a normal app. The hidden code reads their private keys and sends them to the attackers. Here the connection is blocked.
+  | Only wallets holding a lot of bitcoin were targeted.
+show sample-wallet
+block copayapi.invalid 443
+
+step A warning, weeks later
+  look the mail from the wallet team, and npm audit in Terminal
+  | A developer who read the minified code reported it. The package was pulled, and the wallet team told its users to move their funds to a new wallet.
+  | npm audit now names flatmap-stream as malware.
+mail wallet-notice
+  from Wallet Security Team <security@wallet.example>
+  subject Move your funds to a new wallet
+  | Dear user,
+  | A hidden piece of code was found in an earlier version of our app. Please move your funds to a new wallet right away.
+  | (Fictional training copy.)
+show npm-audit
+open wallet-notice
+
+lesson
+  | Pin package versions and read what changes in your lockfile when a dependency updates, especially after a new maintainer takes over.
+  | An unexplained new dependency is worth a look before it ships. Run npm audit often.

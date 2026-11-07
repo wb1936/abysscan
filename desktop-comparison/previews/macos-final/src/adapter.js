@@ -17,7 +17,7 @@
     files: 'finder', browser: 'safari', mail: 'mail', messages: 'messages', mfa: 'authenticator', updates: 'softwareupdate',
     settings: 'settings', terminal: 'terminal', notes: 'notes', texteditor: 'textedit', calendar: 'calendar', reminders: 'reminders',
     contacts: 'contacts', photos: 'photos', media: 'music', calculator: 'calculator', clock: 'clock', store: 'appstore',
-    taskmanager: 'activitymonitor', stickies: 'stickies', whiteboard: 'freeform',
+    taskmanager: 'activitymonitor', stickies: 'stickies', whiteboard: 'freeform', program: 'oceanprogram',
   });
   const COMPANIONS = Object.freeze({ preview: 'photos', quicktime: 'media' });
   const CANONICAL = Object.freeze({ ...Object.fromEntries(Object.entries(NATIVE).map(([canonical, native]) => [native, canonical])), ...COMPANIONS });
@@ -192,7 +192,8 @@
 
   // ---- installed apps, dock ----
   function nativeInstalled(next) {
-    const set = new Set(['launchpad']);
+    // The program window (a system app, never in world.installed) can always open.
+    const set = new Set(['launchpad', 'oceanprogram']);
     for (const app of next.installed) set.add(NATIVE[app]);
     for (const [native, canonical] of Object.entries(COMPANIONS)) if (next.installed.includes(canonical)) set.add(native);
     return set;
@@ -229,6 +230,7 @@
       const converted = { id: item.id, parentId: item.id === 'home' ? 'users' : item.parentId, name: item.name, kind: item.kind,
         mime: item.mime ?? undefined, created: time, modified: time, trashed: item.trashed };
       if (item.encrypted) converted.encrypted = true;
+      if (item.hidden) converted.hidden = true;
       if (content?.text !== undefined) converted.content = content.text;
       if (content?.asset) converted.assetUrl = assetUrl(content.asset) ?? './photo-1.jpg';
       if (item.kind === 'app') {
@@ -272,7 +274,15 @@
     if (payload?.fileId) return { fileId: payload.fileId, path: fs.pathOf(payload.fileId) };
     if (payload?.messageId) return { messageId: payload.messageId };
     if (payload?.url) return { url: payload.url };
+    if (payload?.view) return programPayload(payload);
     return undefined;
+  }
+  // A program window's payload, exactly as the world has it: { view, page? }.
+  function programPayload(payload) {
+    return payload.page === undefined ? { view: payload.view } : { view: payload.view, page: payload.page };
+  }
+  function programTitle(win) {
+    return world?.data.views?.[win.payload?.view]?.title ?? 'Program';
   }
   function nativeAppFor(win) {
     const file = win.payload?.fileId ? world.fs.nodes[win.payload.fileId] : null;
@@ -326,6 +336,7 @@
           const opened = M.open(nativeAppFor(win), nativePayload(win));
           if (!opened || mapped().has(opened)) continue;
           nativeId = opened;
+          if (win.app === 'program') M.wins.setState({ windows: { ...store().windows, [opened]: { ...store().windows[opened], title: programTitle(win) } } });
         }
         winMap.set(win.id, nativeId);
       }
@@ -339,9 +350,14 @@
       if (mailWin && (mailWin.payload?.messageId ?? null) !== (messageId ?? null)) {
         M.wins.setState({ windows: { ...store().windows, [mailWin.id]: { ...mailWin, payload: nativePayload(win) } } });
       }
+      // A program window turns the page in place (the component reads its native payload).
+      const programWin = win.app === 'program' && store().windows[winMap.get(win.id)];
+      if (programWin && (!same(programWin.payload, nativePayload(win)) || programWin.title !== programTitle(win))) {
+        M.wins.setState({ windows: { ...store().windows, [programWin.id]: { ...programWin, payload: nativePayload(win), title: programTitle(win) } } });
+      }
       // A reused window whose payload changed: point the running app at the new item.
       if ((before && !same(before.payload, win.payload)) || adoptedOther) {
-        if (win.app !== 'mail') {
+        if (win.app !== 'mail' && win.app !== 'program') {
           closedByWorld.add(nativeId);
           store().close(nativeId);
           const reopened = M.open(nativeAppFor(win), nativePayload(win));
@@ -874,6 +890,13 @@
       applyBindings(next, prev);
       applyOverlays(next, prev);
       applyNotifications(next, prev);
+      applyDialogs(next);
+      // The menu bar and Activity Monitor name a program window by its program ("Wana Decrypt0r 2.0"), as macOS does.
+      {
+        const top = [...(next.order ?? [])].reverse().map(id => next.windows.find(win => win.id === id)).find(win => win?.app === 'program');
+        const view = top && next.data.views?.[top.payload?.view];
+        window.__oceanProgramName = (view?.app || view?.title || 'Program').slice(0, 40);
+      }
       base = nativeBaseline();
       sentSinceApply.clear();
       // A Safari window adopted from a native open reports its tabs once (the world had none for it yet).
@@ -1083,8 +1106,18 @@
     if (typeof payload?.fileId === 'string' && world.fs.nodes[payload.fileId]?.kind === 'file') return { fileId: payload.fileId };
     if (typeof payload?.messageId === 'string' && world.data.mail.messages.some(item => item.id === payload.messageId)) return { messageId: payload.messageId };
     if (typeof payload?.url === 'string' && /^scene:[a-z0-9-]{1,40}$/.test(payload.url)) return { url: payload.url };
+    if (native.appId === 'oceanprogram' && typeof payload?.view === 'string' && world.data.views?.[payload.view]) return programPayload(payload);
     return undefined;
   }
+  // Activity Monitor's Inspect window: a scene process's parent, command, network and publisher (PROGRAMS.md).
+  window.__oceanProcRows = proc => {
+    const item = proc?.kind === 'scene' ? world?.data.processes?.find(entry => entry.id === proc.sceneId) : null;
+    if (!item) return [];
+    return [['Parent Process', item.parent], ['Command', item.command], ['Network', item.net], ['Publisher', item.publisher ?? 'Unknown publisher']]
+      .filter(([, value]) => value);
+  };
+  // The world window a native window shows (program windows send view-action with it).
+  window.__oceanWorldWindowId = nativeId => worldWindow(nativeId)?.id ?? null;
   function watchWindows() {
     M.wins.subscribe((state, prev) => {
       if (applying || !world) return;
@@ -1432,17 +1465,48 @@
     sceneChoice('follow-link', 'mail', id);
     if (isInstalledCanonical('browser')) emit({ kind: 'open-app', app: 'browser', payload: { url: message.link } });
   };
+  // Opening an attachment goes through the OS, as on Windows: programs prompt and run, PDFs open read-only, locked or
+  // unknown files cannot open (world-model openFile).
   window.__oceanOpenAttachment = (id, fileId) => {
     const node = world?.fs.nodes[fileId];
     if (!node) return;
     sceneChoice('download', 'mail', id);
-    const app = /^image\//.test(node.mime ?? '') ? 'photos' : 'texteditor';
-    if (isInstalledCanonical(app)) emit({ kind: 'open-app', app, payload: { fileId } });
+    emit({ kind: 'open-file', fileId });
+  };
+  // Finder and desktop double-clicks on a world file (the bundle's open function asks this first). Folders and
+  // "Open With" stay native.
+  window.__oceanOpenFile = fileId => {
+    if (!world || world.phase !== 'desktop' || world.fs.nodes[fileId]?.kind !== 'file') return false;
+    sceneChoice('run-file', 'files', fileId);
+    emit({ kind: 'open-file', fileId });
+    return true;
+  };
+  // Get Info on a world file opens the shared Properties dialog (type, publisher, signature, hidden extension).
+  window.__oceanGetInfo = fileId => {
+    if (!world || world.fs.nodes[fileId]?.kind !== 'file') return false;
+    emit({ kind: 'file-properties', fileId });
+    return true;
+  };
+  // The Finder and desktop icon for a world file or archive folder: the shared type icon (a disguised file shows its
+  // disguise). Images keep their native thumbnail; ordinary folders and apps keep theirs.
+  window.__oceanFileIconUrl = id => {
+    const node = world?.fs.nodes[id];
+    const UI = window.OceanProgramUI;
+    if (!node || !UI) return null;
+    if (node.kind === 'folder' && !node.archive) return null;
+    if (node.kind !== 'file' && node.kind !== 'folder') return null;
+    const type = WM.iconTypeOf(node);
+    if (node.kind === 'file' && !node.icon && type === 'image') return null;
+    // The padlock badge for an encrypted file is the bundle's own (make-macos-final.mjs).
+    return UI.fileIcon(type, 'macos');
   };
   // The page a new Safari tab opens (data.web.homepage), else undefined for the start page.
   window.__oceanHomepage = () => world?.data.web?.homepage;
   // Safari's scene:<id> page: the scene-provided data.web page (brand, display URL, heading, body, choice buttons;
   // no inputs, no frames), else a neutral placeholder. Choice buttons are explicit scene choices.
+  const proceededPages = new Set();
+  // Finder View > Show All Filename Extensions: the shared setting both desktops honour (Explorer shows it too).
+  window.__oceanToggleExtensions = () => emit({ kind: 'set-sys', patch: { showExtensions: !world?.sys.showExtensions } });
   window.__oceanScenePage = (url, jsx) => {
     const page = world?.data.web?.pages[url.slice(6)];
     if (!page) {
@@ -1458,7 +1522,18 @@
         : { padding: '8px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, background: '#0A64D8', color: '#fff' },
       children: choice.label,
     }, choice.choiceId);
-    return jsx.jsx('div', { className: 'w-full h-full overflow-auto', style: { background: '#F5F6F8', color: '#1D1D1F' }, children: jsx.jsxs('div', { style: { maxWidth: 540, margin: '40px auto', background: '#fff', borderRadius: 14, boxShadow: '0 6px 24px rgba(0,0,0,0.08)', overflow: 'hidden' }, children: [
+    // Shared page parts (PROGRAMS.md §3b), drawn by OceanProgramUI as on Windows. Proceeding past a warning is per view.
+    const dark = world?.sys.theme === 'dark';
+    const part = (name, extra = {}, onProceed) => jsx.jsx('div', { 'data-testid': `page-${name}`, ...extra, ref: el => { if (el && window.OceanProgramUI) {
+      const key = JSON.stringify([name, page, dark]);
+      if (el.dataset.key !== key) { el.dataset.key = key; window.OceanProgramUI.renderPagePart(el, name, { page, os: 'macos', dark }, onProceed); }
+    } } }, name);
+    const pageId = url.slice(6);
+    // The warning covers the page until the trainee chooses to visit it; it then hides itself (no re-render needed).
+    const warning = page.warning && !proceededPages.has(pageId) && part('warning', { style: { position: 'absolute', inset: 0, overflow: 'auto', zIndex: 2,
+      background: dark ? '#1E1E1E' : '#fff', color: dark ? '#F5F5F7' : '#1D1D1F' } }, function () { proceededPages.add(pageId); document.querySelectorAll(`[data-warning-page="${pageId}"]`).forEach(el => { el.hidden = true; }); });
+    return jsx.jsxs('div', { className: 'w-full h-full overflow-auto', style: { background: '#F5F6F8', color: '#1D1D1F', position: 'relative' }, children: [warning && jsx.jsx('div', { 'data-warning-page': pageId, style: { position: 'absolute', inset: 0, zIndex: 2 }, children: warning }), jsx.jsxs('div', { style: { maxWidth: 540, margin: '40px auto', background: '#fff', borderRadius: 14, boxShadow: '0 6px 24px rgba(0,0,0,0.08)', overflow: 'hidden' }, children: [
+      (page.toolbars || page.issuer) && part('top'),
       jsx.jsxs('div', { style: { display: 'flex', alignItems: 'center', gap: 10, padding: '12px 28px', background: '#1D3557', color: '#fff' }, children: [
         jsx.jsx('div', { style: { fontSize: 15, fontWeight: 700, flex: 1 }, children: page.brand ?? page.title }),
         page.insecure && jsx.jsx('div', { style: { fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 6, background: '#FF3B30' }, children: 'Not Secure' }),
@@ -1467,9 +1542,10 @@
         jsx.jsx('div', { style: { fontSize: 11, color: '#6E6E73', marginBottom: 6 }, children: page.url }),
         jsx.jsx('div', { style: { fontSize: 22, fontWeight: 600, marginBottom: 12 }, children: page.heading ?? page.title }),
         ...page.body.split(/\n{2,}/).map((text, index) => jsx.jsx('p', { style: { fontSize: 14, lineHeight: 1.5, margin: '0 0 12px', whiteSpace: 'pre-wrap' }, children: text }, index)),
+        page.sections && part('sections'),
         jsx.jsx('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }, children: page.choices.map(button) }),
       ] }),
-    ] }) });
+    ] })] });
   };
 
   // ---- transport ----
@@ -1497,6 +1573,49 @@
     adapter.ready.then(() => port.postMessage({ type: 'ready', version: 3, shell: 'macos', apps: [...WM.CANONICAL_APPS] }));
   });
   window.addEventListener('pagehide', () => port?.close(), { once: true });
+  // ---- dialogs (world.dialogs): Gatekeeper, the auth sheet, XProtect, Get Info and the rest, drawn by OceanProgramUI ----
+  // Like the Windows shell, nothing here keeps state the world does not have: the layer is redrawn from world.dialogs.
+  let dialogLayer = null;
+  let dialogKey = '';
+  function applyDialogs(next) {
+    const UI = window.OceanProgramUI;
+    if (!UI) return;
+    const dialogs = next.phase === 'desktop' ? next.dialogs ?? [] : [];
+    const dark = next.sys.theme === 'dark';
+    const key = json([dialogs, dark, dialogs.map(d => [d.fileId ? next.fs.nodes[d.fileId] : null, d.programId ? next.data.programs?.[d.programId] : null])]);
+    if (key === dialogKey) return;
+    dialogKey = key;
+    if (!dialogLayer) {
+      UI.injectStyles(document);
+      dialogLayer = document.createElement('div');
+      dialogLayer.className = 'oceanDialogs';
+      dialogLayer.setAttribute('data-testid', 'dialogs');
+      dialogLayer.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:none';
+      document.body.appendChild(dialogLayer);
+    }
+    dialogLayer.replaceChildren();
+    if (!dialogs.length) return;
+    const top = dialogs[dialogs.length - 1];
+    const frame = UI.dialogFrame(top);
+    if (frame.modal) {
+      const backdrop = document.createElement('div');
+      backdrop.style.cssText = `position:absolute;inset:0;pointer-events:auto;background:${frame.dim ? 'rgba(0,0,0,0.45)' : 'transparent'}`;
+      dialogLayer.appendChild(backdrop);
+    }
+    for (const dialog of dialogs) {
+      const slot = document.createElement('div');
+      slot.dataset.dialog = dialog.kind;
+      slot.dataset.top = String(dialog === top);
+      slot.style.cssText = UI.dialogFrame(dialog).corner
+        ? 'position:absolute;right:16px;top:40px;pointer-events:auto'
+        : 'position:absolute;left:50%;top:22%;transform:translateX(-50%);pointer-events:auto';
+      const inner = document.createElement('div');
+      slot.appendChild(inner);
+      dialogLayer.appendChild(slot);
+      UI.renderDialog(inner, { dialog, world: next, os: 'macos', dark }, answer => emit({ kind: 'dialog-answer', id: dialog.id, answer }));
+    }
+  }
+
   // The first apply can run before a sandboxed frame has its size, and the host can resize the frame: desktop icons
   // and window frames follow the new work area.
   window.addEventListener('resize', () => {

@@ -1,0 +1,105 @@
+# Stuxnet (2010). A worm that spread on USB sticks with no click and quietly sabotaged industrial machines.
+os windows
+about
+  | Stuxnet spread on USB sticks. Windows only had to draw the icons of some shortcut files for it to get in, with no click and no warning.
+  | It then hid behind drivers that looked trusted, and its target was industrial control equipment that kept showing normal values.
+
+# The malware's loader: it ran when Windows drew the shortcut icons. No prompt, no window.
+program stuxnet-loader Shortcut icon loader
+  publisher none
+  process lsass.exe
+  cpu 1
+  mem 14
+  parent wininit.exe
+  command C:\Windows\System32\lsass.exe
+
+# The drivers wore a valid signature, taken from a real company. The publisher below is a fictional stand-in.
+program stuxnet-driver mrxcls.sys
+  publisher Realtec Semiconductor Corp.
+  signed yes
+  startup MRxCls system32\drivers\mrxcls.sys
+  location HKLM\SYSTEM\CurrentControlSet\Services\MRxCls
+
+view plant panel
+  title Plant Control: Cascade 3
+  app Plant Control
+  publisher Northwind Industrial Systems
+  size 640x420
+  heading Centrifuge hall: all systems normal
+  icon shield-ok
+  section Operator display
+  tone good
+  row Cascade 3 speed = 1,064 Hz
+  row Vibration = normal
+  row Status = NORMAL, all green
+  progress 100
+  section What the machines were really doing
+  tone bad
+  row Speed requested = changed every few weeks, far from normal
+  row Shown to the operator = a recording of old, normal values
+  note In 2010 the operator could not see this. The screen replayed normal readings while the machines were damaged.
+  button Close -> close primary
+
+step A USB stick is plugged in
+  look the new drive USB DRIVE in the file list, and its AutoPlay box
+  | Dana plugs in a USB stick that a colleague found. It holds four shortcut files and two hidden files.
+  | The shortcuts look ordinary. The hidden files are the real malware.
+drive USB DRIVE
+  kind usb
+  as USB
+file USB/Copy of Shortcut to.lnk
+  icon shortcut
+  size 4171
+file USB/Copy of Copy of Shortcut to.lnk
+  icon shortcut
+  size 4171
+file USB/Copy of Copy of Copy of Shortcut to.lnk
+  icon shortcut
+  size 4171
+file USB/Copy of Copy of Copy of Copy of Shortcut to.lnk
+  icon shortcut
+  size 4171
+file USB/~WTR4132.tmp
+  hidden
+  size 25720
+file USB/~WTR4141.tmp
+  hidden
+  size 515072
+dialog autoplay USB
+  option Open folder to view files -> open:files
+  option Do nothing -> close
+open USB
+
+step Opening the folder is the infection
+  look the Task Manager entry lsass.exe, and the notification
+  | Nobody clicked a shortcut. To show the icons, Windows read a crafted shortcut that loaded the hidden file ~WTR4141.tmp, and the malware ran.
+  | There was no warning, no window and no prompt. Turn on Hidden items in File Explorer to see the two files.
+launch stuxnet-loader
+notify files USB DRIVE (E:) opened
+  | Windows drew the shortcut icons. Nothing else is visible.
+open taskmanager
+
+step Drivers that look trusted
+  look the Properties of mrxcls.sys: the publisher and the signature
+  | Stuxnet installed two drivers, mrxcls.sys and mrxnet.sys, to hide its files. They carried valid digital signatures stolen from real hardware makers.
+  | Windows trusted them and loaded them at every start. A valid signature proves who signed a file, not that the file is safe.
+folder Documents/drivers
+file Documents/drivers/mrxcls.sys
+  program stuxnet-driver
+  size 19840
+file Documents/drivers/mrxnet.sys
+  program stuxnet-driver
+  size 17160
+startup MRxNet system32\drivers\mrxnet.sys
+  location HKLM\SYSTEM\CurrentControlSet\Services\MRxNet
+dialog properties Documents/drivers/mrxcls.sys
+
+step The screen says everything is fine
+  look the Plant Control window: green status, and the grey box below it
+  | Its real target was industrial machines run from a control PC like this one. Stuxnet replaced a file on that PC so the screen showed old, normal readings while it changed how fast the machines ran.
+  | The lesson is that a calm screen is not proof that all is well.
+show plant
+
+lesson
+  | Treat every USB stick you did not buy as untrusted, and keep Windows updated: the shortcut flaw was fixed by a 2010 update.
+  | A signed driver is not a safe driver. Control systems should sit on their own network, and an operator should have a second way to check what the machines are doing.

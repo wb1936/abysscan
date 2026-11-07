@@ -1,0 +1,146 @@
+# Hotbar (2001-2008). Free browser skins and email smileys, paid for by a toolbar that watched browsing and showed ads.
+os windows
+about
+  | Hotbar offered free skins for the browser and smileys for email. It came in a setup program that quietly added a toolbar to the browser and to the mail program.
+  | The toolbar watched what you searched for and showed pop-up ads to match. Adware: it did not destroy anything, but it spied on browsing and could not be removed easily.
+
+# The setup wizard. Offers are pre-ticked and the small print is on page 2.
+view hotbar-setup wizard
+  title Smiley Bar Setup
+  app Smiley Bar Setup
+  publisher Skinworks Media Ltd
+  accent #e0457b
+  page Welcome
+  icon program
+  heading Add smileys and skins to your mail
+  | This will install Smiley Bar, with hundreds of free smileys and skins for your browser and email.
+  | Click Next to continue.
+  button Cancel -> close
+  button Next -> next primary
+  page Licence agreement
+  icon info
+  heading Please read the licence
+  | By installing, you agree that Smiley Bar may show you advertising and may record the web sites you visit and the words you search for, to choose ads for you.
+  | Nearly nobody scrolled to this text.
+  button Back -> back
+  button Cancel -> close
+  button I agree -> next primary
+  page Choose your options
+  icon gear
+  heading Smiley Bar will be set up for you
+  section Selected for you
+  check [x] Add the Smiley Bar toolbar to my browser
+  check [x] Add the Smiley Bar button to my mail program
+  check [x] Show me special offers while I browse
+  check [x] Start Smiley Bar with Windows
+  note All four boxes were ticked for you. Clearing them is possible, but the wizard does not say so.
+  button Back -> back
+  button Install -> next primary
+  page Installing
+  icon program
+  heading Smiley Bar is installed
+  section Done
+  progress 100
+  | Open your browser or your mail program to see your new toolbar.
+  button Finish -> done primary
+
+# A pop-up ad, shown while the trainee browses.
+view hotbar-popup panel
+  title Special offer
+  app Internet ad
+  accent #e0457b
+  icon money
+  heading You are today's lucky visitor!
+  | Claim your free holiday voucher now. This ad was chosen because of the words Dana searched for.
+  section Why am I seeing this?
+  note Smiley Bar recorded Dana's searches and sent them to an ad company, which picked this ad.
+  button Claim now -> none primary
+  button Close -> close
+
+program hotbar Smiley Bar setup
+  publisher Skinworks Media Ltd
+  signed no
+  prompt open-warning
+  description Smiley Bar installer
+  process hotbar.exe
+  cpu 3
+  mem 21
+  parent explorer.exe
+  command C:\Program Files\Smiley Bar\hotbar.exe
+  startup Smiley Bar "C:\Program Files\Smiley Bar\hotbar.exe" /tray
+  location HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  view hotbar-setup
+
+step Free smileys for your email
+  look the mail from a friend, and the "Get it free" offer
+  | A friend's mail says "try these free smileys" and links to a page offering skins for the browser and smileys for email.
+  | The offer is real and the smileys are pretty. The price is hidden in the setup program.
+page skins smiley-skins.example
+  title Free browser skins and smileys
+  heading Make your browser and your mail fun!
+  | Hundreds of free skins and smileys. One click and they are yours.
+  button Get it free
+mail smileys
+  from Jo Hartley <jo.hartley@friends-mail.example>
+  subject Look at these free smileys!
+  link skins
+  | Hi Dana,
+  |
+  | I put these smileys in my mail and they are great. They are free, you only need to click the link.
+  |
+  | Jo
+open smileys
+
+step Opening the setup program
+  look the Open File - Security Warning: Publisher "Skinworks Media Ltd", Type "Application"
+  when prompt hotbar
+  | The download is a setup program, not a picture pack. Windows asks whether to run it.
+  | The publisher is a real company, so many people clicked Run without a second thought.
+file Downloads/smiley-bar-setup.exe
+  program hotbar
+  size 1843200
+open Downloads/smiley-bar-setup.exe
+
+step The wizard with the boxes already ticked
+  look the setup wizard: licence page and pre-ticked options
+  when run hotbar
+  | The wizard asks for a click on "I agree", and the licence says ads and tracking. Then it shows four options, all already ticked.
+  | Dana clicks Next, Next, Install. The toolbar goes into the browser and the mail program.
+answer run
+press hotbar-setup next
+press hotbar-setup next
+
+step A toolbar and ads that fit the searches
+  look the toolbar above the page, the ads in the page, and the pop-up
+  | A toolbar now sits at the top of the browser, with a search box and a row of smiley buttons. Ads appear inside web pages and in pop-ups.
+  | Every ad matches the words Dana searched for.
+page news daily-news.example
+  title Daily News
+  heading Today's headlines
+  toolbar Smiley Bar
+  | Storm brings heavy rain to the coast. Local team wins the cup.
+  section Sponsored by Smiley Bar
+  tone injected
+  item Holiday deals picked for you
+  item Cheap flights from Dana's last search
+  note These ads are not from the news site. The toolbar added them to the page.
+open news
+show hotbar-popup
+
+step It starts with Windows and watches
+  look hotbar.exe in Task Manager, and the notification
+  | Smiley Bar starts every time Windows does and keeps running. It records the pages Dana visits and the words she types, and sends them out.
+  | There is no big warning. The only sign is a slower browser and more pop-ups.
+attack spyware-surveillance
+  | the browser
+  | the mail
+  | what Dana types
+  | matching ads
+open taskmanager
+notify browser Smiley Bar toolbar added
+  | A new toolbar was added to your browser and your mail. Ads now appear based on what you type.
+
+lesson
+  | Free skins, smileys and cursors are often paid for by adware. Ask who pays for it.
+  | Read the licence page of any setup program, and clear every ticked box you did not choose.
+  | If a toolbar appears that you did not ask for, uninstall it in Settings, then Apps.

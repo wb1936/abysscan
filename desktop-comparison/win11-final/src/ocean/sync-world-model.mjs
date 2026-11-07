@@ -9,6 +9,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const project = resolve(here, "../../../..");
 const pairs = [
   [resolve(project, "ui/desktop/world-model.js"), resolve(here, "world-model.js")],
+  [resolve(project, "ui/desktop/program-ui.js"), resolve(here, "program-ui.js")],
   [resolve(project, "data/desktop-world-seed.json"), resolve(here, "../containers/applications/apps/ocean/world-seed.json")],
 ];
 const check = process.argv.includes("--check");

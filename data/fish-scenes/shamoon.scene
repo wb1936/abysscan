@@ -1,0 +1,102 @@
+# Shamoon (August 2012). A wiper: it destroyed the files on tens of thousands of company PCs in one morning.
+os windows
+about
+  | Shamoon spread inside a company network and, at a set time, overwrote the files and the start of the disk.
+  | Nobody opened an attachment: an attacker with stolen admin rights pushed it onto each PC.
+
+# The first piece. It installs as a Windows-sounding service and then waits for its set time.
+program shamoon-dropper Distributed Link Tracking Server
+  publisher none
+  description Distributed Link Tracking Server (fake)
+  process trksrv.exe
+  cpu 1
+  mem 14
+  parent services.exe
+  command C:\Windows\System32\trksrv.exe
+  startup TrkSvr C:\Windows\System32\trksrv.exe
+  location HKLM\SYSTEM\CurrentControlSet\Services\TrkSvr
+  notify taskmanager New service installed: TrkSvr
+  | A service named "Distributed Link Tracking Server" now starts with Windows. No window opened.
+
+# The second piece, run when the set time arrives. It does the damage with a raw-disk driver.
+program shamoon-wiper Network initialisation
+  publisher none
+  description netinit.exe, the wiper
+  process netinit.exe
+  cpu 78
+  mem 52
+  parent trksrv.exe
+  command C:\Windows\System32\netinit.exe
+  net 192.0.2.31:445
+
+# The last screen: the PC restarts and the disk no longer starts Windows.
+view shamoon-boot screen
+  title Restarting
+  fullscreen
+  bg #000000
+  fg #c0c0c0
+  | Operating system not found.
+  | Reboot and select the proper boot device, or insert boot media and press a key.
+  | (Shamoon overwrote the start of the disk, so Windows cannot start.)
+  button Back to the desktop -> close primary
+
+step A service with a Windows name
+  look Task Manager: trksrv.exe, and the start-up entry TrkSvr
+  | Months before, the attackers had stolen admin passwords. They copied Shamoon to each PC over the network and started it with no click from the user.
+  | It installs a service called TrkSvr, "Distributed Link Tracking Server". That is a real Windows name, so it does not look odd in a list.
+  | It does nothing yet. It waits for 11:08 on 15 August 2012: a logic bomb.
+attack network-worm
+  | admin share
+  | copy trksrv.exe
+  | start service
+  | wait for 11:08
+launch shamoon-dropper
+run netinit.exe
+  cpu 1
+  mem 9
+  parent trksrv.exe
+  command C:\Windows\System32\netinit.exe
+  net 192.0.2.31:445
+open taskmanager
+block 192.0.2.31 445
+
+step At 11:08 the files are overwritten
+  look Documents: every file is 192 KB and will not open
+  | The clock reaches the set time. A second program, netinit.exe, uses a disk driver to overwrite the files with a piece of one picture.
+  | The names stay the same, so nothing looks missing. But every file is now the same size and cannot be opened. This is not ransomware: there is no key and no demand.
+launch shamoon-wiper
+encrypt Documents
+encrypt Pictures
+encrypt Desktop
+file Documents/Q3-report.docx
+  size 196608
+  icon image
+file Documents/budget.xlsx
+  size 196608
+  icon image
+file Documents/notes.txt
+  size 196608
+  icon image
+file Documents/photos-list.csv
+  size 196608
+  icon image
+file Pictures/holiday-01.png
+  size 196608
+file Pictures/holiday-02.png
+  size 196608
+file Desktop/todo.txt
+  size 196608
+  icon image
+notify files Files overwritten
+  | 3 folders. Same names, same size, no readable content. There is no copy to restore on this PC.
+open Documents
+
+step The PC no longer starts
+  look the black screen
+  | Last, the driver overwrote the start of the disk, then restarted the PC. The screen goes black with a plain text line from the PC's firmware.
+  | There is no note and no countdown. Windows is gone, and tens of thousands of PCs had to be replaced.
+show shamoon-boot
+
+lesson
+  | A wiper cannot be undone, so only backups kept offline help. A copy on the same network is wiped with the rest.
+  | Limit admin rights on the network, so one stolen account cannot reach every PC. Watch for a service or file with a Windows-sounding name in the wrong place.

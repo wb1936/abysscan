@@ -1,0 +1,91 @@
+# British Airways / Magecart (2018). About 22 lines of script on the real checkout page sent card details to a lookalike site.
+os windows
+about
+  | Nothing ran on the customer's computer and the page looked normal. Attackers had changed a script on the airline's own website, so every card entered at checkout was also sent to their lookalike domain.
+
+step A normal checkout page
+  look the address bar and padlock: the airline's real site, with a valid certificate
+  | Dana books a flight on the airline's own website. The address is right, the padlock is valid and the page looks normal.
+  | The card boxes here are only drawn for the illustration: you cannot type into them.
+page checkout airline.example/booking/payment
+  title Payment: Airline
+  brand Airline
+  heading Pay for your booking
+  issuer Airline Secure CA
+  | London to Lisbon · 1 adult · 184.20 GBP
+  section Card details
+  row Name on card = Dana Okafor
+  row Card number = •••• •••• •••• 0002
+  row Expiry date = ••/••
+  row Security code = •••
+  note Shown as text only. A real checkout has these boxes too, and so does the skimmer's copy.
+  button Pay now
+open checkout
+
+step The page is the same, but the card goes twice
+  look the confirmation page, then the network list: a second request to airline-cdn.invalid
+  when choose checkout
+  | The attackers had changed about 22 lines in a script the airline already served. When Dana presses Pay now, the script copies the card boxes and sends them to a lookalike domain.
+  | The payment still works and the page looks normal, so Dana sees nothing wrong. Here the copy is blocked. Hundreds of thousands of cards were taken this way.
+page confirmed airline.example/booking/confirmed
+  title Booking confirmed: Airline
+  brand Airline
+  heading Payment received
+  issuer Airline Secure CA
+  | Your booking is confirmed. Thank you for flying with us.
+  | London to Lisbon · 1 adult · 184.20 GBP
+view page-network console
+  title Developer tools: Network (training view)
+  app Browser
+  line GET airline.example/booking/payment 200
+  line GET airline.example/scripts/lib.min.js 200 (modified: 22 lines added)
+  line POST airline.example/api/pay 200 (the real payment)
+  line POST airline-cdn.invalid/collect (a second copy of the card boxes, blocked)
+open confirmed
+show page-network
+attack data-exfil
+  | card number
+  | expiry date
+  | security code
+  | to airline-cdn.invalid
+block airline-cdn.invalid 443
+
+step Weeks later: the breach notice
+  look the email from the airline
+  | The airline found the change and told customers weeks later. The email says card details may have been taken and tells them to contact their bank.
+page statement bank.example/statements
+  title Card statement
+  brand Bank
+  heading Recent card payments
+  | Two payments here are not Dana's.
+  section Statement
+  columns Date | Shop | Amount
+  cells 04 Sep | Airline | 184.20 GBP
+  cells 06 Sep | Gadget Mart (unknown) | 412.00 GBP
+  cells 06 Sep | Prepaid Cards Online (unknown) | 250.00 GBP
+  note Dana did not make the last two payments.
+  button Report as fraud
+  button Freeze card
+mail breach-notice
+  from Airline Customer Care <care@airline.example>
+  subject Important: your payment card details may have been stolen
+  folder inbox
+  link statement
+  | Dear customer,
+  |
+  | Between 21 August and 5 September, card details entered on our website and app may have been taken. This included name, address, card number, expiry date and security code.
+  |
+  | Please check your statements and contact your bank or card issuer.
+  |
+  | Airline Customer Care
+open breach-notice
+
+step Check the statement
+  look the two unknown payments
+  | Dana opens her card statement. Two payments are not hers: the thieves tried the stolen card straight away.
+  | Reporting them quickly lets the bank block the card and refund the payments.
+open statement
+
+lesson
+  | This attack needed no mistake from the customer: the page, the address and the padlock were all genuine. Check your card statements often, and use one-time or virtual card numbers where you can.
+  | Report unknown payments to your bank quickly. Websites can protect customers by listing the scripts they load and checking them with Subresource Integrity and a Content-Security-Policy.
