@@ -29,4 +29,4 @@ Abysscan is the product; "The Abyss" is the name of the interactive ocean experi
 - Uploaded files: no copy, name or hash kept; sample and containers deleted and confirmed absent; deletion recorded in a receipt; reports expire after one hour.
 - Upload limits: 100 MB per file (over 10 MB static-only), 50 files per archive, 3 uploads per connection per hour; uploads require a login.
 - Self-hosting: deploy/vm kit for Ubuntu 24.04; about 4 vCPU / 8 GB RAM for uploads.
-- Source: https://github.com/dev-willbird1936/abysscan
+- Source: https://github.com/wb1936/abysscan
