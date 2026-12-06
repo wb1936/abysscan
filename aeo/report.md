@@ -39,9 +39,8 @@ Top third-party sources cited: github.com (15), reversinglabs.com (8), docs.flar
 ## Site check (site_check.py, live)
 
 - All AI crawlers fetch the homepage 200 (OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot/‑User, ClaudeBot/‑User, Googlebot, Bingbot, Meta-ExternalAgent): **no blocks**.
-- Homepage static text: **1,885 chars** (the ocean is JS-rendered); no canonical; no JSON-LD (fixed today in source, pending deploy).
-- No `/pricing` (fixed today in source, pending deploy). Sitemap has no lastmod (fixed today, pending deploy). robots.txt served with literal `\n` (fixed today in source, pending deploy).
-- No llms.txt existed (added today, pending deploy).
+- Homepage static text: **1,885 chars** (the ocean is JS-rendered); no canonical; no JSON-LD. All fixed and deployed 2026-12-06: canonical + JSON-LD live, static facts block on the homepage (3,561 chars of static text now), robots.txt fixed, `/pricing` live, sitemap with lastmod, `/llms.txt` live.
+- Audit snapshot above (1,885 chars, no canonical) is the pre-deploy state, kept for the record.
 
 ## Ranked fix list
 

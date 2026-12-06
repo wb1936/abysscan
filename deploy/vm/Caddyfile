@@ -77,6 +77,11 @@ __PUBLIC_HOST__ {
 		header Content-Type "text/plain; charset=utf-8"
 		file_server
 	}
+	handle /google*.html {
+		root * /var/www/abysscan
+		header Content-Type "text/plain; charset=utf-8"
+		file_server
+	}
 	handle /llms.txt {
 		root * /var/www/abysscan
 		header Content-Type "text/plain; charset=utf-8"
