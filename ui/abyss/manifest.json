@@ -46,8 +46,8 @@
     },
     {
       "path": "ui/abyss/index.html",
-      "sha256": "c8f1785ea7f27d6e68199d63c42e0286e5c4e1fa57ce3574c5d99b63c95fa189",
-      "bytes": 18714,
+      "sha256": "893f14666d335e1131b0aaf48861fc8be03607ab24d96e593fd2352a5d8b97fc",
+      "bytes": 18664,
       "mime": "text/html; charset=utf-8",
       "owner": "renderer"
     },
