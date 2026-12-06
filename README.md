@@ -6,7 +6,7 @@
 - **Compare:** [vs VMRay](https://abysscan.com/compare/vmray) · [vs ANY.RUN](https://abysscan.com/compare/any-run) · [vs Joe Sandbox](https://abysscan.com/compare/joe-sandbox) · [vs Cuckoo/CAPE](https://abysscan.com/compare/cuckoo-cape) — each cites the competitor's own docs with dated facts and says when the competitor is the better pick
 - **Quests (training):** search a known threat such as Zeus or WannaCry and play it as a short quest; the grade card shows the real signs you spotted
 
-**Status: live at https://abysscan.com (2026-11-25; `demo.abysscan.com` and `www.abysscan.com` redirect to it).** One Vultr Cloud Compute VM, `detonation-ocean-v2` (`vc2-4c-8gb`, Los Angeles, `144.202.115.79`), runs Caddy, the controller and Docker with gVisor `runsc` 20261123.0. Threat search, all historical quests and file upload are on. Browsing and search are open; **uploads (`POST /api/jobs`) ask for a login** through Caddy basic auth (`/etc/caddy/access.caddy` on the VM, not in this repository). Inference is Vultr Serverless Inference (`INFERENCE_PROVIDER=vultr`; `openrouter` is the other supported provider). The older VM `detonation-ocean` (`149.28.93.208`) was destroyed on 2026-11-25, along with its unused snapshot and two firewall groups. The live VM is a selective deploy of this checkout (runtime directories only). Judge-facing README: the public repository https://github.com/dev-willbird1936/abysscan.
+**Status: live at https://abysscan.com (2026-11-25; `demo.abysscan.com` and `www.abysscan.com` redirect to it).** One Vultr Cloud Compute VM, `detonation-ocean-v2` (`vc2-4c-8gb`, Los Angeles, `144.202.115.79`), runs Caddy, the controller and Docker with gVisor `runsc` 20261123.0. Threat search, all historical quests and file upload are on. Browsing and search are open; **uploads (`POST /api/jobs`) ask for a login** through Caddy basic auth (`/etc/caddy/access.caddy` on the VM, not in this repository). Inference is Vultr Serverless Inference (`INFERENCE_PROVIDER=vultr`; `openrouter` is the other supported provider). The older VM `detonation-ocean` (`149.28.93.208`) was destroyed on 2026-11-25, along with its unused snapshot and two firewall groups. The live VM is a selective deploy of this checkout (runtime directories only). Judge-facing README: the public repository https://github.com/wb1936/abysscan.
 
 ![Architecture: browser, Caddy, controller, inference, gVisor containers, Wine step, data directory](docs/architecture.svg)
 
@@ -41,7 +41,7 @@ For a standalone local editor, run **`start-scene-studio.bat`** or `node tools/s
 The controller must run where `/usr/bin/docker` and `/var/log/runsc` are both reachable, because it reads the `runsc-trace` log of each detonate container. On Windows that means a WSL2 distro; on Linux, any Ubuntu 24.04 host. Details: [`deploy/local-wsl/README.md`](deploy/local-wsl/README.md).
 
 ```sh
-git clone https://github.com/dev-willbird1936/abysscan.git detonation-ocean && cd detonation-ocean
+git clone https://github.com/wb1936/abysscan.git detonation-ocean && cd detonation-ocean
 ```
 
 **The private `main` currently predates this working tree and its release fixes.** Do not assume that clone starts or contains the local training desktops until a reviewed integration is committed and verified from a fresh checkout.

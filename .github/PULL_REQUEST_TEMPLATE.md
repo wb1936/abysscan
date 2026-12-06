@@ -9,4 +9,4 @@
 - [ ] `node --test "tests/*.test.mjs"` (or the portable subset) passes locally
 - [ ] User-facing copy uses British spelling
 
-Security issues: do not open a public PR. Use [private vulnerability reporting](https://github.com/dev-willbird1936/abysscan/security/advisories/new).
+Security issues: do not open a public PR. Use [private vulnerability reporting](https://github.com/wb1936/abysscan/security/advisories/new).

@@ -2,9 +2,9 @@
 
 This is the plain-English version of [`SPEC.md`](SPEC.md). If the two disagree, `SPEC.md` is right.
 
-**What shipped for the hackathon is search and quests, not public file upload.** Visitors search a known threat and play it as a training game on a simulated desktop. `POST /api/jobs` answers 410 unless `DETONATION_UPLOADS=true`. The rest of this page describes the earlier upload-and-sandbox plan, which is still in the code as the containment story.
+**The hackathon shipped search and quests; the sandbox is now live too.** Visitors search a known threat and play it as a training game on a simulated desktop, and uploaded files detonate in the gVisor sandbox (login-gated). The rest of this page describes the original upload-and-sandbox plan, which is now the deployed reality, with the corrections noted below.
 
-**Partly built; the live demo is https://demo.abysscan.com.** Containment corrections are in progress. Public file upload is retired. No tests or runtime probes run in the current session, at the user's request; earlier results do not verify later changes.
+**Current status: live at https://abysscan.com** (`demo.abysscan.com` redirects there). Both halves shipped: the quest game (search a threat, play it as a training game on a simulated desktop) and the sandbox (uploads on, login-gated: gVisor detonation, rule-based verdicts, deletion receipts). Containment corrections continue. No tests or runtime probes run in the current session, at the user's request; earlier results do not verify later changes. The rest of this page describes the earlier upload-and-sandbox plan and is historical.
 
 ---
 

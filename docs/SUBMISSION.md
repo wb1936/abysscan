@@ -1,6 +1,6 @@
 # Vultr Agent Rush: submission material (Challenge 1, Blast Radius Zero)
 
-Submitted. Copy-ready form text is in [`demo-video/SUBMISSION-FORM.md`](demo-video/SUBMISSION-FORM.md). Public repository: https://github.com/dev-willbird1936/abysscan. Live demo: https://demo.abysscan.com (public, no login). Video and slides are on release `v1.0-hackathon`. The notes below are the earlier draft and evidence log; they are not the live product description.
+Submitted. Copy-ready form text is in [`demo-video/SUBMISSION-FORM.md`](demo-video/SUBMISSION-FORM.md). Public repository: https://github.com/wb1936/abysscan. Live site: https://abysscan.com (`demo.abysscan.com` redirects to it). Video and slides are on release `v1.0-hackathon`. The notes below are the earlier draft and evidence log; they are not the live product description.
 
 ## Deadline and checklist (noted 2026-11-07, as reported by the operator)
 
@@ -80,7 +80,7 @@ The site sits behind a Caddy login (user `will`). Put the password in the form's
 
 ## Public repository
 
-https://github.com/dev-willbird1936/abysscan (public). Win11React artwork is withheld (THIRD-PARTY.md); the rest of the product, including search, quests and the two desktops, is in that repository.
+https://github.com/wb1936/abysscan (public). Win11React artwork is withheld (THIRD-PARTY.md); the rest of the product, including search, quests and the two desktops, is in that repository.
 
 ## Open items
 

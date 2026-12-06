@@ -1,6 +1,6 @@
 # Security
 
-This project is a **training simulator**. It does not run real malware. Public file upload is retired (`POST /api/jobs` answers 410 unless `DETONATION_UPLOADS=true`). The live demo is https://demo.abysscan.com.
+Abysscan is a **free, open-source malware sandbox**: an uploaded file detonates in a gVisor-isolated container with no network, a fixed rule engine sets the severity verdict from observed evidence, and the sample and containers are deleted with a receipt. It also runs training quests on a simulated desktop; everything on those desktops is fictional. Live site: https://abysscan.com (`demo.abysscan.com` and `www.abysscan.com` redirect to it). Hosted uploads require a login; how to request one: https://abysscan.com/pricing.
 
 ## Report a vulnerability
 
@@ -14,10 +14,10 @@ Email **willbird1936@gmail.com** with:
 
 We will acknowledge the report and say what we will change. There is no bug bounty.
 
-## What this service does not do
+## What this service does and does not do
 
-- It does not download, store or execute visitor-supplied malware on the public site.
-- Scene scripts are illustrations based on public reporting. They must not contain real URLs, hashes or working attack commands.
+- Uploaded samples run only inside gVisor-isolated containers with no network access; the sample, containers and working copies are deleted and confirmed absent, and the deletion is recorded in a receipt. Limits: https://abysscan.com/privacy
+- Quest scenes are illustrations based on public reporting. They must not contain real URLs, hashes or working attack commands.
 - Inference keys and Parallel keys live only in the server environment, never in this repository.
 
 If you find a secret in a clone, treat it as leaked: rotate it and tell us.

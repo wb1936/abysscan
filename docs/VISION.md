@@ -6,7 +6,7 @@ This file preserves the scripted-scene project's earlier intent. [`DETONATION-DE
 >
 > An earlier change made the product a file detonation sandbox: users uploaded a file, the Vultr sandbox ran or emulated it, and the result became a creature at a depth. Depth meant **how harmful the file proved to be**. [`DETONATION-DESIGN.md`](DETONATION-DESIGN.md) holds that design (file types, depth tiers, families, creatures, per-upload fish, containment) and wins over sections 1 to 4 below, which describe the still-earlier scripted-scene build. Safety rules in [`safety.md`](safety.md) apply to everything below and are not relaxed by it.
 
-**Current product:** search a threat, play the quest. Live at https://demo.abysscan.com (public, no login). The sections below describe earlier builds and their historical evidence, not the live menu.
+**Current product:** a free, open-source malware sandbox (upload a file, it detonates in gVisor isolation, rules set the severity verdict, sample destroyed with a receipt) plus the search-and-quest training game. Live at https://abysscan.com (`demo.abysscan.com` redirects there); hosted uploads are login-gated. The sections below describe earlier builds and their historical evidence, not the live menu.
 
 The sections below describe the earlier scripted-scene build and its historical evidence, not acceptance of the current detonation product.
 
