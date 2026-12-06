@@ -3,24 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bestiary — Detonation Ocean</title>
-  <meta name="description" content="Every creature in the Detonation Ocean: the five depths, the file-type fish, the finding creatures and the system.">
+  <title>Bestiary — Abysscan (The Abyss)</title>
+  <meta name="description" content="Every creature in the Abysscan bestiary: the five severity depths, the file-type fish, the finding creatures and the gVisor malware sandbox. Historical examples are illustrations, not sandbox results.">
+  <meta property="og:title" content="Bestiary — Abysscan (The Abyss)">
+  <meta property="og:description" content="Every creature in the Abysscan bestiary: the five severity depths, the file-type fish, the finding creatures and the gVisor malware sandbox.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abysscan.com/bestiary">
+  <meta property="og:image" content="https://abysscan.com/og.png">
+  <link rel="canonical" href="https://abysscan.com/bestiary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#01060a">
   <meta name="color-scheme" content="dark">
   <!-- The server sets content="production" on the public site; "auto" decides from the host name. -->
   <meta name="do-env" content="auto">
   <style>html,body{background:#07162a}</style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%2307162a%22 d=%22M0 0h16v16H0z%22/%3E%3Cpath fill=%22%236fe0d4%22 d=%22M7 2h2v8H7zM5 10h6v4H5z%22/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/ui/abyss/fonts/Jersey10-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/ui/abyss/retro-pixel.css">
   <link rel="stylesheet" href="/ui/bestiary/bestiary.css">
+  <link rel="stylesheet" href="/ui/abyss/site.css">
 </head>
-<body class="pg">
+<body data-site="content" class="pg">
   <a class="pg-skip" href="#main">Skip to the Bestiary</a>
   <header class="pg-bar">
-    <a class="pg-brand" href="/"><span class="pg-mark" aria-hidden="true"></span><span>Detonation Ocean <b>The Abyss</b></span></a>
+    <a class="pg-brand" href="/"><span class="pg-mark" aria-hidden="true"></span><span><b>Abysscan</b></span></a>
     <nav class="pg-nav" aria-label="Page">
-      <a href="/#upload">Upload</a>
+      <a href="/#threat-search">Search</a>
       <a href="/bestiary" aria-current="page">Bestiary</a>
       <a href="/about">How it works</a>
     </nav>
@@ -28,29 +37,100 @@
 
   <main class="pg-main" id="main">
     <h1>Bestiary</h1>
-    <p class="pg-lede">Every creature in the ocean. The collection fills as real files prove real behaviour.</p>
+    <p class="pg-lede">Explore creatures for historical examples and behaviours observed in analysed files. The examples are illustrations, not sandbox results.</p>
     <p class="pg-status mono" id="status" role="status" aria-live="polite">Loading the creatures…</p>
-    <noscript><p>The Bestiary needs JavaScript to list the creatures.</p></noscript>
+    <noscript><p>The Bestiary needs JavaScript to list the creatures. The static lists below show every behaviour and file type without it.</p>
+    <div class="bestiary-static">
+    <ul>
+    <li><strong>Cookiecutter shark</strong> (Midnight — Steals): Reads the fake passwords, keys or crypto wallet files planted in the sandbox, or dumps passwords from memory. <em>Protection: Keep passwords and wallet keys in a password manager or hardware wallet, never in plain files on your computer.</em></li>
+    <li><strong>Black swallower</strong> (Midnight — Steals): Reads the passwords, cookies and login sessions your web browser has saved. <em>Protection: Use a separate password manager with two-factor sign-in, and clear saved sessions on shared computers.</em></li>
+    <li><strong>Megamouth shark</strong> (Midnight — Steals): Gathers several of your documents and packs them into an archive ready to take away. <em>Protection: Do not open attachments or downloads you did not expect, and keep sensitive documents in encrypted storage.</em></li>
+    <li><strong>Barreleye</strong> (Midnight — Steals): Records every key you type. <em>Protection: Use two-factor sign-in, so a typed password alone is not enough, and install programs only from sources you trust.</em></li>
+    <li><strong>Telescopefish</strong> (Midnight — Steals): Records your screen, microphone or camera. <em>Protection: Deny camera, microphone and screen-recording access to apps you do not trust, and cover the camera when it is not in use.</em></li>
+    <li><strong>Cuckoo wrasse</strong> (Midnight — Steals): Replaces what you copied, for example swapping a crypto wallet address for the attacker's. <em>Protection: Check the full address after pasting it, especially for crypto payments, and send a small test amount first.</em></li>
+    <li><strong>Anglerfish</strong> (Midnight — Steals): A fake sign-in page captures the username and password you type into it. <em>Protection: Open sites from your bookmarks or by typing the address yourself, and check the address bar before you sign in.</em></li>
+    <li><strong>Snipe eel</strong> (Midnight — Steals): Tries to send your data to an outside computer. The attempt is blocked. <em>Protection: Use a firewall that asks before programs connect to the internet, and do not run files you did not expect.</em></li>
+    <li><strong>Hydra</strong> (Midnight — Steals): Writes a copy of itself into your files, ready to run again. <em>Protection: Keep files you did not create out of your home folder, and scan anything that appears unannounced.</em></li>
+    <li><strong>Viperfish</strong> (Abyss — Takes control): Tries to gain administrator rights, including by installing a driver. <em>Protection: Use a standard account for everyday work, and approve administrator prompts only for programs you trust.</em></li>
+    <li><strong>Tripod fish</strong> (Abyss — Takes control): Adds itself to start with your computer, or creates a new user account so it can return. <em>Protection: After opening a suspicious file, review your startup programs, scheduled tasks and user accounts, and remove anything you did not add.</em></li>
+    <li><strong>Hatchetfish</strong> (Abyss — Takes control): Turns off security tools, clears logs, or hides its own files or processes. <em>Protection: Keep your security software switched on and set to update automatically, and check that it has not been turned off.</em></li>
+    <li><strong>Lanternfish</strong> (Abyss — Takes control): Sends your web traffic elsewhere by changing the hosts file, proxy or DNS settings, or by injecting content into web pages. <em>Protection: Check that your proxy and DNS settings are ones you chose, and use HTTPS sites when you sign in.</em></li>
+    <li><strong>Sea lamprey</strong> (Abyss — Takes control): Installs browser extensions or changes your homepage or search engine. <em>Protection: Remove browser extensions you did not install, and check your homepage and search settings after installing anything new.</em></li>
+    <li><strong>Siphonophore</strong> (Abyss — Takes control): Lets someone control your computer remotely, or uses it to send traffic, scan other machines or relay connections for others. <em>Protection: Turn off remote-access features you do not use, and do not allow remote-control software you did not ask for.</em></li>
+    <li><strong>Tongue-eating isopod</strong> (Abyss — Takes control): Hides its code inside another running program, or tricks a trusted program into loading a fake library. <em>Protection: Keep your programs and operating system updated, and avoid running files from publishers you do not know.</em></li>
+    <li><strong>Gulper eel</strong> (Abyss — Takes control): Downloads or creates a second program, then tries to run it. <em>Protection: Download software only from its official site, and do not run downloaded programs you did not ask for.</em></li>
+    <li><strong>Vampire squid</strong> (Abyss — Takes control): Uses your processor for crypto mining or hidden ad clicks, or starts so many processes that the system grinds to a halt. <em>Protection: If your computer runs hot or slow for no reason, check Task Manager or Activity Monitor for unknown programs using lots of resources.</em></li>
+    <li><strong>Jörmungandr</strong> (Trench — Destroys): Tries to delete the system files your computer needs to start and run. <em>Protection: Keep regular backups of your system, and use a standard account for everyday work so system folders are not writable.</em></li>
+    <li><strong>Kraken</strong> (Trench — Destroys): Scrambles your files so you cannot open them, then leaves a ransom note or changes your wallpaper to demand payment. <em>Protection: Keep backups offline or in an account the computer cannot write to, and do not open attachments from unexpected senders.</em></li>
+    <li><strong>Leviathan</strong> (Trench — Destroys): Deletes or overwrites your files, including backups and shadow copies that let you restore them. <em>Protection: Keep backups on a separate drive or account that is not always connected, so one infected computer cannot delete them.</em></li>
+    <li><strong>Hydra</strong> (Trench — Destroys): Copies itself to other computers or shared folders, or mass-mails people in your contacts. <em>Protection: Do not open attachments from people you do not know, and limit file sharing to the devices you actually use.</em></li>
+    <li><strong>Giant squid</strong> (—): Harm that is proven but matches none of the named findings. The debrief lists the evidence instead. <em>Protection: Keep your software updated and back up your files, and treat unexplained changes to settings or data as a warning sign.</em></li>
+    </ul>
+    <h3 id="h-fish-list">File types and their fish</h3>
+    <ul>
+    <li><strong>Pufferfish</strong>: .zip, .rar, .7z, .iso, .img, .tar, .gz, .bz2, .xz, .zst, .lz4, .cab, .deb, .rpm, .ar, .cpio, .vhd, .qcow</li>
+    <li><strong>Flounder</strong>: .pdf</li>
+    <li><strong>Leafy-seadragon</strong>: .docx, .docm, .doc</li>
+    <li><strong>Boxfish</strong>: .xlsx, .xlsm, .xls, .xll</li>
+    <li><strong>Lionfish</strong>: .pptx</li>
+    <li><strong>Ribbonfish</strong>: .rtf</li>
+    <li><strong>Barracuda</strong>: .exe, .scr, .com, .cpl</li>
+    <li><strong>Remora</strong>: .dll</li>
+    <li><strong>Mandarin-dragonet</strong>: .html, .htm, .chm</li>
+    <li><strong>Picasso-triggerfish</strong>: .svg</li>
+    <li><strong>Flying-fish</strong>: .eml, .msg</li>
+    <li><strong>Batfish</strong>: .bat, .cmd</li>
+    <li><strong>Pilot-fish</strong>: .js-wsh, .vbs, .hta, .wsf</li>
+    <li><strong>Torpedo-ray</strong>: .ps1</li>
+    <li><strong>Archerfish</strong>: .lnk, .url</li>
+    <li><strong>Snake-eel</strong>: .py</li>
+    <li><strong>Jack</strong>: .js-node</li>
+    <li><strong>Sea-bass</strong>: .sh, .perl, .ruby, .php, .lua, .tcl, .awk, .r</li>
+    <li><strong>Goblin-shark</strong>: .elf</li>
+    <li><strong>Jawfish</strong>: .msi</li>
+    <li><strong>Pocket-shark</strong>: .apk, .dex</li>
+    <li><strong>Mackerel</strong>: .dmg, .pkg, .macho</li>
+    <li><strong>Java-rabbitfish</strong>: .jar, .class, .wasm</li>
+    <li><strong>Sole</strong>: .one</li>
+    <li><strong>Butterflyfish</strong>: .png, .jpeg, .gif, .bmp, .tiff, .ico, .webp, .psd, .heic</li>
+    <li><strong>Plaice</strong>: .txt, .csv, .text, .xml, .yaml, .sqlite, .mp4, .mkv, .avi, .wav, .mp3, .flac, .ogg, .midi, .ttf, .otf, .ttc, .woff, .woff2, .pem, .pgp</li>
+    <li><strong>Coelacanth</strong>: .unknown</li>
+    </ul>
+        </div></noscript>
+    <nav class="bestiary-sections" aria-label="Bestiary sections">
+      <a href="#h-creatures">Behaviours</a><a href="#h-depths">Depths</a><a href="#h-fish">File types</a><a href="#h-system">The sandbox</a>
+    </nav>
+    <p id="training-link" hidden><a href="/ocean-profiles.html">Practise on a fictional desktop →</a> Historical training scenes use separate entry-action categories, not sandbox verdicts.</p>
+    <form class="bestiary-search" role="search">
+      <label for="bestiary-search">Find a behaviour, creature, file type or historical example
+        <input id="bestiary-search" type="search" placeholder="Try passwords, ransomware or .pdf" autocomplete="off">
+      </label>
+      <label for="bestiary-depth">Creature depth
+        <select id="bestiary-depth"><option value="">All depths</option><option value="midnight">Midnight</option><option value="abyss">Abyss</option><option value="trench">Trench</option></select>
+      </label>
+      <button type="reset">Clear filters</button>
+    </form>
+    <p id="bestiary-results" role="status" aria-live="polite"></p>
 
-    <section aria-labelledby="h-depths">
+    <section aria-labelledby="h-creatures" data-bestiary-section>
+      <h2 id="h-creatures">Behaviours and creatures</h2>
+      <p>Each creature represents an observed behaviour, not a complete diagnosis. Open the historical training scenes separately to practise the warning signs.</p>
+      <div id="creatures"></div>
+    </section>
+
+    <section aria-labelledby="h-depths" data-bestiary-section>
       <h2 id="h-depths">Depths</h2>
       <p>How harmful the file proved to be. The deeper the water, the more harm it did.</p>
       <div id="depths"></div>
     </section>
 
-    <section aria-labelledby="h-fish">
+    <section aria-labelledby="h-fish" data-bestiary-section>
       <h2 id="h-fish">Fish</h2>
-      <p>Every upload starts as one fish for its file type. Fish of one type gather in a school; a bigger school means more files of that type.</p>
+      <p>Every analysed file starts as one fish for its file type. Fish of one type gather in a school; a bigger school means more files of that type.</p>
       <div id="fish"></div>
     </section>
 
-    <section aria-labelledby="h-creatures">
-      <h2 id="h-creatures">Creatures</h2>
-      <p>One creature for each finding in the three deepest tiers, and the giant squid for harm that fits no named finding. A creature grows as it eats more files.</p>
-      <div id="creatures"></div>
-    </section>
-
-    <section aria-labelledby="h-system">
+    <section aria-labelledby="h-system" data-bestiary-section>
       <h2 id="h-system">The system</h2>
       <p>The two parts of the sandbox itself.</p>
       <div id="system"></div>
@@ -59,8 +139,10 @@
     <p class="pg-foot">The ocean counts files in batches and never shows who uploaded what. “Clean” means no harmful behaviour was observed, not a guarantee.</p>
   </main>
 
-  <script src="/ui/abyss/pixel-fish.js"></script>
+  <script src="/ui/abyss/pixel-lit.js"></script>
+<script src="/ui/abyss/pixel-fish.js"></script>
   <script src="/ui/bestiary/render.js"></script>
   <script src="/ui/bestiary/bestiary.js"></script>
+  <script src="/ui/abyss/site-nav.js"></script>
 </body>
 </html>

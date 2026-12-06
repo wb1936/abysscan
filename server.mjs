@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
-import { lstatSync, readFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -12,9 +13,6 @@ import {
   validateScenarioRequest,
 } from './backend/oauth-scenario.mjs';
 import { runBrowserOAuthInContainer } from './backend/browser-container.mjs';
-import { runHackathonPatternB } from './backend/hackathon-proof.mjs';
-import { validateVisionScreenshots, visionGate } from './backend/vultr-inference.mjs';
-import { createApprovedVultrAdapterFactory } from './backend/vultr-adapter.mjs';
 import { loadPersonas } from './backend/personas.mjs';
 import { loadAbyssAssets } from './backend/abyss-assets.mjs';
 import { loadOceanProfiles } from './backend/ocean-profiles.mjs';
@@ -24,13 +22,27 @@ import { createDesktopWorldSource, DesktopWorldError, parseAllowHosts, PROFILE_S
 import { DesktopEventHub, EVENT_MAX_BYTES, EVENTS_TOKEN_MIN_LENGTH, parseDesktopEvent, RUN_ID_RE, tokenMatches } from './backend/desktop-world-events.mjs';
 import { computeDesktopBuildId } from './backend/desktop-world-build.mjs';
 import { readAvatar } from './backend/desktop-avatars.mjs';
-import { runScenario, SANDBOX_MODES, vultrGateReport } from './backend/sandbox/controller.mjs';
+import { runScenario, SANDBOX_MODES } from './backend/sandbox/controller.mjs';
 import { createDetonationRoutes } from './backend/detonation/routes.mjs';
+import { evidenceToPatches, publish as publishReplay } from './backend/detonation/replay.mjs';
+import { loadBase } from './backend/detonation/ocean-state.mjs';
+import { fishGuide, fishOfRun, fishPatches } from './backend/detonation/fish-replays.mjs';
+import { createQuestWriter } from './backend/detonation/quest-writer.mjs';
+import { createInferenceClient } from './backend/detonation/inference.mjs';
 import { loadScenarioKinds } from './backend/sandbox/scenarios.mjs';
+import { loadPublicShells, newShellToken, serveShellMount } from './backend/public-shells.mjs';
+import { createSceneStudioRoutes } from './backend/scene-studio-routes.mjs';
+import { createThreatRoutes } from './backend/threats/routes.mjs';
+import { createParallelClient } from './backend/threats/parallel.mjs';
+import { createThreatStore } from './backend/threats/store.mjs';
+import { createThreatSceneWriter, THREAT_DIR } from './backend/threats/scene-writer.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const LOOPBACK_PEERS = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const MAX_JSON_BYTES = 2048;
+// Daily call ledgers live in the data directory; where it does not exist (a local checkout) the caps are kept in memory.
+const DATA_DIR = process.env.DETONATION_DATA_DIR || '/var/lib/detonation-ocean';
+const ledger = name => (existsSync(DATA_DIR) ? `${DATA_DIR}/${name}` : undefined);
 // Behind Caddy the peer is loopback and the last X-Forwarded-For entry is the address Caddy saw (same rule as backend/detonation/routes.mjs).
 function peerAddress(request) {
   const peer = request.socket.remoteAddress ?? '';
@@ -46,19 +58,23 @@ const TRAINING_ROUTES = new Set([
   '/api/training/scenarios', '/api/training/start', '/api/training/view',
   '/api/training/action', '/api/training/reset', '/api/training/close',
 ]);
-const HACKATHON_PROOF_PATH = '/api/hackathon/proof';
 const OCEAN_PROFILE_SESSION_ROUTES = new Set([
   '/api/ocean/session/start', '/api/ocean/session/action', '/api/ocean/session/view', '/api/ocean/session/close',
 ]);
-// Old training, OAuth, hackathon-proof and ocean-session routes: answered 404 when the production flag is set (SPEC 4.2).
+// Old training, OAuth and ocean-session routes: answered 404 when the production flag is set (SPEC 4.2).
 const PRODUCTION_DISABLED_ROUTES = new Set([
-  ...TRAINING_ROUTES, ...OCEAN_PROFILE_SESSION_ROUTES, HACKATHON_PROOF_PATH,
+  ...TRAINING_ROUTES, ...OCEAN_PROFILE_SESSION_ROUTES,
   '/api/scenarios/oauth/plan', '/api/scenarios/oauth/execute', '/api/desktop/sandbox/run',
 ]);
-// Detonation pages (SPEC 4.1). `/upload` is the main menu: the Drop a file panel is on it.
+// Detonation pages (SPEC 4.1). `/` and `/upload` both serve the main menu (threat search; the Drop a file panel is retired).
 const PAGE_FILES = new Map([
   ['/', 'index.html'], ['/index.html', 'index.html'], ['/upload', 'index.html'],
   ['/bestiary', 'bestiary.html'], ['/about', 'about.html'],
+  ['/malware-sandbox', 'malware-sandbox.html'], ['/severity-scoring', 'severity-scoring.html'],
+  ['/incident-response', 'incident-response.html'], ['/sample-report', 'sample-report.html'],
+  ['/pricing', 'pricing.html'], ['/privacy', 'privacy.html'], ['/compare', 'compare.html'],
+  ['/compare/vmray', 'compare/vmray.html'], ['/compare/any-run', 'compare/any-run.html'],
+  ['/compare/joe-sandbox', 'compare/joe-sandbox.html'], ['/compare/cuckoo-cape', 'compare/cuckoo-cape.html'],
 ]);
 const JOB_PAGE_RE = /^\/job\/[A-Za-z0-9_-]{1,64}\/?$/;
 const PAGE_STATIC_RE = /^\/ui\/(job|bestiary)\/([A-Za-z0-9][A-Za-z0-9._-]*)$/;
@@ -69,11 +85,9 @@ const STATIC_MIME = {
   '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.woff': 'font/woff',
 };
 const DO_ENV_META_RE = /<meta name="do-env" content="[^"]*">/;
-const MAX_HACKATHON_PROOF_RUNS = 10;
 // Page-started sandbox runs (POST /api/desktop/sandbox/run): at most this many at once across all run ids.
 const MAX_ACTIVE_SANDBOX_RUNS = 4;
 const SANDBOX_SCENARIO_ID_RE = /^[a-z0-9-]{1,40}$/;
-const PROOF_SCREENSHOT_STAGES = ['desktop-before-optin', 'consent-ready', 'receipt'];
 // The final OS shells (WORLD-CONTRACT v3) come from the local comparison server, a loopback origin only.
 const DEFAULT_SHELL_ORIGIN = 'http://127.0.0.1:4189';
 const SHELL_ORIGIN_RE = /^http:\/\/127\.0\.0\.1:\d{2,5}$/;
@@ -86,6 +100,7 @@ const DESKTOP_ASSETS = new Map([
   ['/world-model.js', { file: join(root, 'ui/desktop/world-model.js'), mime: 'text/javascript; charset=utf-8' }],
   ['/scenario-profile.js', { file: join(root, 'ui/desktop/scenario-profile.js'), mime: 'text/javascript; charset=utf-8' }],
   ['/scene-world.js', { file: join(root, 'ui/desktop/scene-world.js'), mime: 'text/javascript; charset=utf-8' }],
+  ['/program-ui.js', { file: join(root, 'ui/desktop/program-ui.js'), mime: 'text/javascript; charset=utf-8' }],
   ['/ocean-profiles.html', { file: join(root, 'ui/desktop/ocean-profiles.html'), mime: 'text/html; charset=utf-8' }],
   ['/ocean-profiles.css', { file: join(root, 'ui/desktop/ocean-profiles.css'), mime: 'text/css; charset=utf-8' }],
   ['/ocean-profiles.js', { file: join(root, 'ui/desktop/ocean-profiles.js'), mime: 'text/javascript; charset=utf-8' }],
@@ -137,16 +152,21 @@ function pageCsp(html, base) {
 }
 
 function sendBody(response, body, mime, csp) {
+  sendStatic(response, body, { 'Content-Type': mime, 'Content-Security-Policy': csp });
+}
+
+// GET sends the bytes; HEAD sends the same headers and length with an empty body (curl -I, uptime checks).
+function sendStatic(response, body, extra, method = 'GET') {
   response.writeHead(200, {
-    'Content-Type': mime,
+    'Content-Type': extra['Content-Type'],
     'Content-Length': body.length,
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
-    'Content-Security-Policy': csp,
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'Content-Security-Policy': extra['Content-Security-Policy'],
+    'Permissions-Policy': extra['Permissions-Policy'] ?? 'camera=(), microphone=(), geolocation=()',
     'Referrer-Policy': 'no-referrer',
   });
-  response.end(body);
+  response.end(method === 'HEAD' ? undefined : body);
 }
 
 // A regular file under `root` by an already validated relative path, or null.
@@ -214,58 +234,23 @@ function originIsAllowed(request, publicOrigin) {
   return Boolean(publicOrigin && request.headers.origin === publicOrigin && request.headers.host === new URL(publicOrigin).host);
 }
 
-function publicProofResult(proof) {
-  const vision = proof?.vision;
-  const decision = ['allow', 'deny'].includes(proof?.decision) ? proof.decision : null;
-  const tokenIssued = proof?.tokenIssued === true;
-  const exposedMessageCount = Number.isInteger(proof?.exposedMessageCount) ? proof.exposedMessageCount : null;
-  const outcomeMatches = decision === 'allow'
-    ? tokenIssued && exposedMessageCount > 0
-    : decision === 'deny' && !tokenIssued && exposedMessageCount === 0;
-  const screenshots = validateVisionScreenshots(proof?.screenshots) ? proof.screenshots : [];
-  const contractMet = proof?.contractMet === true && proof?.submissionValid === false && outcomeMatches && screenshots.length === 3 &&
-    proof?.evidenceClass === 'host-docker' && proof?.containerTeardown === 'confirmed' &&
-    vision?.status === 'passed' && vision.provider === 'vultr-serverless-inference' &&
-    vision.providerCall === 'completed' && vision.live === true;
-  return {
-    schemaVersion: 1,
-    pattern: 'B',
-    scenarioId: 'oauth-2023',
-    decision,
-    executionMode: 'vultr-hackathon',
-    contractMet,
-    submissionValid: false,
-    submissionGap: 'This proof does not establish a public Vultr VM deployment or submission readiness.',
-    evidenceClass: proof?.evidenceClass === 'host-docker' ? 'host-docker' : 'injected',
-    containerTeardown: ['confirmed', 'unconfirmed', 'not_started'].includes(proof?.containerTeardown) ? proof.containerTeardown : 'unconfirmed',
-    exposedMessageCount,
-    tokenIssued,
-    screenshotStages: Array.isArray(proof?.screenshotStages)
-      ? proof.screenshotStages.filter(stage => PROOF_SCREENSHOT_STAGES.includes(stage))
-      : [],
-    screenshots,
-    vision: {
-      status: ['passed', 'failed', 'not_run'].includes(vision?.status) ? vision.status : 'not_run',
-      provider: 'vultr-serverless-inference',
-      providerCall: ['not_made', 'completed', 'failed'].includes(vision?.providerCall) ? vision.providerCall : 'not_made',
-      live: vision?.live === true,
-      reason: typeof vision?.reason === 'string' ? vision.reason : null,
-    },
-    vultrCompute: 'not_run',
-    oceanDesktop: 'out_of_scope',
-    error: typeof proof?.error === 'string' ? proof.error : null,
-  };
+// For read-only GETs (the fish guide, the event stream): a browser sends no Origin header on a same-origin GET, so on the public host a
+// request with no Origin and the public Host is the page itself. Anything cross-origin carries an Origin and must match as before.
+function readOriginIsAllowed(request, publicOrigin) {
+  if (originIsAllowed(request, publicOrigin)) return true;
+  return Boolean(publicOrigin && request.headers.origin === undefined && request.headers.host === new URL(publicOrigin).host);
 }
 
 export function createAppServer({
   personas = loadPersonas(),
   adapterFactory,
   browserContainerRunner = runBrowserOAuthInContainer,
-  hackathonProofRunner = runHackathonPatternB,
-  hackathonControllerMode = process.env.VULTR_HACKATHON_MODE === 'true',
-  hackathonProofEnabled = process.env.VULTR_HACKATHON_PROOF_ENABLED === 'true' && visionGate(process.env).approved,
   publicOrigin: configuredPublicOrigin = parsePublicOrigin(process.env.APP_PUBLIC_ORIGIN),
   templateShellsEnabled: requestedTemplateShells = false,
+  sceneStudioEnabled: requestedSceneStudio = process.env.SCENE_STUDIO_ENABLED === 'true',
+  // DESKTOP_SHELLS_PUBLIC=true: serve the final Windows and macOS shells from this app's own origin (backend/public-shells.mjs), also in
+  // production, where the local preview server is off.
+  publicShells: requestedPublicShells = process.env.DESKTOP_SHELLS_PUBLIC === 'true',
   shellOrigin = DEFAULT_SHELL_ORIGIN,
   trainingSessionStore = new TrainingSessionStore(),
   desktopWorldDir = process.env.DESKTOP_WORLD_DIR,
@@ -276,7 +261,23 @@ export function createAppServer({
   sandboxRunner = runScenario,
   sandboxEnv = process.env,
   desktopEvents = new DesktopEventHub(),
-  detonation = createDetonationRoutes({ desktopHub: desktopEvents }),
+  oceanBase = loadBase(),
+  detonation = createDetonationRoutes({ desktopHub: desktopEvents, oceanBase }),
+  // Quest generation for uploaded fish: off unless QUEST_WRITER_ENABLED=true and OpenRouter inference is configured. It shares the
+  // detonation pipeline's daily call ledger.
+  inferenceClient = createInferenceClient({ env: process.env, capFile: ledger('inference-calls.log') }),
+  questWriter = createQuestWriter({ client: inferenceClient }),
+  // Threat search (backend/threats, docs/threat-search/CONTRACT.md): on when PARALLEL_API_KEY is set and OpenRouter inference is
+  // configured. It shares the inference client's daily ledger and keeps its own for Parallel calls.
+  threats = createThreatRoutes({
+    parallel: createParallelClient({ env: process.env, capFile: ledger('parallel-calls.log') }),
+    inference: inferenceClient,
+    writer: createThreatSceneWriter({ client: inferenceClient, dir: THREAT_DIR }),
+    store: createThreatStore({ dir: THREAT_DIR }),
+    base: oceanBase,
+    uploadsUi: process.env.UPLOADS_UI_ENABLED === 'true',
+    logger: line => console.log(line),
+  }),
   production = productionFlag(process.env),
 } = {}) {
   const publicOrigin = parsePublicOrigin(configuredPublicOrigin);
@@ -292,21 +293,42 @@ export function createAppServer({
   if (!SANDBOX_MODES.includes(sandboxMode)) throw new TypeError(`DESKTOP_SANDBOX_MODE must be one of: ${SANDBOX_MODES.join(', ')}.`);
   const activeSandboxRuns = new Map();
   const replaySubscribersByIp = new Map();
+  // A mock fixture (served on loopback outside production only) also gets its evidence replay, as a real job does, on run
+  // mock-<name>: ui/job/mock.mjs gives the fixture that replay id, so the desktop replay can be tried without an upload.
+  // Once per fixture: the hub keeps a run's last 32 events, and a second copy would push the seed patch out.
+  const mockReplays = new Set();
+  function publishMockReplay(name, body) {
+    if (mockReplays.has(name)) return;
+    mockReplays.add(name);
+    try {
+      const events = JSON.parse(body.toString('utf8')).events ?? [];
+      const path = events.find(item => item.event === 'typed')?.data?.path;
+      const patches = evidenceToPatches(events.filter(item => item.event === 'evidence').map(item => item.data), { path });
+      publishReplay(`mock-${name}`, patches, { hub: desktopEvents }).catch(error => console.warn(`Mock replay ${name}: ${error.message}`));
+    } catch (error) {
+      console.warn(`Mock replay ${name}: ${error.message}`);
+    }
+  }
   const buildId = computeDesktopBuildId(root);
-  const templateShellsEnabled = requestedTemplateShells === true && !hackathonControllerMode && !production && process.env.VULTR_SANDBOX_MODE !== 'vultr';
+  const publicShells = requestedPublicShells === true;
+  const publicShellFiles = publicShells ? loadPublicShells(root) : null;
+  const shellToken = publicShells ? newShellToken() : null; // the shells' unguessable path: /s/<token>/previews/...
+  const templateShellsEnabled = publicShells || (requestedTemplateShells === true && !production);
   if (!SHELL_ORIGIN_RE.test(shellOrigin)) throw new TypeError('shellOrigin must be an http://127.0.0.1:<port> origin.');
-  const desktopCsp = `${DESKTOP_CSP}; frame-src 'self'${templateShellsEnabled ? ` ${shellOrigin}` : ''}`;
-  const vultrMode = !hackathonControllerMode && process.env.VULTR_SANDBOX_MODE === 'vultr';
-  const createAdapter = adapterFactory ?? (vultrMode
-    ? createApprovedVultrAdapterFactory({ env: process.env, oauthApp: personas.oauth_app })
-    : () => new LocalSyntheticAdapter({ allowedScopes: personas.oauth_app.requested_scopes }));
+  // Public shells are framed from this origin ('self'); the local ones come from the loopback shell server.
+  const desktopCsp = `${DESKTOP_CSP}; frame-src 'self'${templateShellsEnabled && !publicShells ? ` ${shellOrigin}` : ''}`;
+  if (requestedSceneStudio === true && !templateShellsEnabled) throw new TypeError('Scene Studio requires enabled desktop shells.');
+  if (requestedSceneStudio === true && production && !publicOrigin) throw new TypeError('Scene Studio in production requires APP_PUBLIC_ORIGIN.');
+  const sceneStudio = requestedSceneStudio === true ? createSceneStudioRoutes({ root, authorize: request =>
+    LOOPBACK_PEERS.has(request.socket.remoteAddress) && request.headers['sec-fetch-site'] !== 'cross-site' &&
+    (request.method === 'GET' ? readOriginIsAllowed(request, publicOrigin) : originIsAllowed(request, publicOrigin)),
+  }) : null;
+  const createAdapter = adapterFactory ?? (() => new LocalSyntheticAdapter({ allowedScopes: personas.oauth_app.requested_scopes }));
   const rendererAssets = loadAbyssAssets(root);
   const oceanProfileCatalog = loadOceanProfiles(root);
   const oceanProfileSessions = new OceanProfileSessionStore({ profiles: oceanProfileCatalog.profiles });
   let scenarioRunning = false;
   let browserContainerCleanupUnconfirmed = false;
-  let hackathonCleanupUnconfirmed = false;
-  let hackathonProofRuns = 0;
   let activeAdapter = null;
   const handleRequest = async (request, response) => {
     let pathname;
@@ -317,7 +339,9 @@ export function createAppServer({
       return;
     }
 
+    if (sceneStudio && await sceneStudio.handle(request, response, pathname)) return;
     if (await detonation.handle(request, response, pathname, { publicOrigin, buildId })) return;
+    if (await threats.handle(request, response, pathname, { writeAllowed: originIsAllowed(request, publicOrigin), ip: peerAddress(request) })) return;
 
     if (production && PRODUCTION_DISABLED_ROUTES.has(pathname)) {
       sendJson(response, 404, { error: 'Not found.' });
@@ -333,9 +357,11 @@ export function createAppServer({
           sendJson(response, 500, { error: 'Run `node build.mjs` to generate the local page first.' });
           return;
         }
-        const html = production ? pageSource.replace(DO_ENV_META_RE, '<meta name="do-env" content="production">')
+        let html = production ? pageSource.replace(DO_ENV_META_RE, '<meta name="do-env" content="production">')
           : pageFile !== 'index.html' ? pageSource
           : pageSource.replace('<a href="#legend">Legend</a>', '<a href="/ocean-profiles.html">Creature matrix</a><a href="#legend">Legend</a>');
+        if (production) html = html.replace(/<p id="training-link"[^>]*>[\s\S]*?<\/p>/, '');
+        if (sceneStudio) html = html.replace('</nav>', '<a href="/scene-studio">Scene Studio</a></nav>');
         sendBody(response, Buffer.from(html), 'text/html; charset=utf-8', pageCsp(html, pageFile === 'index.html' ? RENDER_CSP : CSP));
         return;
       }
@@ -347,96 +373,13 @@ export function createAppServer({
       const mime = staticPath && STATIC_MIME[staticPath.slice(staticPath.lastIndexOf('.'))];
       const body = mime && readRegularFile(staticPath);
       if (body) {
+        if (mockName) publishMockReplay(mockName, body);
         sendBody(response, body, mime, CSP);
         return;
       }
     }
 
-    if (pathname === HACKATHON_PROOF_PATH) {
-      if (!originIsAllowed(request, publicOrigin)) {
-        sendJson(response, 403, { error: 'Trusted application origin required.', code: 'ORIGIN_NOT_ALLOWED' });
-        return;
-      }
-      if (request.method !== 'POST') {
-        response.setHeader('Allow', 'POST');
-        sendJson(response, 405, { error: 'Use POST for the hackathon proof route.', code: 'METHOD_NOT_ALLOWED' });
-        return;
-      }
-      if (!hackathonControllerMode) {
-        sendJson(response, 404, { error: 'Not found.' });
-        return;
-      }
-      if (!hackathonProofEnabled) {
-        sendJson(response, 503, { error: 'The explicit Vultr inference proof gate is not configured.', code: 'INFERENCE_GATE_CLOSED' });
-        return;
-      }
-      if (hackathonCleanupUnconfirmed) {
-        sendJson(response, 503, { error: 'A previous container cleanup is unconfirmed; reconcile it before another run.', code: 'CONTAINER_CLEANUP_UNCONFIRMED' });
-        return;
-      }
-      if (scenarioRunning) {
-        sendJson(response, 409, { error: 'Another synthetic run is active.', code: 'SCENARIO_BUSY', containerTeardown: 'not_started' });
-        return;
-      }
-      scenarioRunning = true;
-      let proofStarted = false;
-      try {
-        const input = await readJsonRequest(request);
-        assertTrainingRequestKeys(input, new Set([
-          'attackId', 'personaId', 'decision', 'planId', 'optIn', 'browserContainerOptIn', 'inferenceAcknowledged',
-        ]), 'hackathon proof request');
-        if (input.optIn !== true || input.browserContainerOptIn !== true || input.inferenceAcknowledged !== true) {
-          throw new ScenarioInputError('Explicit training, container and inference acknowledgements are required.', 403);
-        }
-        const scenario = validateScenarioRequest({
-          attackId: input.attackId,
-          personaId: input.personaId,
-          decision: input.decision,
-          planId: input.planId,
-          optIn: input.optIn,
-          browserContainerOptIn: input.browserContainerOptIn,
-        }, personas);
-        if (hackathonProofRuns >= MAX_HACKATHON_PROOF_RUNS) {
-          sendJson(response, 429, { error: 'The per-process hackathon proof run limit has been reached.', code: 'PROOF_RUN_LIMIT', containerTeardown: 'not_started' });
-          return;
-        }
-        hackathonProofRuns++;
-        proofStarted = true;
-        const proof = await hackathonProofRunner({
-          optIn: true,
-          containerOptIn: true,
-          inferenceAcknowledged: true,
-          decision: scenario.decision,
-          includeScreenshots: true,
-          evidenceClass: 'host-docker',
-          env: process.env,
-        });
-        if (!proof || typeof proof !== 'object' || Array.isArray(proof)) {
-          hackathonCleanupUnconfirmed = true;
-          throw new Error('invalid_hackathon_proof_result');
-        }
-        if (!['confirmed', 'not_started'].includes(proof.containerTeardown)) hackathonCleanupUnconfirmed = true;
-        const result = publicProofResult(proof);
-        sendJson(response, result.contractMet ? 200 : 503, result);
-      } catch (error) {
-        if (proofStarted && error?.containerTeardown !== 'confirmed' && error?.containerTeardown !== 'not_started') hackathonCleanupUnconfirmed = true;
-        const knownError = error instanceof TrainingSessionError || error instanceof ScenarioInputError;
-        sendJson(response, knownError ? error.status : 503, {
-          error: knownError ? error.message : 'The synthetic container proof failed; cleanup may require inspection.',
-          code: typeof error?.code === 'string' && /^[a-z0-9_]{1,64}$/.test(error.code) ? error.code : 'HACKATHON_PROOF_FAILED',
-          containerTeardown: error?.containerTeardown === 'confirmed' ? 'confirmed' : error?.containerTeardown === 'not_started' ? 'not_started' : 'unconfirmed',
-        });
-      } finally {
-        scenarioRunning = false;
-      }
-      return;
-    }
-
     if (OCEAN_PROFILE_SESSION_ROUTES.has(pathname)) {
-      if (hackathonControllerMode || vultrMode) {
-        sendJson(response, 503, { error: 'In-process profile simulation is disabled in cloud mode; no profile worker fallback is available.', code: 'WORKER_BACKEND_REQUIRED' });
-        return;
-      }
       if (!originIsAllowed(request, publicOrigin)) {
         sendJson(response, 403, { error: 'Local origin required.', code: 'LOCAL_ORIGIN_REQUIRED' });
         return;
@@ -474,10 +417,6 @@ export function createAppServer({
     }
 
     if (TRAINING_ROUTES.has(pathname)) {
-      if (hackathonControllerMode) {
-        sendJson(response, 503, { error: 'Controller-side training state is disabled; use the isolated proof worker.', code: 'WORKER_BACKEND_REQUIRED' });
-        return;
-      }
       if (!originIsAllowed(request, publicOrigin)) {
         sendJson(response, 403, { error: 'Local origin required.', code: 'LOCAL_ORIGIN_REQUIRED' });
         return;
@@ -525,9 +464,8 @@ export function createAppServer({
     if (request.method === 'GET' && pathname === '/api/healthz') {
       sendJson(response, 200, {
         ok: true,
-        mode: hackathonControllerMode ? (hackathonProofEnabled ? 'vultr-hackathon-ready' : 'vultr-hackathon-locked') : vultrMode ? 'vultr-gated' : 'local-synthetic',
-        externalNetwork: hackathonControllerMode ? 'Vultr Serverless Inference only, after the explicit proof gate' : vultrMode ? 'Vultr API and private VPC only; requires the explicit live gate' : false,
-        inferenceConfigured: hackathonControllerMode ? hackathonProofEnabled : undefined,
+        mode: 'local-synthetic',
+        externalNetwork: false,
       });
       return;
     }
@@ -540,16 +478,10 @@ export function createAppServer({
       try {
         const input = await readJsonRequest(request);
         if (input?.optIn !== true) throw new ScenarioInputError('Explicit training opt-in is required.');
-        if (hackathonControllerMode && (!hackathonProofEnabled || input.browserContainerOptIn !== true)) {
-          throw new ScenarioInputError('The isolated Vultr proof gate and explicit container opt-in are required.', 403);
-        }
-        if (vultrMode && input.browserContainerOptIn === true) {
-          throw new ScenarioInputError('Browser-container mode is available only in local synthetic mode.');
-        }
         const plan = createOAuthPlan(input, personas);
         sendJson(response, 200, {
           ...plan,
-          executionMode: hackathonControllerMode ? 'vultr-hackathon' : vultrMode ? 'vultr-gated' : plan.browserContainerOptIn ? 'docker-browser-requested' : 'local-synthetic',
+          executionMode: plan.browserContainerOptIn ? 'docker-browser-requested' : 'local-synthetic',
         });
       } catch (error) {
         const status = error instanceof ScenarioInputError ? error.status : 500;
@@ -563,10 +495,6 @@ export function createAppServer({
     if (request.method === 'POST' && pathname === '/api/scenarios/oauth/execute') {
       if (!originIsAllowed(request, publicOrigin)) {
         sendJson(response, 403, { error: 'Local origin required.' });
-        return;
-      }
-      if (hackathonControllerMode) {
-        sendJson(response, 503, { error: 'Controller-side execution is disabled; use the isolated proof worker.', code: 'WORKER_BACKEND_REQUIRED' });
         return;
       }
       if (scenarioRunning) {
@@ -583,12 +511,6 @@ export function createAppServer({
         const input = await readJsonRequest(request);
         if (input?.optIn !== true) throw new ScenarioInputError('Explicit training opt-in is required.');
         const scenario = validateScenarioRequest(input, personas);
-        if (vultrMode && scenario.browserContainerOptIn) {
-          throw new ScenarioInputError('Browser-container mode is available only in local synthetic mode.');
-        }
-        if (vultrMode && input.costAcknowledged !== true) {
-          throw new ScenarioInputError('Vultr cost acknowledgement is required.');
-        }
         if (scenario.browserContainerOptIn) {
           if (browserContainerCleanupUnconfirmed) {
             sendJson(response, 503, {
@@ -625,7 +547,7 @@ export function createAppServer({
           const result = await executeOAuthScenario({ input, personas, adapter });
           sendJson(response, result.ok ? 200 : 500, {
             ...result,
-            executionMode: vultrMode ? 'vultr-gated' : 'local-synthetic',
+            executionMode: 'local-synthetic',
           });
         }
       } catch (error) {
@@ -646,7 +568,7 @@ export function createAppServer({
     }
 
     if (request.method === 'GET' && pathname === '/api/health') {
-      sendJson(response, 200, { ok: true, buildId });
+      sendJson(response, 200, { ok: true, buildId, acceptingJobs: false });
       return;
     }
 
@@ -667,6 +589,33 @@ export function createAppServer({
       return;
     }
 
+    // The step-by-step guide for a fish from the ocean's creature panel (backend/detonation/fish-replays.mjs fishGuide).
+    if (pathname === '/api/desktop/guide') {
+      if (request.method !== 'GET') {
+        response.setHeader('Allow', 'GET');
+        sendJson(response, 405, { error: 'Use GET.', code: 'METHOD_NOT_ALLOWED' });
+        return;
+      }
+      if (!readOriginIsAllowed(request, publicOrigin)) {
+        sendJson(response, 403, { error: 'Local origin required.', code: 'LOCAL_ORIGIN_REQUIRED' });
+        return;
+      }
+      const run = new URL(request.url, 'http://127.0.0.1').searchParams.get('run') ?? '';
+      const fish = RUN_ID_RE.test(run) && run.startsWith('fish-') ? fishOfRun(run, oceanBase) : null;
+      if (!fish) {
+        sendJson(response, 404, { error: 'Not found.' });
+        return;
+      }
+      // An uploaded fish with no quest yet: inference writes one in the background for the next visit (QUESTS.md §8).
+      if (!fish.scene && !fish.research) questWriter.request(fish);
+      try {
+        sendJson(response, 200, fishGuide(fish));
+      } catch {
+        sendJson(response, 503, { error: 'The guide could not be prepared.' });
+      }
+      return;
+    }
+
     // Live world events for one run: GET subscribes (Server-Sent Events), POST publishes {type:'patch'|'replace', ...}.
     if (pathname === '/api/desktop/events') {
       const params = new URL(request.url, 'http://127.0.0.1').searchParams;
@@ -681,7 +630,7 @@ export function createAppServer({
         return;
       }
       if (request.method === 'GET') {
-        if (!originIsAllowed(request, publicOrigin)) {
+        if (!readOriginIsAllowed(request, publicOrigin)) {
           sendJson(response, 403, { error: 'Local origin required.', code: 'LOCAL_ORIGIN_REQUIRED' });
           return;
         }
@@ -696,7 +645,25 @@ export function createAppServer({
           return;
         }
         const lastEventId = String(request.headers['last-event-id'] || params.get('last') || '').slice(0, 64);
-        if (!desktopEvents.subscribe(run, response, lastEventId, { 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': CSP, 'Referrer-Policy': 'no-referrer' })) {
+        // A job's evidence replay (and a mock fixture's, mock-<name>) is a finished recording: a page opened after it was
+        // published gets all of it.
+        const fromStart = replay || run.startsWith('mock-') || run.startsWith('fish-');
+        // A fish from the ocean's creature panel (backend/detonation/fish-replays.mjs): published on first request, again if the
+        // hub let the run go. An id that names no fish gets 404 and no hub entry.
+        if (run.startsWith('fish-') && !desktopEvents.has(run)) {
+          const fish = fishOfRun(run, oceanBase);
+          if (!fish) {
+            sendJson(response, 404, { error: 'Not found.' });
+            return;
+          }
+          try {
+            await publishReplay(run, fishPatches(fish), { hub: desktopEvents });
+          } catch (error) {
+            sendJson(response, 503, { error: 'The replay could not be prepared.' });
+            return;
+          }
+        }
+        if (!desktopEvents.subscribe(run, response, lastEventId, { 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': CSP, 'Referrer-Policy': 'no-referrer' }, { fromStart })) {
           sendJson(response, 503, { error: 'Too many subscribers for this run.', code: 'EVENTS_FULL' });
         } else if (replay) {
           replaySubscribersByIp.set(ip, (replaySubscribersByIp.get(ip) ?? 0) + 1);
@@ -734,10 +701,6 @@ export function createAppServer({
         sendJson(response, 405, { error: 'Use POST to start a sandbox run.', code: 'METHOD_NOT_ALLOWED' });
         return;
       }
-      if (hackathonControllerMode) {
-        sendJson(response, 503, { error: 'Sandbox runs from the desktop page are disabled in controller mode.', code: 'WORKER_BACKEND_REQUIRED' });
-        return;
-      }
       if (!LOOPBACK_PEERS.has(request.socket.remoteAddress) || !originIsLocal(request)) {
         sendJson(response, 403, { error: 'Local origin required.', code: 'LOCAL_ORIGIN_REQUIRED' });
         return;
@@ -756,10 +719,6 @@ export function createAppServer({
         const attackKind = loadScenarioKinds(root).kinds[input.scenarioId];
         if (!attackKind) {
           sendJson(response, 404, { error: 'Unknown scenario.', code: 'UNKNOWN_SCENARIO' });
-          return;
-        }
-        if (sandboxMode === 'vultr' && !vultrGateReport(sandboxEnv).ready) {
-          sendJson(response, 503, { error: 'The Vultr sandbox gates are not satisfied.', code: 'SANDBOX_GATE_CLOSED' });
           return;
         }
         if (activeSandboxRuns.has(run)) {
@@ -786,9 +745,11 @@ export function createAppServer({
     if (request.method === 'GET' && pathname === '/api/desktop-templates/status') {
       sendJson(response, 200, {
         enabled: templateShellsEnabled,
-        source: templateShellsEnabled ? 'local-only final Windows and macOS shells (world contract v3)' : 'custom fallback desktop',
+        source: publicShells ? 'final Windows and macOS shells (world contract v3), served by this app'
+          : templateShellsEnabled ? 'local-only final Windows and macOS shells (world contract v3)' : 'custom fallback desktop',
         osModes: templateShellsEnabled ? ['win11-final', 'macos-final'] : ['windows-style', 'macos-style'],
-        ...(templateShellsEnabled ? { shellOrigin } : {}),
+        // Public shells: a path on this origin (/s/<token>), which the page frames them from.
+        ...(templateShellsEnabled ? { shellOrigin: publicShells ? `/s/${shellToken}` : shellOrigin } : {}),
       });
       return;
     }
@@ -847,8 +808,13 @@ export function createAppServer({
       return;
     }
 
+    if (publicShellFiles && pathname.startsWith('/s/')) {
+      serveShellMount(publicShellFiles, shellToken, request, response, pathname);
+      return;
+    }
+
     const asset = DESKTOP_ASSETS.get(pathname) ?? (templateShellsEnabled ? OCEAN_SCENE_SCRIPTS.get(pathname) : undefined);
-    if (request.method === 'GET' && asset) {
+    if ((request.method === 'GET' || request.method === 'HEAD') && asset) {
       let body;
       try {
         body = readFileSync(asset.file);
@@ -858,25 +824,17 @@ export function createAppServer({
         sendJson(response, 404, { error: 'Not found.' });
         return;
       }
-      response.writeHead(200, {
+      sendStatic(response, body, {
         'Content-Type': asset.mime,
-        'Content-Length': body.length,
-        'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff',
         'Content-Security-Policy': pathname === '/desktop.html' ? desktopCsp : CSP,
-        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-        'Referrer-Policy': 'no-referrer',
-      });
-      response.end(body);
+      }, request.method);
       return;
     }
 
-    if (request.method === 'GET' && rendererAssets.has(pathname)) {
+    if ((request.method === 'GET' || request.method === 'HEAD') && rendererAssets.has(pathname)) {
       const asset = rendererAssets.get(pathname);
       const body = readFileSync(asset.full);
-      response.writeHead(200, { 'Content-Type': asset.mime, 'Content-Length': body.length, 'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': RENDER_CSP, 'Referrer-Policy': 'no-referrer' });
-      response.end(body);
+      sendStatic(response, body, { 'Content-Type': asset.mime, 'Content-Security-Policy': RENDER_CSP }, request.method);
       return;
     }
 
@@ -908,11 +866,14 @@ export function createAppServer({
   server.teardownOceanProfileSessions = () => oceanProfileSessions.dispose();
   server.once('close', server.teardownTrainingSessions);
   server.once('close', server.teardownOceanProfileSessions);
+  server.once('close', () => sceneStudio?.close());
   // Open event streams would keep close() waiting forever, so they end first.
   const closeServer = server.close.bind(server);
   server.close = callback => {
     desktopEvents.close();
     detonation.stop();
+    // A slow download or a stuck request would keep close() waiting until systemd's 30 s stop timeout (SIGKILL, then 30 s of 502s). After a short grace, cut what is still open.
+    setTimeout(() => server.closeAllConnections?.(), 3000).unref();
     return closeServer(callback);
   };
   return server;
@@ -930,8 +891,7 @@ async function templatePreviewServerReady() {
 }
 
 async function startLocalTemplatePreviewServer() {
-  if (process.env.VULTR_HACKATHON_MODE === 'true' || process.env.VULTR_SANDBOX_MODE === 'vultr' ||
-      process.env.ENABLE_TEMPLATE_DESKTOPS === 'false' || productionFlag(process.env)) {
+  if (process.env.ENABLE_TEMPLATE_DESKTOPS === 'false' || productionFlag(process.env)) {
     return { enabled: false, server: null };
   }
   if (await templatePreviewServerReady()) return { enabled: true, server: null };
@@ -955,18 +915,19 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     console.error('PORT must be an integer from 1024 through 65535.');
     process.exitCode = 1;
   } else {
+    // Threat search's Parallel key: the environment (on the VM, /etc/detonation-ocean/env), else a local secrets file. Never printed.
+    if (!process.env.PARALLEL_API_KEY) {
+      try {
+        const key = readFileSync(process.env.PARALLEL_API_KEY_FILE || join(homedir(), '.brain', 'secrets', 'parallel-api-key.txt'), 'utf8').trim();
+        if (key) process.env.PARALLEL_API_KEY = key;
+      } catch { /* no key: threat search stays off */ }
+    }
     const templatePreview = await startLocalTemplatePreviewServer();
     const server = createAppServer({ templateShellsEnabled: templatePreview.enabled });
     server.listen(port, '127.0.0.1', () => {
-      console.log(`Detonation Chamber: http://127.0.0.1:${port}`);
+      console.log(`Abysscan: http://127.0.0.1:${port}`);
       if (templatePreview.enabled) console.log(`Local-only final Windows and macOS shells: ${DEFAULT_SHELL_ORIGIN}`);
-      if (process.env.VULTR_HACKATHON_MODE === 'true') {
-        console.log('Vultr hackathon controller mode. In-process training is disabled; the isolated proof route requires its explicit opt-ins and server-side inference gate.');
-      } else if (process.env.VULTR_SANDBOX_MODE === 'vultr') {
-        console.log('Vultr mode is gated; cloud API and private-VPC calls occur only after plan and cost confirmation.');
-      } else {
-        console.log('Local synthetic mode. No external targets or services are contacted.');
-      }
+      console.log('Local synthetic mode. No external targets or services are contacted.');
     });
     let stopping = false;
     const stop = async () => {
