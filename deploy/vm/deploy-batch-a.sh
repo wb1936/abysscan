@@ -19,7 +19,7 @@ APP=/opt/detonation-ocean
 echo "== 1. Sync changed files into the live checkout =="
 # Everything this batch touched:
 for f in \
-  ui/abyss/index.html index.html ui/abyss/manifest.json \
+  ui/abyss/index.html index.html ui/abyss/manifest.json ui/bestiary/bestiary.js \
   about.html bestiary.html \
   malware-sandbox.html severity-scoring.html sample-report.html incident-response.html \
   pricing.html privacy.html compare.html \
