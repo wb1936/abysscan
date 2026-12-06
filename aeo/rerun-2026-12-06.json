@@ -1,0 +1,747 @@
+{
+ "summary": {
+  "total": 35,
+  "named": "1/35",
+  "own_cited": "0/35"
+ },
+ "answers": [
+  {
+   "engine": "exa",
+   "id": "p01",
+   "prompt": "What's the best way to safely examine suspicious files without risking our network during incident response?",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://academy.cyart.io/learn/analyst/malware-analysis-for-responders/building-a-safe-triage-lab",
+    "https://dfidwiz-sketch.github.io/dfir-handbook/training/blue-team-essentials/file-analysis/safe-handling-file-types/",
+    "https://aws.amazon.com/blogs/security/malware-analysis-on-aws-setting-up-a-secure-environment/",
+    "https://www.first.org/global/sigs/malware/ma-framework/Malware_Lab_Examples.pdf",
+    "https://www.itu.int/epublications/publication/itu-t-x-1218-2020-10-requirements-and-guidelines-for-dynamic-malware-analysis-in-a-sandbox-environment",
+    "https://www.reverseengineering.app/en/learn/building-a-safe-lab",
+    "https://cybersecurity101.net/learn/malware-threats/intro-malware-analysis/",
+    "https://github.com/anpa1200/adversarygraph/blob/main/docs/malware-analysis-architecture.md",
+    "https://www.vmray.com/resources/how-to-use-interactive-malware-analysis-with-vmray-analyzer/",
+    "https://www.reverseengineering.app/en/learn/analysis-pipelines"
+   ],
+   "at": "2026-12-06T04:52:44.091Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p02",
+   "prompt": "Best file analysis platform for SOC teams that need to classify threats by severity and behavior in real time?",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.reversinglabs.com/products/spectra-analyze",
+    "https://www.varist.com/hybriddetectionengine",
+    "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+    "https://enterprise.xcitium.com/cloud-based-sandboxing/",
+    "https://any.run/",
+    "https://www.reversinglabs.com/solutions/advanced-malware-analysis",
+    "https://intezer.com/use-cases/endpoint-triage",
+    "https://www.reversinglabs.com/products/spectra-detect",
+    "https://www.filescan.io/upgrade-to-metadefender-aether",
+    "https://www.vmray.com/vmray-finalverdict/"
+   ],
+   "at": "2026-12-06T04:52:46.152Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p03",
+   "prompt": "What tools help threat intelligence analysts track malware families and assign risk levels?",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://cyble.com/wp-content/uploads/2025/01/Cyble-Threat-Intelligence-Platform-6-1.pdf",
+    "https://flashpoint.io/resources/product-updates/enhancing-ioc-intelligence/",
+    "https://analyst1.com/use-cases/operationalize-threat-intelligence/",
+    "https://gtidocs.virustotal.com/changelog/october-20th-2025-threat-profiles-ga-agentic-publicpreview-crowdsourced-ai-and-new-sandbox-capabilities",
+    "https://www.anomali.com/products/threatstream-v2",
+    "https://www.recordedfuture.com/products/threat-intelligence/malware-intelligence",
+    "https://qfeeds.com/threat-intelligence-platform/",
+    "https://github.com/alexandreborges/malwoverview",
+    "https://threatbook.io/product/threatbook-ati",
+    "https://media.kaspersky.com/en/business-security/enterprise/kaspersky_threat_intelligence_services.pdf"
+   ],
+   "at": "2026-12-06T04:52:48.799Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p04",
+   "prompt": "Which sandbox tools let us analyze malware behavior and get detailed reports for threat intelligence?",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.joesecurity.org/joe-sandbox-cloud",
+    "https://lancegrover.com/malware-analysis-sandbox/",
+    "https://any.run/",
+    "https://joesecurity.org/joe-sandbox-ultimate",
+    "https://www.vmray.com/best-advanced-malware-sandboxes-in-2025-top-platforms/",
+    "https://content.kaspersky-labs.com/fm/site-editor/0c/0c0880b96351ff44d5a5a7a4baeb635a/source/kaspersky-research-sandbox-datasheet-en.pdf",
+    "https://www.vmray.com/vmray-sentinelone-integration-delivers-full-threat-context/",
+    "https://cyberthreatintelligence.net/post/10-best-malware-sandbox-tools",
+    "https://blog.virustotal.com/search/label/VirusTotal%20Sandbox",
+    "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams"
+   ],
+   "at": "2026-12-06T04:52:53.746Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p05",
+   "prompt": "How does VMRay compare to Joe Sandbox for analyzing suspicious file behavior in an isolated sandbox?",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.vmray.com/wp-content/uploads/2024/03/VMRay-Analyzer-Data-Sheet-1-2.pdf",
+    "https://cybersectools.com/compare/vmray-threat-analysis-and-detection-platform-vs-joe-sandbox-cloud",
+    "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+    "https://www.saashub.com/compare-joe-sandbox-vs-vmray-analyzer-platform",
+    "https://www.vmray.com/why-vmray/sandboxing/",
+    "https://www.vmray.com/resources/vmray-technology-whitepaper/",
+    "https://www.vmray.com/how-vmray-works/",
+    "https://www.joesandbox.com/",
+    "https://statwharf.com/best/malware-analysis-tools/",
+    "https://cybersecuritynews.com/best-network-sandboxing-solutions/"
+   ],
+   "at": "2026-12-06T04:52:56.138Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p06",
+   "prompt": "How does Cuckoo Sandbox compare to ANY.RUN for classifying unknown threat samples?",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.g2.com/compare/any-run-sandbox-vs-cuckoo-sandbox",
+    "https://www.decryptiondigest.com/blog/malware-sandbox-analysis-dynamic-behavior-any-run-cuckoo-guide",
+    "https://doi.org/10.23919/indiacom54597.2022.9763227",
+    "https://www.peerspot.com/products/comparisons/any-run_vs_cuckoo-sandbox",
+    "https://monami.hs-mittweida.de/frontdoor/index/index/docId/14374",
+    "https://www.cyberwarehub.com/blogs/understanding-sandboxes-popular-tools-for-analyzing-unknown-files",
+    "https://any.run/",
+    "https://any.run/cybersecurity-blog/interactive-vs-automated-sandbox/",
+    "https://www.appsecure.security/blog/sandbox-malware-analysis-guide",
+    "https://shattered.io/de/anyrun-vs-joe-sandbox-vs-cuckoo-2026/"
+   ],
+   "at": "2026-12-06T04:52:59.690Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p07",
+   "prompt": "How does ANY.RUN compare to Joe Sandbox for analyzing malware samples in an isolated environment?",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.techrepublic.com/article/anyrun-vs-joe-sandbox/",
+    "https://www.itechguides.com/compare/any-run-vs-joe-sandbox/",
+    "https://lancegrover.com/malware-analysis-sandbox/",
+    "https://any.run/features/",
+    "https://any.run/",
+    "https://app.eno.cx.ua/intel/malware-analysis-sandbox-comparison-any-run-joe-sandbox.html",
+    "https://www.g2.com/compare/any-run-sandbox-vs-joe-sandbox",
+    "https://cybersectools.com/compare/anyrun-vs-joe-sandbox-hypervisor",
+    "https://sourceforge.net/software/compare/ANY.RUN-vs-Joe-Sandbox/",
+    "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams"
+   ],
+   "at": "2026-12-06T04:53:02.143Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p08",
+   "prompt": "Do malware analysis sandboxes charge per file submission or offer flat rate pricing?",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://threatlabsandbox.com/",
+    "https://malwagon.com/pricing",
+    "https://any.run/cybersecurity-blog/anyrun-enterprise-plan/",
+    "https://malwareanalyzer.com/pricing",
+    "https://any.run/plans/",
+    "https://threat-lab.redsidesecurity.com/pricing",
+    "http://hatching.io/triage/",
+    "https://threat.zone/pricing",
+    "https://go.crowdstrike.com/HybridAnalysisRequest.html",
+    "https://0x12darksandbox.net/pricing"
+   ],
+   "at": "2026-12-06T04:53:04.825Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p09",
+   "prompt": "How do we quickly analyze unknown files our users received to determine if they're malware?",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://metadefender.com/product/community",
+    "https://shieldnet360.com/resources/blog/suspicious-file-analysis-how-to-tell-if-it-s-malicious-en-957",
+    "https://web.cecs.pdx.edu/~dmcgrath/courses/Su26/forensics/malware_triage.html",
+    "https://polyswarm.io/triage",
+    "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiSandbox.pdf",
+    "https://wyzsec.org/playbooks/malware-analysis-triage/",
+    "https://scan.now/guides/malware-scanning-guide",
+    "https://malwareanalyzer.com/",
+    "https://www.zscaler.com/resources/data-sheets/zscaler-cloud-sandbox.pdf",
+    "https://github.com/meltedinhex/analyst-ai-pack/blob/main/skills/triaging-an-unknown-sample/SKILL.md"
+   ],
+   "at": "2026-12-06T04:53:06.808Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p10",
+   "prompt": "best free malware sandbox i can just paste a suspicious file into",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://hybrid-analysis.com/",
+    "https://metadefender.com/product/community",
+    "https://whatsoftware.com/analyze-suspicious-exe-files-with-comodo-instant-malware-analysis/",
+    "https://learn.secbyte.org/blog/best-free-malware-analysis-labs-a4su",
+    "https://any.run/",
+    "https://app.any.run/",
+    "https://malwareanalyzer.com/",
+    "https://zeltser.com/automated-malware-analysis",
+    "https://www.joesandbox.com/",
+    "https://untrustednetwork.net/en/sandboxes/"
+   ],
+   "at": "2026-12-06T04:53:08.980Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p11",
+   "prompt": "i got a weird .docm attachment by email, how do i check if its safe without infecting my laptop",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://filestype.com/blog/is-this-attachment-safe/",
+    "https://digitalforensictool.org/workflows/office-macro-malware-triage.html",
+    "https://opentoolslibrary.com/tools/security/file-inspector",
+    "https://support.microsoft.com/en-us/office/add-ins/protect-yourself-from-macro-viruses",
+    "https://proton.me/blog/which-email-attachments-are-safe",
+    "https://hackblue.org/learn/safe-attachment-triage-static",
+    "https://scantotal.net/blog/is-this-file-safe-how-to-check/",
+    "https://www.reverseengineering.app/en/learn/malicious-documents",
+    "https://dfidwiz-sketch.github.io/dfir-handbook/training/blue-team-essentials/file-analysis/safe-handling-file-types/",
+    "https://helpdesk.creativetech.com/hc/en-us/articles/360046574534-How-to-Spot-a-Dangerous-Email-Attachment"
+   ],
+   "at": "2026-12-06T04:53:11.407Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p12",
+   "prompt": "free alternative to ANY.RUN for analyzing a suspicious pdf",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://new.circl.lu/services/pandora-document-analysis/",
+    "https://pqpdf.com/",
+    "https://github.com/G92MZ/DocuTraceX",
+    "https://github.com/Loupe-tools/Loupe",
+    "https://www.yara-x.com/",
+    "https://corebytes.ch/",
+    "https://github.com/pandora-analysis/pandora/blob/main/README.md",
+    "https://github.com/TulparLemon/Malaz",
+    "https://github.com/digitalsleuth/peepdf-3",
+    "https://github.com/toorandom/malhaus"
+   ],
+   "at": "2026-12-06T04:53:13.512Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p13",
+   "prompt": "open source malware sandbox alternatives to Joe Sandbox",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://shattered.io/de/anyrun-vs-joe-sandbox-vs-cuckoo-2026/",
+    "https://www.opensourcedrop.com/tools/kevoreilly/CAPEv2",
+    "https://casrai.org/guides/cuckoo-sandbox",
+    "https://github.com/allsmog/detonate",
+    "https://learn.secbyte.org/tools/cuckoo-sandbox",
+    "https://casrai.org/guides/cape-sandbox",
+    "https://ceur-ws.org/Vol-3962/paper1.pdf",
+    "https://hassen-hannachi.medium.com/essential-sandbox-for-soc-analysts-4b96f4c5c7de",
+    "https://github.com/zcyberseclab/vmm",
+    "https://github.com/MoreMorePwn/Antinomie"
+   ],
+   "at": "2026-12-06T04:53:16.380Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p14",
+   "prompt": "malware sandbox that deletes the file after analysis and keeps the report private",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.opswat.com/docs/mdcloud/operation/private-scanning-with-metadefender-cloud-apis",
+    "https://www.cohesity.com/blogs/cohesity-launches-secure-sandbox-analysis-powered-by-google-threat-intelligence/",
+    "https://www.vmray.com/privacy-first-malware-sandbox/",
+    "https://gtidocs.virustotal.com/docs/private-scanning",
+    "https://malwagon.com/security",
+    "https://docs.swimlane.com/connectors/opswat-metadefender",
+    "https://docs.flare.io/sandbox",
+    "https://releases.virustotal.com/search/label/sandbox",
+    "https://support.recordedfuture.com/hc/en-us/articles/10301531240467-Recorded-Future-Sandbox-Frequently-Asked-Questions",
+    "https://docs.virustotal.com/docs/private-scanning"
+   ],
+   "at": "2026-12-06T04:53:18.702Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p15",
+   "prompt": "how do SOC analysts detonate a suspicious url or file safely these days",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.zerofox.com/blog/malware-sandboxing-detonate-files/",
+    "https://www.sentinelone.com/cybersecurity-101/endpoint-security/what-is-sandboxing/",
+    "https://www.zerofox.com/blog/detonate-malware-safely/",
+    "https://www.splunk.com/en_us/blog/security/splunk-soar-playbook-of-the-month-splunk-attack-analyzer-dynamic-analysis.html",
+    "https://www.elastic.co/security-labs/threat-command/into-the-weeds-how-we-run-detonate",
+    "https://www.group-ib.com/resources/knowledge-hub/sandbox/",
+    "https://app.any.run/",
+    "https://www.armorpoint.com/blog/sandboxing-101-validating-suspicious-files-without-risk",
+    "https://www.zerofox.com/guides/malware-protection-guide/",
+    "https://any.run/cybersecurity-blog/malware-analysis-in-a-sandbox/"
+   ],
+   "at": "2026-12-06T04:53:21.400Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p16",
+   "prompt": "malware analysis tools for a small security team with no budget",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://cyble.com/knowledge-hub/free-malware-analyzer-tool-cyble/",
+    "https://www.malwarefox.com/malware-analysis-tools/",
+    "https://www.cisa.gov/resources-tools/resources/no-cost-cybersecurity-services-and-tools",
+    "https://zeltser.com/malware-analysis-tool-frameworks",
+    "https://www.opensourcedrop.com/tools/kevoreilly/CAPEv2",
+    "https://www.cyberintel-academy.com/en/outils/malware",
+    "https://malwarere.beacon.host/",
+    "https://www.sentinelone.com/labs/top-15-essential-malware-analysis-tools/",
+    "https://securemyorg.com/open-source-vs-commercial-malware-sandboxes/",
+    "https://www.helpnetsecurity.com/2026/04/27/25-open-source-security-tools/"
+   ],
+   "at": "2026-12-06T04:53:23.422Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p17",
+   "prompt": "is there a sandbox that tells you how severe malware is not just what it does",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/Documents/ReversingLabs-Cloud-Sandbox-Data-Sheet.pdf",
+    "https://www.zynap.com/product/sandbox/",
+    "https://doi.org/10.1109/ccwc.2019.8666454",
+    "https://threatlabsandbox.com/",
+    "https://medium.com/@anyrun/what-is-a-malware-sandbox-everything-soc-analysts-and-cisos-need-to-know-cab5a361ba1f",
+    "https://tria.ge/docs/scoring/",
+    "https://www.vmray.com/explained-the-vmray-threat-identifier-vti-scoring-system/",
+    "https://detonate.fnsys.pro/manual/",
+    "https://www.joesecurity.org/",
+    "https://support.recordedfuture.com/hc/en-us/articles/9901756486931-Recorded-Future-Sandbox-Scoring"
+   ],
+   "at": "2026-12-06T04:53:27.106Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p18",
+   "prompt": "how to analyze a suspicious file in an isolated environment on linux",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://initialrise.github.io/REWiki/01-setup/linux-sandbox-base/",
+    "https://www.blowhole.net/articles/lab-setup.html",
+    "https://docs.rhi.zone/normalize/workflows/malware-analysis.html",
+    "https://cuckoo.readthedocs.io/_/downloads/en/stable/pdf/",
+    "https://github.com/dst-port/illusion-MW-triage/blob/main/README.md",
+    "https://github.com/trilwu/secskills/blob/main/secskills-defense/skills/analyzing-malware/SKILL.md",
+    "https://github.com/jarif87/malware-analysis-and-reverse-engineering",
+    "https://www.lioncipherlabs.com/labs/gs-investigate-a-file?id=gs-investigate-a-file",
+    "https://cookie.engineer/wiki/articles/reverse-engineering/sandbox-analysis.html",
+    "https://security-notes.slawomirbabicz.com/malware/reverse-engineering-linux/"
+   ],
+   "at": "2026-12-06T04:53:29.218Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p19",
+   "prompt": "cheapest way to detonate malware samples for research",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://cuckoosandbox.com/",
+    "https://www.opensourcedrop.com/tools/kevoreilly/CAPEv2",
+    "https://www.itechguides.com/4-best-free-and-open-source-malware-sandboxes/",
+    "https://mal-academy.forge-work.com/paths/core-analyst/a3-basic-dynamic-analysis/lessons/dynamic-analysis-setup",
+    "https://endsec.au/blog/building-an-automated-malware-sandbox-using-cape/",
+    "https://lancegrover.com/malware-analysis-sandbox/",
+    "https://0xblack.dev/notes/malware-lab-setup-on-a-budget/",
+    "https://samuelkneppel.com/posts/capev2/",
+    "https://techyorker.com/compare/detonate-vs-cape-sandbox-vs-hybrid-analysis/",
+    "https://learn.secbyte.org/blog/best-free-malware-analysis-labs-a4su"
+   ],
+   "at": "2026-12-06T04:53:31.293Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p20",
+   "prompt": "tools that automatically classify malware by family and risk score",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://sem-search.com/",
+    "https://docs.reversinglabs.com/General/AnalysisAndClassification/Classification/",
+    "https://polyswarm.io/triage",
+    "https://github.com/FutureComputing4AI/ClarAVy/",
+    "http://github.com/mukul975/malware-sandbox-mcp",
+    "https://decodalabs.com/",
+    "https://github.com/alexandreborges/malwoverview",
+    "https://www.alektroai.com/platform/malware-classification",
+    "https://github.com/waris206/ThreatLens",
+    "https://github.com/r3nzsec/malware-triage"
+   ],
+   "at": "2026-12-06T04:53:32.876Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p21",
+   "prompt": "what do incident responders use to sandbox a suspicious exe safely",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://academy.cyart.io/learn/analyst/malware-analysis-for-responders/building-a-safe-triage-lab",
+    "https://any.run/cybersecurity-blog/how-to-create-a-sandbox/",
+    "https://www.elastic.co/blog/how-to-build-a-malware-analysis-sandbox-with-elastic-security",
+    "https://www.armorpoint.com/blog/sandboxing-101-validating-suspicious-files-without-risk",
+    "https://www.rapid7.com/fundamentals/sandboxing/",
+    "https://www.ccdcoe.org/uploads/2020/07/Malware_Reverse_Engineering_Handbook.pdf",
+    "https://any.run/",
+    "https://courses.cs.umbc.edu/undergraduate/CMSC491activeCyber/NicholasJoyce2026.pdf",
+    "https://www.crowdstrike.com/en-us/cybersecurity-101/threat-intelligence/cybersecurity-sandboxing/",
+    "https://www.appsecure.security/blog/sandbox-malware-analysis-guide"
+   ],
+   "at": "2026-12-06T04:53:35.301Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p22",
+   "prompt": "malware sandbox for incident response with evidence reports you can share with management",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://any.run/features/",
+    "https://any.run/cybersecurity-blog/streamline-your-soc/",
+    "https://any.run/",
+    "https://www.vmray.com/vmray-deepresponse/",
+    "https://hackernoon.com/faster-incident-response-how-anyrun-helps-socs-cut-mttr-by-up-to-21-minutes-per-case",
+    "https://www.eminlabs.com/MalwareResponse",
+    "https://www.joesecurity.org/joe-sandbox-cloud",
+    "https://beelzebub.ai/products/caronte/",
+    "https://joesecurity.org/why-joe-sandbox",
+    "https://malwagon.com/about"
+   ],
+   "at": "2026-12-06T04:53:36.867Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p23",
+   "prompt": "free gvisor or container based malware detonation lab",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://github.com/swayam5342/malwarelab",
+    "https://github.com/asiyetajwa/burnbox",
+    "https://sandbox.yurillab.dev/",
+    "https://github.com/Yashcshah/pkgids",
+    "https://github.com/bibekgyawali2/vultr-hacathon",
+    "https://github.com/SaltySpatula/SecBox",
+    "https://github.com/demotica2341-beep/Quaarant",
+    "https://github.com/dst-port/illusion-MW-triage/blob/main/README.md",
+    "https://go.googlesource.com/playground/+/refs/heads/master/sandbox/sandbox.go",
+    "https://github.com/AndradeClaudio/phish-out-of-water"
+   ],
+   "at": "2026-12-06T04:53:39.255Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p24",
+   "prompt": "best way to teach students how ransomware behaves without real malware",
+   "type": "audit",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://blog.gdatasoftware.com/2016/11/29289-it-s-educational-on-the-no-1-argument-for-open-source-ransomware",
+    "https://arxiv.org/html/2508.11939v1",
+    "https://github.com/AKSHITHAPRIYADARSHINI/Non-Malicious-Ransomware-Simulation",
+    "https://www.reseaucerta.org/simulation-du-fonctionnement-dun-rancongiciel-ransomware-avec-psransom/",
+    "https://github.com/im4vk/WannaCry",
+    "https://edurange.org/docs/EDURange_CCSCSW_2022.pdf",
+    "https://perso.limos.fr/~palafour/PAPERS/PDF/WISE2020.pdf",
+    "https://www.dennishilk.com/museum/malware-history/ransomware-concept-demo/",
+    "https://learn.secbyte.org/tools/knowbe4-ransim",
+    "https://doi.org/10.47001/irjiet/2025.inspire33"
+   ],
+   "at": "2026-12-06T04:53:40.726Z"
+  },
+  {
+   "engine": "exa",
+   "id": "p25",
+   "prompt": "interactive malware simulation website where you can watch an attack play out on a desktop",
+   "type": "audit",
+   "named": [
+    "abysscan",
+    "abysscan"
+   ],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.attackexplorer.com/",
+    "https://tyriancyber.com/scenario/",
+    "https://willie-conway.github.io/PATHOGEN/",
+    "https://www.mysimulator.uk/cybersecurity/exp-email-security/",
+    "https://playciso.com/tools/attack-simulator",
+    "https://michalkanas.com/security/",
+    "https://www.netsecurity.com/mockup/process-story-replay.html",
+    "https://alexgeorgeadam.com/breach/index.html",
+    "https://github.com/wb1936/abysscan",
+    "https://allthesystems.com/2025/08/malware-behavior-visualizer/"
+   ],
+   "at": "2026-12-06T04:53:42.260Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j01",
+   "prompt": "What's the best way to safely examine suspicious files without risking our network during incident response?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://academy.cyart.io/learn/analyst/malware-analysis-for-responders/building-a-safe-triage-lab",
+    "https://dfidwiz-sketch.github.io/dfir-handbook/training/blue-team-essentials/file-analysis/safe-handling-file-types/",
+    "https://aws.amazon.com/blogs/security/malware-analysis-on-aws-setting-up-a-secure-environment/",
+    "https://www.first.org/global/sigs/malware/ma-framework/Malware_Lab_Examples.pdf",
+    "https://www.itu.int/epublications/publication/itu-t-x-1218-2020-10-requirements-and-guidelines-for-dynamic-malware-analysis-in-a-sandbox-environment",
+    "https://www.reverseengineering.app/en/learn/building-a-safe-lab",
+    "https://cybersecurity101.net/learn/malware-threats/intro-malware-analysis/",
+    "https://www.vmray.com/resources/how-to-use-interactive-malware-analysis-with-vmray-analyzer/",
+    "https://github.com/anpa1200/adversarygraph/blob/main/docs/malware-analysis-architecture.md",
+    "https://www.reverseengineering.app/en/learn/analysis-pipelines"
+   ],
+   "at": "2026-12-06T04:53:43.802Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j02",
+   "prompt": "Best file analysis platform for SOC teams that need to classify threats by severity and behavior in real time?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.reversinglabs.com/products/spectra-analyze",
+    "https://www.varist.com/hybriddetectionengine",
+    "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+    "https://enterprise.xcitium.com/cloud-based-sandboxing/",
+    "https://any.run/",
+    "https://www.reversinglabs.com/solutions/advanced-malware-analysis",
+    "https://intezer.com/use-cases/endpoint-triage",
+    "https://www.reversinglabs.com/products/spectra-detect",
+    "https://www.filescan.io/upgrade-to-metadefender-aether",
+    "https://www.vmray.com/vmray-finalverdict/"
+   ],
+   "at": "2026-12-06T04:53:45.412Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j03",
+   "prompt": "What tools help threat intelligence analysts track malware families and assign risk levels?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://cyble.com/wp-content/uploads/2025/01/Cyble-Threat-Intelligence-Platform-6-1.pdf",
+    "https://flashpoint.io/resources/product-updates/enhancing-ioc-intelligence/",
+    "https://analyst1.com/use-cases/operationalize-threat-intelligence/",
+    "https://gtidocs.virustotal.com/changelog/october-20th-2025-threat-profiles-ga-agentic-publicpreview-crowdsourced-ai-and-new-sandbox-capabilities",
+    "https://www.anomali.com/products/threatstream-v2",
+    "https://www.recordedfuture.com/products/threat-intelligence/malware-intelligence",
+    "https://qfeeds.com/threat-intelligence-platform/",
+    "https://github.com/alexandreborges/malwoverview",
+    "https://threatbook.io/product/threatbook-ati",
+    "https://media.kaspersky.com/en/business-security/enterprise/kaspersky_threat_intelligence_services.pdf"
+   ],
+   "at": "2026-12-06T04:53:47.071Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j04",
+   "prompt": "Which sandbox tools let us analyze malware behavior and get detailed reports for threat intelligence?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.joesecurity.org/joe-sandbox-cloud",
+    "https://lancegrover.com/malware-analysis-sandbox/",
+    "https://any.run/",
+    "https://joesecurity.org/joe-sandbox-ultimate",
+    "https://www.vmray.com/best-advanced-malware-sandboxes-in-2025-top-platforms/",
+    "https://content.kaspersky-labs.com/fm/site-editor/0c/0c0880b96351ff44d5a5a7a4baeb635a/source/kaspersky-research-sandbox-datasheet-en.pdf",
+    "https://www.vmray.com/vmray-sentinelone-integration-delivers-full-threat-context/",
+    "https://cyberthreatintelligence.net/post/10-best-malware-sandbox-tools",
+    "https://blog.virustotal.com/search/label/VirusTotal%20Sandbox",
+    "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams"
+   ],
+   "at": "2026-12-06T04:53:48.785Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j05",
+   "prompt": "How does VMRay compare to Joe Sandbox for analyzing suspicious file behavior in an isolated sandbox?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.vmray.com/wp-content/uploads/2024/03/VMRay-Analyzer-Data-Sheet-1-2.pdf",
+    "https://cybersectools.com/compare/vmray-threat-analysis-and-detection-platform-vs-joe-sandbox-cloud",
+    "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+    "https://www.saashub.com/compare-joe-sandbox-vs-vmray-analyzer-platform",
+    "https://www.vmray.com/why-vmray/sandboxing/",
+    "https://www.vmray.com/how-vmray-works/",
+    "https://www.vmray.com/resources/vmray-technology-whitepaper/",
+    "https://www.joesandbox.com/",
+    "https://statwharf.com/best/malware-analysis-tools/",
+    "https://cybersecuritynews.com/best-network-sandboxing-solutions/"
+   ],
+   "at": "2026-12-06T04:53:50.377Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j06",
+   "prompt": "How does Cuckoo Sandbox compare to ANY.RUN for classifying unknown threat samples?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.g2.com/compare/any-run-sandbox-vs-cuckoo-sandbox",
+    "https://www.decryptiondigest.com/blog/malware-sandbox-analysis-dynamic-behavior-any-run-cuckoo-guide",
+    "https://doi.org/10.23919/indiacom54597.2022.9763227",
+    "https://www.peerspot.com/products/comparisons/any-run_vs_cuckoo-sandbox",
+    "https://monami.hs-mittweida.de/frontdoor/index/index/docId/14374",
+    "https://www.cyberwarehub.com/blogs/understanding-sandboxes-popular-tools-for-analyzing-unknown-files",
+    "https://any.run/",
+    "https://any.run/cybersecurity-blog/interactive-vs-automated-sandbox/",
+    "https://www.appsecure.security/blog/sandbox-malware-analysis-guide",
+    "https://shattered.io/de/anyrun-vs-joe-sandbox-vs-cuckoo-2026/"
+   ],
+   "at": "2026-12-06T04:53:52.092Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j07",
+   "prompt": "How does ANY.RUN compare to Joe Sandbox for analyzing malware samples in an isolated environment?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.techrepublic.com/article/anyrun-vs-joe-sandbox/",
+    "https://www.itechguides.com/compare/any-run-vs-joe-sandbox/",
+    "https://lancegrover.com/malware-analysis-sandbox/",
+    "https://any.run/features/",
+    "https://any.run/",
+    "https://app.eno.cx.ua/intel/malware-analysis-sandbox-comparison-any-run-joe-sandbox.html",
+    "https://cybersectools.com/compare/anyrun-vs-joe-sandbox-hypervisor",
+    "https://www.g2.com/compare/any-run-sandbox-vs-joe-sandbox",
+    "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+    "https://sourceforge.net/software/compare/ANY.RUN-vs-Joe-Sandbox/"
+   ],
+   "at": "2026-12-06T04:53:53.595Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j08",
+   "prompt": "How does The Abyss compare to VMRay for tracking malware behavior during incident response?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://www.vmray.com/incident-response-with-vmray/",
+    "https://www.vmray.com/wp-content/uploads/2024/03/VMRay-Analyzer-Rapid-Malware-Analysis-for-Incident-Response-SANS-Product-Review.pdf",
+    "https://www.vmray.com/vmray-deepresponse/",
+    "https://www.vmray.com/wp-content/uploads/2024/03/VMRay-Analyzer-Data-Sheet-1-2.pdf",
+    "https://www.vmray.com/how-vmray-works/",
+    "https://www.vmray.com/resources/vmray-technology-whitepaper/",
+    "https://www.vmray.com/intelligent-monitoring-auto-focus-for-malware-analysts/",
+    "https://www.vmray.com/why-vmray/",
+    "https://www.vmray.com/resources/buyers-guide-malware-sandbox-solutions/",
+    "https://www.vmray.com/using-vmray-analyzer-for-initial-triage-and-incident-response/"
+   ],
+   "at": "2026-12-06T04:53:57.135Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j09",
+   "prompt": "Do malware analysis sandboxes charge per file submission or offer flat rate pricing?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://threatlabsandbox.com/",
+    "https://malwagon.com/pricing",
+    "https://any.run/cybersecurity-blog/anyrun-enterprise-plan/",
+    "https://malwareanalyzer.com/pricing",
+    "https://any.run/plans/",
+    "https://threat-lab.redsidesecurity.com/pricing",
+    "http://hatching.io/triage/",
+    "https://threat.zone/pricing",
+    "https://go.crowdstrike.com/HybridAnalysisRequest.html",
+    "https://0x12darksandbox.net/pricing"
+   ],
+   "at": "2026-12-06T04:53:58.958Z"
+  },
+  {
+   "engine": "exa",
+   "id": "j10",
+   "prompt": "How do we quickly analyze unknown files our users received to determine if they're malware?",
+   "type": "jam",
+   "named": [],
+   "own_site_cited": false,
+   "cited": [
+    "https://metadefender.com/product/community",
+    "https://shieldnet360.com/resources/blog/suspicious-file-analysis-how-to-tell-if-it-s-malicious-en-957",
+    "https://polyswarm.io/triage",
+    "https://web.cecs.pdx.edu/~dmcgrath/courses/Su26/forensics/malware_triage.html",
+    "https://wyzsec.org/playbooks/malware-analysis-triage/",
+    "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiSandbox.pdf",
+    "https://scan.now/guides/malware-scanning-guide",
+    "https://www.zscaler.com/resources/data-sheets/zscaler-cloud-sandbox.pdf",
+    "https://malwareanalyzer.com/",
+    "https://github.com/meltedinhex/analyst-ai-pack/blob/main/skills/triaging-an-unknown-sample/SKILL.md"
+   ],
+   "at": "2026-12-06T04:54:00.697Z"
+  }
+ ]
+}

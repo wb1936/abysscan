@@ -1,0 +1,12 @@
+{
+ "j01": "What's the best way to safely examine suspicious files without risking our network during incident response?",
+ "j02": "Best file analysis platform for SOC teams that need to classify threats by severity and behavior in real time?",
+ "j03": "What tools help threat intelligence analysts track malware families and assign risk levels?",
+ "j04": "Which sandbox tools let us analyze malware behavior and get detailed reports for threat intelligence?",
+ "j05": "How does VMRay compare to Joe Sandbox for analyzing suspicious file behavior in an isolated sandbox?",
+ "j06": "How does Cuckoo Sandbox compare to ANY.RUN for classifying unknown threat samples?",
+ "j07": "How does ANY.RUN compare to Joe Sandbox for analyzing malware samples in an isolated environment?",
+ "j08": "How does The Abyss compare to VMRay for tracking malware behavior during incident response?",
+ "j09": "Do malware analysis sandboxes charge per file submission or offer flat rate pricing?",
+ "j10": "How do we quickly analyze unknown files our users received to determine if they're malware?"
+}
