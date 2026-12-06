@@ -39,8 +39,28 @@
     <h1>Bestiary</h1>
     <p class="pg-lede">Explore creatures for historical examples and behaviours observed in analysed files. The examples are illustrations, not sandbox results.</p>
     <p class="pg-status mono" id="status" role="status" aria-live="polite">Loading the creatures…</p>
-    <noscript><p>The Bestiary needs JavaScript to list the creatures. The static lists below show every behaviour and file type without it.</p>
-    <div class="bestiary-static">
+    <noscript><p>The creature cards need JavaScript; the static lists below show every behaviour and file type without it.</p></noscript>
+    
+    <nav class="bestiary-sections" aria-label="Bestiary sections">
+      <a href="#h-creatures">Behaviours</a><a href="#h-depths">Depths</a><a href="#h-fish">File types</a><a href="#h-system">The sandbox</a>
+    </nav>
+    <p id="training-link" hidden><a href="/ocean-profiles.html">Practise on a fictional desktop →</a> Historical training scenes use separate entry-action categories, not sandbox verdicts.</p>
+    <form class="bestiary-search" role="search">
+      <label for="bestiary-search">Find a behaviour, creature, file type or historical example
+        <input id="bestiary-search" type="search" placeholder="Try passwords, ransomware or .pdf" autocomplete="off">
+      </label>
+      <label for="bestiary-depth">Creature depth
+        <select id="bestiary-depth"><option value="">All depths</option><option value="midnight">Midnight</option><option value="abyss">Abyss</option><option value="trench">Trench</option></select>
+      </label>
+      <button type="reset">Clear filters</button>
+    </form>
+    <p id="bestiary-results" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="h-creatures" data-bestiary-section>
+      <h2 id="h-creatures">Behaviours and creatures</h2>
+      <p>Each creature represents an observed behaviour, not a complete diagnosis. Open the historical training scenes separately to practise the warning signs.</p>
+      <div id="creatures"></div>
+    <div class="bestiary-static" id="creatures-static">
     <ul>
     <li><strong>Cookiecutter shark</strong> (Midnight — Steals): Reads the fake passwords, keys or crypto wallet files planted in the sandbox, or dumps passwords from memory. <em>Protection: Keep passwords and wallet keys in a password manager or hardware wallet, never in plain files on your computer.</em></li>
     <li><strong>Black swallower</strong> (Midnight — Steals): Reads the passwords, cookies and login sessions your web browser has saved. <em>Protection: Use a separate password manager with two-factor sign-in, and clear saved sessions on shared computers.</em></li>
@@ -66,6 +86,20 @@
     <li><strong>Hydra</strong> (Trench — Destroys): Copies itself to other computers or shared folders, or mass-mails people in your contacts. <em>Protection: Do not open attachments from people you do not know, and limit file sharing to the devices you actually use.</em></li>
     <li><strong>Giant squid</strong> (—): Harm that is proven but matches none of the named findings. The debrief lists the evidence instead. <em>Protection: Keep your software updated and back up your files, and treat unexplained changes to settings or data as a warning sign.</em></li>
     </ul>
+    </div>
+    </section>
+
+    <section aria-labelledby="h-depths" data-bestiary-section>
+      <h2 id="h-depths">Depths</h2>
+      <p>How harmful the file proved to be. The deeper the water, the more harm it did.</p>
+      <div id="depths"></div>
+    </section>
+
+    <section aria-labelledby="h-fish" data-bestiary-section>
+      <h2 id="h-fish">Fish</h2>
+      <p>Every analysed file starts as one fish for its file type. Fish of one type gather in a school; a bigger school means more files of that type.</p>
+      <div id="fish"></div>
+    <div class="bestiary-static" id="fish-static">
     <h3 id="h-fish-list">File types and their fish</h3>
     <ul>
     <li><strong>Pufferfish</strong>: .zip, .rar, .7z, .iso, .img, .tar, .gz, .bz2, .xz, .zst, .lz4, .cab, .deb, .rpm, .ar, .cpio, .vhd, .qcow</li>
@@ -96,38 +130,7 @@
     <li><strong>Plaice</strong>: .txt, .csv, .text, .xml, .yaml, .sqlite, .mp4, .mkv, .avi, .wav, .mp3, .flac, .ogg, .midi, .ttf, .otf, .ttc, .woff, .woff2, .pem, .pgp</li>
     <li><strong>Coelacanth</strong>: .unknown</li>
     </ul>
-        </div></noscript>
-    <nav class="bestiary-sections" aria-label="Bestiary sections">
-      <a href="#h-creatures">Behaviours</a><a href="#h-depths">Depths</a><a href="#h-fish">File types</a><a href="#h-system">The sandbox</a>
-    </nav>
-    <p id="training-link" hidden><a href="/ocean-profiles.html">Practise on a fictional desktop →</a> Historical training scenes use separate entry-action categories, not sandbox verdicts.</p>
-    <form class="bestiary-search" role="search">
-      <label for="bestiary-search">Find a behaviour, creature, file type or historical example
-        <input id="bestiary-search" type="search" placeholder="Try passwords, ransomware or .pdf" autocomplete="off">
-      </label>
-      <label for="bestiary-depth">Creature depth
-        <select id="bestiary-depth"><option value="">All depths</option><option value="midnight">Midnight</option><option value="abyss">Abyss</option><option value="trench">Trench</option></select>
-      </label>
-      <button type="reset">Clear filters</button>
-    </form>
-    <p id="bestiary-results" role="status" aria-live="polite"></p>
-
-    <section aria-labelledby="h-creatures" data-bestiary-section>
-      <h2 id="h-creatures">Behaviours and creatures</h2>
-      <p>Each creature represents an observed behaviour, not a complete diagnosis. Open the historical training scenes separately to practise the warning signs.</p>
-      <div id="creatures"></div>
-    </section>
-
-    <section aria-labelledby="h-depths" data-bestiary-section>
-      <h2 id="h-depths">Depths</h2>
-      <p>How harmful the file proved to be. The deeper the water, the more harm it did.</p>
-      <div id="depths"></div>
-    </section>
-
-    <section aria-labelledby="h-fish" data-bestiary-section>
-      <h2 id="h-fish">Fish</h2>
-      <p>Every analysed file starts as one fish for its file type. Fish of one type gather in a school; a bigger school means more files of that type.</p>
-      <div id="fish"></div>
+    </div>
     </section>
 
     <section aria-labelledby="h-system" data-bestiary-section>
@@ -137,6 +140,7 @@
     </section>
 
     <p class="pg-foot">The ocean counts files in batches and never shows who uploaded what. “Clean” means no harmful behaviour was observed, not a guarantee.</p>
+    <p class="pg-foot"><a href="/malware-sandbox">The malware sandbox</a> · <a href="/severity-scoring">Severity scoring</a> · <a href="/sample-report">Sample report</a> · <a href="/incident-response">Incident response</a> · <a href="/pricing">Pricing</a> · <a href="/privacy">Privacy</a> · <a href="/compare">Compare sandboxes</a></p>
   </main>
 
   <script src="/ui/abyss/pixel-lit.js"></script>
