@@ -72,6 +72,11 @@ __PUBLIC_HOST__ {
 		header Cache-Control "public, max-age=3600"
 		file_server
 	}
+	handle /e1dcfb3ad3447d9e214ae4b8cad6606d.txt {
+		root * /var/www/abysscan
+		header Content-Type "text/plain; charset=utf-8"
+		file_server
+	}
 	handle /llms.txt {
 		root * /var/www/abysscan
 		header Content-Type "text/plain; charset=utf-8"
