@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-09T13:53:02.586Z",
+  "origin": "https://demo.abysscan.com",
+  "marker": "20261109T130837Z",
+  "assets": [
+    {
+      "path": "/ui/abyss/threat-search.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "cacheControl": "no-store",
+      "bytes": 17451,
+      "expectedSha256": "ab0544c65467de3aa02d133a894bf8622fdc32b74b6cfd893ffc8faf5ed9d17a",
+      "actualSha256": "ab0544c65467de3aa02d133a894bf8622fdc32b74b6cfd893ffc8faf5ed9d17a",
+      "ok": true
+    },
+    {
+      "path": "/ui/job/ocean-show.mjs",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "cacheControl": "no-store",
+      "bytes": 79442,
+      "expectedSha256": "16bf5b4f3547485a2e18ac46e1e31def090e1bc15e0e74f5de52dd9981e1587a",
+      "actualSha256": "16bf5b4f3547485a2e18ac46e1e31def090e1bc15e0e74f5de52dd9981e1587a",
+      "ok": true
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body": {
+      "ok": true,
+      "buildId": "d62748ea27b993da",
+      "acceptingJobs": false,
+      "queueDepth": 0
+    },
+    "ok": true
+  },
+  "threatConfig": {
+    "status": 200,
+    "body": {
+      "search": true,
+      "create": true,
+      "uploads": false
+    },
+    "ok": true
+  }
+}

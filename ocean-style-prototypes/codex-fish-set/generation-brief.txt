@@ -1,0 +1,24 @@
+TASK: generate 15 file-type fish stills with the built-in Codex image generation tool (image_gen) using existing Codex ChatGPT authentication ONLY. No purchases, API keys, RetroDiffusion, other providers, web artwork, or procedurally drawn substitutes. If image generation is unavailable or quota runs out, stop and report the exact error and which targets remain.
+
+WRITE ONLY under C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-fish-set (plus normal native image staging). Do not edit anything else. No Git, goals, config, deployment or messaging.
+
+STYLE REFERENCES (style only, do not copy anatomy): ../retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png, still-boxfish-a1-01.png, still-jack-a1-01.png. Match them: small 16-bit game sprite, crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, restrained deep-sea palette of dark teal, navy, cyan and cream plus the species' own accent colours, about 16-24 colours. One whole fish, side view, FACING LEFT, centered with generous empty margin, transparent background, no scenery, text, border, bubbles or detached parts.
+
+TARGETS (save each original unchanged as <species>.png; never overwrite an existing file, use <species>-attempt-N.png for retries):
+1 lionfish: red-and-cream striped body, long fanned feathery pectoral fins and venomous dorsal spines.
+2 ribbonfish: very long thin silver ribbon body, continuous dorsal fin along the back, tapering tail, pointed head.
+3 remora: slim grey-brown body with the flat oval striped suction disc on top of its head, protruding lower jaw.
+4 picasso-triggerfish: oval body with bold geometric bands of blue, yellow, black and cream, small mouth with yellow lip, high-set eye.
+5 batfish: tall disc-shaped silver body with very tall dorsal and anal fins, dark vertical bands through the eye.
+6 archerfish: deep-bodied silver-white fish with black blotches along the back, pointed snout, large eye near the mouth.
+7 sea-bass: classic grey-silver bass body, spiny dorsal fin, big mouth, faint horizontal stripes.
+8 goblin-shark: pink-grey shark with a long flat blade-like snout over protruding jaws with needle teeth, soft flabby body.
+9 jawfish: pale yellow-tan body with an oversized head, huge mouth and big eyes, long dorsal fin, a pebble held in its mouth.
+10 pocket-shark: small dark grey round-headed shark, tiny pocket gland slit behind the pectoral fin, short snout.
+11 mackerel: streamlined blue-green back with wavy black tiger stripes, silver belly, row of small finlets before a forked tail.
+12 java-rabbitfish: oval yellow-green body with blue wavy lines, small rabbit-like mouth, spiny dorsal fin, dark tail.
+13 sole: flat oval brown speckled body with both eyes on top, fringing fin all around the edge, rounded tail.
+14 butterflyfish: round flat yellow-white body, black eye stripe, false eyespot near the tail, small pointed snout.
+15 plaice: flat oval brown body with bright orange spots, both eyes on top, fringing fins all around.
+
+After EACH saved file, merge-append an entry to generation-report.json: species, file, exact prompt, tool, native source path, references, dimensions, whether the background is truly transparent, sha256. Inspect each actual image: the species features above must be visible, one fish only, facing left, transparent background. If an image fails, keep it as an attempt and retry once. Finish with the list of saved files, any failures, and remaining targets.

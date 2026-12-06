@@ -1,0 +1,5 @@
+# parent → engine-win: suppress duplicate OS cues in parent-managed sessions
+
+Status: **Open.** The cross-shell sound probe found that the Windows shell emits a local banner `chime` from `components/ocean/index.jsx` and local trash-to-bin sounds from `components/start/index.jsx` and `actions/index.js`. The parent `worldSounds()` already emits the OS-specific mail/notify and trash cues for the same world diffs, so one user action produces two cues.
+
+Please coordinate with engine-core's sound-contract request and suppress only the overlapping local banner and trash-to-bin cues when the shell is parent-managed. Preserve standalone playback, banner timers, intent forwarding, `binEmpty` (not covered by the parent's newly-trashed-node diff), unlock, local errors and clock-timer chimes. Do not edit generated preview assets directly; rebuild through the owned source path after the contract is agreed.

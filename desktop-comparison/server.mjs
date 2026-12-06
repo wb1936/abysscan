@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
-import { readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, resolve, extname } from 'node:path';
+import { readFileSync, readdirSync, lstatSync } from 'node:fs';
+import { dirname, join, resolve, extname, isAbsolute } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
 import { loadOceanProfiles } from '../backend/ocean-profiles.mjs';
@@ -13,12 +13,21 @@ const csp="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'sel
 const finalShellCsp="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' http://127.0.0.1:4173";
 const finalShellPrefixes=['/previews/macos-final/','/previews/win11-final/'];
 // The one Windows and one macOS shell, plus the scene scripts. Alternatives live in archive/ and are never served.
-export function createComparisonServer(){
+export function createComparisonServer({ shellRoots = {} } = {}){
+ if (!shellRoots || typeof shellRoots !== 'object' || Array.isArray(shellRoots) || Object.keys(shellRoots).some(os => !['windows','macos'].includes(os))) throw new TypeError('shellRoots accepts only windows and macos build directories.');
  const routes=new Map();
- function add(relative){for(const entry of readdirSync(join(root,relative),{withFileTypes:true})){const file=relative+'/'+entry.name;if(entry.isDirectory())add(file);else if(entry.isFile()&&mime[extname(file)])routes.set('/'+file.split('/').map(encodeURIComponent).join('/'),file)}}
- for(const folder of ['previews/win11-final','previews/macos-final'])add(folder);
- for(const file of ['index.html','previews/ocean-scenes.js','previews/ocean-fx.js'])routes.set('/'+file,file);
- for(const depth of ['sunlight','twilight','midnight','abyss','trench'])routes.set(`/previews/ocean-scenarios/${depth}.js`,`previews/ocean-scenarios/${depth}.js`);
+ // Explicit local build overrides keep the original preview outputs intact during fork acceptance tests.
+ const excluded = new Set(['node_modules','.git','.cache','archive','sources','test','tests','check','evidence','screenshots']);
+ function add(directory, relative){for(const entry of readdirSync(directory,{withFileTypes:true})){const file=join(directory,entry.name),route=relative+'/'+entry.name;if(entry.isDirectory()){if(!excluded.has(entry.name))add(file,route)}else if(entry.isFile()&&mime[extname(file)])routes.set('/'+route.split('/').map(encodeURIComponent).join('/'),file)}}
+ for(const [os,folder] of [['windows','previews/win11-final'],['macos','previews/macos-final']]){
+  const override = shellRoots[os];
+  if (override !== undefined && (typeof override !== 'string' || !isAbsolute(override) || !override)) throw new TypeError(`${os} shell root must be an absolute local build directory.`);
+  const directory=override ?? join(root,folder);
+  if (!lstatSync(directory).isDirectory() || !lstatSync(join(directory,'index.html')).isFile()) throw new TypeError(`${os} shell root must contain a regular index.html.`);
+  add(directory,folder);
+ }
+ for(const file of ['index.html','previews/ocean-scenes.js','previews/ocean-fx.js'])routes.set('/'+file,join(root,file));
+ for(const depth of ['sunlight','twilight','midnight','abyss','trench'])routes.set(`/previews/ocean-scenarios/${depth}.js`,join(root,`previews/ocean-scenarios/${depth}.js`));
  // Wallpaper creature sprites for the shells (world.scene.creature.sprite) and victim avatars (world.user.avatar): exact, hash-checked or by id.
  let creatureAssets=new Map();
  try{creatureAssets=loadOceanProfiles(projectRoot).assets}catch{creatureAssets=new Map()}
@@ -38,7 +47,7 @@ export function createComparisonServer(){
   if(!file){response.writeHead(404);response.end('Not found');return}
   if(request.method==='OPTIONS'){response.writeHead(204,{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, HEAD','Access-Control-Allow-Headers':'Content-Type, X-Requested-With'});response.end();return}
   const type=mime[extname(file)];let data;
-  try{data=readFileSync(join(root,file))}catch{response.writeHead(503);response.end('Preview asset unavailable');return}
+  try{data=readFileSync(file)}catch{response.writeHead(503);response.end('Preview asset unavailable');return}
   const responseCsp=type==='image/svg+xml'?"default-src 'none'; script-src 'none'; sandbox":finalShellPrefixes.some(prefix=>pathname.startsWith(prefix))?finalShellCsp:csp;
   // Audio and video accept one byte range (206), so the media element can seek; every other header is unchanged.
   const media=/^(audio|video)\//.test(type);
@@ -58,7 +67,8 @@ export function createComparisonServer(){
  });
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
- const server=createComparisonServer();
+ const shellRoots={...(process.env.E2E_WINDOWS_SHELL_ROOT?{windows:resolve(process.env.E2E_WINDOWS_SHELL_ROOT)}:{}),...(process.env.E2E_MACOS_SHELL_ROOT?{macos:resolve(process.env.E2E_MACOS_SHELL_ROOT)}:{})};
+ const server=createComparisonServer({shellRoots});
  server.once('error',error=>{console.error(error.code==='EADDRINUSE'?'Port 4189 is occupied. Close the previous desktop shell server window; no existing listener was stopped.':error.message);process.exitCode=1});
  server.listen(4189,'127.0.0.1',()=>{const url='http://127.0.0.1:4189/';console.log('Training desktops (Windows 11, macOS): '+url+'\nKeep this console open. Local evaluation only; no training backend.');if(process.platform==='win32'&&!process.argv.includes('--no-browser')){const browser=spawn('powershell.exe',['-NoProfile','-Command',`Start-Process '${url}'`],{stdio:'ignore',windowsHide:true});browser.on('error',()=>console.log('Open the URL manually.'));browser.unref()}});
  for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{server.closeAllConnections();server.close()});

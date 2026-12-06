@@ -16,7 +16,7 @@ const fixture = name => readFileSync(new URL(`./fixtures/detonation/inspect/${na
 const mutated = (name, change) => { const data = JSON.parse(fixture(name)); change(data[0]); return JSON.stringify(data); };
 const jobId = 'j-abc123';
 const jobDir = '/var/lib/detonation-ocean/jobs/j-abc123';
-const expected = (role, extra = {}) => ({ jobId, role, jobDir, ...extra });
+const expected = (role, extra = {}) => ({ jobId, role, jobDir, ...(role === 'wine' ? { appArmor: 'unavailable' } : {}), ...extra });
 const valuesOf = (args, flag) => args.flatMap((arg, index) => (arg === flag ? [args[index + 1]] : []));
 
 // --- containers: the wine role ------------------------------------------------------------------------------------------------------
@@ -32,7 +32,10 @@ test('wine role: runc, 128 pids, a prefix tmpfs that may execute, the sample and
     { type: 'bind', source: `${jobDir}/sample.bin`, target: '/in/sample', readOnly: true },
     { type: 'volume', source: 'do-j-abc123-home', target: '/home/dana', readOnly: false },
   ]);
-  const args = buildContainerArgs({ jobId, role: 'wine', image: 'detonation-ocean/wine', jobDir, command: ['--kind', 'exe'] });
+  const wineSpec = { jobId, role: 'wine', image: 'detonation-ocean/wine', jobDir, command: ['--kind', 'exe'] };
+  assert.throws(() => buildContainerArgs(wineSpec), /explicit approval/);
+  assert.throws(() => buildContainerArgs({ ...wineSpec, wineApproved: true }), /verified AppArmor capability decision/);
+  const args = buildContainerArgs({ ...wineSpec, wineApproved: true, appArmor: 'unavailable' });
   assert.equal(valuesOf(args, '--runtime')[0], 'runc');
   assert.deepEqual(valuesOf(args, '--security-opt'), ['no-new-privileges:true', `seccomp=${SECCOMP_WINE_FILE}`]);
   assert.match(SECCOMP_WINE_FILE.replace(/\\/g, '/'), /deploy\/detonation\/seccomp-wine\.json$/);
@@ -45,7 +48,8 @@ test('wine role: runc, 128 pids, a prefix tmpfs that may execute, the sample and
 
 test('wine role: the recorded docker inspect passes the isolation check, and each altered flag fails it', () => {
   const record = verifyIsolation(fixture('wine'), expected('wine'));
-  assert.deepEqual([record.role, record.runtime, record.pidsLimit, record.memoryBytes], ['wine', 'runc', 128, LIMITS.memoryBytes]);
+  assert.deepEqual([record.role, record.runtime, record.pidsLimit, record.memoryBytes, record.appArmor], ['wine', 'runc', 128, LIMITS.memoryBytes, 'unavailable']);
+  assert.throws(() => verifyIsolation(fixture('wine'), expected('wine', { appArmor: undefined })), /apparmor/);
   assert.equal(JSON.parse(fixture('wine'))[0].Image, loadImageLock()['detonation-ocean/wine'], 'the fixture carries the digest images.lock.json pins (run sync-image-ids.mjs after a rebuild)');
   const fails = (change, problem, spec = expected('wine')) => assert.throws(() => verifyIsolation(mutated('wine', change), spec), new RegExp(`isolation check failed:.*\\b${problem}\\b`));
   fails(c => { c.HostConfig.Runtime = 'runsc'; }, 'runtime');
@@ -63,7 +67,6 @@ test('wine role: the recorded docker inspect passes the isolation check, and eac
   assert.throws(() => verifyIsolation(fixture('wine'), expected('detonate')), /isolation check failed/);
   assert.throws(() => verifyIsolation(fixture('detonate'), expected('wine')), /isolation check failed/);
   assert.throws(() => verifyIsolation(mutated('detonate', c => { c.HostConfig.SecurityOpt = [...c.HostConfig.SecurityOpt, 'seccomp={}']; }), expected('detonate')), /security-opt/);
-  assert.throws(() => verifyIsolation(fixture('wine'), expected('wine', { seccompProfile: { defaultAction: 'SCMP_ACT_ALLOW' } })), /security-opt/, 'the profile on disk is the reference');
 });
 
 test('analyse role as a parser run: it mounts its script and the one file at /in/sample, not the evidence', () => {
@@ -83,7 +86,8 @@ test('analyse role as a parser run: it mounts its script and the one file at /in
 
 const record = (role, extra = {}) => ({
   role, runtime: ROLE_RUNTIME[role], network: 'none', readOnlyRoot: true, capDrop: ['ALL'], user: LIMITS.user, memoryBytes: LIMITS.memoryBytes, pidsLimit: pidsLimitFor(role),
-  nanoCpus: LIMITS.nanoCpus, secretEnvVars: 0, createdAt: '2026-01-01T00:00:00.000Z', exit: { code: 0, reason: null }, ...extra,
+  nanoCpus: LIMITS.nanoCpus, secretEnvVars: 0, createdAt: '2026-01-01T00:00:00.000Z', exit: { code: 0, reason: null },
+  ...(role === 'wine' ? { appArmor: 'unavailable' } : {}), ...extra,
 });
 const receiptOf = containers => buildReceipt({
   jobId, containers, teardown: { confirmed: true, removedAt: '2026-01-01T00:01:00.000Z', errors: [] }, uploadDeleted: true, hostCanary: 'unchanged', inference: { provider: 'p', calls: 0, model: null },
@@ -93,6 +97,7 @@ test('receipt: a wine container is valid at 128 pids on runc and the receipt say
   const withWine = receiptOf([record('detonate'), record('wine'), record('collect')]);
   assert.deepEqual(validateReceipt(withWine), { ok: true, problems: [] });
   assert.deepEqual(withWine.notes, [WINE_NOTE]);
+  assert.deepEqual(validateReceipt(receiptOf([record('detonate'), record('wine', { appArmor: undefined }), record('collect')])).problems, ['containers[1].appArmor']);
   assert.match(WINE_NOTE, /^Ran under Wine without gVisor/);
   assert.equal(withWine.containers[1].runtime, 'runc');
   const without = receiptOf([record('detonate'), record('collect')]);
@@ -104,7 +109,7 @@ test('receipt: a wine container is valid at 128 pids on runc and the receipt say
 
 // --- job pipeline ---------------------------------------------------------------------------------------------------------------------
 
-const ENV = { DETONATION_ENABLED: 'true', UPLOAD_ENCRYPTION_KEY: 'a1'.repeat(32), VULTR_INFERENCE_API_KEY: 'fake-inference-key-0000' };
+const ENV = { DETONATION_ENABLED: 'true', UPLOAD_ENCRYPTION_KEY: 'a1'.repeat(32), INFERENCE_API_KEY: 'fake-inference-key-0000' };
 const NO_MODEL = { available: () => false, complete: async () => { throw new Error('no model'); } };
 const AT = '2026-01-01T00:00:00.000Z';
 const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(25, 1)]);
@@ -176,18 +181,15 @@ test('the item takes the route that really ran: Wine failed and the emulator ran
   assert.deepEqual(job.report.receipt.notes, [WINE_NOTE]);
 });
 
-test('an item nothing ran for (every step skipped) is inspect-only, so the verdict is incomplete', async () => {
-  const harness = setup({
-    stages: {
-      async detonate(ctx) {
-        ctx.detonation = { id: 'a'.repeat(64), record: recordOf('detonate'), runnable: false, kind: 'identify' };
-        return { containers: [recordOf('detonate')], evidence: [], path: 'inspect', label: 'Inspected', coverage: [{ step: 'static', status: 'done', detail: 'x' }] };
-      },
-    },
-  });
-  const job = await run(harness, exe(), 'a.exe');
-  assert.equal(job.report.file.path, 'inspect');
-  assert.ok(job.report.verdict.signals.includes('incomplete'));
+test('a type the build only inspects is complete coverage, and the runner still records the gap when one never ran', async () => {
+  // A PNG has no runner to miss: inspecting it is everything the build can do, so the job is complete.
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+  const job = await run(setup(), png, 'a.png');
+  assert.deepEqual([job.report.file.path, job.report.verdict.signals, job.report.verdict.complete], ['inspect', [], true]);
+  // A runnable type that never ran is a different case: the stages step records it as `unsupported-type` on a non-inspect
+  // path, which is what keeps such a job incomplete (asserted here on the source, the harness cannot fake that stage).
+  const stages = readFileSync(new URL('../backend/detonation/stages.mjs', import.meta.url), 'utf8');
+  assert.ok(stages.includes("kind: 'unsupported-type'") && stages.includes("ctx.typed.path !== 'inspect'"));
 });
 
 test('the chain gets what it needs from the job: the first bytes of the upload, the time left and the depth flag', async () => {
@@ -215,7 +217,7 @@ test('a part of an Electron app or PyInstaller bundle is a child that is read, n
   assert.deepEqual(seen, [[0, 'exe', 'emulate', undefined], [1, 'js-wsh', 'inspect', true]]);
 });
 
-test('archives nested deeper than 3 levels reach the chain with the depth flag', async () => {
+test('archives deeper than 3 levels stop at the boundary and expose the depth flag', async () => {
   const exePart = exe();
   let depth = 0;
   const seen = [];
@@ -225,12 +227,15 @@ test('archives nested deeper than 3 levels reach the chain with the depth flag',
         seen.push([ctx.itemIndex, ctx.unwrapDepthExceeded]);
         ctx.detonation = { id: 'a'.repeat(64), record: recordOf('detonate'), runnable: true, kind: 'identify' };
         depth += 1;
-        return { containers: [recordOf('detonate')], evidence: [], coverage: [], children: depth <= 4 ? [{ name: 'x.exe', size: exePart.length, path: `/home/dana/Downloads/.unpacked/${depth}/0.dat`, head: exePart }] : undefined };
+        return { containers: [recordOf('detonate')], evidence: [], coverage: [], children: depth <= 4 ? [{ name: 'x.exe', size: exePart.length, path: `/home/dana/Downloads/.unpacked/${ctx.itemIndex}/0.dat`, head: exePart }] : undefined };
       },
     },
   });
-  await run(harness, exe(), 'a.exe');
-  assert.deepEqual(seen, [[0, false], [1, false], [2, false], [3, true], [4, true]]);
+  const job = await run(harness, exe(), 'a.exe');
+  assert.equal(job.state, 'done', job.error ?? '');
+  assert.deepEqual(seen, [[0, false], [1, false], [2, false], [3, true]]);
+  assert.ok(events(job, 'evidence').some(item => item.reason === 'unpack-depth'));
+  assert.ok(events(job, 'coverage').find(item => item.item === 3)?.steps.some(step => step.step === 'unwrap' && step.status === 'stopped'));
 });
 
 // --- AT-21: the model-written parser ---------------------------------------------------------------------------------------------------

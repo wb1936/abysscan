@@ -1,0 +1,23 @@
+TASK: make pose images of ONE existing pixel-art game character with your built-in image generation. Use your own image generation tool only: no API keys, no paid services, no web artwork, and never draw the art with code.
+
+FOLDER: C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses
+Write only in this folder. Never modify or delete existing files in it. Do not touch anything else (no Git, config, other folders).
+
+REFERENCES (inputs for every image):
+- reference-on-magenta.png: the character. Match it exactly.
+- swim-attempt-1.jpg and reach-attempt-1.jpg: two accepted poses of the same character, made the same way. Use them as style and size guides.
+
+THE CHARACTER: the same octopus as the reference, seen from above: rounded teal-green mantle with darker teal shading, two small dark eyes near the mantle base, eight curling teal arms with cream and gold sucker dots along their edges, dark outline, crisp chunky retro pixel art, flat 2-3 step shading, about 16-24 colours, identical colours and pixel size to the reference, same body size. Exactly EIGHT arms in every image, all attached to the body. One octopus only, centred with a generous empty margin. Background: one solid flat magenta (#FF00FF) everywhere, no gradient, shadow, scenery, bubbles, text or border. Square image.
+
+POSES (save each image as <pose>-attempt-N.png, N = next free number; never overwrite):
+1 carry: the two arms on its LEFT side curl together in front of the body, at the lower left, holding a small white paper document (a page with a folded top corner, grey text lines and a yellow label stripe). The paper is clearly held in the curled tips. The other six arms relaxed.
+2 pry: four arms stretch straight DOWN below the body, their tips gripping and pulling as if lifting something heavy underneath. The other four arms spread up and outward for leverage.
+3 type: two arms on its LEFT side reach out to the left with their tips bent down and touching, as if tapping on a keyboard. The other six arms relaxed.
+4 wave: one arm on its RIGHT side is raised high and curled, waving hello. The other seven arms relaxed as in the reference.
+5 reach: the two arms on its LEFT side stretch FAR out to the left, both clearly longer than the other arms and almost straight, tips curled as if about to grab. The other six arms relaxed.
+
+CHECK each image yourself before moving on: count the arm tips one by one (must be 8), check the pose, the style and colours against the reference, and the plain magenta background. If it fails, keep the file and make one more attempt.
+
+After each saved image, append an entry to antigravity-report.json in the folder: pose, file, the exact prompt you used, references used, image size, your arm count and your pass/fail note.
+
+FINISH by listing every saved file with its pass/fail note, the best file per pose, and any error (for example a quota or tool error, quoted exactly).

@@ -1,4 +1,4 @@
-// Stand-in fish art. data/fish.json has no sprites yet, so every file-type fish is this one 13 x 7 pixel fish,
+// Stand-in fish art for a species without a swim sheet: one 13 x 7 pixel fish,
 // coloured by a hue taken from the species name. The main menu (fish schools) and the Bestiary both draw it.
 (() => {
   'use strict';

@@ -244,7 +244,7 @@
         "hostCanary": "unchanged",
         "teardownConfirmed": true,
         "inference": {
-          "provider": "vultr-serverless-inference",
+          "provider": "openrouter",
           "calls": 2,
           "model": "mock-code-model"
         }
@@ -380,7 +380,7 @@
           "hostCanary": "unchanged",
           "teardownConfirmed": true,
           "inference": {
-            "provider": "vultr-serverless-inference",
+            "provider": "openrouter",
             "calls": 2,
             "model": "mock-code-model"
           }

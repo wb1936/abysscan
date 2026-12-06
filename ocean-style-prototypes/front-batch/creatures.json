@@ -1,0 +1,134 @@
+[
+ [
+  "steal-credentials",
+  "Cookiecutter shark",
+  "midnight",
+  "A quiet bite out of something valuable"
+ ],
+ [
+  "steal-browser",
+  "Black swallower",
+  "midnight",
+  "Swallows prey bigger than itself"
+ ],
+ [
+  "steal-documents",
+  "Megamouth shark",
+  "midnight",
+  "A deep filter feeder that sweeps up everything"
+ ],
+ [
+  "keylog",
+  "Barreleye",
+  "midnight",
+  "A see-through head with eyes always watching"
+ ],
+ [
+  "capture",
+  "Telescopefish",
+  "midnight",
+  "Long tube eyes that record everything"
+ ],
+ [
+  "clipboard-swap",
+  "Cuckoo wrasse",
+  "midnight",
+  "A quiet swap"
+ ],
+ [
+  "fake-login",
+  "Anglerfish",
+  "midnight",
+  "A lure that leads you to the jaws"
+ ],
+ [
+  "exfil-attempt",
+  "Snipe eel",
+  "midnight",
+  "Thin and slippery; slides away with the catch"
+ ],
+ [
+  "privilege-escalation",
+  "Viperfish",
+  "abyss",
+  "Forces its way in"
+ ],
+ [
+  "persistence",
+  "Tripod fish",
+  "abyss",
+  "Plants itself on the seabed and stays"
+ ],
+ [
+  "defence-tamper",
+  "Hatchetfish",
+  "abyss",
+  "Uses its own light to become invisible"
+ ],
+ [
+  "traffic-redirect",
+  "Lanternfish",
+  "abyss",
+  "Draws traffic toward a false light"
+ ],
+ [
+  "browser-hijack",
+  "Sea lamprey",
+  "abyss",
+  "Latches on and will not let go"
+ ],
+ [
+  "remote-control",
+  "Siphonophore",
+  "abyss",
+  "One member of a coordinated colony"
+ ],
+ [
+  "injection",
+  "Tongue-eating isopod",
+  "abyss",
+  "Lives inside the host and replaces part of it"
+ ],
+ [
+  "second-stage",
+  "Gulper eel",
+  "abyss",
+  "A huge mouth that takes in a payload"
+ ],
+ [
+  "resource-hijack",
+  "Vampire squid",
+  "abyss",
+  "Its name says \"drains\". It is not a true squid"
+ ],
+ [
+  "system-wipe",
+  "Jörmungandr",
+  "trench",
+  "The world serpent that ends the world"
+ ],
+ [
+  "encrypt",
+  "Kraken",
+  "trench",
+  "Seizes the ship and holds it"
+ ],
+ [
+  "destroy-files",
+  "Leviathan",
+  "trench",
+  "Swallows everything whole"
+ ],
+ [
+  "spread",
+  "Hydra",
+  "trench",
+  "Cut one off and two more grow"
+ ],
+ [
+  "other-harm",
+  "Giant squid",
+  "variable",
+  "The real deep-sea legend, seen only in glimpses"
+ ]
+]

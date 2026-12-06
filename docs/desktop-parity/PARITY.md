@@ -71,7 +71,7 @@ Canonical id is the shared world id. Scene-critical apps come first.
 | `settings` | System Settings (24 panes) | Settings (functional) | wallpaper, accounts | keep; hide Apple Intelligence, Time Machine | upgrade: Accounts, Privacy, Update, Personalization bound to `sys` |
 | `terminal` | Terminal (rich, fs-backed) | Terminal (functional) | attack visual | keep | **upgrade**: commands over shared fs |
 | `notes` | Notes | OneNote-style Notes | password-in-notes scenes | keep | **add** |
-| `texteditor` | TextEdit | Notepad | open .txt lures | keep | upgrade: open/save shared fs |
+| `texteditor` | TextEdit (rich view for documents) | Notepad; WordPad view for .doc/.docx/.docm/.rtf/.odt | open .txt lures and macro-document lures | keep | upgrade: open/save shared fs; WordPad view for documents |
 | `calendar` | Calendar | Calendar | invite lures | keep | **add** app (flyout exists) |
 | `reminders` | Reminders | To Do | — | keep | **add** |
 | `contacts` | Contacts | People | worm contact list | keep | **add** |
@@ -121,7 +121,7 @@ Every Windows app reads the synced stores from `world.data` (an absent store is 
 | `settings` | 16 panes bound to `sys` | Personalisation, Accounts, System, Bluetooth, Network, Accessibility, Update | Taskbar behaviours (auto-hide), Battery percentage, Contrast themes, Wi-Fi network name, Privacy: advertising ID, diagnostics, location ↔ `sys.dockAutohide`, `showBatteryPercent`, `increaseContrast`, `wifiNetwork`, `personalizedAds`, `shareAnalytics`, `locationServices` | closed ("settings … toggles sys.*", "Wi-Fi network") |
 | `terminal` | shell over fs, history, cwd | commands over shared fs, local history and cwd | `cd` and ↑/↓ history bound to `data.terminal`; `doskey /history` | closed ("terminal cd", "history recorded", "↑ recalls") |
 | `notes` | folders, pin, rich text, search | sections, pin, search, plain text | sections (= folders, from `note.folder`), pin, search; the body stays plain text because the model keeps `notes[].body` plain (sync-model-ready: the markup proposal was not adopted), so a formatting ribbon would show differently on macOS | justified ("notes edit → plain-text body") |
-| `texteditor` | TextEdit rich/plain | Notepad | rich text is TextEdit view chrome (SYNC-AUDIT §3: local); the document text is shared | justified |
+| `texteditor` | TextEdit rich/plain | Notepad, WordPad view for documents | rich text and the WordPad ribbon are view chrome (SYNC-AUDIT §3: local); the document text is shared | justified |
 | `calendar` | Day/Week/Month, all-day, notes | Month grid and agenda, create/edit | All-day switch and description on new and existing events ↔ `allDay`, `notes`. Week/Day views are view chrome (local) | closed ("calendar all-day event with notes") |
 | `reminders` | smart lists, flagged, priority, notes | To Do lists | Important list and star ↔ `flagged`; priority (! marks, details pane, right-click) ↔ `priority`; details pane note ↔ `notes` | closed ("to do star", "details → priority 3 and notes") |
 | `contacts` | favourites | People | Favourites group and star ↔ `contacts[].favorite` | closed ("people favourite") |

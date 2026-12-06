@@ -338,7 +338,7 @@ await settle();
 check("explorer new tab", (await frame.locator(".fx-tab").count()) === 2);
 await frame.locator(".fx-tab").first().click();
 await frame.locator(".fx-commands .oc-btn[title^='Preview pane']").click();
-await frame.locator(".fx-item", { hasText: "Team budget 2027.txt" }).click();
+await frame.locator(".fx-item", { hasText: "Team budget 2027" }).click();
 await settle();
 check("explorer Preview pane shows the file text", (await frame.locator("[data-testid=explorer-preview]").innerText()).length > 10);
 await frame.locator(".fx-app").press(" ");

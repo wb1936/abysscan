@@ -27,15 +27,16 @@ import { parseRunnerLine } from '../backend/detonation/runner-result.mjs';
 import { mapWine } from '../backend/detonation/wine.mjs';
 
 const docker = (...args) => spawnSync('docker', args, { encoding: 'utf8' });
-const info = docker('info', '--format', '{{json .Runtimes}}');
-const missing = info.status !== 0 ? 'docker is not reachable'
+// A stopped daemon or a hanging host shim must not block the entire test suite indefinitely.
+const info = spawnSync('docker', ['info', '--format', '{{json .Runtimes}}'], { encoding: 'utf8', timeout: 15_000, windowsHide: true });
+const missing = info.error?.code === 'ETIMEDOUT' ? 'docker preflight timed out' : info.status !== 0 ? 'docker is not reachable'
   : !/"runsc-trace"/.test(info.stdout) ? 'the runsc-trace runtime is not registered'
     : !existsSync('/var/log/runsc') ? '/var/log/runsc is not reachable'
       : !['detonate', 'collect', 'analyse'].every(role => docker('image', 'inspect', `detonation-ocean/${role}`).status === 0) ? 'run deploy/detonation/build-images.sh first'
         : null;
 
 const FAKE_API_KEY = 'fake-inference-key-0123456789abcdef';
-const ENV = { DETONATION_ENABLED: 'true', UPLOAD_ENCRYPTION_KEY: 'a1'.repeat(32), VULTR_INFERENCE_API_KEY: FAKE_API_KEY };
+const ENV = { DETONATION_ENABLED: 'true', DETONATION_UPLOADS: 'true', UPLOAD_ENCRYPTION_KEY: 'a1'.repeat(32), INFERENCE_API_KEY: FAKE_API_KEY };
 const NO_MODEL = { available: () => false, complete: async () => { throw new Error('no model'); } };
 const SAMPLES = new URL('../samples/', import.meta.url);
 const HARMLESS_UPLOAD = Buffer.alloc(64, 7); // typed as unsupported, so it is never run; the detonate command is replaced by `true` anyway
@@ -102,8 +103,8 @@ const withEntrypoint = entrypoint => (args, options) => {
 
 describe('live pipeline (docker + gVisor, harmless commands only)', { skip: missing ?? false }, () => {
   let savedKey;
-  before(() => { savedKey = process.env.VULTR_INFERENCE_API_KEY; process.env.VULTR_INFERENCE_API_KEY = FAKE_API_KEY; });
-  after(() => { if (savedKey === undefined) delete process.env.VULTR_INFERENCE_API_KEY; else process.env.VULTR_INFERENCE_API_KEY = savedKey; });
+  before(() => { savedKey = process.env.INFERENCE_API_KEY; process.env.INFERENCE_API_KEY = FAKE_API_KEY; });
+  after(() => { if (savedKey === undefined) delete process.env.INFERENCE_API_KEY; else process.env.INFERENCE_API_KEY = savedKey; });
 
   test('AT-1: inside the detonate and analyse containers `env` holds the allowlist and image constants only, never the API key', async () => {
     // Variables an image or Docker adds that are neither secrets nor from the controller: HOSTNAME (Docker), the image ENV lines, a blank GPG_KEY.
@@ -119,7 +120,7 @@ describe('live pipeline (docker + gVisor, harmless commands only)', { skip: miss
         for (const [name, value] of Object.entries(allowed)) assert.equal(seen[name], value, `${role} ${name}`);
         assert.deepEqual(Object.keys(seen).sort(), [...Object.keys(allowed), ...imageConstants[role]].sort(), `${role} environment names`);
         assert.ok(!Object.values(seen).some(value => value.includes(FAKE_API_KEY)), `${role} must not see the API key`);
-        assert.ok(!Object.entries(seen).some(([name, value]) => /KEY|TOKEN|SECRET|VULTR_/.test(name) && value !== ''), `${role} secret-named variable with a value`);
+        assert.ok(!Object.entries(seen).some(([name, value]) => /KEY|TOKEN|SECRET/.test(name) && value !== ''), `${role} secret-named variable with a value`);
         assert.equal(result.isolation.secretEnvVars, 0);
       } finally {
         await teardown(jobId);
@@ -872,7 +873,7 @@ describe('live home volume quota (docker + gVisor, harness commands only)', { sk
       const holder = await startHome({ jobId, image: IMAGE, jobDir });
       assert.equal(holder.role, 'holder');
       assert.equal(docker('inspect', '--format', '{{.State.Running}}', `do-${jobId}-holder`).stdout.trim(), 'true');
-      assert.match(docker('volume', 'inspect', '--format', '{{json .Options}}', `do-${jobId}-home`).stdout, /"o":"size=128m,uid=10001,gid=10001,mode=0700"/);
+      assert.match(docker('volume', 'inspect', '--format', '{{json .Options}}', `do-${jobId}-home`).stdout, /"o":"nosuid,nodev,size=128m,uid=10001,gid=10001,mode=0700"/);
 
       await runSeed({ jobId, image: IMAGE, jobDir });
       const written = await shell(jobId, jobDir, 'detonate', 'cat /home/dana/Documents/notes.txt && echo written-by-detonate > /home/dana/Documents/dropped.txt', 0);

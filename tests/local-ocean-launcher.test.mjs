@@ -5,8 +5,7 @@ import { createLocalOceanServer, oceanRevision } from '../tools/start-local-ocea
 
 let server, base;
 test.before(async () => {
-  process.env.VULTR_SANDBOX_MODE = 'vultr';
-  process.env.VULTR_API_KEY = 'test-sentinel-not-a-secret';
+  process.env.INFERENCE_API_KEY = 'test-sentinel-not-a-secret';
   server = await createLocalOceanServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}`;
@@ -22,8 +21,7 @@ const post = (route, input) => fetch(base + '/api/training/' + route, {
 });
 
 test('launcher removes inherited provider settings and reports the actual source revision', async () => {
-  assert.equal(process.env.VULTR_API_KEY, undefined);
-  assert.equal(process.env.VULTR_SANDBOX_MODE, 'local');
+  assert.equal(process.env.INFERENCE_API_KEY, undefined);
   const response = await fetch(base + '/api/local-ocean-version');
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');

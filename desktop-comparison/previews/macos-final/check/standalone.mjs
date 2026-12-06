@@ -112,7 +112,7 @@ try {
   let intents = await seen(() => frame.locator('[code-path^="src/os/components/Desktop.tsx:114"]', { hasText: 'Welcome.txt' }).dblclick());
   check('gating: opening the highlighted desktop file is run-file', choicesOf(intents).includes('run-file'), intents.map(i => i.kind + (i.choiceId ? ':' + i.choiceId : '')).join(','));
   intents = await seen(() => frame.evaluate(() => window.__oceanOpenAttachment('m-budget', 'f-budget')));
-  check('gating: an attachment that is not highlighted is not a choice', !choicesOf(intents).includes('download') && intents.some(i => i.kind === 'open-app'), intents.map(i => i.kind).join(','));
+  check('gating: an attachment that is not highlighted does not advance the scene', !choicesOf(intents).includes('download') && intents.some(i => i.kind === 'open-file'), intents.map(i => i.kind).join(','));
   intents = await seen(() => frame.evaluate(() => __macos27.fs.getState().toTrash('f-welcome')));
   check('gating: trashing the highlighted file is delete', choicesOf(intents).includes('delete') && intents.some(i => i.kind === 'fs' && i.op === 'trash'));
   intents = await seen(() => frame.evaluate(() => __macos27.clock.getState().updateAlarm('a-1', { enabled: false })));

@@ -83,6 +83,12 @@ Speakeasy items (`backend/detonation/emulator.mjs`): one `api-call` per API name
 | `download` | `url`, `filename` (the sample itself is not a download) | second-stage (download then run) |
 | `phishing-indicator` | `indicator` (a password field whose typed credential went nowhere) | phishing-unproven |
 | `dialog` | `dialogType`, `message` (`alert`, `confirm`, `prompt`, `beforeunload`; the harness dismisses it) | none (informational) |
+| `script` | `scripts`, `bytes` (inline scripts the page actually ran, with a hash of each) | none (informational) |
+| `exploit-indicator` (script text) | `indicator` = `script uses <name>`, `tool` = `wsh`, `preview`: batch, VBScript, JScript or HTA text that names `WScript.Shell`, `Scripting.FileSystemObject`, `ADODB.Stream` or `CreateObject`; the build cannot run these, so the intent is the evidence | `exploit-unproven` |
+| `suspicious` (script text) | `indicator` = `script download cradle`, `script persistence command`, `script runs a host tool`, `script self-deletion`, `url in script text`, `tool` = `wsh`, `preview` | `other-suspicious` |
+| `obfuscation` (script text) | `technique` = `encoded script text` for `fromCharCode`, `unescape`, `eval`, `-enc` or `chr(` | `obfuscation` |
+| `suspicious` (script error) | `indicator` = `script error`, `tool` = `chromium` | `other-suspicious` |
+| `exploit-indicator` (page markers) | `indicator` = `page uses <name>`, `tool` = `markers`: the page names `ActiveXObject`, `WScript.Shell`, `Scripting.FileSystemObject`, `Shell.Application`, `ADODB.Stream`, `XMLHTTP`, a registry write or `mshta`, which only the Windows scripting host can run | `exploit-unproven` |
 
 ### `wine` (`WINEDEBUG` log and prefix checks)
 
@@ -107,11 +113,16 @@ All have `indicator` (or `technique` / `tool`) text. Static evidence adds Twilig
 | `exploit-indicator` | `indicator` | `exploit-unproven` |
 | `phishing-indicator` | `indicator` | `phishing-unproven` |
 | `anti-analysis` | `technique` | `anti-analysis` |
+| `daemonised` | `processes` (the program exited and left this many running; the ELF dwell keeps the container alive so they can act) | `anti-analysis` |
 | `adware-indicator` | `indicator` | `adware` |
 | `admin-request` | `indicator` | `admin-request` |
 | `system-survey` | `indicator` | `system-survey` |
 | `hidden-command` | `tool`, `commandPreview` | `hidden-commands` |
 | `obfuscation` | `technique` | `obfuscated` |
+| `identified` | `tool` (`libmagic`, `dnfile`, `pefile`, `classfile`), `mime`, `assembly`, `className`: what the file is, in words — libmagic's description, a .NET assembly's or a Java class's name, version, runtime and member counts | none (informational) |
+| `suspicious` (import table) | `indicator` = `imports <group>`, `tool` = `pefile`: a PE or ELF import that names a group (`downloads or talks to the network`, `starts other programs`, `injects code into another process`, `reads credentials, keys or the clipboard`, `checks whether it is being watched`, `links a networking, TLS or packet-capture library`). An import is intent, not action | `other-suspicious` |
+| `suspicious` (.NET) | `indicator` = `embedded .NET resource`, `resources[]`, `tool` = `dnfile` | `other-suspicious` |
+| `suspicious` (OOXML) | `indicator` = `remote template or media reference`, `target`, `part`, `tool` = `ooxml`: the package holds a link and Word fetches the template or payload from the network when the document is opened (template injection) | `other-suspicious` |
 | `unsigned` | `reason` | `unsigned` (also from `identify`) |
 | `suspicious` | `indicator` | `other-suspicious` |
 
@@ -121,7 +132,8 @@ All have `indicator` (or `technique` / `tool`) text. Static evidence adds Twilig
 |---|---|---|
 | `type-mismatch` | `detectedType`, `claimedExtension` | `type-mismatch` |
 | `unsigned` | `reason` | `unsigned` |
-| `unsupported-type` | `detectedType` | `incomplete` |
+| `unsupported-type` | `detectedType` = `unknown`: the content could not be identified, so nothing ran. This is the only type gap that raises `incomplete` | `incomplete` |
+| `inspected-only` | `detectedType`: the type was identified and fully inspected (a text file, an image, a font), so there was nothing to run. Coverage is complete; the coverage step says `Inspected.` | none |
 
 ### `limits` (Docker and gVisor)
 
@@ -169,16 +181,16 @@ All have `indicator` (or `technique` / `tool`) text. Static evidence adds Twilig
 | `hidden-commands` | `hidden-command` |
 | `obfuscated` | `obfuscation` |
 | `unsigned` | `unsigned` |
-| `incomplete` | engine input `complete` false, inspect-only path, `limits` `oom`/`time`, `emulation-stopped`, `unsupported-type` |
+| `incomplete` | engine input `complete` false, `limits` `oom`/`time`, `emulation-stopped`, `unsupported-type` (unidentified content) |
 | `other-suspicious` | `suspicious` |
 
 ## Child items and coverage (M4)
 
 Every upload is an **item**; an archive or an email adds one **child item** per entry or attachment (SPEC 5.3), and each child goes through its own detonate container. Caps over the whole job: 50 entries, 50 MB unpacked, ratio ≤ 100:1 per entry, archives nested at most 3 levels (the uploaded archive is level 1), 180 s. Evidence of a child carries `item` (its index; the upload is 0 and untagged). The verdict is one `evaluate` over every item's evidence, so its depth is the deepest finding of any child and its signals are the union. A cap that stops unpacking or running an item adds an `emulation-stopped` item, which gives the `incomplete` signal.
 
-`emulation-stopped` `reason` values the controller adds: `unpack-entries`, `unpack-bytes`, `unpack-ratio`, `unpack-encrypted`, `unpack-error` (the unpacker, from the runner), `unpack-depth`, `unpack-limit`, `job-budget` (the pipeline refused to run a child), `browser-failed`, `browser-timeout`, `libreoffice-failed`, `libreoffice-timeout`, `olevba-failed`, `pdfid-failed`, `emulator-failed`, `emulator-timeout`, `emulator-error <where>` and `runner-no-result`. The M4b chain adds `job-budget` (a step no longer fitted in the 180 s job: Wine, emulation, static, generic or the parser), `unpack-depth` (for an executable nested more than three levels), `dotnet-static-only` (a .NET assembly is read with dnfile and not run), `wine-timeout`, `capa-failed`, `yara-failed`, `parser-failed` (three crashing parsers) and `parser-incomplete` (a parser reported the `incomplete` signal).
+`emulation-stopped` `reason` values the controller adds: `unpack-entries`, `unpack-bytes`, `unpack-ratio`, `unpack-encrypted`, `unpack-error` (the unpacker, from the runner), `unpack-depth`, `unpack-limit`, `job-budget` (the pipeline refused to run a child), `browser-failed`, `browser-timeout`, `libreoffice-failed`, `libreoffice-timeout`, `olevba-failed`, `pdfid-failed`, `pdf-static-failed`, `emulator-failed`, `emulator-timeout`, `emulator-error <where>`, `runner-no-result`, `runner-invalid-result` (the runner omitted or malformed required metadata) and `trace-item-cap` (per-kind trace events were omitted). The M4b chain adds `job-budget` (a step no longer fitted in the 180 s job: Wine, emulation, static, generic or the parser), `unpack-depth` (for an executable nested more than three levels), `dotnet-static-only` (a .NET assembly is read with dnfile and not run), `wine-timeout`, `capa-failed`, `yara-failed`, `binwalk-failed`, `parser-failed` (three crashing parsers) and `parser-incomplete` (a parser reported the `incomplete` signal).
 
-Static items added by the M4 runners (all `source` `static`): pdfid names `/JS /JavaScript /OpenAction /AA /Launch /EmbeddedFile /RichMedia /XFA` give `exploit-indicator`; olevba `AutoExec` rows give `exploit-indicator`, `Suspicious` and `IOC` rows `suspicious`, encoded-string rows `obfuscation`; PowerShell text hits give `obfuscation` (base64 decoding, encoded command, character-code strings), `hidden-command` (hidden window, execution-policy bypass) and `suspicious` (download cradle); an email link whose text names another host than its target, or that points at a bare address, gives `phishing-indicator`.
+Static items added by the M4 runners (all `source` `static`): pdfid names `/JS /JavaScript /OpenAction /AA /Launch /EmbeddedFile /RichMedia /XFA` give `exploit-indicator`; olevba `AutoExec` rows give `exploit-indicator`, `Suspicious` and `IOC` rows `suspicious`, encoded-string rows `obfuscation`; PowerShell text hits give `obfuscation` (base64 decoding, encoded command, character-code strings), `hidden-command` (hidden window, execution-policy bypass) and `suspicious` (download cradle); a missing or malformed PowerShell static report gives `emulation-stopped` with reason `ps1-static-failed` and a failed static coverage step; an email link whose text names another host than its target, or that points at a bare address, gives `phishing-indicator`.
 
 Static items added by the M4b chain ([SPEC §6.6](../SPEC.md#66-compatibility-r-t2); `backend/detonation/{identify,unwrap,static,wine,chain}.mjs`). All add Twilight signals only:
 
@@ -202,3 +214,7 @@ The unwrap step lists its result in the coverage list, never a file name. Parts 
 ```
 
 `step` is `identify`, `unwrap`, `run`, `wine`, `emulate`, `static`, `generic` or `parser`; `status` is `done`, `stopped` (ran, then hit a limit: "Stopped at NtQuerySystemInformation after 1200000 instructions"), `skipped` (refused by a cap) or `failed`. `detail` is plain text without a file name or a hash.
+
+The terminal report retains the full private list as `coverage: [{item, parent, steps}]`, using the same records as these events. Item 0 is the upload with `parent: null`; children retain their item and parent indices. First arrival fixes ordering; a repeated update replaces that item's record rather than adding another. No extra coverage event is needed for the report.
+
+The job view keeps these records in `state.coverageItems` and also exposes `state.coverage` as a flat list of `{step, status, detail?}` for existing callers. A legacy event with only `steps` has an itemless list (no inferred item or parent). A report's own coverage field is authoritative, including an empty or malformed value; when it is absent, the view falls back to streamed coverage. Numbered items render only recognised step/status pairs. Itemless legacy lists retain their non-empty string step/status labels verbatim (including the existing `ok` status and descriptive step labels), without translating them into current status names. Non-string details are omitted, and missing or malformed steps do not claim that anything ran.

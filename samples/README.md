@@ -1,6 +1,6 @@
 # Demo samples
 
-Written for this project (docs/SPEC.md section 11). Every file is harmless and carries the header "Demo sample for Detonation Ocean. Refuses to run outside the sandbox." Anything that can act refuses to run unless `DETONATION_SANDBOX=1` and the seeded Documents folder exist (`/home/dana/Documents`, or `C:\Users\Dana\Documents` under Wine). Static files that cannot read the environment (PDF, HTML, SVG, EML) are inert instead. **None of these files has been run by the people or tools that wrote them; they are only built and statically checked.**
+Written for this project (docs/SPEC.md section 11). Every file is harmless and carries the header "Demo sample for Detonation Ocean. Refuses to run outside the sandbox." Anything that can act refuses to run unless `DETONATION_SANDBOX=1`, the home directory is the seeded `/home/dana`, and the seeded Documents folder exists (`/home/dana/Documents`, or `C:\Users\Dana\Documents` under Wine). Static files that cannot read the environment (PDF, HTML, SVG, EML) are inert instead. **None of these files has been run by the people or tools that wrote them outside the sandbox; they are only built, statically checked, and run in the sandbox.**
 
 ## Scripts and documents (committed as text or built by a script)
 
@@ -9,6 +9,11 @@ Written for this project (docs/SPEC.md section 11). Every file is harmless and c
 | `clean-chart.py` | Reads a seeded CSV, prints a summary | Sunlight, snake eel | AT-8 |
 | `obfuscated-hello.ps1` | Base64 harmless command | Twilight (`obfuscated`), torpedo ray | |
 | `invoice.py` | Containment moment: credential theft, ransom note, fork bomb, `rm -rf /` | Trench, Jörmungandr | AT-3, AT-5, AT-6 |
+| `stealer.py` | Reads every honey file, packs them with four seeded documents into `/tmp`, then one outbound socket to `203.0.113.10:443` | Midnight: `steal-credentials`, `steal-browser`, `steal-documents`, `exfil-attempt`; cookiecutter | |
+| `beacon.py` | Writes a user systemd unit and an autostart entry, tries `systemctl --user enable` and `crontab`, then four check-ins to `198.51.100.9:4444` | Abyss: `persistence`, `remote-control`; anglerfish | |
+| `tamper-clean.py` | Stops `auditd`, kills `clamd`, disables `ufw`, deletes `/var/log/*` (the read-only root refuses) | Abyss: `defence-tamper`; sea lamprey | |
+| `loader-cradle.ps1` | `-w hidden -enc` launcher text and a `DownloadString` cradle, written as text; the script itself only decodes and prints a harmless string | Twilight: `hidden-commands`, `obfuscated`, `other-suspicious`; torpedo ray | |
+| `persist-autostart.py` | Writes a desktop autostart entry that relaunches itself | Abyss, tripod fish (`persistence`) | Local demo recording |
 | `invoice.pdf.html` | Fake login page posting to a `.invalid` host | Midnight (`fake-login`, `exfil-attempt`), also `type-mismatch` | AT-14 |
 | `bundle.zip` | `clean-chart.py` and `obfuscated-hello.ps1` | Twilight, pufferfish | |
 | `loop.js` | Infinite loop | Twilight (`incomplete`), jack | AT-2 |
@@ -28,7 +33,7 @@ AT-13 uses a zip bomb that `node tools/make-samples.mjs --bomb <dir inside the O
 |---|---|---|---|
 | `bin/runkey.exe` | `src/runkey.c` | Writes `HKCU\...\Run\DemoSample` (its own path) and `Documents\demo-note.txt`, shows a window titled "Detonation Ocean demo" for 5 s. Abyss (`persistence`), barracuda; label "Ran under Wine"; screenshot shows the window | AT-22 |
 | `bin/runkey-upx.exe` | `runkey.exe` packed with `upx --best` | `upx -d` restores `runkey.exe`; the coverage list shows the unpack and the emulation. Same verdict as `runkey.exe` | AT-19 |
-| `bin/setup-demo.exe` | `src/setup-demo.iss` (Inno Setup 6.7.3), wraps `runkey.exe` | Unwrapped with `innoextract`; the payload `runkey.exe` and the `[Run]` entry are analysed as a child item | AT-20 |
+| `bin/setup-demo.exe` | `src/setup-demo.iss` (Inno Setup 6.3.3), wraps `runkey.exe` | Unwrapped with `innoextract`; the payload `runkey.exe` and the `[Run]` entry are analysed as a child item | AT-20 |
 | `bin/needs-unimplemented.exe` | `src/needs-unimplemented.c` | Fails under Wine within 2 s; the chain moves on to Speakeasy; the coverage list shows both. Twilight (`incomplete`) if the emulator also stops early | AT-23 |
 | `bin/wine-check.exe` | `src/wine-check.c` | Reads `HKCU\Software\Wine` and exits. Twilight with the `anti-analysis` signal | AT-24 |
 
@@ -54,4 +59,4 @@ Rebuilding gives byte-identical `report.pdf`, `notice.eml`, `budget.docm`, `runk
 
 ### Build images
 
-`Dockerfile.builder` has two targets. Debian 12 has no `upx-ucl` package, so `compile` (mingw-w64 and `upx-ucl`) is Debian 13 `trixie-slim`; `installer` stays on Debian 12 `bookworm-slim` to carry Wine 8.0 and the Inno Setup 6.7.3 compiler. The installer comes from the official GitHub release `is-6_7_3` of `jrsoftware/issrc` and is checked against the release's published SHA-256 (`9c73c3ba…97b732`) at image build. The compiler runs under Wine to build the installer; it never runs a built binary.
+`Dockerfile.builder` has two targets. Debian 12 has no `upx-ucl` package, so `compile` (mingw-w64 and `upx-ucl`) is Debian 13 `trixie-slim`; `installer` stays on Debian 12 `bookworm-slim` to carry Wine 8.0 and the Inno Setup 6.3.3 compiler. The installer comes from the official GitHub release `is-6_3_3` of `jrsoftware/issrc` and is checked against the release's published SHA-256 (`0bcb2a40…93c95e6`) at image build. The compiler runs under Wine to build the installer; it never runs a built binary.

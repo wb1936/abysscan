@@ -42,8 +42,17 @@ HOST=$(grep -oP '(?<=--host )\S+' /root/.abysscan-install-args 2>/dev/null || tr
 if [ -z "$HOST" ]; then HOST=$(awk '/^# ALIASES-BEGIN$/{exit} /^[a-z0-9.-]+\ \{$/{print $1; exit}' /etc/caddy/Caddyfile | tr -d ' {'); fi
 echo "host: $HOST"
 sed -e "s|__PUBLIC_HOST__|$HOST|g" -e "s|__TLS__||" -e "s|__GLOBAL_OPTION__||" "$SRC/deploy/vm/Caddyfile" > /tmp/Caddyfile.new
-# Remove the alias block (no --alias was used for the primary host)
-sed -i '/^# ALIASES-BEGIN$/,/^# ALIASES-END$/d' /tmp/Caddyfile.new
+# Restore the alias block with the real alias hosts (www/demo redirect to the main host).
+python3 - <<'PYEOF'
+import re
+s = open('/tmp/Caddyfile.new').read()
+if '__ALIASES__' in s:
+    s = re.sub(r'# ALIASES-BEGIN.*# ALIASES-END\n',
+               '# ALIASES-BEGIN\n# Other host names keep working: they redirect to the main host with the same path and query.\nwww.abysscan.com, demo.abysscan.com {\n\tredir https://abysscan.com{uri} permanent\n}\n# ALIASES-END\n',
+               s, flags=re.S)
+    open('/tmp/Caddyfile.new','w').write(s)
+    print('alias block restored')
+PYEOF
 caddy validate --adapter caddyfile --config /tmp/Caddyfile.new
 install_if_different() { # install_if_different SRC DEST MODE: copy when content differs
   if ! cmp -s "$1" "$2" 2>/dev/null; then install -m "$3" -o root -g root "$1" "$2"; return 0; fi

@@ -29,10 +29,26 @@ const { createComparisonServer } = await import(pathToFileURL(resolve(PROJECT, '
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export async function start() {
-  delete process.env.VULTR_SANDBOX_MODE;
-  delete process.env.VULTR_HACKATHON_MODE;
-  const app = createAppServer({ templateShellsEnabled: true, shellOrigin: SHELLS });
-  const shells = createComparisonServer();
+  const app = createAppServer({ templateShellsEnabled: true, shellOrigin: SHELLS,
+    sceneStudioEnabled: process.env.E2E_SCENE_STUDIO === 'true' });
+  const shellRoots = {
+    ...(process.env.E2E_WINDOWS_SHELL_ROOT ? { windows: resolve(process.env.E2E_WINDOWS_SHELL_ROOT) } : {}),
+    ...(process.env.E2E_MACOS_SHELL_ROOT ? { macos: resolve(process.env.E2E_MACOS_SHELL_ROOT) } : {}),
+  };
+  const shells = createComparisonServer({ shellRoots });
+  const [serveShell] = shells.listeners('request');
+  shells.removeListener('request', serveShell);
+  shells.on('request', (request, response) => {
+    const writeHead = response.writeHead;
+    response.writeHead = function (status, headers) {
+      if (headers?.['Content-Security-Policy']) {
+        headers = { ...headers, 'Content-Security-Policy': headers['Content-Security-Policy'].replace('http://127.0.0.1:4173', PARENT) };
+      }
+      return writeHead.call(this, status, headers);
+    };
+    serveShell(request, response);
+  });
+  if (Object.keys(shellRoots).length) console.log('Local fork artifacts:', JSON.stringify(shellRoots));
   await new Promise(resolve => app.listen(PARENT_PORT, HOST, resolve));
   await new Promise(resolve => shells.listen(SHELLS_PORT, HOST, resolve));
   const browser = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});
@@ -40,12 +56,6 @@ export async function start() {
   const external = [];
   const allowed = new RegExp(`^(${escape(PARENT)}/|${escape(SHELLS)}/|data:|about:|blob:)`);
   await ctx.route(url => !allowed.test(url.href), route => { external.push(route.request().url()); route.abort(); });
-  await ctx.route(`${SHELLS}/**`, async route => {
-    const response = await route.fetch();
-    const headers = { ...response.headers() };
-    if (headers['content-security-policy']) headers['content-security-policy'] = headers['content-security-policy'].replace('frame-ancestors \'self\'', `frame-ancestors 'self' ${PARENT}`);
-    await route.fulfill({ response, headers });
-  });
   const stop = async () => {
     await browser.close();
     for (const server of [app, shells]) { server.closeAllConnections?.(); await new Promise(resolve => server.close(resolve)); }

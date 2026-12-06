@@ -11,12 +11,12 @@ import { fileURLToPath } from 'node:url';
 import { runAnalysis, runParserLoop } from './analysis-loop.mjs';
 import { REAP_MAX_AGE_MS, dockerExec, reap, runSeed, startHome, teardown } from './containers.mjs';
 import { detectType, sizeTier } from './filetype.mjs';
-import { evaluate } from './findings.mjs';
+import { evaluateJobWide } from './findings.mjs';
 import { createInferenceClient } from './inference.mjs';
 import { addResult, applyBatch, loadState, publicView, saveState } from './ocean-state.mjs';
 import { buildReceipt, compareCanary, hashFile, receiptAllowsDone, validateReceipt } from './receipts.mjs';
 import * as replay from './replay.mjs';
-import { MAX_DEPTH, MAX_ENTRIES, MAX_UNPACKED_BYTES } from './runner-result.mjs';
+import { MAX_DEPTH, MAX_ENTRIES, MAX_UNPACKED_BYTES, checkUnpackChildren, clampUnpackBudget } from './runner-result.mjs';
 import { createStages, runnerKind } from './stages.mjs';
 import { mapParserSignals } from './static.mjs';
 
@@ -29,6 +29,7 @@ const DAY_MS = 24 * HOUR_MS;
 const JOB_TTL_MS = HOUR_MS;
 const MAX_EVIDENCE = 500;
 const MAX_ARTIFACT_BYTES = 8 * 1024 * 1024;
+const ANALYSIS_ARTIFACT_RESERVE_BYTES = 4 * 1024 * 1024;
 const WHOLE_FILE_BYTES = 10 * 1024 * 1024; // the full size tier: the type detector reads all of such a file, and only the ends of a larger one
 const FILE_EDGE_BYTES = 1024 * 1024;
 const SEALED_HEADER_BYTES = 28; // 12-byte IV, 16-byte tag
@@ -218,12 +219,13 @@ export function createJobController({
   logger = console.log,
   stages: stageOverrides = {},
   desktopHub, // the server's in-process DesktopEventHub: the evidence replay (9.1) is published to it under a random replay id; without it there is no replay
-  inference = createInferenceClient({ env }),
+  inference = createInferenceClient({ env, capFile: join(dataDir, 'inference-calls.log') }),
   caps: capOverrides = {},
   limits: limitOverrides = {},
   seedSource = SEED_SOURCE,
   reaperIntervalMs = MINUTE_MS,
   batchIntervalMs = 5 * MINUTE_MS,
+  oceanBase = [], // the base fish shown before any upload (ocean-state.mjs loadBase); the server passes data/ocean-base.json
 } = {}) {
   const stages = { ...defaultStages(env), ...Object.fromEntries(Object.entries(stageOverrides).filter(([, stage]) => stage)) };
   const caps = { ...CAPS_MS, ...capOverrides };
@@ -235,6 +237,8 @@ export function createJobController({
   const seedImage = env.DETONATION_SEED_IMAGE || env.DETONATION_DETONATE_IMAGE || 'detonation-ocean/detonate';
   const jobsDir = join(dataDir, 'jobs');
   const canaryFile = join(dataDir, 'host-canary');
+  const canaryBaselineFile = join(dataDir, 'host-canary.sha256');
+  const quarantineFile = join(dataDir, 'host-canary.quarantine');
   const oceanFile = join(dataDir, 'ocean-state.json');
   const now = () => clock().getTime();
   const jobs = new Map();
@@ -254,6 +258,11 @@ export function createJobController({
   const log = fields => logger(redact(JSON.stringify({ at: clock().toISOString(), ...fields })));
 
   function emit(job, event, data) {
+    if (event === 'coverage') {
+      const at = job.coverage.findIndex(item => item.item === data.item);
+      if (at >= 0) job.coverage[at] = data;
+      else job.coverage.push(data);
+    }
     const record = { id: ++job.seq, event, data };
     job.events.push(record);
     for (const listener of job.listeners) listener(record);
@@ -344,7 +353,8 @@ export function createJobController({
       const tier = sizeTier(sealed.size);
       const path = pathFor(found, tier, wineApproved);
       const extension = safeExtension(found.claimedExtension);
-      ctx.typed = { detectedType: found.detectedType, claimedExtension: extension, path, mismatch: found.mismatch, sizeTier: tier };
+      ctx.typed = { detectedType: found.detectedType, claimedExtension: extension, path, mismatch: found.mismatch, sizeTier: tier,
+        ...(found.recognitionUncertain ? { recognitionUncertain: true } : {}) };
       ctx.sizeBytes = sealed.size;
       ctx.head = Buffer.from(sealed.detectable.subarray(0, HEAD_BYTES)); // lets the compatibility chain recognise an .asar archive
       ctx.sampleSha256 = sealed.sha256; // memory only: dedup within the job (5.4)
@@ -370,6 +380,7 @@ export function createJobController({
       const produced = []; // what the runners mapped, and what the pipeline itself refused to run (5.3)
       const queue = [items[0]];
       const unpacked = { entries: 0, bytes: 0 };
+      const childSources = new Set();
       ctx.budget = { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES };
       const reserveMs = Math.min(ITEM_RESERVE_MS, caps.job * 0.4);
       ctx.timeLeftMs = () => caps.job - (now() - slotAt) - reserveMs; // what the compatibility chain may still spend on steps (chain.mjs)
@@ -378,9 +389,9 @@ export function createJobController({
         produced.push(...tagged([{ source: 'static', kind: 'emulation-stopped', detail, at, reason }], item.index));
         return { step: 'run', status: 'skipped', detail };
       };
-      const storeArtifact = (name, data) => {
-        const used = [...job.artifacts.values()].reduce((sum, buffer) => sum + buffer.length, 0);
-        if (!ARTIFACT_RE.test(name) || !Buffer.isBuffer(data) || used + data.length > MAX_ARTIFACT_BYTES) return false;
+      const artifactBytes = () => [...job.artifacts.values()].reduce((sum, buffer) => sum + buffer.length, 0);
+      const storeArtifact = (name, data, cap = MAX_ARTIFACT_BYTES) => {
+        if (!ARTIFACT_RE.test(name) || !Buffer.isBuffer(data) || artifactBytes() - (job.artifacts.get(name)?.length ?? 0) + data.length > cap) return false;
         job.artifacts.set(name, data);
         return true;
       };
@@ -414,47 +425,57 @@ export function createJobController({
       };
       while (queue.length) {
         const item = queue.shift();
-        const budget = { entries: MAX_ENTRIES - unpacked.entries, bytes: MAX_UNPACKED_BYTES - unpacked.bytes };
-        const itemCtx = item.index === 0 ? ctx : { ...ctx, itemIndex: item.index, typed: item.typed, item: { from: item.from, head: item.head }, budget };
+        const budget = clampUnpackBudget({ entries: MAX_ENTRIES - unpacked.entries, bytes: MAX_UNPACKED_BYTES - unpacked.bytes });
+        const itemCtx = item.index === 0 ? ctx : { ...ctx, itemIndex: item.index, typed: item.typed, item: { from: item.from, size: item.size, head: item.head } };
+        itemCtx.budget = budget;
         itemCtx.unwrapDepthExceeded = item.depth > MAX_DEPTH; // the chain reads these two from the context it is given
         const kind = runnerKind(item.typed);
         const container = kind === 'zip' || kind === 'eml';
         let refused = null;
         if (item.index > 0 && now() - slotAt + caps.detonate + DETONATE_GRACE_MS > caps.job - reserveMs) refused = refuse(item, 'job-budget', 'Not run: the job time budget was used.');
         else if (container && item.depth > MAX_DEPTH) refused = refuse(item, 'unpack-depth', `Not unpacked: archives nested more than ${MAX_DEPTH} levels deep.`);
-        else if (container && item.index > 0 && (unpacked.entries >= MAX_ENTRIES || unpacked.bytes >= MAX_UNPACKED_BYTES)) refused = refuse(item, 'unpack-limit', 'Not unpacked: the 50 entry or 50 MB limit was used.');
+        else if (container && (budget.entries === 0 || budget.bytes === 0)) refused = refuse(item, 'unpack-limit', 'Not unpacked: the 50 entry or 50 MB limit was used.');
         // The compatibility chain (chain.mjs) runs one container per step, each with its own wall clock; the job cap bounds the sum.
         const chain = kind === undefined || kind === 'exe';
         const result = refused ? null : await guard(() => stages.detonate(itemCtx), chain ? caps.job : caps.detonate + DETONATE_GRACE_MS, 'detonating');
         keepContainers(result);
         item.detonation = refused ? undefined : itemCtx.detonation;
-        produced.push(...tagged(result?.evidence ?? [], item.index));
-        for (const [name, data] of Object.entries(result?.artifacts ?? {})) storeArtifact(name, data);
+        const rejectedArtifacts = new Set();
+        for (const [name, data] of Object.entries(result?.artifacts ?? {})) {
+          if (!storeArtifact(name, data, MAX_ARTIFACT_BYTES - ANALYSIS_ARTIFACT_RESERVE_BYTES)) rejectedArtifacts.add(name);
+        }
+        produced.push(...tagged((result?.evidence ?? []).filter(evidence => !rejectedArtifacts.has(evidence.artifact)), item.index));
+        if (rejectedArtifacts.size) refuse(item, 'artifact-quota', 'Detonation artifacts were dropped to preserve 4 MiB for analysis within the 8 MiB job quota.');
+        const checked = result && (result.children !== undefined || container || result.coverage?.some(step => step.step === 'unwrap'))
+          ? checkUnpackChildren(result.children, { at: clock().toISOString(), budget, itemIndex: item.index, depth: item.depth, seenPaths: childSources })
+          : { children: [], evidence: [], stopped: null };
+        produced.push(...tagged(checked.evidence, item.index));
         if (typeof result?.path === 'string') item.typed.path = result.path; // the route that really ran: Wine can fail and the emulator take over
         const label = result?.label ?? (container ? 'Unpacked' : kind ? PATH_LABELS[item.typed.path] : PATH_LABELS.inspect);
         const inspectedOnly = { step: 'run', status: 'skipped', detail: 'Inspected only: this type is not run.' };
         const steps = [
           { step: 'identify', status: 'done', detail: `Identified as ${item.typed.detectedType}: ${label}.${result?.identify ? ` ${result.identify}.` : ''}` },
           ...(refused ? [refused] : result?.coverage ?? (item.index > 0 ? [inspectedOnly] : [])),
+          ...(checked.stopped ? [{ step: 'unwrap', status: checked.stopped === 'error' && !checked.children.length ? 'failed' : 'stopped', detail: 'Children rejected: invalid runner results or the remaining unpacking budget was exceeded.' }] : []),
         ];
         if (result?.parse) {
           const parsed = await parseUnknown(item, itemCtx, result.parse.bytes);
           produced.push(...tagged(parsed.evidence, item.index));
           steps.push(parsed.step);
         }
-        if (refused || Array.isArray(result?.coverage) || item.index > 0) emit(job, 'coverage', { item: item.index, parent: item.parent, steps });
-        if (!Array.isArray(result?.children)) continue;
-        unpacked.entries += result.children.length;
-        unpacked.bytes += result.children.reduce((sum, child) => sum + child.size, 0);
-        for (const child of result.children) {
+        if (refused || checked.stopped || Array.isArray(result?.coverage) || item.index > 0) emit(job, 'coverage', { item: item.index, parent: item.parent, steps });
+        unpacked.entries += checked.children.length;
+        unpacked.bytes += checked.children.reduce((sum, child) => sum + child.size, 0);
+        for (const child of checked.children) {
           const childFound = detectType(child.head, child.name);
           const childTier = sizeTier(child.size);
           // Parts of a PyInstaller bundle or an Electron app are read, never run: the type stays what it is, the path is inspect.
           const typed = {
             detectedType: childFound.detectedType, claimedExtension: safeExtension(childFound.claimedExtension), mismatch: childFound.mismatch, sizeTier: childTier,
+            ...(childFound.recognitionUncertain ? { recognitionUncertain: true } : {}),
             path: child.inspectOnly ? 'inspect' : pathFor(childFound, childTier, wineApproved), ...(child.inspectOnly ? { inspectOnly: true } : {}),
           };
-          const next = { index: items.length, parent: item.index, depth: item.depth + 1, typed, supported: childFound.supported && childTier !== 'static', from: child.path, head: child.head };
+          const next = { index: items.length, parent: item.index, depth: item.depth + 1, typed, supported: childFound.supported && childTier !== 'static', from: child.path, size: child.size, head: child.head };
           items.push(next);
           queue.push(next);
         }
@@ -477,7 +498,19 @@ export function createJobController({
       const at = clock().toISOString();
       const identify = items.flatMap(item => tagged([
         ...(item.typed.mismatch ? [{ source: 'identify', kind: 'type-mismatch', detail: 'The content type differs from the extension.', at, detectedType: item.typed.detectedType, claimedExtension: item.typed.claimedExtension }] : []),
-        ...(item.supported ? [] : [{ source: 'identify', kind: 'unsupported-type', detail: 'Type outside the supported set or over 10 MB; inspected only.', at, detectedType: item.typed.detectedType }]),
+        // A file whose type is known and fully inspected is not an analysis gap: a text file, an image or a font has nothing to
+        // run, and saying the job is incomplete forever made every package holding a README look unfinished. Only content that
+        // could not be identified at all stays `unsupported-type`, which is the kind that raises the incomplete signal.
+        ...(item.supported ? [] : [{
+          source: 'identify',
+          kind: item.typed.detectedType === 'unknown' || item.typed.recognitionUncertain ? 'unsupported-type' : 'inspected-only',
+          detail: item.typed.recognitionUncertain
+            ? `Text was detected, but the claimed .${item.typed.claimedExtension} script format could not be confirmed. Inspected only; script behaviour was not tested.`
+            : item.typed.detectedType === 'unknown' ? 'The content could not be identified, so it was inspected only.'
+              : `Identified as ${item.typed.detectedType}; this type is not run in this build, so it was inspected instead.`,
+          at,
+          detectedType: item.typed.detectedType,
+        }]),
       ], item.index));
       const { evidence, truncated } = normaliseEvidence([...identify, ...produced, ...gathered.trace, ...(gathered.collected?.evidence ?? [])]);
       ctx.evidence = evidence;
@@ -485,7 +518,7 @@ export function createJobController({
       // One verdict over every item's evidence is the deepest child verdict: depth is the deepest finding of any item (5.3, 6.5).
       // An archive that was unpacked has been run, so a root typed 'inspect' is not inspect-only when a runner handled anything.
       const evaluatedPath = ctx.typed.path === 'inspect' && items.some(item => item.detonation?.runnable) ? 'run' : ctx.typed.path;
-      ctx.verdict = evaluate({ evidence, path: evaluatedPath, complete: !truncated, seedManifest: ctx.seedManifest, canaryTokens: [ctx.canaryToken] });
+      ctx.verdict = evaluateJobWide({ evidence, path: evaluatedPath, complete: !truncated, seedManifest: ctx.seedManifest, canaryTokens: [ctx.canaryToken] });
       for (const id of ctx.verdict.signals) emit(job, 'signal', { id, evidenceIds: [] });
       for (const { id, depth, family, evidenceIds } of ctx.verdict.findings) emit(job, 'finding', { id, depth, family, creature: creatureName(id), evidenceIds });
       if (desktopHub) {
@@ -497,9 +530,19 @@ export function createJobController({
       }
 
       setStage(job, 'analysing', { attempt: 1 });
+      ctx.artifactBudgetBytes = MAX_ARTIFACT_BYTES - artifactBytes();
       ctx.analysis = await guard(() => stages.analyse(ctx), caps.analyse, 'analysing');
       keepContainers(ctx.analysis);
-      analysisArtifacts = Object.entries(ctx.analysis.artifacts ?? {}).filter(([name, data]) => storeArtifact(name, data)).map(([name]) => name);
+      const analysisOutput = Object.entries(ctx.analysis.artifacts ?? {});
+      if (analysisOutput.some(([name, data]) => !ARTIFACT_RE.test(name) || !Buffer.isBuffer(data))
+        || analysisOutput.reduce((sum, [, data]) => sum + data.length, 0) > ctx.artifactBudgetBytes) {
+        ctx.analysis.scriptOk = false;
+        ctx.analysis.artifacts = {};
+        const attempt = ctx.analysis.attempts?.at(-1);
+        if (attempt) { attempt.exitCode = 1; attempt.stderr = `${attempt.stderr ?? ''}\nAnalysis artifacts were rejected: invalid output or the remaining job quota was exceeded.`; attempt.artifacts = []; }
+      } else {
+        analysisArtifacts = analysisOutput.filter(([name, data]) => storeArtifact(name, data)).map(([name]) => name);
+      }
 
       setStage(job, 'explaining');
       const explanation = await guard(() => stages.explain(ctx), caps.explain, 'explaining');
@@ -521,17 +564,24 @@ export function createJobController({
       const uploadDeleted = await rm(jobDir, { recursive: true, force: true }).then(() => !existsSync(jobDir), () => false);
       const hostAfter = await hashFile(canaryFile).catch(() => null);
       const hostCanary = compareCanary(hostBefore, hostAfter);
-      if (!removed.confirmed || !uploadDeleted) {
+      if (!removed.confirmed || !uploadDeleted || hostCanary !== 'unchanged') {
         acceptingJobs = false;
-        log({ job: jobId, operator: 'teardown unconfirmed; uploads stopped until restart', containersAndVolumes: removed.confirmed, uploadDeleted });
+        if (hostCanary !== 'unchanged') {
+          try { await writeFile(quarantineFile, 'Host canary changed or could not be read. Reconcile before removing this marker.\n', { flag: 'wx', mode: 0o600 }); }
+          catch (error) { if (error.code !== 'EEXIST') log({ job: jobId, error: 'host canary quarantine marker could not be written' }); }
+        }
+        log({ job: jobId, operator: 'integrity or teardown unconfirmed; uploads stopped', containersAndVolumes: removed.confirmed, uploadDeleted, hostCanary });
       }
       const receipt = buildReceipt({
         jobId, containers: ctx.containers, teardown: removed, uploadDeleted, hostCanary,
-        inference: { provider: 'vultr-serverless-inference', calls: ctx.inferenceCalls, model: env.VULTR_INFERENCE_CODE_MODEL ?? null },
+        inference: { provider: 'openrouter', calls: ctx.inferenceCalls, model: env.INFERENCE_CODE_MODEL ?? null },
       });
       if (validateReceipt(receipt).ok) emit(job, 'receipt', receipt);
       log({ job: jobId, limitsHit: receipt.limitsHit, teardownConfirmed: removed.confirmed, teardownErrors: removed.errors.length, uploadDeleted, hostCanary });
-      if (!failure && !receiptAllowsDone(receipt)) fail(new JobError(500, 'Teardown or the receipt check failed.'));
+      if (!failure && !receiptAllowsDone(receipt)) fail(new JobError(500, hostCanary === 'unknown'
+        ? 'The host canary could not be read. Uploads are paused.'
+        : hostCanary === 'changed' ? 'The host canary changed. Uploads are paused.'
+          : 'Sandbox cleanup could not be confirmed. Uploads are paused.'));
 
       if (failure) {
         job.state = 'failed';
@@ -543,7 +593,7 @@ export function createJobController({
         job.report = {
           jobId,
           file: { detectedType: ctx.typed.detectedType, claimedExtension: ctx.typed.claimedExtension, path: ctx.typed.path, sizeBytes: ctx.sizeBytes },
-          verdict: ctx.verdict, evidence: ctx.evidence, analysis: { attempts }, explanation: ctx.explanation.text, receipt,
+          verdict: ctx.verdict, evidence: ctx.evidence, coverage: [...job.coverage], analysis: { attempts }, explanation: ctx.explanation.text, receipt,
         };
         addResult(pending, { detectedType: ctx.typed.detectedType, depth: ctx.verdict.depth, findings: ctx.verdict.findings });
         setStage(job, 'done');
@@ -580,7 +630,7 @@ export function createJobController({
     const token = randomBytes(32).toString('base64url');
     const job = {
       id: `j-${randomBytes(8).toString('hex')}`, tokenDigest: sha256(token).digest(), state: 'received', seq: 0, events: [], listeners: new Set(),
-      artifacts: new Map(), report: null, error: null, finished: false, finishedAt: null, startedAt: at,
+      artifacts: new Map(), coverage: [], report: null, error: null, finished: false, finishedAt: null, startedAt: at,
     };
     jobs.set(job.id, job);
     inFlight += 1;
@@ -605,7 +655,7 @@ export function createJobController({
 
   function applyPending() {
     try {
-      applyBatch(oceanState, pending);
+      applyBatch(oceanState, pending, clock());
       saveState(oceanFile, oceanState);
     } catch (error) {
       log({ error: `ocean batch: ${error?.name ?? 'Error'}` });
@@ -621,7 +671,7 @@ export function createJobController({
     submit,
     applyPending,
     reapOnce: housekeeping,
-    oceanView: () => publicView(oceanState, batchAt),
+    oceanView: () => publicView(oceanState, batchAt, oceanBase),
     getJob: id => jobs.get(id) ?? null,
     artifact: (job, name) => job.artifacts.get(name) ?? null,
     /** Constant-time check of a presented bearer token against the job's digest. */
@@ -639,12 +689,19 @@ export function createJobController({
     async start() {
       await rm(jobsDir, { recursive: true, force: true });
       await mkdir(jobsDir, { recursive: true, mode: 0o755 });
-      if (!existsSync(canaryFile)) await writeFile(canaryFile, randomBytes(32), { mode: 0o600 });
+      if (!existsSync(quarantineFile) && !existsSync(canaryFile) && !existsSync(canaryBaselineFile)) await writeFile(canaryFile, randomBytes(32), { flag: 'wx', mode: 0o600 });
+      // The first start on an existing installation records its current canary once. Later starts never silently accept a new baseline.
+      const canaryHash = await hashFile(canaryFile).catch(() => null);
+      if (canaryHash && !existsSync(canaryBaselineFile) && !existsSync(quarantineFile)) {
+        try { await writeFile(canaryBaselineFile, `${canaryHash}\n`, { flag: 'wx', mode: 0o600 }); }
+        catch (error) { if (error.code !== 'EEXIST') log({ error: 'host canary baseline could not be written' }); }
+      }
+      const expected = await readFile(canaryBaselineFile, 'utf8').catch(() => null);
       const first = await housekeeping(0);
-      acceptingJobs = first.errors.length === 0;
+      acceptingJobs = first.errors.length === 0 && canaryHash !== null && expected === `${canaryHash}\n` && !existsSync(quarantineFile);
       timers = [setInterval(() => housekeeping(), reaperIntervalMs), setInterval(applyPending, batchIntervalMs)];
       for (const timer of timers) timer.unref();
-      log({ started: true, acceptingJobs });
+      log({ started: true, acceptingJobs, canaryQuarantined: existsSync(quarantineFile) || expected !== `${canaryHash}\n` });
     },
     stop() { timers.forEach(clearInterval); timers = []; },
   };

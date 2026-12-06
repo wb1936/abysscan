@@ -1,32 +1,45 @@
 # Third-party licences
 
-This file lists third-party code, tools, fonts and art that the project ships or bundles, with the obligations each one carries. The licence for the project's own code is set separately (SPEC §15.6).
+This file records third-party code, tools, fonts and art used or proposed for the project, with their recorded obligations. It is not yet a complete installed-component or redistribution-compliance inventory. The licence for the project's own code is set separately (SPEC §15.6).
 
 Sources: [`deploy/detonation/TOOLS.md`](deploy/detonation/TOOLS.md) (upstream checks), [`docs/evidence/licence-check/REPORT.md`](docs/evidence/licence-check/REPORT.md) (including its decisions of 2026-10-08), `ui/abyss/` notice and provenance files, and `desktop-comparison/win11-final/`.
 
 ## 1. Detonation tools (sandbox images)
 
-Only the tools below ship. Each image carries its licence texts and pinned source URLs under `/usr/share/doc/detonation-ocean/` (REPORT decision 7). Version pins follow REPORT decisions 8 and 9.
+The table includes both approved candidates and tools named in current image recipes. Planned entries are marked below. Each released image must carry the required licence texts and corresponding-source references under `/usr/share/doc/detonation-ocean/` (REPORT decision 7); complete per-image packaging has not been established. Version-pin and dependency-integrity gaps remain open.
 
 | Tool | Licence | Obligations |
 |---|---|---|
 | Speakeasy 1.6.1 (pinned) | MIT | Keep the MIT notice. Its repository holds four decoy PE files of unverified provenance; check them before shipping. |
 | Unicorn (Speakeasy dependency) | GPL-2.0 (COPYING); bindings reported as BSD | GPL-2.0 text and source offer. The engine and binding split is not verified. |
 | capa, capa-rules | Apache-2.0 | Apache-2.0 notice |
+| file / libmagic 5.44 (`libmagic1`) | BSD-2-Clause | Identification of every uploaded file, description and MIME type. |
+| python-magic 0.4.27 (`python3-magic`) | MIT | Calls libmagic from the runner (`runnerlib.libmagic`). |
 | oletools (olevba, rtfobj) | BSD-2-Clause; MIT for officeparser code in olevba | Keep `LICENSE.md` and per-file headers |
 | pdfid, pdf-parser | Public domain (author statement); pdf-parser includes an MIT-style notice | Keep the notice in `pdf-parser.py` |
 | pefile | MIT | MIT notice |
 | LIEF | Apache-2.0 | Apache-2.0 notice |
 | LnkParse3 | MIT | MIT notice |
-| extract-msg | GPL-3.0 | GPL-3.0 text and source offer |
+| olefile | BSD-2-Clause | Reads the OLE container of an Outlook `.msg` (oletools uses it too). `extract-msg` (GPL-3.0) was removed from the image: the attachment streams are read directly with olefile instead, which keeps GPL code out of the runtime. |
 | Playwright and Chromium | Apache-2.0 (Playwright); Chromium BSD-style and others | Apache-2.0 notice; pin both versions. Chromium's third-party notice list has not been read. |
 | PowerShell 7 | MIT | MIT notice |
-| OpenJDK | GPL-2.0 with Classpath exception | GPL-2.0 text and source offer |
+| OpenJDK 17 (`default-jre-headless`) | GPL-2.0 with Classpath exception | Shipped: a `.class` upload or a class unpacked from a jar runs on the JVM. GPL-2.0 text and source offer. |
+| QEMU user-mode (`qemu-user-static`) | GPL-2.0 | Runs i386, ARM, AArch64, MIPS, PowerPC and SPARC binaries the sandbox kernel cannot execute (gVisor has no 32-bit compatibility). GPL-2.0 text and source offer required. |
+| PHP CLI 8.2 (`php-cli`) | PHP-3.01 | Runs `.php` uploads. Keep the PHP licence notice. |
+| Ruby 3.1 (`ruby`) | Ruby licence (BSD-2-Clause style) or GPL-2.0, chosen by the distributor | Runs `.rb` uploads. Keep the Ruby licence file. |
+| Lua 5.4 (`lua5.4`) | MIT | Runs `.lua` uploads. MIT notice. |
+| bzip2 (`bzip2`) | bzip2-1.0.6 (BSD-like) | Decompresses `.bz2` members and streams. Keep the licence text. |
+| zstd (`zstd`) | BSD-3-Clause for the CLI and library; GPL-2.0 for some bundled programs | Decompresses `.zst` members and streams. Keep the BSD notice. |
+| xz-utils | Public domain (xz, xzdec, lzmainfo); LGPL-2.1 for liblzma | Decompresses `.xz` members and streams. LGPL notice for liblzma. |
+| glibc 32-bit runtime (`libc6:i386`) | LGPL-2.1 | Needed for a 32-bit sample run under qemu-i386. LGPL notice and source offer. |
+| libstdc++ 32-bit (`libstdc++6:i386`) | GPL-3.0 with GCC Runtime Library Exception | Same reason. Keep the exception notice. |
+| zlib 32-bit (`zlib1g:i386`) | Zlib | Same reason. Keep the notice. |
 | 7-Zip | LGPL with unRAR restriction; BSD-3-Clause for some files | LGPL source offer. The unRAR restriction bars using the code to rebuild a RAR encoder. |
 | Xvfb (X.Org xserver) | MIT/X11 and other notices in COPYING | Keep COPYING |
 | Wine | LGPL-2.1 | LGPL source offer. Wine's own DLLs only; no Microsoft redistributables (decision 4). |
-| Wine Mono | Mixed: MIT X11, LGPL, GPL with exception, MSPL (FNA parts) | Ship COPYING. Whether the GPL and MSPL parts are in the built package has not been checked. |
+| Wine Mono (planned; not installed by the current Wine recipe) | Mixed: MIT X11, LGPL, GPL with exception, MSPL (FNA parts) | Ship COPYING if included. Package-specific obligations remain to be checked. |
 | LibreOffice | MPL-2.0 | MPL notices and source for MPL files. Third-party components are not listed. |
+| Mono runtime (`mono-runtime`) | LGPL-2.1 for the runtime libraries, MIT for the compiler and class libraries it ships | Confirmation on 2026-10-23: Debian 12 `mono-runtime` 6.8.0.105. The runtime is used only to execute managed .NET assemblies inside the detonation container; no Mono source is modified or linked into our code. Notices: `/usr/share/doc/mono-runtime/copyright` in the image. |
 | Node.js | MIT | Full LICENSE file |
 | Python 3 | PSF-2.0 (some parts 0BSD) | PSF notice |
 | innoextract | zlib | zlib notice. Upstream unmaintained since 2025-02-06; ships with a stale-upstream note (decision 2). |
@@ -38,12 +51,14 @@ Only the tools below ship. Each image carries its licence texts and pinned sourc
 | YARA | BSD-3-Clause | BSD-3-Clause notice |
 | signature-base (YARA rules) | Detection Rule License 1.1 | Keep author attribution, a link to the rule set and the DRL text. Drop rules whose meta licence differs. Never use v2.0 or earlier (decision 5). |
 | binwalk v3 | MIT | MIT notice. Use v3 only. |
-| androguard | Apache-2.0 | Apache-2.0 notice |
-| CFR | MIT | MIT notice |
+| androguard (planned; absent from current recipes) | Apache-2.0 | Apache-2.0 notice if shipped |
+| CFR (planned; absent from current recipes) | MIT | MIT notice if shipped |
 
 ### Pinned in the M4b build (`Dockerfile.detonate`, `Dockerfile.wine`)
 
-Every download is checked against a SHA-256 or a git commit before it is unpacked. The licence texts are copied to `/usr/share/doc/detonation-ocean/` in the image.
+Direct tool-download recipes contain SHA-256 verification gates; npm installs use integrity-locked dependency graphs. Signed APT repositories and version-only Python pins are different trust mechanisms, not universal project artifact-hash locks. Analyse-image transitives, Python artifact hashes, the separate Playwright browser download and several APT support-package pins remain unresolved. Selected notices are copied into the images, but the complete per-image licence/source-offer inventory is still pending.
+
+No tests, downloads, builds or runtime checks were performed for the current source-only audit. Source verification gates are not evidence that downloaded bytes were checked in this session.
 
 | Tool | Pin | Note |
 |---|---|---|
@@ -68,9 +83,11 @@ Every download is checked against a SHA-256 or a git commit before it is unpacke
 | Component | Licence | Status |
 |---|---|---|
 | Win11React code (`desktop-comparison/win11-final/`) | CC0 1.0 Universal (`desktop-comparison/win11-final/LICENSE`) | Code is cleared. |
-| Win11React artwork (`public/img`: icons, wallpapers, logos) | No licence in the upstream repo | **Not cleared.** It includes icons named after Microsoft products and Windows-style wallpapers. Replace or withhold before public deployment (SPEC §14 item 13; decision 6). Until then production serves the project desktop. |
+| Win11React artwork (`public/img`: icons, wallpapers, logos) | No licence in the upstream repo | **Not cleared.** It includes icons named after Microsoft products and Windows-style wallpapers. Replace or withhold from live delivery; the currently deployed site was observed serving these shells. |
 | Font Awesome 6.6.0 (`@fortawesome/*` in the Windows shell) | Icons CC BY 4.0; fonts SIL OFL 1.1 | Attribution required. The 6.x licence was read; the 7.x licence was not, and 7.x is not used. |
-| macOS shell (`desktop-comparison/make-macos-final.mjs`, `previews/macos-final/`) | Unlicensed mirror | **Not cleared.** Replace before public deployment (SPEC §14 item 7). |
+| macOS shell (`desktop-comparison/make-macos-final.mjs`, `previews/macos-final/`) | Unlicensed mirror | **Not cleared.** It was observed on the live site. Replace or withdraw it before claiming redistribution rights. |
+
+Public source availability and AI-assisted creation do not establish a licence. Minor edits to an unlicensed derivative do not turn the underlying work into independently owned code. Clear rights or make a genuinely independent replacement before relying on these shells for a release.
 
 Other npm dependencies of the desktop shells are not audited in this file.
 
@@ -101,5 +118,7 @@ Notices are in the named files. Retain each upstream licence text.
 | Anglerfish 3D model (Dioramas project) | CC BY 4.0 | `ui/abyss/textures/abyss/legend/provenance.json`; footer of `ui/abyss/index.html` | The footer credits the Dioramas project and the licence. It does not name the model's creator or link to the licence. Check this against CC BY 4.0 before public deployment. |
 | Skin, rock and sediment textures (ambientCG Leather037, Rock035, Ground054) | CC0 1.0 | `ui/abyss/index.html` footer | None |
 | RetroDiffusion sprites (family stills, menu legend, Detonation hackathon set) | Provider terms apply; no open licence is claimed | `ui/abyss/pixel/provenance.json`, `licence` fields | The provider terms are not in this repository. Do not treat these sprites as CC0. |
+| Pixel normal maps (`ui/abyss/pixel/normals/`, one per pixel PNG) | Generated with Sprite Fusion Sprite Normals (Hugo Duprez, MIT, https://github.com/Hugo-Dz/spritefusion-sprite-normals); each derives from its sprite, so that sprite's terms apply | `python tools/build-pixel-normals.py` | Loaded by `ui/abyss/pixel-lit.js` and `ui/abyss/retro-pixel.js`. Normal PNGs are data: never colour-convert them. |
+| Lit ocean creatures (`ocean-style-prototypes/lit-ocean/`: 30 creature GIFs, 30 depth-colour PNGs, and their normal maps) | Derived from the RetroDiffusion creature animations and the codex depth-colour images, so their provider terms apply; the normal maps come from Sprite Fusion Sprite Normals (MIT) | `python tools/build-lit-ocean-sprites.py`; `lit-manifest.json` links each file to its source hash | Served by `backend/ocean-profiles.mjs` in place of the originals. |
 | Flocking model | Inspiration only (wasm-boids by tokachi269, MIT); `ui/abyss/NOTICE.txt` records no copied code | `ui/abyss/NOTICE.txt` | None recorded |
 | Procedural creature sculpts, `AbyssPixelArrows.woff`, schooling-fish bitmaps | Project-authored | `ui/abyss/NOTICE.txt` | None |

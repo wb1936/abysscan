@@ -1,0 +1,9 @@
+# parent → engine-core: keep full-screen scene content readable beside the guide
+
+Status: **Open.** A current `quest-play-e2e notpetya both` run passes the flow (11/14 gesture steps, 4/4 hard flags, quota complete, no page errors or external requests), but visual review of its Windows and macOS screenshots found the bottom-left guide covers the first lines of the full-screen disk-check and ransom screens. The text begins at the left edge; at 1440×900 the guide obscures roughly the first 340 px, so the key warning/readme content is partly unreadable unless the trainee hides the guide.
+
+Evidence: `C:/Temp/vps-quests/notpetya-visibility-01/quest-notpetya-windows-15.png`, `quest-notpetya-macos-15.png`, `quest-notpetya-windows-18.png`, `quest-notpetya-macos-18.png`.
+
+A second overlap is now visible in ILOVEYOU's macOS process-inspection step: the guide covers the left edge of Activity Monitor's process-name column, clipping the beginning of `wscript.exe`. Evidence: `C:/Temp/vps-quests/iloveyou-process-ordered-visual-01/quest-iloveyou-macos-inspection-chip.png`.
+
+Please keep the walkthrough available without covering the scenario's active content. Prefer a shared safe-area/reflow behavior (and keep the normal bottom-left placement when there is no overlap), rather than scene-specific text-indent workarounds. Verify on both shells with NotPetya's disk-check/ransom screens, one other full-screen replay such as Jerusalem or CIH, and ILOVEYOU's Activity Monitor process list; key text and process names should remain readable while cues and Next/Back stay usable. This is a shared parent-layout request; it does not ask the content agent to change historical scene text.

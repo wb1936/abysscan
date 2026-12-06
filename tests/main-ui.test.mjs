@@ -6,11 +6,10 @@ import { tmpdir } from 'node:os';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 async function local(run) {
-  const previous=process.env.VULTR_SANDBOX_MODE; delete process.env.VULTR_SANDBOX_MODE;
   const server=createAppServer();
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   try { await run('http://127.0.0.1:'+server.address().port); }
-  finally { server.closeAllConnections(); await new Promise(r=>server.close(r)); if(previous!==undefined)process.env.VULTR_SANDBOX_MODE=previous; }
+  finally { server.closeAllConnections(); await new Promise(r=>server.close(r)); }
 }
 test('Abyss is the root UI; the synthetic chamber remains separate',()=>local(async base=>{
   const main=await fetch(base+'/'), old=await fetch(base+'/chamber.html');

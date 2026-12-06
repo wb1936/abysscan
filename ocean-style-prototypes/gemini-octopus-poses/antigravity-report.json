@@ -1,0 +1,341 @@
+[
+  {
+    "pose": "carry",
+    "file": "carry-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle seen from above with two small dark eyes near its base, and the same body size. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Change ONLY the pose, as described: The two arms on its LEFT side curl together in front of the body, at the lower left, holding a small white paper document (a page with a folded top corner, grey text lines and a yellow label stripe). The paper is clearly held in the curled tips. The other six arms stay relaxed. One octopus only, centred with a generous empty margin. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "swim-attempt-1.jpg",
+      "reach-attempt-1.jpg"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. Left arms holding white paper document with folded corner and yellow stripe. Retro chunky pixel art, solid flat magenta background."
+  },
+  {
+    "pose": "pry",
+    "file": "pry-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle seen from above with two small dark eyes near its base, and the same body size. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Change ONLY the pose, as described: Four arms stretch straight DOWN below the body, their tips gripping and pulling as if lifting something heavy underneath. The other four arms spread up and outward for leverage. One octopus only, centred with a generous empty margin. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "swim-attempt-1.jpg",
+      "reach-attempt-1.jpg"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. 4 lower arms reaching down gripping/pulling, 4 upper arms spread outward. Matching pixel art on solid flat magenta."
+  },
+  {
+    "pose": "type",
+    "file": "type-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle seen from above with two small dark eyes near its base, and the same body size. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Change ONLY the pose, as described: Two arms on its LEFT side reach out to the left with their tips bent down and touching, as if tapping on a keyboard. The other six arms stay relaxed. One octopus only, centred with a generous empty margin. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "swim-attempt-1.jpg",
+      "reach-attempt-1.jpg"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. Two arms on left reach out horizontally with tips bent down touching as if typing, other six relaxed. Chunky pixel art on solid flat magenta."
+  },
+  {
+    "pose": "wave",
+    "file": "wave-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle seen from above with two small dark eyes near its base, and the same body size. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Change ONLY the pose, as described: One arm on its RIGHT side is raised high and curled, waving hello. The other seven arms stay relaxed as in the reference. One octopus only, centred with a generous empty margin. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "swim-attempt-1.jpg",
+      "reach-attempt-1.jpg"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "fail",
+    "note": "Fail. Arm count is 8, but right-side arm is not clearly raised high waving; pose looks too symmetrical / relaxed on the right."
+  },
+  {
+    "pose": "wave",
+    "file": "wave-attempt-2.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle seen from above with two small dark eyes near its base, and the same body size. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Change ONLY the pose, as described: The upper arm on the viewer's RIGHT side is raised high up into the air, reaching upward above the body and bent/curled at the tip in a friendly waving hello gesture. The other seven arms stay relaxed as in the reference. Exactly 8 arms in total. One octopus only, centred with a generous empty margin. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "swim-attempt-1.jpg",
+      "reach-attempt-1.jpg"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. Upper arm on right raised high and curled in waving hello gesture; other seven arms relaxed. Chunky pixel art on solid flat magenta."
+  },
+  {
+    "pose": "reach",
+    "file": "reach-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle seen from above with two small dark eyes near its base, and the same body size. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Change ONLY the pose, as described: The two arms on its LEFT side stretch FAR out to the left, both clearly longer than the other arms and almost straight, tips curled as if about to grab. The other six arms stay relaxed. One octopus only, centred with a generous empty margin. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "swim-attempt-1.jpg",
+      "reach-attempt-1.jpg"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. Two arms on left stretch far out horizontally, visibly longer and almost straight with curled tips, other six relaxed. Chunky pixel art on solid flat magenta."
+  },
+  {
+    "pose": "reach-mid",
+    "file": "reach-mid-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame. It must have exactly EIGHT arms, all attached to the body. Change ONLY the arm positions, as described: An in-between frame between reference-on-magenta.png and reach-attempt-1.png. The two arms on its LEFT side are HALF-way extended to the left (midway between the rest pose and reaching far out), with their tips starting to uncurl toward the left. The other six arms remain curled in their relaxed resting positions exactly as in the reference. Exactly 8 arms in total. One octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "reach-attempt-1.png",
+      "carry-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. Two arms on left extended toward the left with tips uncurling midway between rest and full reach; other 6 arms relaxed in reference positions. Mantle position, colors, and solid magenta background match reference."
+  },
+  {
+    "pose": "down-mid",
+    "file": "down-mid-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame. It must have exactly EIGHT arms, all attached to the body. Change ONLY the arm positions, as described: The four LOWER arms are half-way extended straight DOWN below the body (halfway between resting curl and fully extended down), with their tips beginning to open and uncurl downward. The other four UPPER arms stay relaxed and curled in their resting positions exactly as in reference-on-magenta.png. Exactly 8 arms in total. One octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "pry-attempt-1.png",
+      "reach-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 9,
+    "pass_fail": "fail",
+    "note": "Fail. Arm count is 9 (extra arm on side). Must have exactly 8 arms in total."
+  },
+  {
+    "pose": "down-mid",
+    "file": "down-mid-attempt-2.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame. It must have EXACTLY EIGHT arms in total (no more, no fewer, count exactly 8 arm tips). Change ONLY the arm positions, as described: The four LOWER arms are half-way extended straight DOWN below the body, with their tips beginning to open and uncurl. The other four arms (two on the left, two on the right/top) stay in their relaxed positions as in reference-on-magenta.png. Total count: exactly 8 arms attached to the mantle. One octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "pry-attempt-1.png",
+      "reach-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 10,
+    "pass_fail": "fail",
+    "note": "Fail. Arm count is 10 (extra arms generated on left and lower flanks). Pixel style, colors, and background match."
+  },
+  {
+    "pose": "down-far",
+    "file": "down-far-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Exactly 8 arms in total: 4 upper arms and 4 lower arms. Change ONLY the arm positions, as described: The four LOWER arms are fully extended straight DOWN below the body, much longer than at rest, reaching toward the bottom edge of the octopus area, with their tips curled forward as if hooking onto an edge below. The other FOUR upper arms stay in their resting positions as in reference-on-magenta.png. Exactly 8 arms in total. One octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "pry-attempt-1.png",
+      "reach-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. 4 lower arms fully extended straight down reaching toward bottom edge with curled tips; 4 upper/side arms in relaxed position. Mantle position, colors, and solid magenta background match reference."
+  },
+  {
+    "pose": "lift",
+    "file": "lift-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Exactly 8 arms in total: 4 upper arms and 4 lower arms. Change ONLY the arm positions, as described: The four LOWER arms are extended down below the body, pulled taut and slightly bent at the joints as if heaving something heavy upward with great effort. The four UPPER arms are raised high and spread upward and outward above the body for leverage, similar to pry-attempt-1.png. Exactly 8 arms in total (4 upper arms + 4 lower arms). One octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "pry-attempt-1.png",
+      "reach-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 11,
+    "pass_fail": "fail",
+    "note": "Fail. Arm count is 11 (multiple extra arms generated around top and sides). Must have exactly 8 arms."
+  },
+  {
+    "pose": "lift",
+    "file": "lift-attempt-2.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame. It must have exactly EIGHT arms in total, all attached to the body, each with a curled tip. Exactly 8 arms: exactly 4 upper arms and exactly 4 lower arms (total count must be exactly 8, never more). Pose: Four arms stretch straight DOWN below the body, pulled taut and slightly bent at the joints as if heaving something heavy upward. The other four arms spread up and outward above the body for leverage, matching pry-attempt-1.png. No other arms exist. One octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "pry-attempt-1.png",
+      "down-far-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body (4 upper arms spread for leverage, 4 lower arms pulled taut and bent heaving upward). Mantle position, colors, and solid magenta background match reference."
+  },
+  {
+    "pose": "push",
+    "file": "push-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame. It must have exactly EIGHT arms in total, all attached to the body. Exactly 8 arms: 4 upper arms and 4 lower arms. Change ONLY the arm positions, as described: The four LOWER arms are extended straight DOWN below the body, slightly bent at the middle from exertion, with their tips flattened horizontally sideways as if firmly pressing a heavy lid shut from above. The other FOUR upper arms stay relaxed in their resting curled positions exactly as in reference-on-magenta.png. Exactly 8 arms in total. One octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "pry-attempt-1.png",
+      "down-far-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. 4 lower arms extended downward with tips flattened sideways pressing down; other 4 arms in resting position. Mantle position, colors, and solid magenta background match reference."
+  },
+  {
+    "pose": "down-mid",
+    "file": "down-mid-attempt-3.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame.\n\nCRITICAL: The octopus must have EXACTLY EIGHT arms in total (count exactly 8 arm tips, no more, no fewer). Do NOT add extra arms. In reference-on-magenta.png there are 4 upper/side arms and 4 lower curled arms. Replace the 4 lower curled arms with the extended arms described below: draw the 4 lower arms INSTEAD of the rest-pose lower arms, never in addition to them.\n\nPose for down-mid:\n- An in-between animation frame midway between reference-on-magenta.png and down-far-attempt-1.png.\n- The FOUR upper/side arms stay relaxed and curled in the exact same positions as in down-far-attempt-1.png / reference-on-magenta.png.\n- The FOUR lower arms are half-way extended straight DOWN below the body (halfway between the curled resting position and the full extension of down-far-attempt-1.png), with their tips beginning to open downward.\n- Exactly 8 arms in total: 4 upper/side arms + 4 lower arms. No 9th or 10th arm.\n\nOne octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "down-far-attempt-1.png",
+      "reach-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 10,
+    "pass_fail": "fail",
+    "note": "Fail. Arm count is 10 (extra arm emerging vertically above mantle, plus extra lower/side arms). Must have exactly 8 arms with top of mantle smooth and clear."
+  },
+  {
+    "pose": "down-mid",
+    "file": "down-mid-attempt-4.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame.\n\nCRITICAL REQUIREMENTS:\n1. The top of the rounded mantle is completely bare and smooth: absolutely NO arms emerging from the top or back of the head.\n2. EXACTLY EIGHT arms in total (count exactly 8 arm tips, no more, no fewer):\n   - Exactly 2 arms on the upper-left side, identical to down-far-attempt-1.png.\n   - Exactly 2 arms on the upper-right side, identical to down-far-attempt-1.png.\n   - Exactly 4 arms on the lower half, extending halfway straight DOWN below the body (in-between reference-on-magenta.png and down-far-attempt-1.png), tips beginning to open downward.\n   - Sum: 2 + 2 + 4 = exactly 8 arms. There are no other arms anywhere on the body.\n\nOne octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "down-far-attempt-1.png",
+      "carry-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body (2 upper-left, 2 upper-right, 4 lower arms extended halfway down with opening tips). Top of mantle clean and rounded, identical position and size to reference. Chunky pixel art on solid flat magenta."
+  },
+  {
+    "pose": "dip-mid",
+    "file": "dip-mid-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame.\n\nCRITICAL REQUIREMENTS:\n1. The top of the rounded mantle is completely smooth and bare: absolutely NO arms emerging from the top or back of the head.\n2. EXACTLY EIGHT arms in total (count exactly 8 arm tips, no more, no fewer):\n   - Exactly ONE arm at the bottom centre is extended halfway straight DOWN below the body, with its tip still curled.\n   - The other SEVEN arms remain curled in their relaxed resting positions exactly as in reference-on-magenta.png.\n   - Total count: 1 + 7 = exactly 8 arms. No other arms exist anywhere on the octopus.\n\nOne octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "down-far-attempt-1.png",
+      "carry-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 10,
+    "pass_fail": "fail",
+    "note": "Fail. Arm count is 10 (extra arm emerging from top of mantle, two arms extending downward instead of one). Needs exactly one dipping arm and bare rounded mantle."
+  },
+  {
+    "pose": "dip-mid",
+    "file": "dip-mid-attempt-2.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame.\n\nThe top of the head/mantle points UP and is completely smooth and rounded: NO arms or tentacles above the head.\n\nThe character has EXACTLY EIGHT arms in total (count exactly 8 arm tips, no more, no fewer):\n- Top/Upper-left: 2 arms curled up and outward, identical to reference-on-magenta.png.\n- Top/Upper-right: 2 arms curled up and outward, identical to reference-on-magenta.png.\n- Lower resting arms: 3 arms remain curled close under the body, identical to reference-on-magenta.png.\n- Dipping arm: exactly ONE single arm at the bottom centre extends halfway straight DOWN below the body, with its tip still curled.\nTotal count: 2 + 2 + 3 + 1 = EXACTLY 8 arms. There are no other arms anywhere on the octopus.\n\nOne octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "down-mid-attempt-4.png",
+      "reach-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 7,
+    "pass_fail": "fail",
+    "note": "Fail. Arm count is 7 (3 arms on left, 3 arms on right, 1 dipping arm in centre = 7 arms; missing 8th arm). Mantle, pixel art and background match perfectly."
+  },
+  {
+    "pose": "dip-mid",
+    "file": "dip-mid-attempt-3.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame.\n\nThe top of the head/mantle is completely bare and smooth: NO arms or tentacles above the head.\n\nThe character must have EXACTLY EIGHT arms in total (count exactly 8 arm tips, no more, no fewer):\n- Left side has 4 arms: 2 upper arms curling up/left, and 2 lower arms curling down/left as in reference-on-magenta.png.\n- Right side has 3 arms: 2 upper arms curling up/right, and 1 lower arm curling down/right as in reference-on-magenta.png.\n- Bottom centre has exactly 1 arm: extending halfway straight DOWN below the body, with its tip still curled.\nCheck total: 4 + 3 + 1 = EXACTLY 8 arms. All 8 arm tips are clearly visible and separated.\n\nOne octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "dip-mid-attempt-2.png",
+      "down-mid-attempt-4.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 9,
+    "pass_fail": "fail",
+    "note": "Fail. Arm count is 9 (4 on left, 4 on right, 1 extended down centre = 9 arms). Clean pixel art, mantle and magenta background match reference."
+  },
+  {
+    "pose": "dip-mid",
+    "file": "dip-mid-attempt-4.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame.\n\nThe top of the rounded mantle is completely bare and smooth: no arms above the head.\n\nArm positions for dip-mid:\n- Exactly 8 arms in total.\n- Four upper arms (two upper-left, two upper-right) stay curled as in reference-on-magenta.png and down-mid-attempt-4.png.\n- Three lower arms stay curled under the mantle as in reference-on-magenta.png.\n- Exactly one arm at the bottom centre is extended halfway straight DOWN, its tip still curled.\nTotal: exactly 8 arms.\n\nOne octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "down-mid-attempt-4.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. Exactly ONE arm at bottom centre extended halfway straight down with tip curled; other 7 arms in resting reference positions. Mantle position, colors, and solid magenta background match reference."
+  },
+  {
+    "pose": "dip-far",
+    "file": "dip-far-attempt-1.png",
+    "prompt": "Edit this pixel-art game sprite based on the references provided. Keep it the EXACT SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle (head) seen from above with two small dark eyes near its base, in the EXACT same position, size and angle as in reference-on-magenta.png. The mantle must remain stationary and identical so this functions as an animation frame.\n\nThe top of the rounded mantle is completely bare and smooth: no arms above the head.\n\nArm positions for dip-far (in-between frame played after dip-mid-attempt-4.png):\n- Exactly 8 arms in total.\n- Four upper arms (two upper-left, two upper-right) stay curled as in reference-on-magenta.png and dip-mid-attempt-4.png.\n- Three lower arms stay curled under the mantle as in reference-on-magenta.png and dip-mid-attempt-4.png.\n- Exactly ONE arm at the bottom centre is extended VERY FAR straight DOWN toward the bottom edge, much longer than any other arm (extending further down than in dip-mid-attempt-4.png), with its tip curled into a small hook as if holding something below.\nTotal count: exactly 8 arms (1 very long dipping arm + 7 resting arms).\n\nOne octopus only, centred with a generous empty margin like the reference. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square 1:1 image.",
+    "references": [
+      "reference-on-magenta.png",
+      "dip-mid-attempt-4.png",
+      "down-far-attempt-1.png"
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "arm_count": 8,
+    "pass_fail": "pass",
+    "note": "Pass. Exactly 8 arms attached to body. Exactly ONE bottom-centre arm extended very far straight down, much longer than any other arm, tip curled into a small hook; other 7 arms in resting reference positions. Mantle position, colors, and solid magenta background match reference."
+  }
+]

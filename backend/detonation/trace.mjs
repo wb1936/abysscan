@@ -12,7 +12,7 @@
 // (the file diff covers only the home volume), a known gap recorded in deploy/detonation/runner/README.md.
 //
 // What the trace shows (measured, release-20260928.0): `sendto` prints only the buffer pointer, never its bytes, so a
-// payload preview is looked up from the last `read`/`write` that printed the same address and the same length
+// payload preview is looked up from the last `read`/`write` in the same pid that printed the same address and length; a successful execve clears that pid's cache
 // (what the sample read is what it sent). `sendmsg` and `write` print their data. `execve` exit lines always say `= 0`; a
 // PATH-search miss is dropped when the same pid executes again at once (or when a `loader.go ... Error opening` line follows,
 // which runsc rate-limits). Under runsc a pids-limit hit shows as ENOMEM/EAGAIN on a clone-family call or as a sandbox panic
@@ -30,17 +30,19 @@ const MAX_ARGV = 32;
 const MAX_ARG_CHARS = 256;
 // Per-kind caps keep a noisy sample from pushing the job over the 500-item evidence limit (jobs.mjs MAX_EVIDENCE).
 const MAX_ITEMS = { 'file-read': 100, 'file-write': 100, unlink: 100, rmdir: 40, rename: 40, execve: 40, connect: 40, sendto: 40 };
-const SAMPLE_ARG = /\/(?:Downloads|tmp\/dt)\/sample\.(?:py|sh|js|ps1|docx|docm|xlsx|xlsm|doc|xls|pptx)$/;
-const INTERPRETERS = new Set(['python3', 'bash', 'node']);
+const SAMPLE_ARG = /\/(?:Downloads|tmp\/dt)\/sample\.(?:py|sh|js|pl|rb|php|lua|class|bin|ps1|docx|docm|xlsx|xlsm|doc|xls|pptx)$/;
+// qemu-user runs a sample the kernel cannot: `qemu-arm-static /tmp/dt/sample.bin` is the same sample by another spelling.
+const INTERPRETERS = new Set(['python3', 'bash', 'node', 'perl', 'php', 'ruby', 'lua5.4', 'java', 'qemu-i386-static', 'qemu-arm-static', 'qemu-aarch64-static', 'qemu-mips-static', 'qemu-ppc-static', 'qemu-ppc64-static', 'qemu-sparc-static']);
 // LibreOffice's launcher script (soffice) runs helpers first; the scope starts at the program it execs, which takes the file last.
 const FLAG_TAKING = new Set(['pwsh', 'soffice.bin', 'oosplash']);
 // LibreOffice's own start-up helpers (gpg key discovery, paper size) are not the document's doing.
 const LIBREOFFICE_EXEC = /^\/usr\/bin\/(?:gpgconf|gpg|gpgsm)(?: |$)|paperconf/;
 const QUIET_SOCKETS = new Set(['ps1', 'office']); // their runtimes send on sockets the trace never saw opened; those are internal pipes
-const TRACED_KINDS = new Set(['py', 'sh', 'node', 'ps1', 'office']);
+const TRACED_KINDS = new Set(['py', 'sh', 'node', 'perl', 'php', 'ruby', 'lua', 'java', 'elf', 'ps1', 'office']);
 const READ_PATH = /^\/(?:home|root|tmp|var\/tmp|dev\/shm)\//;
 const NOISE_PATH = /^\/(?:dev|proc|sys)\/|\/__pycache__\/|^\/tmp\/(?:dt\/|\.dotnet\/|clr-debug-pipe|CoreFxPipe_|OSL_PIPE_)/;
 const WRITE_FLAGS = /O_(?:WRONLY|RDWR|CREAT|TRUNC|APPEND)/;
+const O_PATH_FLAG = /(?:^|\|)O_PATH(?:\||$)/;
 const AT_REMOVEDIR = 0x200;
 const ENOENT = 2;
 const PROCESS_CREATION_FAILURES = new Set([11, 12]); // EAGAIN, ENOMEM
@@ -59,6 +61,7 @@ const preview = text => text.slice(0, PREVIEW_CHARS);
 // `0x7ec0… /tmp/x` or `AT_FDCWD /` or `0x3 socket:[1]` to the text after the pointer or fd token.
 const textOf = arg => arg.replace(/^(?:0x[0-9a-f]+|AT_FDCWD) ?/, '');
 const pointerOf = arg => /^0x[0-9a-f]+/.exec(arg)?.[0];
+const bufferKey = (pid, pointer) => pointer ? `${pid}:${pointer}` : null;
 
 /** Top-level comma split that keeps quoted data, braces and brackets whole. */
 function splitArgs(text) {
@@ -83,11 +86,18 @@ function splitArgs(text) {
   return args;
 }
 
+// The runner starts in /home/dana (the image's WORKDIR), so a relative path opened from AT_FDCWD resolves there. Without this
+// a sample that writes "WIFIADAPT" instead of "/home/dana/WIFIADAPT" leaves no trace item at all.
+const RUNNER_CWD = '/home/dana';
+
 function resolvePath(dirfd, path) {
   const target = textOf(path);
   if (!target) return '';
   if (target.startsWith('/')) return posix.normalize(target);
+  // gVisor prints `AT_FDCWD <dir>` when it resolved the directory, and sometimes just `AT_FDCWD`: an empty base after the
+  // prefix is stripped is a relative open from the runner's own directory.
   const base = textOf(dirfd);
+  if (!base) return posix.normalize(posix.join(RUNNER_CWD, target));
   return base.startsWith('/') ? posix.join(base, target) : '';
 }
 
@@ -110,6 +120,7 @@ export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } =
   const items = [];
   const counts = {};
   const seen = new Set();
+  let itemCapNoted = false;
   const sockets = new Map();
   const buffers = new Map();
   const pendingExec = new Map();
@@ -122,16 +133,27 @@ export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } =
   const add = (kind, at, fields, detail, dedupe) => {
     const key = dedupe === undefined ? null : `${kind}\0${dedupe}`;
     if (key !== null && seen.has(key)) return;
-    if ((counts[kind] ?? 0) >= MAX_ITEMS[kind]) return;
+    if ((counts[kind] ?? 0) >= MAX_ITEMS[kind]) {
+      if (!itemCapNoted) {
+        itemCapNoted = true;
+        items.push({ source: 'trace', kind: 'emulation-stopped', detail: 'The trace evidence item cap was reached; further events were omitted.', at, reason: 'trace-item-cap' });
+      }
+      return;
+    }
     if (key !== null) seen.add(key);
     counts[kind] = (counts[kind] ?? 0) + 1;
     items.push({ source: 'trace', kind, detail, at, ...fields });
   };
-  const remember = (pointer, length, text) => {
-    if (!pointer || !text || !(length > 0)) return;
-    buffers.delete(pointer);
-    buffers.set(pointer, { length, text });
+  const remember = (pid, pointer, length, text) => {
+    const key = bufferKey(pid, pointer);
+    if (!key || !text || !(length > 0)) return;
+    buffers.delete(key);
+    buffers.set(key, { length, text });
     if (buffers.size > BUFFER_MEMORY) buffers.delete(buffers.keys().next().value);
+  };
+  const invalidateBuffers = pid => {
+    const prefix = `${pid}:`;
+    for (const key of buffers.keys()) if (key.startsWith(prefix)) buffers.delete(key);
   };
   const socketOf = arg => /socket:\[\d+\]/.exec(arg)?.[0];
   const destination = (socket, addr) => {
@@ -155,22 +177,30 @@ export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } =
     const exit = phase === 'X';
     if (name === 'execve') {
       if (!exit || errno !== undefined) return;
+      invalidateBuffers(pid);
       const [path, argvText] = [textOf(args[0]), args[1] ?? ''];
       const argv = quotedStrings(argvText).slice(0, MAX_ARGV).map(arg => arg.slice(0, MAX_ARG_CHARS));
       // The runner's own cp and chmod also name the sample path; only the interpreter takes it as its sole argument.
       const base = posix.basename(argv[0] ?? '');
-      if (SAMPLE_ARG.test(argv.at(-1) ?? '') && ((argv.length === 2 && INTERPRETERS.has(base)) || (argv.length >= 2 && FLAG_TAKING.has(base)))) { started = true; return; }
+      // An interpreter given the sample as its only argument, a flag-taking runtime, or the sample executed directly (ELF).
+      const only = argv.length === 1 && SAMPLE_ARG.test(argv[0] ?? '');
+      // The JVM is given a class name and the directory the sample was staged into, which is the same sample by another
+      // spelling: `java -cp /tmp/dt/java com.acme.Runner`.
+      const javaClass = base === 'java' && argv.some((arg, index) => arg === '-cp' && /^\/tmp\/dt\//.test(argv[index + 1] ?? ''));
+      if ((SAMPLE_ARG.test(argv.at(-1) ?? '') || javaClass) && (only || javaClass || (argv.length === 2 && INTERPRETERS.has(base)) || (argv.length >= 2 && FLAG_TAKING.has(base)))) { started = true; return; }
       if (started && path) pendingExec.set(pid, { at, path, argv });
       return;
     }
     if (!started || !traced) return;
     const failed = errno !== undefined;
     switch (name) {
-      case 'openat': case 'creat': {
+      case 'openat': case 'open': case 'creat': {
         if (!exit || failed) return;
-        const [dirfd, file, flags = ''] = name === 'creat' ? ['AT_FDCWD /', args[0], 'O_WRONLY'] : args;
+        // `open` takes the path where `openat` takes a directory descriptor: same evidence, one fewer argument.
+        const [dirfd, file, flags = ''] = name === 'creat' ? ['AT_FDCWD /', args[0], 'O_WRONLY']
+          : name === 'open' ? ['AT_FDCWD /', args[0], args[1] ?? ''] : args;
         const path = resolvePath(dirfd, file);
-        if (!path || NOISE_PATH.test(path) || SAMPLE_ARG.test(path)) return;
+        if (!path || NOISE_PATH.test(path) || SAMPLE_ARG.test(path) || O_PATH_FLAG.test(flags)) return;
         if (WRITE_FLAGS.test(flags)) add('file-write', at, { path }, `write ${path}`, path);
         else if (!flags.includes('O_DIRECTORY') && READ_PATH.test(path)) add('file-read', at, { path }, `read ${path}`, path);
         return;
@@ -196,7 +226,7 @@ export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } =
         else if (!failed && ret > 0 && !cloneFailures) cloneCreated += 1;
         return;
       case 'read': case 'pread64':
-        if (exit && ret > 0) remember(pointerOf(args[1] ?? ''), ret, quotedStrings(args[1] ?? '')[0] ?? '');
+        if (exit && ret > 0) remember(pid, pointerOf(args[1] ?? ''), ret, quotedStrings(args[1] ?? '')[0] ?? '');
         return;
       case 'connect': {
         if (exit) return;
@@ -211,7 +241,7 @@ export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } =
       case 'sendto': {
         const socket = socketOf(args[0]);
         if (exit || !socket) return;
-        const known = buffers.get(pointerOf(args[1] ?? ''));
+        const known = buffers.get(bufferKey(pid, pointerOf(args[1] ?? '')));
         send(at, args, socket, quotedStrings(args[1] ?? '')[0] ?? (known?.length === parseInt(args[2] ?? '', 16) ? known.text : ''));
         return;
       }
@@ -219,14 +249,14 @@ export async function parseTraceLines(lines, { now = new Date(), kind = 'py' } =
         const socket = socketOf(args[0]);
         if (exit || !socket) return;
         const iovec = /base=(0x[0-9a-f]+), len=(\d+)/.exec(args[1] ?? '');
-        const known = iovec && buffers.get(iovec[1]);
+        const known = iovec && buffers.get(bufferKey(pid, iovec[1]));
         send(at, args, socket, preview(quotedStrings(args.slice(1).join(',')).join('')) || (known && known.length === Number(iovec[2]) ? known.text : ''));
         return;
       }
       case 'write': {
         if (exit) return;
         const text = quotedStrings(args[1] ?? '')[0] ?? '';
-        remember(pointerOf(args[1] ?? ''), parseInt(args[2] ?? '', 16), text);
+        remember(pid, pointerOf(args[1] ?? ''), parseInt(args[2] ?? '', 16), text);
         const socket = socketOf(args[0]);
         if (socket) send(at, args, socket, text);
         return;

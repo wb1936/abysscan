@@ -2,17 +2,19 @@
 
 This is the plain-English version of [`SPEC.md`](SPEC.md). If the two disagree, `SPEC.md` is right.
 
-**Nothing here is built yet.** This is the plan.
+**What shipped for the hackathon is search and quests, not public file upload.** Visitors search a known threat and play it as a training game on a simulated desktop. `POST /api/jobs` answers 410 unless `DETONATION_UPLOADS=true`. The rest of this page describes the earlier upload-and-sandbox plan, which is still in the code as the containment story.
+
+**Partly built; the live demo is https://demo.abysscan.com.** Containment corrections are in progress. Public file upload is retired. No tests or runtime probes run in the current session, at the user's request; earlier results do not verify later changes.
 
 ---
 
 ## 🌊 What is it?
 
-You upload a file you're unsure about. We open it **safely** in a locked box on a Vultr server. You watch what it does. Then we tell you if it's harmful.
+The planned app lets you upload a file you're unsure about. We open, emulate or inspect it in an isolated box on a Vultr server and show the evidence. Isolation reduces risk; it is not a guarantee of safety.
 
 The result is shown as a sea creature:
 
-- 🐟 **Harmless file?** Your file becomes a little fish that swims happily near the surface.
+- 🐟 **No harmful behaviour observed in a complete run?** Your file stays near the surface. That result is not a guarantee of safety.
 - 🦈 **Harmful file?** A deep-sea monster swims up and **eats your fish**.
 
 ---
@@ -84,7 +86,7 @@ There are 21 monsters in total. The full list is in [`DETONATION-DESIGN.md`](DET
 6. **Explain.** The AI explains the result in plain English.
 7. **Show it.** You see the effects on a pretend Windows or Mac desktop: files getting locked, warnings popping up.
 8. **Destroy the box.** The box is deleted, and we check that it's really gone.
-9. **Receipt.** You get a receipt proving the box was destroyed and our server wasn't touched.
+9. **Receipt.** You get a receipt recording confirmed cleanup and the host-canary check. An unchanged canary is evidence about that file, not proof that the entire server was untouched.
 
 > 🧠 **The AI does not decide if a file is bad.** Fixed rules decide, based on what actually happened. The AI only makes the chart and explains the result.
 
@@ -142,12 +144,12 @@ The whole site keeps the **retro pixel-art look** of the current main menu: chun
 
 - 🌊 You **scroll down to dive** through the ocean, like now.
 - 📏 The depth gauge on the right shows the 5 tiers: **Sunlight · Twilight · Midnight · Abyss · Trench**, with real ocean depths (0 m to 11,000 m).
-- 📥 At the top: a big **Drop a file** box.
+- 🔍 At the top: a **Search a threat** box (the Drop a file panel is retired).
 - 🐟 Near the surface: **schools of fish**, one for each file type people uploaded.
 - 🦈 In the deep: **one monster per kind of harm**, bigger the more files it has eaten.
 - 🔦 Below 1,000 m your mouse pointer becomes a torch (already built).
 - 🔇 Sound is off unless you turn it on.
-- Menu buttons: **Upload · Bestiary · How it works · Sound**.
+- Menu buttons: **Bestiary · How it works · Sound** (search is on the ocean, not a nav button).
 
 ### When you upload (the dive)
 

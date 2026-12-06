@@ -22,6 +22,15 @@ The comparison server only allows `http://127.0.0.1:4173` to frame the shells. T
 
 Exit code is `1` when any check fails. A failing run saves `fail-<label>.png` in `E2E_FAIL_DIR`.
 
+## Premade guided quests: `quest-sweep.mjs`
+
+```sh
+node tools/e2e/quest-sweep.mjs --lanes 3
+node tools/e2e/quest-play-e2e.mjs flashback both
+```
+
+Quest QA uses loopback servers, fictional data, and simulated controls only. Uploads and inference are disabled; external browser requests fail the check. The runner fails rather than pressing Guide Next at a required action. It verifies the guide reaches debrief, scores all hard flags, and completes the task counter. `QUEST_TRACE=1` records the actual cues and transitions. Set `SHOTS_DIR` for logs and summaries and `QUEST_NO_SHOTS=1` to skip images. This checks one guided path per OS, not every branch.
+
 ## All 30 scenes: `all-scenes-e2e.mjs`
 
 `all-scenes-e2e.mjs` plays every creature scene (the 30 ids from `backend/ocean-profiles.mjs`) twice, through real clicks in the shells:

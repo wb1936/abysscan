@@ -39,15 +39,27 @@ def capa_scan(path):
     seconds = round(time.monotonic() - started, 1)
     if done["timedOut"]:
         return {"ok": False, "error": "capa did not finish in time", "seconds": seconds, "rules": []}
+    if done["code"] != 0:
+        return {"ok": False, "error": text(done["stderr"][-200:] or f"capa exited with code {done['code']}", 200), "seconds": seconds, "rules": []}
     try:
-        report = json.loads(done["stdout"][done["stdout"].index("{"):])
+        output = done["stdout"]
+        start = output.find("{")
+        report = json.loads(output[start:] if start >= 0 else output)
     except (ValueError, KeyError):
         return {"ok": False, "error": text(done["stderr"][-200:] or "capa printed no report", 200), "seconds": seconds, "rules": []}
+    if not isinstance(report, dict) or not isinstance(report.get("rules"), dict):
+        return {"ok": False, "error": "capa returned an invalid report", "seconds": seconds, "rules": []}
     rules = []
-    for name, rule in (report.get("rules") or {}).items():
-        meta = rule.get("meta") or {}
-        attack = [text(item.get("id")) for item in meta.get("attack") or [] if isinstance(item, dict)]
-        rules.append({"name": text(name, 120), "namespace": text(meta.get("namespace"), 120), "attack": attack[:5], "count": len(rule.get("matches") or [])})
+    for name, rule in report["rules"].items():
+        if not isinstance(rule, dict):
+            return {"ok": False, "error": "capa returned an invalid report", "seconds": seconds, "rules": []}
+        meta = rule.get("meta", {})
+        matches = rule.get("matches", [])
+        attack_data = meta.get("attack", []) if isinstance(meta, dict) else None
+        if not isinstance(meta, dict) or not isinstance(matches, list) or not isinstance(attack_data, list):
+            return {"ok": False, "error": "capa returned an invalid report", "seconds": seconds, "rules": []}
+        attack = [text(item.get("id")) for item in attack_data if isinstance(item, dict)]
+        rules.append({"name": text(name, 120), "namespace": text(meta.get("namespace"), 120), "attack": attack[:5], "count": len(matches)})
     return {"ok": True, "rules": rules[:MAX_CAPA], "ruleCount": len(rules), "seconds": seconds}
 
 

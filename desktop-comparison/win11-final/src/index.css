@@ -145,6 +145,9 @@ i[data-flip="true"] {
   height: calc(100vh - 48px);
   top: 0;
   overflow: hidden;
+  /* clip, not just hidden: a focus() or scrollIntoView() on a window part past the edge would scroll the desktop and shift
+     every window off its world rect (under the guide card). */
+  overflow: clip;
 }
 
 .dpShad {

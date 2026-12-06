@@ -1,0 +1,222 @@
+# Jerusalem (1987). A DOS file virus: it infected .EXE and .COM programs on IBM PC compatibles and increased their size.
+# On an affected DOS computer, it deleted programs run on Friday the 13th. Its first major epidemic was on Friday 13 May 1988.
+# A quest (QUESTS.md) replayed as a 1988 DOS PC lab inside today's training desktop. No DOS program runs here: the DOS windows,
+# the file sizes and the date are a replay. The university, the lab, the people and the programs (LABCHECK, DISKTIDY) are invented.
+# Windows 11 and macOS cannot run DOS programs, so Jerusalem cannot infect them. The lesson is about habits that still matter.
+# Simplified on purpose: the replay grows LABCHECK when DISKTIDY runs, and moves LABCHECK to the bin when it runs on the 13th.
+# Original form vs variants: only the original Friday the 13th deletion is shown. Later variants changed the trigger and the payload.
+# Sources:
+#   Virus Bulletin, April 1990 (programs run on Friday the 13th are deleted): https://www.virusbulletin.com/uploads/pdf/magazine/1990/199004.pdf
+#   Kaspersky Securelist, a history of viruses (first major epidemic on 13 May 1988): https://securelist.com/changing-threats-changing-solutions-a-history-of-viruses-and-antivirus/36202/
+#   Computers & Security, 1997 (found at Hebrew University in December 1987; .EXE and .COM infected, program size increased): https://www.cs.umd.edu/class/spring2019/cmsc414/papers/3viruses.pdf
+os windows
+user Dana Okafor
+about
+  | This is a scripted replay of a 1988 DOS PC lab, shown inside today's training desktop. The DOS windows, file sizes and date are simulated; no DOS program runs.
+  | Jerusalem was a DOS virus. It infected DOS programs (.EXE and .COM files) and increased their size. It was first found at a university in Jerusalem in December 1987. Windows 11 and macOS cannot run DOS programs, so it cannot infect them.
+  | On a DOS computer with Jerusalem active, its Friday-the-13th payload deleted programs run that day. Its first major epidemic was on Friday 13 May 1988. This replay shows one deletion and moves the virtual file to the modern Recycle Bin or Trash for inspection; DOS deletion was not recoverable that way.
+  | Invented: the university, the lab, the people, LABCHECK and DISKTIDY. The file sizes are invented too.
+story
+  | You are Dana Okafor, lab assistant at Redmoor University's computing lab, Room 214. The lab has 20 IBM-compatible PCs running DOS, and you keep them going for the classes.
+  | It is early morning, before the 9 o'clock class. You have done 8 of your 10 jobs today. Two to go.
+  | LABCHECK is a virtual icon on the training desktop; the DOS window shows it in C:\LAB. Floppy disks pass from student to student all the time.
+quota 8 10 Lab jobs done
+
+# The DOS windows. A console view: each page is one screen of the session, and Enter moves to the next.
+view dos-check console
+  title LABCHECK 2.0 (1988 DOS replay)
+  app DOS replay
+  bg #000000
+  fg #c0c0c0
+  size 640x400
+  page
+  line C:\LAB>LABCHECK
+  line LABCHECK 2.0  Redmoor Computing Centre
+  line Checking the 20 lab machines.
+  line 20 of 20 OK. Result written to the log.
+  line C:\LAB>
+  button Enter -> next primary
+  page
+  line C:\LAB>DIR
+  line Directory of C:\LAB
+  line LABCHECK EXE   14336
+  line C:\LAB>
+  button Done -> done primary
+view dos-check-after console
+  title LABCHECK 2.0 (1988 DOS replay)
+  app DOS replay
+  bg #000000
+  fg #c0c0c0
+  size 640x400
+  page
+  line C:\LAB>LABCHECK
+  line LABCHECK 2.0  Redmoor Computing Centre
+  line Checking the 20 lab machines.
+  line 20 of 20 OK. Result written to the log.
+  line C:\LAB>
+  button Enter -> next primary
+  page
+  line C:\LAB>DIR
+  line Directory of C:\LAB
+  line LABCHECK EXE   16384
+  line C:\LAB>
+  button Enter -> next primary
+  page
+  line C:\LAB>DATE
+  line Current date is Fri 05-13-1988
+  line Enter new date (mm-dd-yy):
+  line C:\LAB>
+  button Done -> done primary
+view dos-disktidy console
+  title DISKTIDY 2.0 (1988 DOS replay)
+  app DOS replay
+  bg #000000
+  fg #c0c0c0
+  size 640x320
+  page
+  line A:\>DISKTIDY
+  line DISKTIDY 2.0. Unregistered copy. Please register.
+  line Tidying drive C: ... Done.
+  line A:\>
+  button Done -> done primary
+
+# Programs. DOS programs had no signatures and opened with no warning; the tells are the maker's name, the disk, the size and the date.
+program labcheck LABCHECK 2.0
+  publisher Redmoor Computing Centre
+  description Lab check, written by the lab
+  view dos-check
+program disktidy DISKTIDY 2.0
+  publisher none
+  description Disk tidy (free copy)
+  view dos-disktidy
+program labcheck-infected LABCHECK 2.0
+  publisher Redmoor Computing Centre
+  description Lab check, written by the lab
+  view dos-check-after
+
+# Host-only display shortcut: virtual DOS C:\LAB\LABCHECK.EXE is surfaced as one training-desktop icon.
+file Desktop/LABCHECK.EXE
+  at 95 30
+  program labcheck
+  size 14336
+
+step Job 9 of 10: the lab check
+  look Mail: Ruth's request, in the inbox
+  | A new job has come in from Ruth Calder, who supervises the lab. It is an ordinary one: run the lab's own check on the machines. Do it the normal way, so you know what normal looks like.
+mail rota
+  from Ruth Calder <ruth.calder@redmoor.example>
+  subject Start of day: run LABCHECK (job 9 of 10)
+  | Dana,
+  |
+  | Please run LABCHECK from C:\LAB before the 9 o'clock class, and write the result in the log book.
+  |
+  | Ruth
+notify mail Ruth Calder
+  | Start of day: run LABCHECK (job 9 of 10)
+
+step Ruth's request
+  look Mail: Ruth's message, with no link and no attachment
+  cue file:fs-labcheck-exe-64f0591b
+  when mail rota
+  | Ruth asks for the lab's own check. There is no link and no attachment: the virtual LABCHECK icon is on your training desktop.
+open rota
+
+step Run LABCHECK
+  look the DOS window: it reports 20 of 20 OK
+  when run labcheck
+  | In 1988 DOS programs opened with no warning at all. LABCHECK prints its result in a DOS window, and nothing about it looks wrong.
+open Desktop/LABCHECK.EXE
+
+step The directory: note the size
+  look the DOS window's directory: LABCHECK EXE and the size next to it
+  when page dos-check 2
+  | Press Enter to list the directory. Remember the size of LABCHECK EXE: you will compare it later.
+press dos-check next
+quota +1
+mail tomas
+  from Tomas Varga <tomas.varga@redmoor.example>
+  subject Disk tool for the lab machines (free copy)
+  | Dana,
+  |
+  | The hard disks on the lab machines are nearly full. DISKTIDY on my floppy frees space. It is a free copy.
+  | The floppy is in drive A: now, on the desk. Could you run it on the lab machines?
+  |
+  | Tomas
+notify mail Tomas Varga
+  | Disk tool for the lab machines (free copy)
+drive Floppy disk (A:)
+  kind usb
+  as A
+file A/DISKTIDY.EXE
+  program disktidy
+  size 12288
+file A/README.TXT
+  | DISKTIDY 2.0. FREE COPY.
+  | Unregistered copy. Please register.
+  | Copy it for your friends. Not for sale.
+  | Send a registration fee to the author. No address is given.
+
+step Job 10 of 10: a disk tool from Tomas
+  look Mail: Tomas's note, with no attachment and no link
+  cue file:fs-disktidy-exe-99ec36be file:fs-drive-floppy-disk-a file:root app:files
+  when mail tomas
+  move {In File Explorer, choose Floppy disk (A:).|In Finder, select MacBook under Locations, then open Floppy disk (A:).} Double-click DISKTIDY.EXE.
+  | Tomas helps in the lab. His note has no attachment and no link. The program is on his floppy in drive A:, and nobody has named who made it.
+open tomas
+
+step Run the disk tool from drive A:
+  look the DISKTIDY window: it says it is done. Nothing on screen shows a change.
+  cue file:fs-labcheck-exe-64f0591b
+  when run disktidy
+  hint A/DISKTIDY.EXE
+  move Double-click the virtual LABCHECK.EXE on the training desktop to check it again.
+  | DISKTIDY runs without any warning, as DOS programs did. Its window says the disk is tidied, and asks for nothing.
+  | Nothing on the screen looks different. Run LABCHECK again, and look at its directory.
+file Desktop/LABCHECK.EXE
+  program labcheck-infected
+  size 16384
+open A/DISKTIDY.EXE
+
+step Run LABCHECK again
+  look the DOS window: the same three lines as before
+  when run labcheck-infected
+  | LABCHECK runs the same way and reports the same result. Press Enter to list the directory, as you did before.
+quota +1
+open Desktop/LABCHECK.EXE
+
+step The directory: the size has changed
+  look the directory: LABCHECK EXE, against the size you noted
+  when page dos-check-after 2
+  | The name and the place are the same, but the program is bigger than when you noted it. Its job looks the same on the screen.
+press dos-check-after next
+
+step The date: Friday 13 May 1988
+  look the DOS window's date: Fri 05-13-1988
+  cue view-btn:done file:fs-labcheck-exe-64f0591b
+  when page dos-check-after 3
+  move Click Done to close the DOS window, then double-click the virtual LABCHECK.EXE again.
+  | The DOS date is Friday 13 May 1988. On an affected DOS computer, Jerusalem's Friday-the-13th payload deleted programs run that day. Its first major epidemic was on this date.
+press dos-check-after next
+
+step Friday: a program run is deleted
+  look the virtual LABCHECK.EXE icon on the training desktop
+  when run labcheck-infected
+  | LABCHECK runs one last time, then it is gone from the DOS C:\LAB directory. The original DOS program would simply have been deleted from the disk.
+  | This replay moves the virtual icon to the {Recycle Bin|Trash} so you can inspect it; the real program would not be recoverable that way. On an affected DOS computer, Jerusalem's payload could delete programs run that Friday; this replay shows one example.
+open Desktop/LABCHECK.EXE
+delete Desktop/LABCHECK.EXE
+
+flag hard file A/DISKTIDY.EXE
+  | A program from a friend's floppy, and nobody has named who made it.
+flag hard file A/README.TXT
+  | A note asking you to copy the program for your friends, with a fee and no address: a free copy passed on by hand.
+flag hard line dos-check-after LABCHECK EXE
+  | The lab's own program has the same name and place as before, but it is bigger: the disk tool had changed it.
+flag hard line dos-check-after Fri 05-13-1988
+  | On an affected DOS computer, Friday the 13th was the deletion trigger for programs hit by Jerusalem.
+
+lesson
+  | Be careful with a program from a friend's floppy when nobody will say who made it. Look for a maker's name, and for a note that asks you to pass it on.
+  | Check the size of a program you trust. The same name and place, but a bigger file, can mean something was added to it.
+  | Keep a backup on a separate disk. Jerusalem's original payload was date-triggered: on an affected DOS computer, programs run on Friday the 13th could be deleted.
+  | Windows 11 and macOS cannot run DOS programs, so this virus cannot infect them. The habits still matter for any program you run.

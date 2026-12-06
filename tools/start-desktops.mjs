@@ -162,7 +162,7 @@ export async function waitForPortsFree(ports, timeoutMs = 8000) {
 // Both servers in this process. The comparison server lets only 127.0.0.1:4173 frame the shells; on other app ports
 // the CSP header (not the body) is widened to this app origin, as tools/e2e does.
 export async function startServers({ appPort, shellsPort }) {
-  for (const key of Object.keys(process.env)) if (key.startsWith('VULTR_')) delete process.env[key];
+  for (const key of Object.keys(process.env)) if (key.startsWith('INFERENCE_')) delete process.env[key];
   const appOrigin = `http://${HOST}:${appPort}`;
   const shellsOrigin = `http://${HOST}:${shellsPort}`;
   const { createAppServer } = await import(pathToFileURL(join(ROOT, 'server.mjs')).href);

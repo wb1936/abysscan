@@ -447,7 +447,7 @@ const FilesApp = ({ win }) => {
             {childrenOf(world, "root")
               .filter((d) => d.kind === "folder" && d.archive)
               .map((d) => (
-                <div key={d.id} className="oc-nav-item fx-side-item" data-active={cwd === d.id} data-drive={d.archive} onClick={() => go(d.id)}>
+                <div key={d.id} className="oc-nav-item fx-side-item" data-active={cwd === d.id} data-drive={d.archive} data-node={d.id} onClick={() => go(d.id)}>
                   <img src={fileIconSrc(d)} width={16} height={16} alt="" />
                   <span className="oc-nav-label">{d.name}</span>
                 </div>

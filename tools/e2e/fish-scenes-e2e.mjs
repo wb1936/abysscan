@@ -23,7 +23,7 @@ function expected(fish) {
 }
 const summary = w => ({
   windows: w.windows.map(win => `${win.app}:${win.title}`).sort(),
-  notes: w.notifications.history.map(n => n.title).filter(t => t !== 'Welcome, Dana').sort(),
+  notes: w.notifications.history.map(n => n.title).filter(t => t !== `Welcome, ${w.user.name.split(' ')[0]}`).sort(),
   mail: w.data.mail.messages.map(m => m.id).filter(id => id.startsWith('m-') && id !== 'm-welcome').sort(),
   pages: Object.keys(w.data.web?.pages ?? {}).sort(),
   homepage: w.data.web?.homepage ?? null,
@@ -34,6 +34,8 @@ const summary = w => ({
   trashed: Object.values(w.fs.nodes).filter(n => n?.trashed).map(n => n.name).sort(),
   files: Object.values(w.fs.nodes).filter(n => n?.id?.startsWith('fs-')).map(n => n.name).sort(),
   wallpaper: w.sys.wallpaperUrl ? w.sys.wallpaperUrl.length : 0,
+  // Quests (QUESTS.md): sign-ins, typed boxes, the task counter, what a keylogger took, the browser's tabs.
+  web: JSON.stringify([w.data.web?.sessions ?? [], w.data.web?.typed ?? {}, w.data.quota ?? null, w.data.captured ?? [], (w.data.browser?.tabs ?? []).map(tab => tab.url)]),
   // OS prompts and program windows (docs/desktop-parity/PROGRAMS.md).
   dialogs: (w.dialogs ?? []).map(d => `${d.kind}:${d.programId ?? d.fileId ?? ''}:${d.step ?? 0}`),
   views: w.windows.filter(win => win.app === 'program').map(win => `${win.payload.view}:${win.payload.page ?? 0}`).sort(),
@@ -70,7 +72,8 @@ for (const fish of base) {
     const { guide } = compileScene(sceneSource(fish.scene), fish, fish.scene);
     const worldKey = async () => JSON.stringify(summary(await page.evaluate(() => window.OceanDesktop.getWorld())));
     await page.locator('#ocean-guide:not([hidden]) #guide-next').waitFor({ timeout: 10000 });
-    check(`${label}: guide opens on its introduction`, (await page.locator('#guide-title').innerText()) === `What ${fish.name} did`);
+    // A quest opens on its story card ("<user>: <name>") and ends on its grade card.
+    check(`${label}: guide opens on its introduction`, guide.story ? (await page.locator('#guide-title').innerText()).endsWith(`: ${fish.name}`) : (await page.locator('#guide-title').innerText()) === `What ${fish.name} did`);
     const seen = [await worldKey()];
     for (let k = 1; k <= guide.steps.length; k++) {
       await page.locator('#guide-next').click();
@@ -87,7 +90,7 @@ for (const fish of base) {
       }
     }
     await page.locator('#guide-next').click();
-    check(`${label}: guide ends on the lesson`, (await page.locator('#guide-title').innerText()) === 'How to stay safe');
+    check(`${label}: guide ends on the lesson`, (await page.locator('#guide-title').innerText()) === (guide.flags?.length ? 'How did you do?' : 'How to stay safe'));
     // Every step is now on the desktop: wait until the world holds them all.
     const target = JSON.stringify(summary(want));
     const deadline = Date.now() + 15000;

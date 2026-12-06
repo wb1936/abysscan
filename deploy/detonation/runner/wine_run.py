@@ -2,7 +2,7 @@
 """Wine step of detonation-ocean/wine (docs/SPEC.md 6.6 "Run under Wine"): runs the file with Wine in a pre-built prefix and prints the
 evidence the controller maps (backend/detonation/wine.mjs). The controller owns the container wall clock and the flags.
 
-    wine_run.py --kind exe|dll|msi|bat|wsh|hta|builtin --file /in/sample [--ext EXT] [--source PATH] [--export NAME]... [--builtin NAME]
+    wine_run.py --kind exe|dll|msi|bat|wsh|hta|builtin --file /in/sample [--ext EXT] [--source PATH --source-size N] [--export NAME]... [--builtin NAME]
 
 The container is read-only with a 64 MB /tmp and a 192 MB /prefix tmpfs: the prefix (Wine's registry, C: drive) is copied there at the
 start and is gone when the container stops, so every diff is computed here. The Wine server runs persistent and is started and warmed
@@ -10,7 +10,6 @@ up first, so the WINEDEBUG log holds only the program and what it started. Files
 job's home volume through the prefix's symlinks and are diffed by the collector, not here.
 """
 import base64
-import gzip
 import os
 import re
 import shutil
@@ -20,7 +19,7 @@ import threading
 import time
 
 import wine_evidence as evidence
-from runnerlib import finish, parse_args
+from runnerlib import finish, parse_args, stage_input
 
 PREFIX_SOURCE = "/opt/wineprefix-src"
 PREFIX = "/prefix"
@@ -34,7 +33,6 @@ FAST_FAIL = 2.0  # SPEC 6.6: a program that exits within 2 s with a Wine error "
 LOG_CAP = 4 * 1024 * 1024
 STDOUT_CAP = 4096
 MAX_EXPORTS = 3
-MAX_COPY = 64 * 1024 * 1024
 MAX_SHOT = 1024 * 1024
 EXPORT_NAME = re.compile(r"^[A-Za-z0-9_@#?$.-]{1,64}$")
 # Wine built-ins the controller's own tests run (never a name from an upload): the harness check.
@@ -73,20 +71,12 @@ def quiet(command, timeout):
 
 
 def stage_sample(args):
-    """Copies the file to /tmp/dt/sample.<ext>: a child's gzip file is expanded (limit 64 MB), the root's /in/sample is copied."""
+    """Only /in/sample or a controller-owned gzip child may be copied; reject aliases, links and special files."""
+    if args.file != "/in/sample":
+        raise OSError("invalid controller input path")
     os.makedirs(SCRATCH, exist_ok=True)
     target = os.path.join(SCRATCH, f"sample.{args.ext}")
-    if args.source and args.source != "/in/sample":
-        with gzip.open(args.source, "rb") as source, open(target, "wb") as out:
-            copied = 0
-            while chunk := source.read(1024 * 1024):
-                copied += len(chunk)
-                if copied > MAX_COPY:
-                    raise OSError("child over 64 MB")
-                out.write(chunk)
-    else:
-        shutil.copyfile("/in/sample", target)
-    os.chmod(target, 0o644)
+    stage_input(args.source or args.file, target, int(args.source_size) if args.source_size else None)
     return target
 
 
@@ -181,21 +171,21 @@ def kill_everything():
 
 
 def main():
-    args = parse_args(("ext", "source", "builtin", "export"))
+    args = parse_args(("ext", "source", "source-size", "builtin", "export"))
     args.export = [part for part in args.export.split(",") if part]
     args.ext = args.ext or ("exe" if args.kind == "builtin" else args.kind)
     if args.kind != "builtin" and args.kind not in COMMANDS and args.kind != "dll":
         finish(args, started=False, exit_code=64)
     if args.kind == "builtin" and args.builtin not in BUILTINS:
         finish(args, started=False, exit_code=64)
-    if not re.fullmatch(r"[a-z0-9]{1,8}", args.ext):
+    if args.file != "/in/sample" or not re.fullmatch(r"[a-z0-9]{1,8}", args.ext):
         finish(args, started=False, exit_code=64)
 
     began = time.monotonic()
     timings = {}
     try:
         path = stage_sample(args) if args.kind != "builtin" else ""
-    except OSError:
+    except (OSError, ValueError):
         finish(args, started=False, exit_code=65)
     xvfb = start_xvfb()
     shutil.copytree(PREFIX_SOURCE, PREFIX, symlinks=True, dirs_exist_ok=True)

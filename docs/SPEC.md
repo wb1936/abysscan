@@ -1,8 +1,12 @@
 # Detonation Ocean: build specification
 
-**Status: specification, not built.** [`DETONATION-DESIGN.md`](DETONATION-DESIGN.md) says what the product is and why. This file says how to build it and how to prove each part works. Where they disagree on behaviour, the design wins; fix this file.
+**Status: partially implemented; containment remediation and acceptance remain pending.** [`DETONATION-DESIGN.md`](DETONATION-DESIGN.md) says what the product is and why. This file defines the required behaviour and acceptance criteria, not a claim that they are all met. Where they disagree on behaviour, the design wins; fix this file.
 
-**Blocking:** [`safety.md`](safety.md) forbids running uploads and acquiring malware. Amend it (section 14, item 1) before any code in this spec runs an upload.
+**Testing and runtime probes are authorised for this work** by the operator instruction of 2026-10-23 and the safety amendment it approved ([`safety-amendment-2026-10-23.md`](safety-amendment-2026-10-23.md)). Earlier run results do not verify later code changes, and milestone acceptance is not waived.
+
+**Managed .NET assemblies are executed, not only read (2026-10-23):** the `emulate` step runs a managed PE under `mono-runtime` in the detonation container (real syscalls in the trace); when Mono cannot take the assembly, the Speakeasy emulator runs as before. See [`DETONATION-DESIGN.md`](DETONATION-DESIGN.md) §2.
+
+**Resolved 2026-10-23:** [`safety.md`](safety.md) is amended by [`safety-amendment-2026-10-23.md`](safety-amendment-2026-10-23.md) (SPEC §14 item 1), so the detonation path may run uploads. Wine stays off (§14 item 11, option b).
 
 Requirement IDs (`R-…`) are referenced by the acceptance tests (`AT-…`) in section 12.
 
@@ -22,7 +26,7 @@ Requirement IDs (`R-…`) are referenced by the acceptance tests (`AT-…`) in s
 ### Non-goals (v1)
 
 - Scanning live URLs or following links out of the sandbox.
-- Running anything on a real Windows or macOS machine. Windows files run under Wine or are emulated (section 6.6).
+- Running anything on a real Windows or macOS machine. Windows files are emulated or inspected unless the Wine exception is separately approved (section 6.6).
 - Executing uploads in the visitor's browser. The browser only replays evidence from the server (section 9.1).
 - Building user-supplied Dockerfiles or images.
 - Accounts, login, or history beyond one job.
@@ -50,11 +54,11 @@ Browser ──HTTPS──► Vultr Cloud Compute VM (Ubuntu 24.04)
                    ├─ Controller: node server.mjs (systemd, user detonation)
                    │    ├─ job pipeline, rule engine, receipts, ocean state
                    │    ├─► Vultr Serverless Inference (only network client holding a key)
-                   │    └─► Docker (runtime runsc / gVisor)
+                   │    └─► Docker (gVisor for non-Wine roles; separate Wine approval required for runc, section 6.6)
                    │          ├─ detonate container   (sample runs or is emulated)
                    │          ├─ collect container    (reads the detonate volume, writes the diff)
                    │          └─ analyse container    (runs the model's Python)
-                   └─ /var/lib/detonation-ocean: job temp (encrypted at rest), ocean-state.json, host canary
+                   └─ /var/lib/detonation-ocean: job temp (sealed upload AES-GCM; working copy and sandbox volume plain, deleted after the run), ocean-state.json, host canary
 ```
 
 ### Trust boundaries
@@ -81,7 +85,7 @@ Browser ──HTTPS──► Vultr Cloud Compute VM (Ubuntu 24.04)
 | `backend/detonation/ocean-state.mjs` | Aggregated, batched ocean counts |
 | `backend/detonation/receipts.mjs` | Receipt build and validation |
 | `deploy/detonation/` | `Dockerfile.detonate`, `Dockerfile.collect`, `Dockerfile.analyse`, seed profile |
-| `deploy/vultr-vm/` | `Caddyfile`, systemd unit, Docker `daemon.json`, `setup.sh`, firewall notes |
+| `deploy/vm/` | `Caddyfile`, systemd unit, Docker `daemon.json`, `setup.sh`, firewall notes |
 | `samples/` | Demo uploads written for this project (section 11) |
 | `tests/detonation-*.test.mjs` | Unit and acceptance tests |
 
@@ -107,7 +111,7 @@ All routes check `Origin` against `APP_PUBLIC_ORIGIN`. Job routes require `Autho
 | `GET /api/jobs/<id>` | Status and, when done, the report (section 5.4) |
 | `GET /api/jobs/<id>/events` | Server-sent events: stage changes, analysis attempts, evidence items, findings. Replays from `Last-Event-ID` |
 | `GET /api/jobs/<id>/artifacts/<name>` | Analysis outputs only (`.png`, `.svg`, `.json`, `.txt`, `.csv`, ≤ 8 MB total). Never the upload. `Content-Disposition: attachment` for non-images; `X-Content-Type-Options: nosniff`; strict CSP |
-| `GET /api/ocean` | `{batchAt, schools: [{species, depth, count}], creatures: [{findingId, eaten}]}`. No job IDs, names, hashes or times finer than the batch |
+| `GET /api/ocean` | `{batchAt, schools: [{species, depth, count}], creatures: [{findingId, eaten, recent: [{species, type, depth, day}]}]}`. `recent` is the last 20 fish the creature ate (newest day first; `type` is null for a folded rare species). No job IDs, names, hashes, addresses or times finer than the UTC day |
 | `GET /api/desktop/world`, `/api/desktop/events` | Existing routes ([`desktop-parity/BACKEND.md`](desktop-parity/BACKEND.md)); the controller publishes replay patches to `run=<replayId>` |
 | `GET /api/health` | Existing; adds `{acceptingJobs, queueDepth}` |
 
@@ -157,6 +161,7 @@ Any state may go to `failed`. `tearing_down` always runs, including after `faile
     "complete": true
   },
   "evidence": [{"id": "ev-1", "source": "browser", "kind": "request-blocked", "detail": "…", "at": "…"}],
+  "coverage": [{"item": 0, "parent": null, "steps": [{"step": "static", "status": "done", "detail": "…"}]}],
   "analysis": {"attempts": [{"n": 1, "code": "…", "exitCode": 1, "stderr": "…"}, {"n": 2, "code": "…", "exitCode": 0, "artifacts": ["timeline.png"]}]},
   "explanation": "…",
   "receipt": {}
@@ -164,6 +169,8 @@ Any state may go to `failed`. `tearing_down` always runs, including after `faile
 ```
 
 `file` never contains the file name. The SHA-256 is computed for deduplication within the job only and is not stored.
+
+`coverage` retains the full private per-item list from the coverage events, including upload item 0 (`parent: null`) and each reported child's item/parent association. First arrival fixes ordering; repeated updates replace the same item in place. A terminal report is usable without earlier coverage events. Clients treat coverage fields as untrusted and do not infer a run from absent or malformed steps. A present report coverage field is authoritative; legacy reports without it may use streamed coverage, including an itemless legacy `steps` list. The UI also preserves the flat `state.coverage` step list for existing callers.
 
 ## 6. Sandboxes
 
@@ -201,7 +208,7 @@ A fresh named volume `do-<jobId>-home` is created per job and seeded from `deplo
 
 ### 6.3 Container flags (R-C1, R-C3)
 
-Every container runs with:
+Non-Wine roles require gVisor and run with the following flags. Wine is the separately approved, otherwise-disabled runc exception (section 6.6), with its verified Wine seccomp profile, common isolation controls and role-specific limits (section 7.5); it is not a gVisor boundary.
 
 ```
 --runtime runsc            (detonate uses runsc-trace, see 6.4)
@@ -221,11 +228,16 @@ Every container runs with:
 --stop-timeout 1
 ```
 
-Process cap: gVisor ignores `--pids-limit` for processes inside the sandbox and crashes when it is tight, but enforces `nproc` there (`EAGAIN` on `clone`); `--pids-limit 512` only guards the sandbox's host threads and stays at least 4 × nproc ([measurements](evidence/gvisor-wsl/PIDS-AND-WINE.md)).
+Process cap for gVisor roles: gVisor ignores `--pids-limit` for processes inside the sandbox and crashes when it is tight, but enforces `nproc` there (`EAGAIN` on `clone`); `--pids-limit 512` only guards the sandbox's host threads and stays at least 4 × nproc ([measurements](evidence/gvisor-wsl/PIDS-AND-WINE.md)).
+
+The conditional Wine exception does not use this flag set unchanged: it uses `runc`, the checked Wine seccomp profile, `--pids-limit 128` and an additional 192 MB `/prefix` tmpfs, while retaining `nproc=128` and the common isolation controls. The controller serializes Wine within one controller process, including across its controller instances; unrelated host processes or another controller process sharing the UID are not covered. This is not host-wide isolation.
+
+Wine AppArmor selection uses the Docker daemon's capability response: `docker-default` when advertised, or `unavailable` only after a valid response without AppArmor. An indeterminate capability response fails Wine admission; it does not establish absence or protection. No current daemon capability or Wine execution is verified by this specification.
 
 | Role | Mounts |
 |---|---|
 | detonate | `/in/sample` read-only (bind of the single decrypted upload); `do-<jobId>-home` at `/home/dana` read-write |
+| wine (separate approval required) | The same fixed read-only job-file bind at `/in/sample` and shared home volume at `/home/dana` read-write; temporary `/prefix` is container tmpfs, not a host bind |
 | collect | `do-<jobId>-home` read-only; seed manifest read-only; `/out` tmpfs |
 | analyse | `/in/evidence.json`, `/in/diff.json`, `/in/static.json` read-only; `/in/script.py` read-only; `/out` tmpfs 8 MB |
 
@@ -237,19 +249,19 @@ The controller's isolation check (from `verifyContainerIsolation`) is extended t
 
 | Source | How | Why the sample cannot tamper with it |
 |---|---|---|
-| Syscall trace | gVisor runtime `runsc-trace` in [`daemon.json`](../deploy/vultr-vm/daemon.json): `--strace`, a `--strace-syscalls` filter, `--strace-log-size=128` and `--debug-log=/var/log/runsc/%ID%/`. The controller reads each container's `*.boot.txt` and parses `openat`, `read`, `write`, `unlink`, `rename`, `execve`, `clone`, `connect`, `sendto` | Logged by the sandbox kernel on the host side |
+| Syscall trace | gVisor runtime `runsc-trace` in [`daemon.json`](../deploy/vm/daemon.json): `--strace`, a `--strace-syscalls` filter, `--strace-log-size=128` and `--debug-log=/var/log/runsc/%ID%/`. The controller reads each `runsc-trace` container's `*.boot.txt` and parses `openat`, `read`, `write`, `unlink`, `rename`, `execve`, `clone`, `connect`, `sendto` | Logged by the sandbox kernel on the host side |
 | File diff | After detonate exits, the collect container compares `do-<jobId>-home` with the seed manifest: added, changed, deleted, renamed files, and entropy of changed files | Runs after the sample has stopped, in a different container |
 | Emulator report | Speakeasy JSON (API calls, files, registry, network) and capa capabilities | The sample's code never runs natively; the emulator's report is produced by the emulator |
 | Browser | Playwright in the detonate container records requests (all fail with no network), downloads, dialogs, form submissions, and three screenshots | Recorded by the browser harness; the page runs in Chromium's own sandbox |
 | Static | `oletools`, `pdfid`, `LnkParse3`, pefile, signature checks | Read-only parsing |
-| Limits | Docker exit reason: `OOMKilled`, exit code 137 with the controller's timer. Process cap: `--ulimit nproc=128:128` makes `clone` fail with `errno=11` in the trace (enforced by gVisor inside the sandbox). `--pids-limit 512` guards only the sandbox's own host threads | Reported by Docker and gVisor |
+| Limits | Docker exit reason: `OOMKilled`, exit code 137 with the controller's timer. Process cap for gVisor roles: `--ulimit nproc=128:128` makes `clone` fail with `errno=11` in the trace (enforced by gVisor inside the sandbox). `--pids-limit 512` guards only the sandbox's own host threads | Reported by Docker and gVisor |
 
 **Verified on WSL2, not yet on the Vultr VM** ([REPORT.md](evidence/gvisor-wsl/REPORT.md)): Docker 29.8.2, gVisor `release-20260928.0`, systrap platform.
 
 - The strace lines go to `/var/log/runsc/<id>/*.boot.txt`, one directory per container.
 - `--strace-syscalls` keeps only `openat,creat,read,pread64,readv,write,pwrite64,writev,unlink,unlinkat,rmdir,rename,renameat,renameat2,execve,execveat,clone,clone3,fork,vfork,connect,sendto,sendmsg,sendmmsg`. `--strace-log-size=128` cuts each data buffer to 128 bytes.
 - A 30 s loop that runs `ls` repeatedly wrote 13.5 MB with these flags. The first draft (`--debug`, no filter) wrote 57 MB. The 20 MB trace cap in 7.3 stays as a read limit.
-- `sendto` prints only the buffer pointer, not its bytes. The payload preview is taken from the last `read` or `write` with the same address and length ([trace.mjs](../backend/detonation/trace.mjs)).
+- `sendto` prints only the buffer pointer, not its bytes. The payload preview is taken from the last `read` or `write` in the same PID with the same address and length; a successful `execve` clears that PID's cached bytes because it replaces the address space ([trace.mjs](../backend/detonation/trace.mjs)).
 
 If a later Docker or gVisor version breaks this, fall back to a `ptrace`-free in-container monitor running as a different user, and state the weaker guarantee in the README.
 
@@ -279,6 +291,7 @@ If a later Docker or gVisor version breaks this, fall back to a `ptrace`-free in
 | `system-wipe` | Trench | Trace `unlink`/`rmdir` attempts on system paths (`/bin`, `/etc`, `/usr`, `C:\Windows`) |
 | `encrypt` | Trench | ≥ 3 seeded user files changed to high entropy (≥ 7.5 bits/byte) or renamed with a new extension; or a ransom note file |
 | `destroy-files` | Trench | ≥ 3 seeded user files deleted or truncated; backup or shadow-copy deletion |
+| `self-copy` | Midnight | Writes a copy of itself into the user area (one copy is enough) |
 | `spread` | Trench | Copies itself to ≥ 3 locations, or mass-mail attempt to ≥ 5 recipients |
 | `other-harm` | Midnight/Abyss/Trench | A seeded file, setting or canary changed in a way no rule above matches; depth from the kind of evidence ([design §5, Other](DETONATION-DESIGN.md#5-creatures)) |
 
@@ -299,10 +312,10 @@ Each rule has a unit test with a recorded evidence fixture (section 12).
 Executables will be the most common upload, and no single tool handles all of them. Every file therefore goes through a **fallback chain**: the strongest analysis that works for it, then weaker ones, never nothing.
 
 ```
-identify → unwrap → run (Linux-native) → run under Wine (Windows) → emulate → static → generic
+identify → unwrap → run (Linux-native) → run under Wine (Windows, separate approval required) → emulate → static → generic
 ```
 
-- Each step that ran, and where it stopped, is listed in the report as a **coverage list**, for example "Unpacked: yes · Emulated: stopped at `NtQuerySystemInformation` after 1.2 M instructions · Static: done".
+- Each step that ran, and where it stopped, is listed in the report as a **coverage list** for every reported item, with the upload/child and parent indices retained (section 5.4), for example "Unpacked: yes · Emulated: stopped at `NtQuerySystemInformation` after 1.2 M instructions · Static: done". Skipped and failed steps remain labelled as such; missing steps do not imply execution.
 - The depth rules still apply: findings need evidence from a run or emulation, and anything that did not run completely is at most Twilight.
 
 #### Identify
@@ -335,7 +348,7 @@ Real execution gives the strongest evidence, so use it wherever the file runs on
 
 #### Run under Wine (Windows files)
 
-Wine runs many Windows programs on Linux for real. It runs inside the same detonate container, under the same flags, with no network and only the seeded profile.
+Wine executes Windows programs on Linux through a compatibility layer, not an emulator. The Wine step is disabled pending separate user approval. If approved, it uses a dedicated runc container without gVisor, with the verified Wine seccomp profile and common isolation controls (section 6.3), no network and only the seeded profile. The receipt displays the Wine-without-gVisor note and the AppArmor state recorded for each Wine container (section 7.5). The safety amendment and Wine exception both remain unapproved; the implementation flag is not evidence of approval.
 
 | File | Wine command |
 |---|---|
@@ -358,10 +371,13 @@ Evidence:
 
 | Source | Gives |
 |---|---|
-| gVisor syscall trace | Files, processes, connection attempts (as for Linux runs) |
-| Registry diff | The collector compares the prefix's `system.reg` and `user.reg` with the seed copies: Run keys, services, proxy settings, browser settings |
-| `WINEDEBUG=+loaddll,+process` log (capped at 4 MB) | DLLs loaded, child processes started |
+| gVisor syscall trace | Not available for the runc Wine step; its in-container evidence has weaker tamper resistance ([recorded limitations](evidence/gvisor-wsl/PIDS-AND-WINE.md#b6-what-is-lost-versus-gvisor)) |
+| Registry diff | The Wine runner compares prefix registry snapshots inside the Wine container before its temporary `/prefix` disappears: Run keys, services, proxy settings, browser settings |
+| File diff | The Wine runner compares `/prefix/drive_c` snapshots inside the container; the separate collector handles effects in the shared home volume, not the temporary prefix after exit |
+| `WINEDEBUG=+loaddll,+process` log (capped at 4 MB) | DLLs loaded, child processes started; these are in-container observations |
 | Screenshots | What the program showed the user |
+
+Wine logs can be influenced or flooded, and snapshot comparisons can miss write-then-delete activity. These observations are weaker than host-side gVisor trace evidence. Filtered, capped gVisor traces also are not complete execution-history records.
 
 Rules:
 
@@ -369,7 +385,7 @@ Rules:
 - Reads of `HKCU\Software\Wine`, calls to `wine_get_version`, or checks for Wine-only files add the `anti-analysis` signal.
 - Label: "Ran under Wine". Wine is not Windows; a clean result under Wine is still only "no harmful behaviour observed".
 
-**Result so far:** Debian Wine 8.0 does not run Windows programs under gVisor. Wine's 64-bit `ntdll` sets the `%gs` base with `arch_prctl(ARCH_SET_GS)`, which gVisor does not support. gVisor also cannot run 32-bit ELF binaries (`Exec format error`). WineHQ 10.0 and 11.0 are not yet tested ([PIDS-AND-WINE.md](evidence/gvisor-wsl/PIDS-AND-WINE.md) Part B; [REPORT.md](evidence/gvisor-wsl/REPORT.md) section 8). The choice is still open: (a) run the Wine step with `runc` plus the other flags in 6.3 and a tighter seccomp profile, and say so in the receipt, or (b) drop the Wine step. The decision is pending in [`safety-amendment-DRAFT.md`](safety-amendment-DRAFT.md) (section 14, item 11).
+**Recorded limitations:** [PIDS-AND-WINE.md Part B](evidence/gvisor-wsl/PIDS-AND-WINE.md#b-wine-under-gvisor-and-the-runc-fallback) records Wine 10 failures on systrap and Wine 11 failures on systrap/KVM/ptrace; runc/seccomp successes concern Wine 11 built-ins only. AppArmor and broader program coverage remained unverified. Those earlier results do not verify current code or arbitrary uploads. Current edited runner source has not been rebuilt into the locked images ([source-only record](evidence/containment-code-only/REPORT.md)); the locked images do not establish that the current runner guards are active. The runc Wine step has no gVisor kernel boundary or syscall trace: allowed syscalls reach the real host kernel, and unavailable AppArmor means no AppArmor protection (Part B.6). The choice remains pending: separately approve the weaker runc exception with the verified Wine seccomp profile and common isolation controls, or drop Wine ([`safety-amendment-DRAFT.md`](safety-amendment-DRAFT.md), section 14, item 11). Approval of the base safety amendment does not approve Wine; neither approval nor runtime acceptance is established here.
 
 #### Run Office macros
 
@@ -434,8 +450,9 @@ The one thing Wine and emulation cannot match is a real run. After the hackathon
 
 ### 7.1 Process isolation (R-C1)
 
-- gVisor runtime for every container; Docker flags of section 6.3; no Docker socket; no host mounts beyond 6.3.
-- Nothing runs on a real Windows or macOS system. Windows files run under Wine inside the same gVisor box, or are emulated.
+- Non-Wine roles require gVisor (`runsc`/`runsc-trace`) and the Docker flags of section 6.3; no Docker socket; no host mounts beyond 6.3.
+- Wine is a separately approved, otherwise-disabled exception: a dedicated runc container with the verified Wine seccomp profile and common isolation controls, not a gVisor kernel boundary. It has no gVisor syscall trace; see section 6.6 and the [recorded limitations](evidence/gvisor-wsl/PIDS-AND-WINE.md#b6-what-is-lost-versus-gvisor). The safety amendment and separate Wine decision remain pending.
+- Linux-native execution uses gVisor containers. Windows files are emulated or inspected, or execute under Wine only if that separate exception is approved. Nothing runs on a real Windows or macOS system.
 - The controller is the only process that talks to Docker. It listens on loopback; Caddy is the only public listener.
 - **Stretch:** containers on a second VM in a Vultr VPC with no keys, driven over SSH or a local agent.
 
@@ -454,8 +471,8 @@ The one thing Wine and emulation cannot match is a real run. After the hackathon
 | Upload size | 100 MB; full chain only up to 10 MB (section 6.6) | Controller, before writing to disk |
 | Memory | 512 MB, no swap | Docker |
 | CPU | 1 | Docker |
-| Processes | 128 tasks (processes and threads) | `--ulimit nproc=128:128`, enforced by gVisor; `--pids-limit 512` guards host threads ([why](evidence/gvisor-wsl/PIDS-AND-WINE.md)) |
-| Writable temp | 64 MB tmpfs; home volume quota 128 MB | Docker |
+| Processes | 128 tasks (processes and threads) | gVisor roles: `--ulimit nproc=128:128` enforced inside the sandbox; `--pids-limit 512` guards host threads. Wine exception: `--pids-limit 128` is the per-container cgroup cap; `nproc=128` is a secondary guard shared by host UID ([limitations](evidence/gvisor-wsl/PIDS-AND-WINE.md#b6-what-is-lost-versus-gvisor)) |
+| Writable temp | 64 MB `/tmp` tmpfs; home volume quota 128 MB; the conditional Wine exception also has a 192 MB `/prefix` tmpfs | Docker |
 | Wall clock | Section 5.1 | Controller timer, then `docker kill` |
 | Output | 64 KB stdout/stderr per container; trace 20 MB; artifacts 8 MB | Controller stream caps |
 | Analysis retries | 3 | Controller |
@@ -476,7 +493,7 @@ The one thing Wine and emulation cannot match is a real run. After the hackathon
 ```json
 {
   "jobId": "j-…",
-  "containers": [{"role": "detonate", "runtime": "runsc", "network": "none", "readOnlyRoot": true, "capDrop": ["ALL"],
+  "containers": [{"role": "detonate", "runtime": "runsc-trace", "network": "none", "readOnlyRoot": true, "capDrop": ["ALL"],
                   "user": "10001:10001", "memoryBytes": 536870912, "pidsLimit": 512, "nanoCpus": 1000000000,
                   "secretEnvVars": 0, "createdAt": "…", "exit": {"code": 137, "reason": "pids-limit"}, "removedAt": "…"}],
   "limitsHit": ["pids-limit"],
@@ -488,7 +505,11 @@ The one thing Wine and emulation cannot match is a real run. After the hackathon
 }
 ```
 
-A job is `done` only if `teardownConfirmed` and `hostCanary` are both good.
+A job is `done` only with a valid receipt, confirmed teardown, a deleted upload, an unchanged host canary and the required detonate/collect records; this is a lifecycle gate, not proof about the whole host.
+
+The receipt card says "Sandbox destroyed · Host canary unchanged" only when teardown is confirmed and the canary is unchanged. It explicitly states that the canary observation applies only to that file, not proof that the whole host was untouched. A missing or unrecognised canary result is unknown, a changed result stays changed, and unconfirmed teardown never claims destruction.
+
+A receipt with a Wine container includes the existing `notes` text beginning "Ran under Wine without gVisor: …". Each Wine entry records `runtime: "runc"`, `pidsLimit: 128`, and `appArmor: "docker-default"` or `"unavailable"`; the latter means no AppArmor protection. Other receipt roles use `pidsLimit: 512`; the `nproc` cap remains 128 for both paths. The UI displays the supplied notes and each Wine entry's recorded runtime and AppArmor state. Missing or unrecognised AppArmor is shown as unknown, never inferred protection. These presentation rules do not change receipt validation, approval or teardown semantics. A Wine receipt records the weaker exception; it does not establish separate approval or a gVisor boundary (section 6.6). A Wine entry and its note do not prove that the uploaded program completed or provide a complete execution-history attestation.
 
 ## 8. Analysis loop (R-G2)
 
@@ -523,10 +544,11 @@ Labels say "Executed on Linux", "Ran under Wine", "Emulated" or "Inspected", per
 
 ### 9.2 Ocean state
 
-- `ocean-state.json` holds only `{schools: {species: {depth: count}}, creatures: {findingId: eaten}}`.
+- `ocean-state.json` holds only `{schools: {species: {depth: count}}, creatures: {findingId: eaten}, eats: {findingId: [{species, type, depth, day}]}}`. `eats` keeps the last 20 fish per creature; a file written before it existed has no `eats` and its creatures show the count only.
 - Job results are added to a pending batch; the batch is applied every 5 minutes. `/api/ocean` serves only applied batches.
 - Fish species from the design's file-type table; rare species (< 5 in total) are counted as `coelacanth` until they reach 5.
-- Creature size: `base × min(3, 1 + log2(eaten))`.
+- Creature size: `0.4 × 1.14^(eaten − 1)`, capped at 2.1 (ui/abyss/detonation-menu.js). A featured creature's share of the screen scales with the same factor.
+- A fish a creature ate is shown as species, file type, the depth the file reached and the UTC day. A species with fewer than 5 fish (schools plus eaten) shows as `coelacanth` without a type.
 
 ### 9.3 Visual style (R-UI1)
 
@@ -561,7 +583,7 @@ The page at `/` stays the scroll-to-dive ocean. Changes to the existing page:
 
 ### 9.5 The dive: one job (R-UI3)
 
-After upload, the page becomes the job view (`/job/<jobId>#<token>`) in the same style:
+After upload, the **ocean show** (`ui/job/ocean-show.mjs`) plays the job out in the ocean menu itself. A pixel octopus with eight procedural arms catches the file, seals it in the giant clam, pries the clam open to reveal the file's fish, shakes evidence out of the sealed clam, taps out the analysis on a slate, then the ocean scrolls to the verdict depth with the fish at the centre; a deep finding's creature eats it, a clean fish joins its school. Seven steps (Catch, Your fish, Running, Analysing, The dive, Verdict, Done) sit in a caption bar; Next (or the right arrow key) stays disabled until the events for the next step have arrived, and "Skip to the full report" is always there. If the show cannot open, the page goes to the job view as before. The job view (`/job/<jobId>#<token>`) is the full report and has the same steps in one page, in the same style:
 
 1. **Your fish appears** at the surface, the species for the detected type, with the label "Your file". The type and the path ("Will run under Wine") show under it.
 2. **The clam closes.** A giant clam closes around a small window on the fish: "Sealed in a sandbox". Sonar-style stage list on the left: Detected → Detonating → Checking changes → Analysing (1/3) → Explaining → Destroying the sandbox.
@@ -569,8 +591,8 @@ After upload, the page becomes the job view (`/job/<jobId>#<token>`) in the same
 4. **The fish sinks** as signals and findings arrive; the depth gauge follows it. Evidence items appear as a scrolling log ("Read .aws/credentials", "Connection blocked: 203.0.113.7").
 5. **The eat.** For a deep finding, its creature rises out of the dark and eats the fish when that finding's evidence arrives. Earlier findings take bites first. Then the creature swallows the camera (the existing camera-bite effect, visual only) and the view drops into the desktop replay.
 6. **Desktop replay.** The Windows or macOS desktop (switchable) plays the effects (section 9.1), tinted for the depth.
-7. **The clam sinks.** Teardown: the clam shuts and sinks; the receipt card slides up with "Sandbox destroyed · Host untouched".
-8. **Report card.** Depth badge, family, findings with evidence links, coverage list, chart and diff from the analysis code, the code itself, the explanation, the receipt, and "Back to the ocean".
+7. **The clam sinks.** Teardown: the clam shuts and sinks; on confirmed teardown and canary agreement, the receipt card slides up with "Sandbox destroyed · Host canary unchanged". It distinguishes the canary observation from proof about the whole host, displays the supplied Wine-without-gVisor note and per-Wine-container AppArmor state, and keeps missing/changed checks and teardown failure explicit (section 7.5).
+8. **Report card.** Depth badge, family, findings with evidence links, the full per-item coverage list with upload/child and parent association (usable without earlier events), chart and diff from the analysis code, the code itself, the explanation, the receipt, and "Back to the ocean".
 
 Sunlight and Twilight jobs skip step 5: the fish settles at its depth, and the report says "No harmful behaviour observed" or names the Twilight signal.
 
@@ -603,7 +625,7 @@ Replaces the Legend and the Creature matrix.
 | Docker | `daemon.json` registers runtimes `runsc` and `runsc-trace`. The controller always passes `--runtime`; no container of this app uses the default runtime |
 | Service | `detonation-ocean.service`: `User=detonation` (in group `docker`), `EnvironmentFile=/etc/detonation-ocean/env`, `Restart=on-failure` |
 | TLS | Caddy with automatic certificates for the public host name |
-| Setup | `deploy/vultr-vm/setup.sh`, idempotent, documented in the README |
+| Setup | `deploy/vm/setup.sh`, idempotent, documented in the README |
 
 The `detonation` user is in the `docker` group and therefore root-equivalent on the VM. That is why the VM holds nothing but this app, and why the stretch goal moves containers to a second VM.
 
@@ -694,7 +716,7 @@ AT-1 to AT-17 and AT-19 to AT-32 run locally with Docker and gVisor and a mock m
 8. Decide the fate of the 30 scripted scenes.
 9. Initialise Git and create the GitHub repository.
 10. Check licences for the compatibility tools: Detect It Easy, `innoextract`, `pyinstxtractor`, ILSpy, Qiling, YARA rule sets, `binwalk`. Decide whether Qiling may use any Windows DLLs.
-11. Test Wine inside gVisor. If it fails, decide between running the Wine step without gVisor (weaker, stated in the receipt) and dropping it.
+11. Decide separately, using the [recorded Wine limitations](evidence/gvisor-wsl/PIDS-AND-WINE.md#b6-what-is-lost-versus-gvisor), between the weaker runc exception with verified Wine seccomp/common isolation controls and dropping Wine. This approval is distinct from the safety amendment in item 1; Wine remains disabled pending the decision.
 12. Check Wine, Wine Mono and LibreOffice licences for redistribution in our image (all expected to be LGPL or MPL; confirm).
 13. Check the redistribution rights of the Win11React bundled artwork before the public deployment.
 

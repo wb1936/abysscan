@@ -1,0 +1,31 @@
+TASK: generate game art stills with your built-in image generation tool, one call per target, attaching the named reference images to each call. Use your own image generation only: no API keys, purchases, other providers, web images, and never draw or edit art with code.
+
+FOLDER: C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/asset-batch
+Reference images are in refs/. Save each output unchanged as <OUT>/<name>.png, where <OUT> is given by the caller. Never overwrite: if a file exists, use <name>-attempt-N.png. Write nothing outside <OUT>. Do not retry or edit outputs. If generation is unavailable or quota runs out, stop and write the exact error and the remaining targets to <OUT>/error.txt.
+
+SHARED STYLE (every target): a RetroDiffusion-style 16-bit pixel-art game sprite matching the attached style reference (style only, never its anatomy): crisp square pixel clusters, stepped contours, flat 2-3 step shading, a dark 1-pixel outline, restrained deep-sea palette (dark teal, navy, violet, cream, plus the subject's own accents), about 16-24 colours, faint glow only on light organs. Readable when shrunk to 128 x 128 px: bold silhouette, no hairline details. Square image, subject centred with a generous empty margin on every side (nothing touches the edge), fully transparent background. No scenery, text, border, bubbles or detached parts.
+
+CREATURES (one whole creature, side view, FACING LEFT):
+1 black-swallower [ref refs/style-midnight.png]: a small dark deep-sea black swallower fish with a hugely distended translucent stomach pouch bulging under its belly, showing the pale outline of a larger swallowed fish inside, hinged jaw with small sharp teeth.
+2 megamouth-shark [ref refs/style-midnight.png]: a megamouth shark: bulbous rounded head, an enormous wide open mouth with pale lips lined with a faint silvery glow, soft flabby dark body, small eyes.
+3 telescopefish [ref refs/style-midnight.png]: a telescopefish: slender dark silver-violet body, very large forward-pointing tubular telescope eyes on the head, long fang-like teeth, small fins.
+4 cuckoo-wrasse [ref refs/style-midnight.png]: a cuckoo wrasse in deep-water colours: elongated body, bright blue head and stripes over an orange body, muted to fit the dark palette, slightly sly expression.
+5 hatchetfish [ref refs/style-abyss.png]: a deep-sea hatchetfish: thin silvery body shaped like a hatchet blade, deep keel belly with a row of glowing blue photophores, huge upward-looking eyes.
+6 lanternfish [ref refs/style-abyss.png]: a lanternfish: small slim dark body speckled with rows of glowing cyan photophores along the flanks, a large eye, forked tail.
+7 sea-lamprey [ref refs/style-abyss.png]: a sea lamprey: long eel-like mottled olive and violet body in a gentle S-curve, the round sucker-disc mouth turned toward the viewer ringed with many small ivory teeth, small eye, gill pores.
+8 gulper-eel [ref refs/style-abyss.png]: a gulper eel: tiny body with an enormous loose balloon mouth pouch hanging open, a thin whip tail ending in a glowing pink light tip curling behind it.
+9 hydra [ref refs/style-trench.png]: a hydra sea monster: a scaly serpentine body splitting into FIVE long necks, each ending in a snarling fanged head with small burning red eyes, armoured plates, menacing.
+10 giant-squid [ref refs/style-trench.png]: a giant squid: long torpedo mantle with a fin at the tip, a huge eye, eight thick arms and two very long feeding tentacles with suckered clubs trailing behind, deep red-violet colouring muted for the dark.
+
+TRENCH EYES (lurking in total darkness: only eyes and the faintest hint of the head; transparent background, nothing else drawn):
+11 eyes-jormungandr [refs refs/creature-jormungandr.png + refs/style-trench.png]: the eyes of the world serpent in the dark: two narrow slit-pupil eyes glowing amber, the faintest dark-teal scale glints around them suggesting a huge head, everything else invisible.
+12 eyes-kraken [refs refs/creature-kraken.png + refs/style-trench.png]: the eyes of the kraken in the dark: two large round glowing orange eyes with horizontal pupils, faint glints of sucker rings and arm tips at the edges, everything else invisible.
+13 eyes-leviathan [refs refs/creature-leviathan.png + refs/style-trench.png]: the eyes of the leviathan in the dark: two small burning red eyes under heavy armoured brow ridges, the faintest glint of needle teeth below, everything else invisible.
+14 eyes-hydra [ref refs/style-trench.png]: the eyes of a five-headed hydra in the dark: five pairs of small burning red eyes at different heights and angles, faint glints of fangs, everything else invisible.
+
+FOOD MARKS (a small pixel-art sigil stamped on a fish that has been marked as prey; flat front view, bold, readable at 32 x 32 px; transparent background):
+15 mark-midnight [ref refs/style-midnight.png]: a glowing periwinkle-blue (#a5acf8) sigil: a stylised watching eye inside a broken ring of small teeth marks. Theme: stealing.
+16 mark-abyss [ref refs/style-abyss.png]: a glowing lilac-purple (#cfa3fb) sigil: a barbed fish hook through a ring of small teeth marks. Theme: being taken control of.
+17 mark-trench [ref refs/style-trench.png]: a glowing hot pink-red (#f08aba) sigil: a cracked fanged jaw closing around a ring of teeth marks. Theme: destruction.
+
+FINISH by listing each saved file (target, filename) and any error, quoted exactly.

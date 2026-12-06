@@ -9,7 +9,7 @@ const tones = {
 };
 
 export const playSound = (name, sys) => {
-  if (!sys || sys.muted || !sys.volume || !tones[name]) return;
+  if (!sys || sys.muted || !sys.volume || !tones[name] || document.body?.dataset.oceanActive === "false") return;
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state == "suspended") ctx.resume();

@@ -1,0 +1,12 @@
+{
+  "reservations": {
+    "compare-barreleye": 60000,
+    "compare-tripod-fish": 60000,
+    "compare-leviathan": 60000
+  },
+  "actual_charges": {
+    "compare-barreleye": 60000,
+    "compare-tripod-fish": 60000,
+    "compare-leviathan": 60000
+  }
+}

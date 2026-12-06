@@ -1,0 +1,18 @@
+{
+  "budget_microdollars": 190000,
+  "estimated_microdollars": 180000,
+  "jobs": [
+    {
+      "id": "compare-barreleye",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "compare-tripod-fish",
+      "cost_microdollars": 60000
+    },
+    {
+      "id": "compare-leviathan",
+      "cost_microdollars": 60000
+    }
+  ]
+}

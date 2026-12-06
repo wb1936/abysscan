@@ -1,0 +1,1112 @@
+[
+  {
+    "species": "lionfish",
+    "prompt": "Use case: stylized-concept. Generate one original lionfish game sprite, matching only the visual style of the three viewed pufferfish, boxfish, and jack reference sprites, never their anatomy. Subject: lionfish with a red-and-cream striped body, long fanned feathery pectoral fins and venomous dorsal spines; all identifying features clearly visible. Style: small 16-bit game sprite, crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours; restrained deep-sea dark teal, navy, cyan and cream plus red species accents. Composition: exactly one whole fish, strict side view, FACING LEFT (head on left, tail on right), centered with generous empty margin. Background: truly transparent alpha, no scenery, text, border, bubbles or detached parts. Preserve a compact low-resolution pixel-art appearance with sharp pixels, no smooth gradients or antialiasing. Output one PNG.",
+    "file": "lionfish-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": false,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "The generated alpha has a broad soft halo around the fish, contrary to the crisp pixel sprite and empty transparent background requirements. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": false,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-ff16da6c-a6a1-466d-a531-df9e60704b6b.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "a7d912895202fa9d8b03fcde9160b0921fbc23675816bf7f67b840cbbc5d3ee2",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "fully_transparent_pixels": 967825,
+    "visible_rgb_color_count": 115451,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "lionfish",
+    "prompt": "Use case: stylized-concept. Generate one original lionfish game sprite, matching only the visual style of the three viewed pufferfish, boxfish, and jack reference sprites, never their anatomy. Subject: lionfish with a red-and-cream striped body, long fanned feathery pectoral fins and venomous dorsal spines; all identifying features clearly visible. Style: small 16-bit game sprite, crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours; restrained deep-sea dark teal, navy, cyan and cream plus red species accents. Composition: exactly one whole fish, strict side view, FACING LEFT (head on left, tail on right), centered with generous empty margin. Background: truly transparent alpha, no scenery, text, border, bubbles or detached parts. Preserve a compact low-resolution pixel-art appearance with sharp pixels, no smooth gradients or antialiasing. Output one PNG. Correct the background defect from the previous attempt: every pixel outside the hard stepped dark fish outline must have alpha exactly zero. NO glow, halo, shadow, vignette, haze, translucent edge cloud or soft feathering. Use hard-edged solid opaque pixel clusters. Empty alpha canvas with only the fish cutout.",
+    "file": "lionfish-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": false,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Retry still has a broad soft halo around the fish. One permitted retry exhausted. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": false,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-2cbe41b1-d4bb-495c-af79-4746dc5b3387.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "ce1e739a31c6e2f0543af7ca79bbaf219173ac41b478b715b61362c7802504e7",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "fully_transparent_pixels": 1015268,
+    "visible_rgb_color_count": 125082,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "ribbonfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject: ribbonfish: very long thin silver ribbon body, continuous dorsal fin along the back, tapering tail, pointed head. All listed identifying features must be clearly visible.",
+    "file": "ribbonfish-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Fish extends too close to left and right canvas edges; generous empty margin is missing. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": false,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-e5619959-5e6a-432b-a480-91b43fb1e3bd.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "b4aba0cd35796e2afd54edfbde185ccfb783ff094a882912f3c294c38b8a0f54",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1247739,
+    "visible_rgb_color_count": 74303,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "ribbonfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject: ribbonfish: very long thin silver ribbon body, continuous dorsal fin along the back, tapering tail, pointed head. All listed identifying features must be clearly visible. Framing correction: fit the entire long ribbonfish inside the central 65 percent of the canvas width, leaving at least 17 percent completely empty transparent space on BOTH left and right sides. Keep the fish anatomically very long and thin.",
+    "file": "ribbonfish-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Long silver ribbon body, continuous dorsal fin, tapering tail and pointed head visible; generous margin and clean alpha silhouette. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-5fce254a-d2e9-45a4-b1ec-dcbe127a1954.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "68d3c2e17350d3ac8e9177bd3a2783baf77fd1f3e20835458d19f721f13b2d98",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1403576,
+    "visible_rgb_color_count": 78443,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "remora",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides. remora: slim grey-brown body with the flat oval striped suction disc on top of its head, protruding lower jaw. All identifying features must be visible.",
+    "file": "remora-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": false,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Broad soft halo around fish violates hard pixel silhouette and transparent empty background. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": false,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-b2805e95-fa66-4e93-bdcc-221b5e2d0bd9.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "4c641f21cc189ea4965fd9c0d8ff3702604101ed93ce01c7dd6f070d423c404f",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "fully_transparent_pixels": 1353814,
+    "visible_rgb_color_count": 20625,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "remora",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides. remora: slim grey-brown body with the flat oval striped suction disc on top of its head, protruding lower jaw. All identifying features must be visible. Retry correction: use a very wide landscape canvas (3:1). Render a hard-edge remora cutout only, with NOTHING around its outline and NO luminous backdrop. The protruding lower jaw and flat oval striped suction disc on top of its head must remain obvious. Truly transparent empty margin.",
+    "file": "remora-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Slim grey-brown body, oval striped head suction disc and protruding lower jaw visible; clean silhouette and empty margin. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-b63cd10f-13e2-42bc-ac9b-e55e17915f82.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "7bd39bd0e8faf2cf21a83928be9ed4056d693be7ca79f1d0325d02e9a8d29743",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1309795,
+    "visible_rgb_color_count": 27816,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "picasso-triggerfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. picasso-triggerfish: oval body with bold geometric bands of blue, yellow, black and cream, small mouth with yellow lip, high-set eye. All identifying features must be visible.",
+    "file": "picasso-triggerfish-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Oval body, blue/yellow/black/cream geometric bands, yellow-lipped mouth and high-set eye visible; centered clean cutout. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-3b73f761-697d-4ed8-86ca-3c5bfb34c550.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "7741231b7660dd2e1d4a9a148ccdfe6408222ec43332828fc53e1b7d6ca6ef8a",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1269094,
+    "visible_rgb_color_count": 68912,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "batfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. batfish: tall disc-shaped silver body with very tall dorsal and anal fins, dark vertical bands through the eye. All identifying features must be visible.",
+    "file": "batfish-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Tall dorsal fin almost reaches top edge; insufficient top and bottom empty margin. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": false,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-3a971a61-72f9-4a9a-8e04-94c5f6b82cc6.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "51c678ed175104a2ea049781149618e528eccd858feaf38dea434e4860674fc6",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1370146,
+    "visible_rgb_color_count": 38917,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "batfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. batfish: tall disc-shaped silver body with very tall dorsal and anal fins, dark vertical bands through the eye. All identifying features must be visible. Retry framing correction: make the batfish sprite much smaller on this wide canvas. Its COMPLETE silhouette including the tallest fin tips must occupy only the central 50 percent of canvas HEIGHT. Leave a quarter of the full canvas height EMPTY above and below the fish. Keep the anatomical fins tall relative to the disc-shaped body.",
+    "file": "batfish-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Tall silver disc body, very tall dorsal and anal fins, dark eye band visible; centered with generous empty margin. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-01f8ef56-4986-4939-a8dd-f9c84239d589.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "87b3ae1dec60d01bfbcb053fbe6a8d114d4a0f9aa6632e12d598bd04df3670b9",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1495933,
+    "visible_rgb_color_count": 31224,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "archerfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. archerfish: deep-bodied silver-white fish with black blotches along the back, pointed snout, large eye near the mouth. All identifying features must be visible.",
+    "file": "archerfish-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Deep silver-white body, black back blotches, pointed snout and large eye near mouth visible; clean silhouette and generous margin. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-5dd70da3-3d1b-4bf9-b5ff-ed96d35dd2be.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "a3d05b4f373d05004f0b7ca5f8471b0baca13983f96efcab3eb09d54c7685068",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1308185,
+    "visible_rgb_color_count": 47199,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "sea-bass",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. sea-bass: classic grey-silver bass body, spiny dorsal fin, big mouth, faint horizontal stripes. All identifying features must be visible.",
+    "file": "sea-bass-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Grey-silver bass body, spiny dorsal, big mouth and horizontal stripes visible; clean cutout with generous empty margin. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-8782f25c-f2ae-4558-99fc-0c0587c5ff44.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "17d9e10d51b1d732c7d55769f142a5e1f1bf636579febb9868b2207aacd02283",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1284176,
+    "visible_rgb_color_count": 58235,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "goblin-shark",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. goblin-shark: pink-grey shark with a long flat blade-like snout over protruding jaws with needle teeth, soft flabby body. All identifying features must be visible.",
+    "file": "goblin-shark-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": false,
+      "reason": "Fish fills almost full canvas width with insufficient margin; teeth read as blunt blocks rather than thin needles. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": false,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-3a9a57f6-2f7b-4b67-9ace-2630432a4bed.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "01ebf414f0434dfd13fa2795f70090ea817f7ce29a23b9677f9b6afa9636c5f2",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1147764,
+    "visible_rgb_color_count": 45503,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "goblin-shark",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. goblin-shark: pink-grey shark with a long flat blade-like snout over protruding jaws with needle teeth, soft flabby body. All identifying features must be visible. Retry corrections: make the WHOLE shark substantially smaller, occupying only the central 60 percent of canvas WIDTH, so left and right margins are each 20 percent empty transparent canvas. Keep its long flat blade snout, soft pink-grey flabby body, and clearly protruding open jaws with visibly slender pointed needle-like teeth, each a narrow sharp pixel spike rather than square blocks.",
+    "file": "goblin-shark-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": false,
+      "reason": "Margin improved, but teeth still appear blunt/block-like rather than clearly pointed needles. One permitted retry exhausted. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": false,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-879045a2-60ba-4229-abcf-b25c133cc3ba.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "29ce2b911c481db2954132a3adcdec7ff25a8a97e7f2807b5d8a5962e8b63da5",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1293040,
+    "visible_rgb_color_count": 35417,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "jawfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. jawfish: pale yellow-tan body with an oversized head, huge mouth and big eyes, long dorsal fin, a pebble held in its mouth. All identifying features must be visible.",
+    "file": "jawfish-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Yellow-tan body, oversized head, huge mouth holding an attached pebble, big eye and long dorsal fin visible; clean cutout. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-9b80ac69-8efe-40af-99f6-4519ee714c07.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "284d79c96e5d541da59e973bec681fcb54a8732efcb184694d1c408680e53038",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1264566,
+    "visible_rgb_color_count": 102481,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "pocket-shark",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. pocket-shark: small dark grey round-headed shark, tiny pocket gland slit behind the pectoral fin, short snout. All identifying features must be visible.",
+    "file": "pocket-shark-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": false,
+      "reason": "Pocket gland slit is positioned in front of the pectoral fin rather than behind it. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": false,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-43237062-ffaf-4a84-b56c-a28f036dafd8.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "f3f4c9d9bc348678d1fa18236a95163ec5286b3dfbb3d50f9af93b2fd79e6738",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1371218,
+    "visible_rgb_color_count": 15689,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "pocket-shark",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. pocket-shark: small dark grey round-headed shark, tiny pocket gland slit behind the pectoral fin, short snout. All identifying features must be visible. Retry anatomical correction: because the shark faces LEFT, place the tiny pocket gland slit on the body immediately BEHIND the pectoral fin, on the RIGHT side of that fin's attachment toward the tail. The slit must be visibly separate from and posterior to the pectoral fin, not beside the gills in front of it. Keep the small dark-grey round head and short snout.",
+    "file": "pocket-shark-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Small dark-grey round-headed shark with short snout and visible pocket slit behind pectoral attachment; clean cutout. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-421232b6-5529-4656-82be-b1c790fa3230.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "d0cd3628925dad8cbebe5613dd45877516d1b651bbfd6cdf2d3f8cc78fdec0d7",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1250629,
+    "visible_rgb_color_count": 16852,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "mackerel",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. mackerel: streamlined blue-green back with wavy black tiger stripes, silver belly, row of small finlets before a forked tail. All identifying features must be visible.",
+    "file": "mackerel-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Unwanted detached text-like mark appears at top-left of canvas. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": false,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-d62b2637-80ec-4566-830b-5fa4b31454a6.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "c03d28f54f14858866672e87714efbf25397161ea64a9df546155645f45f4800",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1257383,
+    "visible_rgb_color_count": 63769,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "mackerel",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. mackerel: streamlined blue-green back with wavy black tiger stripes, silver belly, row of small finlets before a forked tail. All identifying features must be visible. Retry correction: absolutely NO writing, labels, signatures, watermark, logos, tiny text-like marks or any pixels away from the one fish. In particular the entire top-left corner and ALL margins must be fully empty transparent alpha. Only the centered mackerel cutout may appear.",
+    "file": "mackerel-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Blue-green back, dark wavy stripes, silver belly, small finlets and forked tail visible; unwanted corner mark absent. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-1daddd65-79aa-48c5-bca1-2c00e8cab2ba.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "026d9751f19d4bd1cfa689d199a81fcf0515574652bf3426671aec3d2f017409",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1250495,
+    "visible_rgb_color_count": 72886,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "java-rabbitfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. java-rabbitfish: oval yellow-green body with blue wavy lines, small rabbit-like mouth, spiny dorsal fin, dark tail. All identifying features must be visible.",
+    "file": "java-rabbitfish-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Oval yellow-green body, blue wavy lines, small rabbit-like mouth, spiny dorsal and dark tail visible; clean centered cutout. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-7a277596-4449-4390-ad18-b8deab789b39.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "6dc31db51ed431cbcd82e0ac38dd582cc1849eb95cad0c813be8adba60ed005a",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1225600,
+    "visible_rgb_color_count": 103175,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "sole",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. sole: flat oval brown speckled body with both eyes on top, fringing fin all around the edge, rounded tail. All identifying features must be visible. For this flatfish show the eyed upper flank broadside while keeping the head on the LEFT and tail on the RIGHT; both migrated eyes must be visible on the upper surface.",
+    "file": "sole-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Flat oval brown speckled body, both eyes on upper flank, fringing edge fins and rounded tail visible; one left-facing fish with clean alpha. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-7bb00082-cea0-4961-b8c4-deff7db9217c.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "e7089bb2e76e023172ea224d7975e3649870142531c2c7d420829c008ed1eb67",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1142806,
+    "visible_rgb_color_count": 53103,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "butterflyfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. butterflyfish: round flat yellow-white body, black eye stripe, false eyespot near the tail, small pointed snout. All identifying features must be visible.",
+    "file": "butterflyfish-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Round flat yellow-white body, black eye stripe, false eyespot near tail and small pointed snout visible; clean cutout. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-5b0546cb-bd31-48fa-87d0-c55d7aaf3ada.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "d3e17e2d3734d3979cacb1a25310a8014cc1fa87155895dd5747a2fd987ae973",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1347106,
+    "visible_rgb_color_count": 50608,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "plaice",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. plaice: flat oval brown body with bright orange spots, both eyes on top, fringing fins all around. All identifying features must be visible. For this flatfish show the eyed upper flank broadside while keeping the head on the LEFT and tail on the RIGHT; both migrated eyes must be visible on the upper surface.",
+    "file": "plaice-attempt-1.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Flat oval brown body with bright orange spots, both eyes on upper flank and fringing fins visible; clean centered cutout. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-7cd6d130-eaf7-49c4-a05a-3bb6b4555255.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "71d8c3271e6a4ff59a77241e71e4aae38a150b7152493a8c4039dd5ea3a6e940",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1236601,
+    "visible_rgb_color_count": 53422,
+    "palette_target": [
+      16,
+      24
+    ]
+  },
+  {
+    "species": "picasso-triggerfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. picasso-triggerfish: oval body with bold geometric bands of blue, yellow, black and cream, small mouth with yellow lip, high-set eye. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+    "file": "picasso-triggerfish-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Geometric blue/yellow/black/cream body, yellow lip and high eye visible; clean silhouette. Palette checked from actual PNG. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "visible_rgb_color_count": 58237,
+    "palette_target": [
+      16,
+      24
+    ],
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-d8148faf-5789-4126-bbdc-b0c3e4887435.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "0bddee4e36d60e5bb317e4beeac7fad57bd801b45b90f1b69bc81ead08cb5ff3",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1181723
+  },
+  {
+    "species": "archerfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. archerfish: deep-bodied silver-white fish with black blotches along the back, pointed snout, large eye near the mouth. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+    "file": "archerfish-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Deep silver-white body, black back blotches, pointed snout and large eye visible; clean silhouette. Palette checked from actual PNG. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "visible_rgb_color_count": 39852,
+    "palette_target": [
+      16,
+      24
+    ],
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-28d9407e-ab8e-4357-8622-7a2798b47be4.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "51a85befad7db76c8998a4e950839b993c4e2550fed1e0edaf994c43b9091c46",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1230755
+  },
+  {
+    "species": "sea-bass",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. sea-bass: classic grey-silver bass body, spiny dorsal fin, big mouth, faint horizontal stripes. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+    "file": "sea-bass-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Grey-silver bass body, spiny dorsal, big mouth and horizontal stripes visible; clean silhouette. Palette checked from actual PNG. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "visible_rgb_color_count": 30361,
+    "palette_target": [
+      16,
+      24
+    ],
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-37dbb4d2-3766-4c68-af8c-7abe5bf54fbf.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "64d4ac8b24feef1aa25b9bcd3dee3bcacfe491819ccfcb46983ee246f257d638",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1210819
+  },
+  {
+    "species": "jawfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. jawfish: pale yellow-tan body with an oversized head, huge mouth and big eyes, long dorsal fin, a pebble held in its mouth. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+    "file": "jawfish-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Yellow-tan body, oversized head, huge mouth with pebble, big eye and long dorsal visible; clean silhouette. Palette checked from actual PNG. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "visible_rgb_color_count": 59374,
+    "palette_target": [
+      16,
+      24
+    ],
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-92fbb1c2-0d61-4544-8765-9d6668d26ada.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "b4c434ec5a9927e5f176ec0e251034d5273972e8a625be4b58572b2ccb47a622",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1342229
+  },
+  {
+    "species": "java-rabbitfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. java-rabbitfish: oval yellow-green body with blue wavy lines, small rabbit-like mouth, spiny dorsal fin, dark tail. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+    "file": "java-rabbitfish-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Yellow-green oval body, blue wavy lines, small mouth, spiny dorsal and dark tail visible; clean silhouette. Palette checked from actual PNG. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "visible_rgb_color_count": 67609,
+    "palette_target": [
+      16,
+      24
+    ],
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-16dcbb07-210f-4111-8016-ef5aa90b4f63.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "a10967231d8f2550b616517d0ffabb77d059dbf4aa43d67a9d40e06654d27443",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1271863
+  },
+  {
+    "species": "sole",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. sole: flat oval brown speckled body with both eyes on top, fringing fin all around the edge, rounded tail. Show the eyed upper flank broadside, both migrated eyes visible on the upper surface, head LEFT and tail RIGHT. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+    "file": "sole-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Flat brown speckled oval body, both eyes on upper flank, edge fins and rounded tail visible; clean silhouette. Palette checked from actual PNG. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "visible_rgb_color_count": 41961,
+    "palette_target": [
+      16,
+      24
+    ],
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-30dff187-0935-4587-84fe-27db077cdd79.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "f14e0092aa44a60eabd7aa4fb5cb5dde947ff9ec2f009616b50241f83ae96525",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1219567
+  },
+  {
+    "species": "butterflyfish",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. butterflyfish: round flat yellow-white body, black eye stripe, false eyespot near the tail, small pointed snout. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+    "file": "butterflyfish-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Round yellow-white body, black eye stripe, rear false eyespot and pointed snout visible; clean silhouette. Palette checked from actual PNG. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "visible_rgb_color_count": 47997,
+    "palette_target": [
+      16,
+      24
+    ],
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-6b9aab0e-9059-4216-b72b-7281387daa7d.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "b6383d6867e54bd74cff29cdc48e7d6a1d4449a57313cc7a97eb2cc0cb087972",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1347305
+  },
+  {
+    "species": "plaice",
+    "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. plaice: flat oval brown body with bright orange spots, both eyes on top, fringing fins all around. Show the eyed upper flank broadside, both migrated eyes visible on the upper surface, head LEFT and tail RIGHT. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+    "file": "plaice-attempt-2.png",
+    "tool": "image_gen.imagegen",
+    "references": [
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-pufferfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-boxfish-a1-01.png",
+      "C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/retrodiffusion-detonation-set/images/still-jack-a1-01.png"
+    ],
+    "background_truly_transparent": true,
+    "inspection": {
+      "pass": false,
+      "one_fish": true,
+      "facing_left": true,
+      "species_features_visible": true,
+      "reason": "Flat brown oval body, bright orange spots, both eyes on upper flank and fringing fins visible; clean silhouette. Palette checked from actual PNG. Encoded visible RGB palette exceeds requested approximately 16-24 colors.",
+      "subject_composition_alpha_pass": true,
+      "palette_matches": false
+    },
+    "visible_rgb_color_count": 46909,
+    "palette_target": [
+      16,
+      24
+    ],
+    "native_source_path": "C:\\Users\\warcr\\.codex\\generated_images\\01a136bd-2956-72f0-aa84-15c279088192\\exec-9fc70aa6-6e61-44e8-be78-a7031222e859.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "sha256": "76b712698bead377d6114678c94bebfabb2566bb8f019eca39bb3c745c478a75",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1194694
+  }
+]

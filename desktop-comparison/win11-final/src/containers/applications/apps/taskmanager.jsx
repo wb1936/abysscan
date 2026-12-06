@@ -69,7 +69,7 @@ const TaskManagerApp = () => {
   };
 
   const Row = ({ r }) => (
-    <div className="tk-row" data-sel={r.key === selKey} data-suspicious={!!r.suspicious} onClick={() => setSelKey(r.key)} onDoubleClick={() => r.app && emit({ kind: "focus-window", id: r.wins[0].id })} title={r.name}>
+    <div className="tk-row" data-sel={r.key === selKey} data-suspicious={!!r.suspicious} data-ocean-key={r.app ? undefined : "process:" + r.name} onClick={() => setSelKey(r.key)} onDoubleClick={() => r.app && emit({ kind: "focus-window", id: r.wins[0].id })} title={r.name}>
       <span className="tk-name oc-row">
         {r.app ? <img src={r.iconSrc} width={16} height={16} alt="" /> : <Fa i={r.suspicious ? "faTriangleExclamation" : "faGear"} className="tk-picon" />}
         <span className="oc-ellipsis">
@@ -171,7 +171,7 @@ const TaskManagerApp = () => {
               <span>Startup impact</span>
             </div>
             {(world.data.startup || []).map((s) => (
-              <div key={s.id} className="tk-row tk-3 tk-startup" data-suspicious="true" data-startup-id={s.id} title={s.command}>
+              <div key={s.id} className="tk-row tk-3 tk-startup" data-suspicious="true" data-startup-id={s.id} data-ocean-key={"startup:" + s.name} title={s.command}>
                 <span className="tk-name oc-row">
                   <Fa i="faTriangleExclamation" className="tk-picon" />
                   <span className="oc-col oc-ellipsis">
@@ -221,7 +221,7 @@ const TaskManagerApp = () => {
               <span>Memory</span>
             </div>
             {all.map((r) => (
-              <div key={r.key} className="tk-row tk-5" data-sel={r.key === selKey} data-suspicious={!!r.suspicious} onClick={() => setSelKey(r.key)}>
+              <div key={r.key} className="tk-row tk-5" data-sel={r.key === selKey} data-suspicious={!!r.suspicious} data-ocean-key={r.app ? undefined : "process:" + r.name} onClick={() => setSelKey(r.key)}>
                 <span className="oc-ellipsis">{r.app ? `${r.app}.exe` : r.name}</span>
                 <span>{pidOf(r.key)}</span>
                 <span>{r.status === "Suspended" ? "Suspended" : "Running"}</span>

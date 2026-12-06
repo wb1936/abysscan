@@ -4,6 +4,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  const PixelLit = window.PixelLit; // lit pixel sprites, loaded before this script (pixel-lit.js)
 
   // One art pixel = this many CSS pixels. Mirrors the --u breakpoints in retro-pixel.css.
   const unit = () => (innerWidth <= 760 ? 2 : innerWidth < 1280 ? 3 : innerWidth < 2000 ? 4 : 5);
@@ -19,7 +20,7 @@
     return getContext.call(this, type, attrs);
   };
 
-  // Legend cards ask for rendered 3D thumbnails; serve the matching pixel sprites instead, and fall back to the
+  // Legend cards ask for rendered 3D thumbnails; serve the matching lit pixel sprites instead, and fall back to the
   // original thumbnail if a sprite is ever missing.
   const legend = /^\/ui\/abyss\/textures\/abyss\/legend\/([a-z-]+)\.png$/;
   const srcDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
@@ -30,8 +31,8 @@
       try { path = new URL(path, location.href).pathname; } catch { /* keep the raw value */ }
       const hit = legend.exec(path);
       if (!hit) return srcDesc.set.call(this, value);
-      this.addEventListener('error', () => srcDesc.set.call(this, value), { once: true });
-      srcDesc.set.call(this, `/ui/abyss/pixel/legend/${hit[1]}.png`);
+      const img = this;
+      PixelLit.dataUrl(`/ui/abyss/pixel/legend/${hit[1]}.png`).then((src) => srcDesc.set.call(img, src), () => srcDesc.set.call(img, value));
     },
   });
 
@@ -41,6 +42,10 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]rm\b/.test(location.search);
   const DEPTH = { 5: 'sunlight', 4: 'twilight', 3: 'midnight', 2: 'abyss', 1: 'trench' };
   const SHADE = { 5: 1, 4: 0.92, 3: 0.82, 2: 0.74, 1: 0.66 }; // single-pose sprites darken with depth
+  // Ocean creatures lurk: dimmer the deeper they live, brightening when pointed at. In the Trench only their eyes show
+  // (eyes-<name> sheets); pointed at, the creature's face comes forward out of the dark (front/<findingId>.png).
+  const LURK = { 3: 0.78, 2: 0.58, 1: 1 };
+  const TRENCH_EYES = { 'system-wipe': 'jormungandr', encrypt: 'kraken', 'destroy-files': 'leviathan', spread: 'hydra' };
   // Sheet family (14 animation frames per depth) or single pose; `face` is the way the art looks (+1 right, -1 left);
   // `k` converts body length to the sprite cell (art fills 96 of 128 px).
   const ART = {
@@ -53,37 +58,74 @@
   };
   const FRAMES = 14, STEP = 150;
   let T = null; // three.js classes handed over by the patched bundle
-  const images = new Map();
+  // Lit sprites: a sheet's colour and normal map become textures, and LIT_FRAG shades each frame (pixel-lit.js).
+  const sprites = new Map();
   const load = (url, done) => {
-    let hit = images.get(url);
+    let hit = sprites.get(url);
     if (!hit) {
-      hit = { img: new Image(), ready: false, waiting: [] };
-      hit.img.onload = () => { hit.ready = true; hit.waiting.splice(0).forEach((f) => f()); };
-      hit.img.src = url;
-      images.set(url, hit);
+      hit = { tex: null, waiting: [] };
+      PixelLit.pair(url).then((pair) => {
+        hit.tex = { color: texture(pair.color), normal: texture(pair.normal) };
+        hit.waiting.splice(0).forEach((f) => f());
+      }, () => {});
+      sprites.set(url, hit);
     }
-    hit.ready ? done(hit.img) : hit.waiting.push(() => done(hit.img));
+    hit.tex ? done(hit.tex) : hit.waiting.push(() => done(hit.tex));
   };
-  const texture = (source, frames) => {
+  const texture = (source) => {
     const t = new T.Texture(source);
-    t.magFilter = 1003; t.minFilter = 1003; t.generateMipmaps = false; t.colorSpace = 'srgb';
-    t.repeat.set(1 / frames, 1); t.needsUpdate = true;
+    t.magFilter = 1003; t.minFilter = 1003; t.generateMipmaps = false; t.needsUpdate = true;
     return t;
   };
+  const litMaterial = (uv = [1, 0, 1, 0]) => new T.ShaderMaterial({
+    uniforms: { map: { value: null }, normalMap: { value: null }, uUv: { value: uv }, ...PixelLit.uniforms(), uTint: { value: [1, 1, 1] }, uOpacity: { value: 1 } },
+    vertexShader: PixelLit.VERT, fragmentShader: PixelLit.LIT_FRAG, transparent: true, depthWrite: true, toneMapped: false,
+  });
+  const useTex = (material, tex) => { material.uniforms.map.value = tex.color; material.uniforms.normalMap.value = tex.normal; };
+
+  // The renderer's own lights reach the sprites through their normal maps. In sunlit water the fixed key light shapes
+  // them; as the torch takes over in the dark, the key light fades and the torch beam lights each sprite from the side
+  // the beam passes it on (its nearest point on the beam, a little in front), so the shading follows the pointer.
+  const TORCH = [1, 0.89, 0.75]; // the renderer's torch colour (0xffe3c0)
+  function lightUp(u, p, size, cam) {
+    const L = T.lights;
+    if (!L) return;
+    const K = L.uTorchK.value, P = L.uTorchP.value, D = L.uTorchD.value;
+    const dark = Math.min(1, K.z);
+    u.uKey.value.fill(1.35 * (1 - 0.7 * dark));
+    if (dark < 0.001) { u.uPointCol.value.fill(0); return; }
+    const dx = p.x - P.x, dy = p.y - P.y, dz = p.z - P.z, l = Math.max(Math.hypot(dx, dy, dz), 1e-3);
+    const along = dx * D.x + dy * D.y + dz * D.z, c = along / l;
+    const s = Math.min(1, Math.max(0, (c - K.w) / Math.max(K.y - K.w, 1e-3)));
+    const beam = s * s * (3 - 2 * s) * K.z / (1 + l * l * 0.0012);
+    const t = Math.max(0, along), qx = P.x + D.x * t, qy = P.y + D.y * t, qz = P.z + D.z * t;
+    const m = cam.matrixWorldInverse.elements, v = u.uPoint.value;
+    v[0] = m[0] * qx + m[4] * qy + m[8] * qz + m[12];
+    v[1] = m[1] * qx + m[5] * qy + m[9] * qz + m[13];
+    v[2] = m[2] * qx + m[6] * qy + m[10] * qz + m[14] + size * 0.8;
+    v[3] = size * 2.5;
+    for (let i = 0; i < 3; i++) u.uPointCol.value[i] = TORCH[i] * 1.5 * beam;
+  }
 
   function spriteFor(e) {
     if (e.a.school) return schoolFor(e);
     const c = e.c, art = e.a.sprite ? { face: -1, k: 1.33 } : ART[e.a.vector];
     if (!art) return null;
     // Ocean creatures name their own sprite (data/creatures.json); the legacy records pick one by family and depth.
-    const url = e.a.sprite ? `/${e.a.sprite}` : art.sheet ? `/ui/abyss/pixel/creatures/${art.sheet}-${DEPTH[e.a.sev]}-spritesheet.png` : `/ui/abyss/pixel/creatures/${art.single}.png`;
+    const eyes = e.a.kind === 'creature' && e.a.sev === 1 ? TRENCH_EYES[e.a.anchor] : null;
+    const url = eyes ? `/ui/abyss/pixel/creatures/eyes-${eyes}-spritesheet.png`
+      : e.a.sprite ? `/${e.a.sprite}` : art.sheet ? `/ui/abyss/pixel/creatures/${art.sheet}-${DEPTH[e.a.sev]}-spritesheet.png` : `/ui/abyss/pixel/creatures/${art.single}.png`;
     const frames = /spritesheet/.test(url) ? FRAMES : 1;
-    const material = new T.SpriteMaterial({ transparent: true, alphaTest: 0.5, depthWrite: true, fog: false, toneMapped: false });
+    const material = litMaterial();
     const sprite = new T.Sprite(material);
     sprite.visible = false; sprite.renderOrder = 2;
     c.group.add(sprite);
-    const state = { sprite, material, art, frames, tex: null, flip: e.heading >= 0 ? 1 : -1, v: 0, last: null, phase: (e.phase || 0) * 7, ready: false };
-    load(url, (img) => { state.tex = texture(img, frames); material.map = state.tex; material.needsUpdate = true; state.ready = true; });
+    const state = { sprite, material, art, frames, tex: null, face: null, flip: e.heading >= 0 ? 1 : -1, v: 0, last: null, phase: (e.phase || 0) * 7, ready: false };
+    load(url, (tex) => { state.tex = tex; useTex(material, tex); state.ready = true; });
+    if (eyes) {
+      state.eyes = true;
+      load(`/ui/abyss/pixel/creatures/front/${e.a.anchor}.png`, (tex) => { state.face = tex; });
+    }
     return state;
   }
 
@@ -94,6 +136,7 @@
     const c = e.c;
     if (c.inner) c.inner.visible = false;
     if (e.a.ghost) { e.hid = true; return; } // framing placeholder: never drawn, never picked
+    if (e.hiddenByShow) { c.group.visible = false; return; } // the ocean show is drawing this creature itself (ui/job/ocean-show.mjs): never seen twice
     let st = e.__sprite;
     if (st === undefined) {
       if (e.out >= 0.985) return;
@@ -102,7 +145,9 @@
     if (!st) return;
     if (st.school) return school(e, st, cam, dt);
     const { sprite, material, art } = st;
-    const visible = st.ready && e.out < 0.985;
+    // The agent octopus is the one beside the upload panel (menu-octopus.js) and, during the show, the show's own: the ocean's octopus record
+    // stays out of sight, so a visitor never sees two.
+    const visible = st.ready && e.out < 0.985 && e.a.anchor !== 'octopus';
     sprite.visible = visible;
     if (!visible) return;
     // Face the way the creature swims on screen (camera right vector); keep the last heading when it hovers.
@@ -116,49 +161,51 @@
     st.last = world.slice();
     const gs = c.group.scale.x || 1, w = (c.L * art.k) / gs;
     sprite.scale.set(w, w, 1);
-    const frame = st.frames > 1 && !still ? Math.floor(performance.now() / STEP + st.phase) % st.frames : 0;
-    const toRight = st.flip * art.face * -1 > 0; // art that looks left is drawn as-is when the creature swims left
-    st.tex.repeat.x = toRight ? 1 / st.frames : -1 / st.frames;
-    st.tex.offset.x = toRight ? frame / st.frames : (frame + 1) / st.frames;
+    // Trench lurker pointed at: swap the eyes for the face coming forward (a still that faces the viewer, never flipped).
+    const showFace = st.eyes && st.face && (e.hi || 0) > 0.4;
+    const tex = showFace ? st.face : st.tex;
+    if (material.uniforms.map.value !== tex.color) useTex(material, tex);
+    const frames = showFace ? 1 : st.frames;
+    const frame = frames > 1 && !still ? Math.floor(performance.now() / STEP + st.phase) % frames : 0;
+    const toRight = st.eyes || st.flip * art.face * -1 > 0; // art that looks left is drawn as-is when the creature swims left
+    material.uniforms.uUv.value = PixelLit.uvFor(frame, frames, !toRight);
     sprite.position.y = st.frames === 1 && !still ? Math.round(Math.sin(performance.now() / 700 + st.phase) * 3) * (c.L / 48) : 0;
     // Brightness follows the renderer's own light for this creature (torch, hover) with a readable floor.
     const lit = Math.max(0.34, Math.min(1, c.u?.uVis?.value ?? 1));
-    const k = lit * (st.frames > 1 ? 1 : SHADE[e.a.sev]) * (1 + 0.3 * (e.hi || 0));
-    material.color.setScalar(Math.min(1.35, k * 1.12));
-    material.opacity = 1 - e.out;
+    const lurk = e.a.kind === 'creature' ? LURK[e.a.sev] ?? 1 : 1;
+    const k = lit * (st.frames > 1 ? 1 : SHADE[e.a.sev]) * (lurk + (1 - lurk) * Math.min(1, e.hi || 0)) * (1 + 0.3 * (e.hi || 0));
+    // Lurkers keep a floor (70% of their lurk level), so the renderer's own deep-water dimming never blacks them out.
+    const level = Math.max(e.a.kind === 'creature' ? lurk * 0.7 : 0, Math.min(1.35, k * 1.12));
+    material.uniforms.uTint.value = [level, level, level];
+    material.uniforms.uOpacity.value = 1 - e.out;
+    lightUp(material.uniforms, p, c.L, cam);
     if (e.halo) e.halo.visible = false;
     if (e.glints) for (const g of e.glints) g.s.visible = false;
   }
 
   // ---- Ocean fish schools --------------------------------------------------------------------------------------
-  // One anchor creature per school (GET /api/ocean). Up to 30 billboarded fish swim around it; the pixel fish is
-  // the stand-in from pixel-fish.js (data/fish.json has no art yet).
+  // One anchor creature per school (GET /api/ocean). Up to 30 billboarded fish swim around it, drawn from the species'
+  // swim sheet (school.art, faces left) or, without one, the stand-in from pixel-fish.js (faces right).
   const SCHOOL_FISH = 30;
   const schoolArt = new Map();
-  function schoolTexture(species) {
+  function schoolTexture(species, sheet) {
     let art = schoolArt.get(species);
     if (art) return art;
-    const cv = window.PixelFish.canvas(species);
-    const make = (flip) => {
-      const t = new T.Texture(cv);
-      t.magFilter = 1003; t.minFilter = 1003; t.generateMipmaps = false; t.colorSpace = 'srgb';
-      if (flip) { t.repeat.set(-1, 1); t.offset.set(1, 0); }
-      t.needsUpdate = true;
-      return t;
-    };
-    art = { right: make(false), left: make(true), aspect: cv.height / cv.width };
+    // A sheet arrives as a lit crop of its first frame (detonation-menu.js); a species without one gets the stand-in.
+    const pic = sheet ?? { color: window.PixelFish.canvas(species) };
+    art = { tex: { color: texture(pic.color), normal: texture(pic.normal ?? PixelLit.normalFromAlpha(pic.color)) }, aspect: pic.color.height / pic.color.width };
     schoolArt.set(species, art);
     return art;
   }
   function schoolFor(e) {
-    const { species, count } = e.a.school, textures = schoolTexture(species);
-    // Materials are per school: a species can have a Sunlight and a Twilight school, lit differently.
-    const material = (map) => new T.SpriteMaterial({ map, transparent: true, alphaTest: 0.5, depthWrite: true, fog: false, toneMapped: false });
-    const art = { right: material(textures.right), left: material(textures.left), aspect: textures.aspect };
+    const { species, count, art: sheet } = e.a.school, textures = schoolTexture(species, sheet);
+    // Materials are per school: a species can have a Sunlight and a Twilight school, lit differently. Sheets face left.
+    const art = { right: litMaterial(PixelLit.uvFor(0, 1, !!sheet)), left: litMaterial(PixelLit.uvFor(0, 1, !sheet)), aspect: textures.aspect };
+    useTex(art.right, textures.tex); useTex(art.left, textures.tex);
     let seed = 0;
     for (const ch of species) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
     const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-    const n = Math.min(SCHOOL_FISH, count), radius = e.c.L * (0.55 + 0.02 * n);
+    const n = Math.min(SCHOOL_FISH, count), radius = e.c.L * (0.6 + 0.045 * n); // each fish adds to the school's width, so a bigger school is a looser one
     const fish = Array.from({ length: n }, () => {
       const sprite = new T.Sprite(art.right);
       sprite.renderOrder = 2;
@@ -183,11 +230,13 @@
       sprite.visible = visible;
       if (!visible) continue;
       sprite.material = st.flip > 0 ? st.art.right : st.art.left;
-      sprite.material.color.setScalar(Math.min(1.35, lit * 1.12));
-      sprite.material.opacity = 1 - e.out;
+      const level = Math.min(1.35, lit * 1.12);
+      sprite.material.uniforms.uTint.value = [level, level, level];
+      sprite.material.uniforms.uOpacity.value = 1 - e.out;
       sprite.scale.set(w, w * st.art.aspect, 1);
       sprite.position.set((f.x + Math.sin(now * f.speed + f.phase) * st.radius * 0.18) / gs, (f.y + Math.sin(now * f.speed * 1.3 + f.phase) * st.radius * 0.1) / gs, f.z / gs);
     }
+    if (visible) { lightUp(st.art.right.uniforms, p, c.L, cam); lightUp(st.art.left.uniforms, p, c.L, cam); }
     if (e.halo) e.halo.visible = false;
     if (e.glints) for (const g of e.glints) g.s.visible = false;
   }
@@ -228,7 +277,8 @@
     const f = FISH[kind] || FISH.bait, cv = document.createElement('canvas'), g = cv.getContext('2d');
     cv.width = f.w + 1; cv.height = f.h;
     f.rows.forEach((row, y) => [...row].forEach((ch, x) => { if (f.pal[ch]) { g.fillStyle = f.pal[ch]; g.fillRect(x, y, 1, 1); } }));
-    const t = new T.Texture(cv);
+    // Lit with the bevel of its own silhouette: a code-drawn fish has no normal map file.
+    const t = new T.Texture(PixelLit.bake(cv, PixelLit.normalFromAlpha(cv)));
     t.magFilter = 1003; t.minFilter = 1003; t.generateMipmaps = false; t.colorSpace = 'srgb'; t.needsUpdate = true;
     return (fishArt[kind] = { tex: t, aspect: f.h / (f.w + 1) });
   }

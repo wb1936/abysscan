@@ -205,10 +205,10 @@ if (!only) {
   let wf = await world();
   const folder = Object.values(wf.fs.nodes).find((n) => n.name === "Lure test" && n.parentId === "documents");
   check("explorer new folder + rename", !!folder, folder ? folder.id : "missing");
-  await frame.locator(".fx-item", { hasText: "Employee handbook.txt" }).dragTo(frame.locator(".fx-item", { hasText: "Lure test" }));
+  await frame.locator(".fx-item", { hasText: "Employee handbook" }).dragTo(frame.locator(".fx-item", { hasText: "Lure test" }));
   await settle(300);
   check("explorer drag-drop move", (await world()).fs.nodes["f-handbook"].parentId === (folder && folder.id));
-  await frame.locator(".fx-item", { hasText: "Team budget 2027.txt" }).click();
+  await frame.locator(".fx-item", { hasText: "Team budget 2027" }).click();
   await frame.locator(".fx-app").press("Delete");
   await settle(300);
   check("explorer delete → trash", (await world()).fs.nodes["f-budget"].trashed === true);
@@ -394,7 +394,7 @@ if (!only) {
   const navs = await page.evaluate(() => performance.getEntriesByType("navigation").length);
   for (const [app, before, after] of [
     ["mail", "your password expires today", "Invoice 4471 overdue"],
-    ["files", "Team budget 2027.txt", "Invoice 4471.txt"],
+    ["files", "Team budget 2027", "Invoice 4471"],
   ]) {
     await apply(withWindow(W1, app, app === "mail" ? null : { folderId: "documents" }));
     await settle(400);

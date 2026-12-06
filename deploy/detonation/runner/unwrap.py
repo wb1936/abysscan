@@ -18,7 +18,7 @@ import shutil
 import sys
 
 import unpack
-from runnerlib import finish, parse_args, run, tail
+from runnerlib import finish, open_regular, parse_args, run, tail
 
 SCRATCH = "/tmp/dt"
 UPX = "/usr/local/bin/upx"
@@ -50,8 +50,9 @@ def read_limited(path, limit):
     """The bytes of a regular file inside its work directory, or None when it is a link, special or over `limit`."""
     if os.path.islink(path) or not os.path.isfile(path) or os.path.getsize(path) > limit:
         return None
-    with open(path, "rb") as handle:
-        return handle.read()
+    with open_regular(path) as handle:
+        data = handle.read(limit + 1)
+    return data if len(data) <= limit else None
 
 
 def store_files(method, root, names, dest, max_entries, max_bytes, ratio_base=None, **fields):
@@ -74,9 +75,10 @@ def store_files(method, root, names, dest, max_entries, max_bytes, ratio_base=No
             out["stopped"] = "bytes"
         if out["stopped"]:
             break
-        data = read_limited(source, CHILD_BYTES * 8)
-        if data is None:
-            continue
+        data = read_limited(source, min(CHILD_BYTES * 8, max_bytes - total))
+        if data is None or len(data) != size:
+            out["stopped"] = "error"
+            break
         total += size
         out["entries"].append(unpack.store(dest, len(out["entries"]), name, data))
     return out
@@ -103,8 +105,11 @@ def unwrap_inno(path, dest, max_entries, max_bytes):
     if done["code"] != 0 and not names:
         return result("inno", stopped="error", detail=tail(done["stderr"] + done["stdout"]) or "innoextract could not read the installer",
                       innoVersion=version.group(1) if version else None)
-    return store_files("inno", work, names, dest, max_entries, max_bytes, ratio_base=max(os.path.getsize(path), 1),
-                       innoVersion=version.group(1) if version else None)
+    out = store_files("inno", work, names, dest, max_entries, max_bytes, ratio_base=max(os.path.getsize(path), 1),
+                      innoVersion=version.group(1) if version else None)
+    if done["code"] != 0 or done["timedOut"]:
+        out["stopped"] = out["stopped"] or "error"
+    return out
 
 
 def unwrap_seven_zip(path, dest, max_entries, max_bytes, label="7z"):
@@ -124,7 +129,11 @@ def unwrap_pyinstaller(path, dest, max_entries, max_bytes):
     names = [name for name in walk(extracted) if name.endswith(SCRIPT_SUFFIXES)]
     top = [name for name in names if "/" not in name and name not in entry_points]
     rest = [name for name in names if "/" in name]
-    return store_files("pyinstaller", extracted, [*entry_points, *top, *rest], dest, max_entries, max_bytes, inspectOnly=True, entryPoints=entry_points[:10])
+    out = store_files("pyinstaller", extracted, [*entry_points, *top, *rest], dest, max_entries, max_bytes,
+                      ratio_base=max(os.path.getsize(path), 1), inspectOnly=True, entryPoints=entry_points[:10])
+    if done["code"] != 0 or done["timedOut"]:
+        out["stopped"] = out["stopped"] or "error"
+    return out
 
 
 def unwrap_asar(path, dest, max_entries, max_bytes):
@@ -135,7 +144,7 @@ def unwrap_asar(path, dest, max_entries, max_bytes):
     names = walk(work)
     manifests = [name for name in names if name.endswith("package.json") and name.count("/") <= 1]
     scripts = [name for name in names if name.endswith(JS_SUFFIXES) and "node_modules/" not in name]
-    return store_files("asar", work, [*manifests, *scripts], dest, max_entries, max_bytes, inspectOnly=True)
+    return store_files("asar", work, [*manifests, *scripts], dest, max_entries, max_bytes, ratio_base=max(os.path.getsize(path), 1), inspectOnly=True)
 
 
 METHODS = {"upx": unwrap_upx, "inno": unwrap_inno, "pyinstaller": unwrap_pyinstaller, "asar": unwrap_asar}
@@ -144,6 +153,9 @@ METHODS = {"upx": unwrap_upx, "inno": unwrap_inno, "pyinstaller": unwrap_pyinsta
 def unwrap(method, path, dest, max_entries, max_bytes, label=None):
     """The unpack-shaped result of `method` on `path`; a tool that raises is an error result, never an exception."""
     try:
+        max_entries, max_bytes = unpack.clamp_budgets(max_entries, max_bytes)
+        if max_entries == 0 or max_bytes == 0:
+            return result(method, stopped="entries" if max_entries == 0 else "bytes", inspectOnly=method in ("pyinstaller", "asar"))
         if method in ("7z", "nsis", "sfx", "msi"):
             return unwrap_seven_zip(path, dest, max_entries, max_bytes, label or method)
         return METHODS[method](path, dest, max_entries, max_bytes)
@@ -156,7 +168,8 @@ def main():
     if args.method not in ("asar", "msi", "7z"):
         finish(args, started=False, exit_code=64)
     dest = unpack.destination()
-    out = unwrap(args.method, args.file, dest, int(args.max_entries or 50), int(args.max_bytes or 52428800), label=args.method)
+    max_entries, max_bytes = unpack.clamp_budgets(int(args.max_entries or 50), int(args.max_bytes or 52428800))
+    out = unwrap(args.method, args.file, dest, max_entries, max_bytes, label=args.method)
     finish(args, unpack=out)
 
 

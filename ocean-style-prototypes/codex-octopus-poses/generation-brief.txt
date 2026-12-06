@@ -1,0 +1,15 @@
+TASK: generate pose stills of ONE existing game character, the octopus in reference-octopus-sunlight.png, using the built-in Codex image generation tool (image_gen) with existing Codex ChatGPT authentication ONLY. No purchases, API keys, RetroDiffusion, other providers, web artwork or procedurally drawn substitutes. If image generation is unavailable or quota runs out, stop and report the exact error and which targets remain.
+
+WRITE ONLY under C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/codex-octopus-poses (plus normal native image staging). Do not edit anything else. No Git, goals, config, deployment or messaging. Never modify reference-octopus-sunlight.png.
+
+THE CHARACTER (must match the reference exactly; use the reference image as input for every generation): the same octopus seen from above, rounded teal-green mantle with darker teal shading, two small dark eyes near the mantle base, eight curling teal arms with cream/gold sucker dots along their edges, dark outline, crisp chunky retro pixel art, flat 2-3 step shading, about 16-24 colours, the same colours as the reference. Same proportions and same pixel size relative to the body. Exactly EIGHT arms in every image, all attached to the body. One octopus only, centred with generous margin, transparent background, no scenery, text, border, bubbles or shadow.
+
+TARGETS (save each original unchanged as <pose>.png; never overwrite, use <pose>-attempt-N.png for retries):
+1 swim: body tilted forward to the LEFT (head leading left), all eight arms trailing together behind it to the right like a jet-swimming octopus.
+2 reach: body as in the reference, two arms on the LEFT side stretched far out to the left, nearly straight, tips curled as if about to grab; the other six arms relaxed.
+3 carry: two LEFT arms curled together in front of the body to the lower left, holding a small white paper document (a page with a folded corner and grey text lines and a yellow label stripe). Other six arms relaxed. The paper is clearly held by the curled arm tips.
+4 pry: four arms stretched straight DOWN below the body, their tips gripping and pulling as if lifting something heavy beneath; the other four arms spread up and outward for leverage.
+5 type: two arms extended to the LEFT with their tips bent down and touching, as if tapping on a keyboard; the other six arms relaxed.
+6 wave: one arm on the RIGHT raised high and curled like waving hello; the other seven arms relaxed as in the reference.
+
+After EACH saved file, merge-append an entry to generation-report.json: pose, file, exact prompt, tool, native source path, references, dimensions, whether the background is truly transparent, sha256, and your inspection: arm count (count the tips one by one), pose correct, matches the reference style and colours. If an image fails (wrong arm count, wrong pose, off-style, extra animals, scenery), keep it as an attempt and retry up to two more times. Finish with the list of saved files, the best file per pose, any failures and remaining targets.

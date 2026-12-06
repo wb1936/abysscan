@@ -131,7 +131,7 @@ window.setActive = active => port.postMessage({ type: 'world-active', version: 3
   const a = await inspect(worldA);
   check('A: parent mode, world A applied (later revisions are accepted shell intents)', a.mode === 'parent' && a.revision >= worldA.revision, `rev ${a.revision}`);
   check('A: light theme and sunlight wallpaper', a.theme === 'light' && a.wallpaper.endsWith('depth-sunlight.svg'), `${a.theme} ${a.wallpaper}`);
-  check('A: all 21 canonical apps installed', a.installed.filter(id => !['launchpad', 'preview', 'quicktime'].includes(id)).length === 21, a.installed.join(','));
+  check('A: all 21 canonical apps installed', a.installed.filter(id => !['launchpad', 'preview', 'quicktime', 'oceanprogram'].includes(id)).length === 21, a.installed.join(','));
   check('A: windows follow the world', a.windows.join() === ['finder', 'mail'].join(), a.windows.join());
   check('A: mailbox follows the world', a.mail.join('|') === worldA.data.mail.messages.map(m => m.subject).join('|'), a.mail.join(' | '));
   const launcherA = await launcherText();
@@ -150,7 +150,7 @@ window.setActive = active => port.postMessage({ type: 'world-active', version: 3
   check('B: dark theme, purple accent, abyss wallpaper', b.theme === 'dark' && b.accent === 'purple' && b.wallpaper.endsWith('depth-abyss.svg'), `${b.theme} ${b.accent} ${b.wallpaper}`);
   check('B: user identity', b.user === 'Jordan Blake' && b.home === 'jordan', `${b.user} /Users/${b.home}`);
   const expectedNative = new Set(worldB.installed.map(app => ({ files: 'finder', browser: 'safari', mfa: 'authenticator', updates: 'softwareupdate', texteditor: 'textedit', media: 'music', store: 'appstore', taskmanager: 'activitymonitor', whiteboard: 'freeform' })[app] ?? app));
-  const unexpected = b.installed.filter(id => !expectedNative.has(id) && !['launchpad', 'preview'].includes(id));
+  const unexpected = b.installed.filter(id => !expectedNative.has(id) && !['launchpad', 'preview', 'oceanprogram'].includes(id));
   check('B: only the 16 enabled apps are installed', unexpected.length === 0 && [...expectedNative].every(id => b.installed.includes(id)), unexpected.join(',') || `${b.installed.length} native entries`);
   check('B: dock shows only enabled pins', b.dock.every(id => expectedNative.has(id) || id === 'launchpad' || id === 'downloads' || id === 'trash'), b.dock.join(','));
   check('B: mailbox swapped', b.mail.join('|') === worldB.data.mail.messages.map(m => m.subject).join('|'), b.mail.join(' | '));

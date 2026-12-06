@@ -6,15 +6,14 @@
 //   node tools/sandbox/run.mjs --all-kinds                    all 17 kinds
 //   node tools/sandbox/run.mjs --scenario mydoom-2004         one scenario (kind from the content files)
 //   node tools/sandbox/run.mjs --all-scenarios                the 60 scenarios
-//   node tools/sandbox/run.mjs --vultr-preflight              names of the Vultr gates that are not satisfied
-// Options: --mode docker|vultr|simulated (default docker)  --base-url http://127.0.0.1:4173  --token <events token>
+// Options: --mode docker|simulated (default docker)  --base-url http://127.0.0.1:4173  --token <events token>
 //          --run <id> (single runs)  --out <dir> (receipt directory)  --pace <ms>  --image <name>
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { DEFAULT_SANDBOX_IMAGE, runScenario, vultrGateReport } from '../../backend/sandbox/controller.mjs';
+import { DEFAULT_SANDBOX_IMAGE, runScenario } from '../../backend/sandbox/controller.mjs';
 import { ATTACK_KINDS } from '../../backend/sandbox/kinds.mjs';
 import { loadScenarioKinds } from '../../backend/sandbox/scenarios.mjs';
 
@@ -22,7 +21,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const { values } = parseArgs({
   options: {
     build: { type: 'boolean' }, kind: { type: 'string' }, 'all-kinds': { type: 'boolean' }, scenario: { type: 'string' },
-    'all-scenarios': { type: 'boolean' }, 'vultr-preflight': { type: 'boolean' }, mode: { type: 'string', default: 'docker' },
+    'all-scenarios': { type: 'boolean' }, mode: { type: 'string', default: 'docker' },
     'base-url': { type: 'string' }, token: { type: 'string' }, run: { type: 'string' }, out: { type: 'string' },
     pace: { type: 'string', default: '0' }, image: { type: 'string', default: DEFAULT_SANDBOX_IMAGE },
   },
@@ -31,12 +30,6 @@ const { values } = parseArgs({
 function fail(message) {
   console.error(message);
   process.exit(2);
-}
-
-if (values['vultr-preflight']) {
-  const report = vultrGateReport();
-  console.log(JSON.stringify(report, null, 2));
-  process.exit(report.ready ? 0 : 1);
 }
 
 if (values.build) {
@@ -62,7 +55,7 @@ if (values.scenario || values['all-scenarios']) {
   }
 }
 if (!jobs.length) {
-  if (!values.build) fail('Nothing to run. Pass --kind, --all-kinds, --scenario, --all-scenarios, --build or --vultr-preflight.');
+  if (!values.build) fail('Nothing to run. Pass --kind, --all-kinds, --scenario, --all-scenarios or --build.');
   process.exit(0);
 }
 if (values.run && jobs.length > 1) fail('--run applies to a single run.');

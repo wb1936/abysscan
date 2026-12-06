@@ -19,7 +19,7 @@ const cardOf = (html, id) => html.match(new RegExp(`<li class="card[^"]*" id="${
 test('every finding ID in data/creatures.json renders exactly one card', () => {
   const { creatures } = render(roster, fish, null);
   const ids = cardIds(creatures);
-  assert.equal(roster.creatures.length, 22);
+  assert.equal(roster.creatures.length, 23);
   assert.deepEqual(ids, roster.creatures.map((entry) => entry.findingId));
   assert.ok(ids.includes('other-harm'), 'the giant squid has a card');
 });
@@ -32,15 +32,16 @@ test('an undiscovered creature is a dark silhouette marked "Not yet found" and h
   assert.doesNotMatch(card, /Kraken/);
   assert.match(card, /Trench/);
   assert.match(card, /Has eaten 0 files/);
-  // The giant squid has no art at all: the letter tile stands in.
-  assert.match(cardOf(creatures, 'other-harm'), /class="sprite none dark"/);
+  // An entry with no art at all gets the letter tile.
+  const bare = { ...roster, creatures: roster.creatures.map((c) => (c.findingId === 'other-harm' ? { ...c, sprite: null, fallbackSprite: null } : c)) };
+  assert.match(cardOf(render(bare, fish, { schools: [], creatures: [] }).creatures, 'other-harm'), /class="sprite none dark"/);
 });
 
 test('a found creature shows sprite, name, finding, depth, family, why, protect and the eaten count', () => {
   const entry = roster.creatures.find((creature) => creature.findingId === 'steal-credentials');
   const { creatures } = render(roster, fish, { creatures: [{ findingId: 'steal-credentials', eaten: 42 }] });
   const card = cardOf(creatures, 'steal-credentials');
-  assert.match(card, /class="sprite" style="background-image:url\(\/ui\/abyss\/pixel\/creatures\/cookiecutter-midnight-spritesheet\.png\)"/);
+  assert.match(card, /class="sprite" data-pixel-bg="\/ui\/abyss\/pixel\/creatures\/cookiecutter-midnight-spritesheet\.png"/);
   for (const text of [entry.creature, entry.plainWords, entry.why, entry.protect, 'Midnight', 'Data access', 'Theft / surveillance']) {
     assert.ok(card.includes(text.replace(/'/g, '&#39;')), text);
   }
@@ -50,7 +51,8 @@ test('a found creature shows sprite, name, finding, depth, family, why, protect 
 });
 
 test('a creature without its own sprite uses the design fallback sprite', () => {
-  const { creatures } = render(roster, fish, { creatures: [{ findingId: 'keylog', eaten: 2 }] });
+  const bare = { ...roster, creatures: roster.creatures.map((c) => (c.findingId === 'keylog' ? { ...c, sprite: null } : c)) };
+  const { creatures } = render(bare, fish, { creatures: [{ findingId: 'keylog', eaten: 2 }] });
   assert.match(cardOf(creatures, 'keylog'), /cookiecutter-midnight-spritesheet\.png/);
 });
 
@@ -66,7 +68,7 @@ test('depths, fish and system sections list everything', () => {
   assert.deepEqual(cardIds(parts.fish), fish.fish.map((entry) => `fish-${entry.species}`));
   assert.match(cardOf(parts.fish, 'fish-pufferfish'), /School size: 15/);
   assert.match(cardOf(parts.fish, 'fish-pufferfish'), /\.zip \.rar \.7z \.iso \.img/);
-  assert.match(cardOf(parts.fish, 'fish-lionfish'), /data-stand-in/);
+  assert.match(cardOf(parts.fish, 'fish-lionfish'), /lionfish-swim\.png/);
   assert.deepEqual(cardIds(parts.system), ['octopus', 'giant-clam']);
   assert.match(cardOf(parts.system, 'octopus'), /The agent/);
   assert.match(cardOf(parts.system, 'giant-clam'), /giant-clam-spritesheet\.png/);
@@ -94,8 +96,8 @@ test('pages: pixel chrome, nav, keyboard and reduced motion', () => {
     assert.match(html, /<a class="pg-skip" href="#main">/, file);
     assert.match(html, /<main class="pg-main" id="main">/, file);
     assert.match(html, new RegExp(`<a href="${current}" aria-current="page">`), file);
-    for (const label of ['Upload', 'Bestiary', 'How it works']) assert.ok(html.includes(`>${label}</a>`), `${file} ${label}`);
-    assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org)/, `${file} loads nothing third-party`);
+    for (const label of ['Search', 'Bestiary', 'How it works']) assert.ok(html.includes(`>${label}</a>`), `${file} ${label}`);
+    assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org|abysscan\.com)/, `${file} loads nothing third-party`);
     assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/, `${file} has no inline script`);
   }
   const css = read('ui/bestiary/bestiary.css');
@@ -113,4 +115,45 @@ test('About page covers architecture, the four containment properties with their
   }
   assert.match(html, /not a guarantee/);
   assert.doesNotMatch(html, /\bSEV\d/);
+});
+
+// cardOf stops at the first </li>; a card with a fish list has more of them.
+const wholeCard = (html, id) => html.match(new RegExp(`<li class="card[^"]*" id="${id}"[\\s\\S]*?class="eaten"[^<]*</p></div></li>`))[0];
+
+test('a found creature lists the fish it ate: species, file type, depth reached and the day', () => {
+  const recent = [
+    { species: 'pufferfish', type: 'zip', depth: 'abyss', day: '2026-03-02' },
+    { species: 'coelacanth', type: null, depth: 'trench', day: '2026-03-01' },
+  ];
+  const card = wholeCard(render(roster, fish, { creatures: [{ findingId: 'persistence', eaten: 2, recent }] }).creatures, 'persistence');
+  assert.match(card, /<b>Fish it ate<\/b><\/p>/);
+  assert.match(card, /<li><span class="ate-fish">Pufferfish<\/span> <span class="ate-type">\.zip<\/span> sank to Abyss <time>2026-03-02<\/time><\/li>/);
+  assert.match(card, /<li><span class="ate-fish">Coelacanth<\/span> sank to Trench <time>2026-03-01<\/time><\/li>/, 'a withheld type shows the species only');
+  assert.match(card, /Has eaten 2 files/);
+  const more = wholeCard(render(roster, fish, { creatures: [{ findingId: 'persistence', eaten: 31, recent }] }).creatures, 'persistence');
+  assert.match(more, /Fish it ate<\/b> \(latest 2 of 31\)/);
+});
+
+test('historical illustrations are labelled separately from observed uploads', () => {
+  const page = render(roster, fish, {
+    schools: [{ species: 'barracuda', depth: 'sunlight', count: 2, observed: 1, examples: 1, known: ['Example file'] }],
+    creatures: [{ findingId: 'encrypt', eaten: 2, observed: 1, examples: 1, recent: [
+      { name: 'Historical example', species: 'barracuda', type: 'exe', depth: 'trench', base: true },
+      { species: 'coelacanth', type: null, depth: 'trench', day: '2026-10-31' },
+    ] }],
+  });
+  assert.match(wholeCard(page.creatures, 'encrypt'), /1 historical illustration · 1 observed upload/);
+  assert.match(wholeCard(page.creatures, 'encrypt'), /historical illustration; not a sandbox result/);
+  assert.match(page.fish, /School size: 2 · 1 observed upload · 1 historical illustration/);
+});
+
+test('a creature counted before the list existed shows the count only; the list is escaped and names nothing else', () => {
+  const old = wholeCard(render(roster, fish, { creatures: [{ findingId: 'persistence', eaten: 5 }] }).creatures, 'persistence');
+  assert.doesNotMatch(old, /Fish it ate|ate-list/);
+  assert.match(old, /Has eaten 5 files/);
+  const evil = [{ species: '<b>x</b>', type: '<img src=x>', depth: 'abyss<', day: '"><script>' }];
+  const card = wholeCard(render(roster, fish, { creatures: [{ findingId: 'persistence', eaten: 1, recent: evil }] }).creatures, 'persistence');
+  assert.doesNotMatch(card, /<img|<script|<b>x/);
+  const listing = card.match(/<ul class="ate-list">[\s\S]*?<\/ul>/)[0];
+  assert.doesNotMatch(listing, /name|sha|job|\bip\b/i);
 });

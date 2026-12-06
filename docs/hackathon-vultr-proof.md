@@ -2,6 +2,8 @@
 
 ## Status
 
+> **Superseded 2026-10-21.** The Detonation Ocean pipeline is live on Vultr with Serverless Inference; see [`SUBMISSION.md`](SUBMISSION.md) and [`USER-DECISIONS.md`](USER-DECISIONS.md). The text below describes the earlier OAuth-proof route (Pattern B) and is kept as history.
+
 **Offline implementation and tests only. Not deployed or live-verified.** No Vultr resources, public URL, inference request, or Retrodiffusion request were made. The Docker image was not built or run for this proof.
 
 The [official Vultr Agent Rush page](https://lablab.ai/ai-hackathons/vultr-hackathon) requires a public web application, a Vultr VM controller, agent inference through Vultr Serverless Inference, execution in a separate sandbox on Vultr, lifecycle cleanup, and a visible containment moment. The current code prepares only an initial bounded browser-run proof. It does **not** meet submission requirements by itself.

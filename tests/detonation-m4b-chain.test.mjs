@@ -79,11 +79,12 @@ test('an executable with Wine not approved: identify, emulate, static; the cover
   assert.ok(requests.every(request => request.wallClockMs === 30_000));
 });
 
-test('a child executable passes --from to every step and takes the extension of its type', async () => {
+test('a child executable passes --from and its source size to every step', async () => {
   const from = '/home/dana/Downloads/.unpacked/0/1.dat';
-  const { requests, go } = setup({ ctx: { itemIndex: 1, item: { from } } });
+  const size = 12_345;
+  const { requests, go } = setup({ ctx: { itemIndex: 1, item: { from, size } } });
   await go();
-  for (const request of requests) assert.deepEqual(request.command.slice(-2), ['--from', from], request.kind);
+  for (const request of requests) assert.deepEqual(request.command.slice(-4), ['--from', from, '--source-size', String(size)], request.kind);
 });
 
 test('AT-22: with Wine approved a program that writes a Run key and opens a window runs under Wine: persistence, screenshots, label "Ran under Wine"', async () => {
@@ -120,7 +121,8 @@ test('AT-24: a program that reads HKCU\\Software\\Wine gets the anti-analysis si
 });
 
 test('a Wine run that uses the whole time limit hands over to the emulator and leaves an incomplete item behind', async () => {
-  const slow = () => ({ ...runner('wine-builtin'), wine: { ...runner('wine-builtin').wine, timedOut: true, seconds: 12, limitSeconds: 12 } });
+  const builtin = runner('wine-builtin');
+  const slow = () => ({ ...builtin, kind: 'exe', wine: { ...builtin.wine, timedOut: true, seconds: 12, limitSeconds: 12 } });
   const { requests, go } = setup({ wineApproved: true, answers: { wine: slow } });
   const out = await go();
   assert.deepEqual(kindsOf(requests), ['identify', 'wine', 'exe', 'static']);
@@ -161,14 +163,20 @@ test('an installer innoextract cannot read: the unwrap step failed, the chain go
   assert.ok(verdictOf(out.evidence, out.path).signals.includes('incomplete'));
 });
 
-test('a .NET assembly is read statically only: Wine and the emulator are skipped and the item is incomplete (dotnet-static-only)', async () => {
-  const { requests, go } = setup({ wineApproved: true, answers: { identify: dotnetIdentify } });
+test('a .NET assembly is executed under Mono, not skipped: Wine stays out and the run names its engine', async () => {
+  const mono = { detonationRunner: 1, kind: 'exe', started: true, file: 'tmp/dt/sample.exe',
+    emulation: { entryPoints: [], instructions: 0, seconds: 1, timeoutSeconds: 25, maxInstructions: 0, failure: null,
+      mono: { engine: 'mono', exitCode: 0, stdout: 'gate http://198.51.100.7/c2/ping.aspx?id=7', stderr: '' } } };
+  const { requests, go } = setup({ wineApproved: true, answers: { identify: dotnetIdentify, exe: mono } });
   const out = await go();
-  assert.deepEqual(kindsOf(requests), ['identify', 'static']);
-  assert.deepEqual(stepsOf(out), [['unwrap', 'done'], ['wine', 'skipped'], ['emulate', 'skipped'], ['static', 'done']]);
+  assert.deepEqual(kindsOf(requests), ['identify', 'exe', 'static']);
+  assert.deepEqual(stepsOf(out), [['unwrap', 'done'], ['wine', 'skipped'], ['emulate', 'done'], ['static', 'done']]);
   assert.match(out.steps[1].detail, /needs Wine Mono, which is not installed/);
-  assert.ok(out.evidence.some(item => item.kind === 'emulation-stopped' && item.reason === 'dotnet-static-only'));
-  assert.equal(out.label, 'Inspected');
+  assert.match(out.steps[2].detail, /Executed under Mono; exit code 0/);
+  assert.ok(out.evidence.some(item => item.kind === 'identified' && item.tool === 'mono'));
+  assert.ok(out.evidence.some(item => item.kind === 'suspicious' && item.text === 'http://198.51.100.7/c2/ping.aspx?id=7'));
+  assert.equal(out.label, 'Ran under Mono');
+  assert.equal(out.path, 'mono');
 });
 
 test('nesting deeper than 3 levels: identify unwraps nothing and the step says so', async () => {
@@ -206,7 +214,8 @@ test('a batch file: the generic step first (its container is the traced one), th
   assert.equal(outOff.steps[1].detail, 'Wine: skipped (not approved)');
   assert.equal(off.context.detonation.runnable, false);
 
-  const on = setup({ wineApproved: true, typed: { detectedType: 'vbs', claimedExtension: 'vbs', path: 'wine' } });
+  const builtin = runner('wine-builtin');
+  const on = setup({ wineApproved: true, typed: { detectedType: 'vbs', claimedExtension: 'vbs', path: 'wine' }, answers: { wine: () => ({ ...builtin, kind: 'wsh' }) } });
   const outOn = await on.go();
   assert.deepEqual(on.requests.map(request => [request.role, request.kind]), [['detonate', 'generic'], ['wine', 'wine']]);
   assert.deepEqual(on.requests[1].command, ['--kind', 'wsh', '--file', '/in/sample', '--ext', 'vbs']);
@@ -257,6 +266,31 @@ test('AT-21 input: an unknown format gets the generic step and hands its first b
   assert.equal((await known.go()).parse, undefined, 'a known type needs no parser');
 });
 
+test('generic binwalk failure propagates stopped coverage and preserves other generic signals', async () => {
+  const recorded = runner('generic-text');
+  const answer = {
+    ...recorded,
+    generic: {
+      ...recorded.generic,
+      entropy: { ...recorded.generic.entropy, overall: 7.95, mean: 7.9, max: 7.99 },
+      binwalk: { ...recorded.generic.binwalk, ok: false },
+      strings: { ...recorded.generic.strings, interesting: ['powershell -enc AAAA'] },
+      yara: { ok: true, matches: [{ rule: 'SUSP_X' }], matchCount: 1 },
+    },
+  };
+  const { requests, go } = setup({
+    typed: { detectedType: 'unknown', claimedExtension: 'bin', path: 'inspect' },
+    answers: { generic: answer },
+  });
+  const out = await go();
+  assert.deepEqual(kindsOf(requests), ['generic']);
+  assert.deepEqual(stepsOf(out), [['generic', 'stopped']]);
+  assert.ok(out.evidence.some(item => item.reason === 'binwalk-failed'));
+  assert.ok(out.evidence.some(item => item.kind === 'obfuscation'));
+  assert.ok(out.evidence.some(item => item.kind === 'suspicious' && item.tool === 'strings'));
+  assert.ok(out.evidence.some(item => item.kind === 'suspicious' && item.tool === 'yara'));
+});
+
 test('a runner that prints nothing is a failed step and an incomplete item, not a clean file', async () => {
   const { go } = setup({ wineApproved: true, answers: { wine: '', exe: '', static: '' } });
   const out = await go();
@@ -266,14 +300,50 @@ test('a runner that prints nothing is a failed step and an incomplete item, not 
 });
 
 test('limits of a later step are reported by the chain; the first container\'s are left to parseTrace', async () => {
-  const exits = [{ code: 0, reason: 'time' }, { code: 137, reason: 'oom' }, { code: 0, reason: null }];
+  const exits = { identify: { code: 0, reason: 'time' }, wine: { code: 137, reason: 'oom' }, exe: { code: 0, reason: null }, static: { code: 0, reason: null } };
   const requests = [];
+  const answers = { identify: plainIdentify, wine: () => runner('wine-missing-dll'), exe: () => fixture('emulator', 'exe-inert'), static: () => runner('static-pe') };
   const chain = createChain({
     wineApproved: true,
-    run: async (ctx, role, spec) => ({ role, stdout: line(role === 'wine' ? runner('wine-builtin') : spec.command[0] === 'identify' ? plainIdentify() : runner('static-pe')), inspectJson: JSON.stringify([{ Id: ID }]), kind: spec.command?.[0] ?? role }),
-    receiptRecord: result => { requests.push(result.kind); return { role: result.role, exit: exits[requests.length - 1] }; },
+    run: async (ctx, role, spec) => {
+      const kind = role === 'wine' ? 'wine' : spec.command[0];
+      requests.push(kind);
+      assert.ok(answers[kind], `unexpected step: ${kind}`);
+      return { role, stdout: line(answers[kind]()), inspectJson: JSON.stringify([{ Id: ID }]), kind };
+    },
+    receiptRecord: result => ({ role: result.role, exit: exits[result.kind] }),
   });
   const context = { clock: () => new Date('2026-01-01T00:00:00Z'), caps: { detonate: 30_000 }, itemIndex: 0, typed: { detectedType: 'exe', claimedExtension: 'exe', path: 'wine', sizeTier: 'full' } };
   const out = await chain(context);
+  assert.deepEqual(requests, ['identify', 'wine', 'exe', 'static']);
   assert.deepEqual(out.evidence.filter(item => item.source === 'limits').map(item => item.kind), ['oom'], 'the first container (time) is not repeated here; the Wine container was killed for memory');
+});
+
+test('a host-reported Wine OOM or time limit stops coverage and triggers fallback despite a completed runner report', async () => {
+  for (const [reason, code] of [['oom', 137], ['time', 124]]) {
+    const requests = [];
+    const answers = { identify: plainIdentify, wine: () => runner('wine-effects'), exe: () => fixture('emulator', 'exe-inert'), static: () => runner('static-pe') };
+    const exits = { identify: { code: 0, reason: 'time' }, wine: { code, reason }, exe: { code: 0, reason: null }, static: { code: 0, reason: null } };
+    const chain = createChain({
+      wineApproved: true,
+      run: async (ctx, role, spec) => {
+        const kind = role === 'wine' ? 'wine' : spec.command[0];
+        requests.push(kind);
+        assert.ok(answers[kind], `unexpected step: ${kind}`);
+        return { role, stdout: line(answers[kind]()), inspectJson: JSON.stringify([{ Id: ID }]), kind };
+      },
+      receiptRecord: result => ({ role: result.role, exit: exits[result.kind] }),
+    });
+    const context = { clock: () => new Date('2026-01-01T00:00:00Z'), caps: { detonate: 30_000 }, itemIndex: 0, budget: { entries: 50, bytes: 50 * 1024 * 1024 }, typed: { detectedType: 'exe', claimedExtension: 'exe', path: 'wine', sizeTier: 'full' } };
+    const out = await chain(context);
+    assert.deepEqual(requests, ['identify', 'wine', 'exe', 'static']);
+    assert.deepEqual(stepsOf(out).slice(1, 3), [['wine', 'stopped'], ['emulate', 'done']]);
+    assert.ok(out.evidence.some(item => item.source === 'limits' && item.kind === reason));
+    const verdict = verdictOf(out.evidence, out.path);
+    assert.equal(verdict.depth, 'twilight');
+    assert.deepEqual(verdict.findings.map(finding => finding.id), ['persistence']);
+    const registryEvidence = out.evidence.map((item, index) => item.kind === 'key-added' ? `ev-${index + 1}` : null).filter(Boolean);
+    assert.ok(verdict.findings[0].evidenceIds.some(id => registryEvidence.includes(id)));
+    assert.equal(verdict.complete, false);
+  }
 });

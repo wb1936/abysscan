@@ -5,20 +5,24 @@ import { rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createChain } from './chain.mjs';
 import { RUNSC_LOG_ROOT, assertOpen, classifyExit, runContainer } from './containers.mjs';
-import { MAX_ENTRIES, MAX_UNPACKED_BYTES, mapRunnerLine, parseRunnerLine } from './runner-result.mjs';
+import { clampUnpackBudget, mapRunnerLine, parseRunnerLine } from './runner-result.mjs';
 import { parseTraceDir } from './trace.mjs';
 
 export { RUNSC_LOG_ROOT };
 // Runner kinds by detected type (deploy/detonation/runner/run.sh, the JOB_KIND argument). Scripts run for real, html, svg and pdf in
 // Chromium, Office files in LibreOffice, exe in Speakeasy, zip and eml are unpacked. Every other type stays unexecuted.
 const KIND_BY_TYPE = {
-  py: 'py', sh: 'sh', 'js-node': 'node', ps1: 'ps1', html: 'html', svg: 'svg', pdf: 'pdf', exe: 'exe', zip: 'zip', eml: 'eml',
-  docx: 'office', docm: 'office', xlsx: 'office', xlsm: 'office', doc: 'office', xls: 'office', pptx: 'office',
+  py: 'py', sh: 'sh', perl: 'perl', php: 'php', ruby: 'ruby', lua: 'lua', class: 'java', 'js-node': 'node', ps1: 'ps1', html: 'html', svg: 'svg', pdf: 'pdf', exe: 'exe',
+  zip: 'zip', eml: 'eml', elf: 'elf',
+  docx: 'office', docm: 'office', rtf: 'rtf', msg: 'msg', xlsx: 'office', xlsm: 'office', doc: 'office', xls: 'office', pptx: 'office',
+  // 7zz reads all of these, so they take the zip path: their entries become children and are typed and run in turn.
+  jar: 'zip', apk: 'zip', // both are zip containers: their classes and dex become children
+  '7z': 'zip', rar: 'zip', tar: 'zip', gz: 'zip', bz2: 'zip', xz: 'zip', zst: 'zip', lz4: 'zip',
+  cab: 'zip', iso: 'zip', deb: 'zip', rpm: 'zip', ar: 'zip', cpio: 'zip',
 };
-const EXTENSION_BY_KIND = { node: 'js' }; // every other kind's extension is its name; Office uses the detected type
-const CONTAINER_KINDS = new Set(['zip', 'eml']); // unpacked even when the upload is in the static size tier
+const EXTENSION_BY_KIND = { node: 'js', perl: 'pl', php: 'php', ruby: 'rb', lua: 'lua', java: 'class', rtf: 'rtf', msg: 'msg', elf: 'bin' }; // every other kind's extension is its name; Office uses the detected type
+const CONTAINER_KINDS = new Set(['zip', 'eml', 'rtf', 'msg']); // unpacked even when the upload is in the static size tier
 const BROWSER_KINDS = new Set(['html', 'svg', 'pdf']);
-const NATIVE_KINDS = new Set(['py', 'sh', 'node']); // their runner line carries nothing but the exit code
 const UNPACK_STDOUT_BYTES = 4 * 1024 * 1024; // up to 50 entries with 32 KB of head each, as base64
 const COLLECT_WALL_MS = 7_000; // under the 10 s collecting stage cap, which also covers the trace parse
 const ANALYSE_WALL_MS = 30_000; // SPEC 5.1: 30 s run per analysing attempt
@@ -40,25 +44,26 @@ const secretValues = env => Object.entries(env).filter(([name, value]) => SECRET
 
 /**
  * The harness prints {"artifacts": {"<name>": "<base64>"}} as the last line of stdout (deploy/detonation/analyse/harness.py).
- * Returns `{name: Buffer}` for allowlisted names, 8 MB in total; an absent, cut or malformed line gives `{}`.
+ * Returns `{artifacts, overQuota}` for allowlisted names within the remaining job quota. An over-quota result fails the attempt.
  */
-function parseArtifacts(stdout) {
+function parseArtifacts(stdout, budget = MAX_ARTIFACT_BYTES) {
   let listed;
   try {
     listed = JSON.parse(stdout.trimEnd().split('\n').at(-1)).artifacts;
   } catch {
-    return {};
+    return { artifacts: {}, overQuota: false };
   }
   const artifacts = {};
   let total = 0;
   for (const [name, text] of Object.entries(listed && typeof listed === 'object' ? listed : {})) {
     if (!ARTIFACT_RE.test(name) || typeof text !== 'string' || !BASE64_RE.test(text)) continue;
+    if (text.length > Math.ceil(Math.min(MAX_ARTIFACT_BYTES, budget) * 4 / 3) + 4) return { artifacts: {}, overQuota: true };
     const data = Buffer.from(text, 'base64');
-    if (total + data.length > MAX_ARTIFACT_BYTES) continue;
+    if (total + data.length > Math.min(MAX_ARTIFACT_BYTES, budget)) return { artifacts: {}, overQuota: true };
     artifacts[name] = data;
     total += data.length;
   }
-  return artifacts;
+  return { artifacts, overQuota: false };
 }
 
 /** The receipt record of one finished container: the isolation facts plus Docker's exit classification (6.4 Limits). */
@@ -73,9 +78,13 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
   const imageOf = role => env[`DETONATION_${role.toUpperCase()}_IMAGE`] || `detonation-ocean/${role}`;
   const wineApproved = env.DETONATION_WINE_RUNC === 'true'; // docs/SPEC.md 6.6: the Wine step runs on runc and only when the operator has approved it
   // A stage can outlive its job's guard (a timeout or the whole-job cap); once ctx.signal aborts the job is being torn down and no container may start.
-  const run = (ctx, role, spec) => {
+  const run = (ctx, role, { attempt, wallClockMs, command, outputCapBytes, parserSample } = {}) => {
     assertOpen(ctx.signal);
-    return runContainer({ docker: ctx.docker, jobId: ctx.jobId, role, image: imageOf(role), jobDir: ctx.jobDir, itemIndex: ctx.itemIndex, secrets, signal: ctx.signal, ...spec });
+    if (role === 'wine' && !wineApproved) throw new Error('Wine execution requires explicit approval.');
+    return runContainer({
+      docker: ctx.docker, jobId: ctx.jobId, role, image: imageOf(role), jobDir: ctx.jobDir, itemIndex: ctx.itemIndex, secrets, signal: ctx.signal,
+      wineApproved, timeLeftMs: ctx.timeLeftMs, attempt, wallClockMs, command, outputCapBytes, parserSample,
+    });
   };
 
   let detonateChain;
@@ -100,17 +109,19 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
       // A child's file is stored without its name, so the runner is told the extension to give its copy; the root keeps the default.
       if (kind === 'office' || (kind && ctx.item?.from)) command.push('--ext', kind === 'office' ? ctx.typed.detectedType : EXTENSION_BY_KIND[kind] ?? kind);
       if (BROWSER_KINDS.has(kind)) command.push('--canary', ctx.canaryToken);
-      if (kind && ctx.item?.from) command.push('--from', ctx.item.from);
-      if (CONTAINER_KINDS.has(kind)) command.push('--max-entries', String(ctx.budget?.entries ?? MAX_ENTRIES), '--max-bytes', String(ctx.budget?.bytes ?? MAX_UNPACKED_BYTES));
+      if (kind && ctx.item?.from) command.push('--from', ctx.item.from, '--source-size', String(ctx.item.size));
+      const budget = clampUnpackBudget(ctx.budget);
+      if (CONTAINER_KINDS.has(kind)) command.push('--max-entries', String(budget.entries), '--max-bytes', String(budget.bytes));
       const result = await run(ctx, 'detonate', { wallClockMs: ctx.caps.detonate, command, ...(CONTAINER_KINDS.has(kind) ? { outputCapBytes: UNPACK_STDOUT_BYTES } : {}) });
       const record = receiptRecord(result);
       ctx.detonation = { id: JSON.parse(result.inspectJson)[0].Id, record, runnable: true, kind };
       const at = ctx.clock().toISOString();
-      const line = parseRunnerLine(result.stdout);
-      const mapped = mapRunnerLine(kind, line, { at, sampleUrl: `file://${ctx.item?.from ? '/tmp/dt' : '/home/dana/Downloads'}/sample.${kind}` });
+      const parsedLine = parseRunnerLine(result.stdout);
+      const line = parsedLine?.kind === kind && parsedLine.started === true && !result.truncated ? parsedLine : null;
+      const mapped = mapRunnerLine(kind, line, { at, budget, itemIndex: ctx.itemIndex ?? 0, depth: ctx.unwrapDepthExceeded ? 4 : undefined, sampleUrl: `file://${ctx.item?.from ? '/tmp/dt' : '/home/dana/Downloads'}/sample.${kind}` });
       // A tool that printed nothing and was not stopped by the time or memory cap did not finish: the run is incomplete.
-      const silent = !line && !NATIVE_KINDS.has(kind) && record.exit.reason === null;
-      const evidence = [...mapped.evidence, ...(silent ? [{ source: 'static', kind: 'emulation-stopped', detail: 'The runner printed no result.', at, reason: 'runner-no-result' }] : [])];
+      const silent = !line && record.exit.reason === null;
+      const evidence = [...mapped.evidence, ...(silent ? [{ source: 'static', kind: 'emulation-stopped', detail: 'The runner printed no valid result.', at, reason: 'runner-no-result' }] : [])];
       return { containers: [record], evidence, coverage: mapped.steps, children: mapped.children };
     },
 
@@ -121,6 +132,8 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
      */
     async parseTrace(ctx) {
       assertOpen(ctx.signal);
+      // A missing primary record leaves no default trace to parse; the controller still calls overridden root trace stages.
+      if (ctx.detonation == null) return [];
       const { id, record, runnable } = ctx.detonation;
       if (!CONTAINER_ID.test(id)) throw new Error('The detonate container id is not a 64-hex id.');
       const dir = join(runscLogRoot, id);
@@ -151,7 +164,7 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
       ctx.diff = diff;
       const at = ctx.clock().toISOString();
       const evidence = diff.items.map((item, index) => ({ ...item, id: `ev-diff-${index + 1}`, at }));
-      if (!ctx.detonation.runnable && ctx.typed.path !== 'inspect') {
+      if (!ctx.detonation?.runnable && ctx.typed.path !== 'inspect') {
         evidence.push({ source: 'identify', kind: 'unsupported-type', detail: 'This type is not run in this build; it is inspected only.', at, detectedType: ctx.typed.detectedType });
       }
       if (diff.truncated) evidence.push({ source: 'diff', kind: 'emulation-stopped', reason: 'diff-truncated', detail: 'The file diff was cut.', at });
@@ -174,10 +187,14 @@ export function createStages({ env = process.env, runscLogRoot = RUNSC_LOG_ROOT 
       counters.analyse += 1;
       const result = await run(ctx, 'analyse', { attempt: counters.analyse, wallClockMs: ANALYSE_WALL_MS, outputCapBytes: ARTIFACT_STDOUT_BYTES, command: [], parserSample: ctx.parser?.file });
       ctx.containers.push(receiptRecord(result));
+      const budget = Number.isSafeInteger(ctx.artifactBudgetBytes) ? Math.max(0, Math.min(MAX_ARTIFACT_BYTES, ctx.artifactBudgetBytes)) : MAX_ARTIFACT_BYTES;
+      const parsed = parseArtifacts(result.stdout, budget);
+      const rejected = parsed.overQuota || result.truncated;
       return {
-        exitCode: result.timedOut ? 124 : result.code,
-        stderr: result.timedOut ? `${result.stderr}\nThe script ran longer than 30 seconds.` : result.stderr,
-        artifacts: result.timedOut ? {} : parseArtifacts(result.stdout),
+        exitCode: result.timedOut ? 124 : rejected ? 1 : result.code,
+        stderr: result.timedOut ? `${result.stderr}\nThe script ran longer than 30 seconds.`
+          : rejected ? `${result.stderr}\nAnalysis artifacts exceeded the remaining job quota or container output was truncated.` : result.stderr,
+        artifacts: result.timedOut || rejected ? {} : parsed.artifacts,
       };
     },
   };

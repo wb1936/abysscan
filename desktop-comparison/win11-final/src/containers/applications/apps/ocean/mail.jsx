@@ -130,7 +130,7 @@ const Reader = ({ world, msg, onReply, onNotice }) => {
           <div className="ml-attachments">
             {attachments.map((n, i) =>
               n && !n.trashed ? (
-                <div key={n.id} className="ml-attach" data-attachment={n.id} onClick={() => (sceneChoice(world, "mail", msg.id, "download"), openNode(world, n) || onNotice("No installed app can open this file."))} title={shownName(n, world)}>
+                <div key={n.id} className="ml-attach" data-attachment={n.id} data-ocean-key={"file:" + n.id} data-ocean-label={"The attachment “" + n.name + "”"} onClick={() => (sceneChoice(world, "mail", msg.id, "download"), openNode(world, n) || onNotice("No installed app can open this file."))} title={shownName(n, world)}>
                   <img src={fileIconSrc(n)} width={32} height={32} alt="" className="ml-attach-icon" />
                   <div className="oc-col">
                     <span className="oc-ellipsis">{shownName(n, world)}</span>
@@ -148,7 +148,7 @@ const Reader = ({ world, msg, onReply, onNotice }) => {
         ) : null}
         <div className="ml-text">{msg.body}</div>
         {msg.link ? (
-          <div className="ml-link" onClick={() => followLink(world, msg, onNotice)}>
+          <div className="ml-link" data-ocean-key={"link:" + msg.id} data-ocean-label={"The link in “" + msg.subject + "”"} onClick={() => followLink(world, msg, onNotice)}>
             <Fa i="faLink" /> {linkText}
           </div>
         ) : null}
@@ -263,6 +263,8 @@ export const MailApp = ({ win }) => {
               <div
                 key={m.id}
                 className="oc-list-item ml-item"
+                data-ocean-key={"mail:" + m.id}
+                data-ocean-label={"The email “" + m.subject + "”"}
                 data-active={m.id === selected}
                 data-unread={!m.read}
                 draggable

@@ -5,10 +5,10 @@
 set -euo pipefail
 
 DOCKER_VERSION="${DOCKER_VERSION:-5:29.8.2-1~ubuntu.24.04~noble}"
-RUNSC_VERSION="${RUNSC_VERSION:-20260928.0}"
+RUNSC_VERSION="${RUNSC_VERSION:-20261123.0}"
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-daemon_json="$here/../vultr-vm/daemon.json"
+daemon_json="$here/../vm/daemon.json"
 
 [ "$(id -u)" -eq 0 ] || { echo "run as root" >&2; exit 1; }
 [ -r /etc/os-release ] && . /etc/os-release
@@ -43,7 +43,7 @@ echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/gvisor-archive-keyring.gpg] ht
   "runsc=$RUNSC_VERSION"
 apt-mark hold docker-ce docker-ce-cli runsc >/dev/null
 
-# Runtimes `runsc` and `runsc-trace`; same file as the Vultr VM.
+# Runtimes `runsc` and `runsc-trace`; same file as the cloud VM.
 install -d -m 0755 /etc/docker /var/log/runsc
 if ! cmp -s "$daemon_json" /etc/docker/daemon.json 2>/dev/null; then
   install -m 0644 "$daemon_json" /etc/docker/daemon.json

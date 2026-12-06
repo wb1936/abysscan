@@ -7,9 +7,11 @@ const SELECTION_PATH = 'data/ocean-selection.json';
 const ANIMATION_ROOT = 'ocean-style-prototypes/retrodiffusion-creature-animation';
 const EVOLUTION_ROOT = 'ocean-style-prototypes/codex-creature-depth-evolution';
 const DEPTH_COLOR_ROOT = `${EVOLUTION_ROOT}/depth-colors`;
+const LIT_ROOT = 'ocean-style-prototypes/lit-ocean'; // lit copies served to the desktops (tools/build-lit-ocean-sprites.py)
 const MAX_MANIFEST_BYTES = 512 * 1024;
 const MAX_ANIMATION_BYTES = 1024 * 1024;
 const MAX_COLOR_MANIFEST_BYTES = 2 * 1024 * 1024;
+const MAX_LIT_MANIFEST_BYTES = 256 * 1024;
 const MAX_MORPHOLOGY_BYTES = 512 * 1024;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex');
@@ -107,6 +109,17 @@ function readVerifiedMorphology(root, relativePath, expectedSha256, id, size = 2
 
 // 30 depth-colour variants (6 forms x 5 depths) built from 18 shared morphology sources.
 // Every output and its source are hash- and RGBA-checked; routes are /ocean-morphology/{form}/{depth}.png.
+// Lit copies of the animations and depth-colour images. Each entry names the pipeline original it was lit from
+// (source_sha256), so the chain back to the original is still checked.
+function readLitManifest(root) {
+  const manifest = readJson(root, `${LIT_ROOT}/lit-manifest.json`, MAX_LIT_MANIFEST_BYTES);
+  if (manifest.schema !== 'lit-ocean-v1' || !Array.isArray(manifest.creatures) || !Array.isArray(manifest.morphology)) {
+    throw new Error('ocean_profile_lit_manifest_rejected');
+  }
+  const byName = list => new Map(list.map(item => [item.name, item]));
+  return { creatures: byName(manifest.creatures), morphology: byName(manifest.morphology) };
+}
+
 function loadMorphologyVariants(root) {
   const manifest = readJson(root, `${DEPTH_COLOR_ROOT}/depth-color-manifest.json`, MAX_COLOR_MANIFEST_BYTES);
   if (manifest.schema !== 'evolution-depth-colors-v1' || manifest.status !== 'candidate' ||
@@ -128,6 +141,7 @@ function loadMorphologyVariants(root) {
   }
   const variants = new Map();
   const assets = new Map();
+  const lit = readLitManifest(root).morphology;
   for (const item of manifest.variants) {
     const id = `${item.form}/${item.depth}`;
     const stage = MORPHOLOGY_STAGE_BY_DEPTH[item.depth];
@@ -140,7 +154,9 @@ function loadMorphologyVariants(root) {
     }
     readVerifiedMorphology(root, `${DEPTH_COLOR_ROOT}/${source.file}`, source.sha256, `${id} source`, 128);
     readVerifiedMorphology(root, `${DEPTH_COLOR_ROOT}/${item.file}`, item.sha256, `${id} 128`, 128);
-    const verified = readVerifiedMorphology(root, `${DEPTH_COLOR_ROOT}/${item.display_file}`, item.display_sha256, id);
+    const litItem = lit.get(item.display_file.replace(/\.png$/, ''));
+    if (!litItem || litItem.source_sha256 !== item.display_sha256) throw new Error(`ocean_profile_lit_morphology_rejected: ${id}`);
+    const verified = readVerifiedMorphology(root, `${LIT_ROOT}/${litItem.file}`, litItem.sha256, id);
     const url = `/ocean-morphology/${item.form}/${item.depth}.png`;
     variants.set(id, { url, ...verified, status: item.status });
     assets.set(url, verified);
@@ -166,6 +182,7 @@ export function loadOceanProfiles(root) {
   const depths = new Map(taxonomy.depths.map(depth => [depth.id, depth]));
   if (DEPTH_IDS.some(id => !depths.has(id))) throw new Error('ocean_profile_depths_rejected');
   const morphology = loadMorphologyVariants(root);
+  const litCreatures = readLitManifest(root).creatures;
 
   const selection = loadOceanSelection(root);
   const scenarios = Object.freeze(selection.map(entry => {
@@ -194,20 +211,23 @@ export function loadOceanProfiles(root) {
     for (const depthId of DEPTH_IDS) {
       const id = `${family.asset}-${depthId}`;
       const derivative = derivatives.get(id);
-      const relative = `${ANIMATION_ROOT}/animations/${family.asset}-${depthId}-256.gif`;
       if (!derivative || derivative.family !== family.asset || derivative.depth !== depthId ||
           derivative.file !== `animations/${family.asset}-${depthId}-256.gif` ||
           typeof derivative.display_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(derivative.display_sha256)) {
         throw new Error(`ocean_profile_animation_rejected: ${id}`);
       }
-      const full = join(root, relative);
+      const lit = litCreatures.get(id);
+      if (!lit || lit.source_sha256 !== derivative.display_sha256 || lit.frames !== derivative.frames) {
+        throw new Error(`ocean_profile_lit_animation_rejected: ${id}`);
+      }
+      const full = join(root, LIT_ROOT, lit.file);
       const stat = lstatSync(full);
       if (!stat.isFile() || stat.isSymbolicLink() || stat.size < 10 || stat.size > MAX_ANIMATION_BYTES) {
         throw new Error(`ocean_profile_animation_rejected: ${id}`);
       }
       const bytes = readFileSync(full);
       const sha256 = createHash('sha256').update(bytes).digest('hex');
-      if (sha256 !== derivative.display_sha256) throw new Error(`ocean_profile_animation_hash_mismatch: ${id}`);
+      if (sha256 !== lit.sha256) throw new Error(`ocean_profile_animation_hash_mismatch: ${id}`);
 
       const assetUrl = `/ocean-creatures/${family.asset}/${depthId}.gif`;
       assets.set(assetUrl, { bytes, sha256 });

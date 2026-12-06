@@ -93,14 +93,99 @@ test('static pdf: pdfid names above zero become exploit-indicator items (Twiligh
   assert.deepEqual(mapPdf(fixture('static/pdf-pdfid-failed').static, { at: AT }).map(item => [item.kind, item.reason]), [['emulation-stopped', 'pdfid-failed']]);
 });
 
+test('static pdf: a tool error fails coverage and completeness without discarding valid indicators', () => {
+  const good = fixture('static/pdf-open-action-js');
+  const partial = mapRunnerLine('pdf', { ...good, static: { ...good.static, errors: ['pdfid failed', 'pdf-parser failed'] } }, { at: AT, sampleUrl });
+  assert.ok(partial.evidence.some(item => item.kind === 'exploit-indicator' && item.indicator === 'pdf /JS'));
+  assert.deepEqual(partial.evidence.filter(item => item.kind === 'emulation-stopped').map(item => item.reason), ['pdf-static-failed']);
+  assert.equal(partial.steps.find(item => item.step === 'static').status, 'failed');
+  assert.match(partial.steps.find(item => item.step === 'static').detail, /PDF static tool returned an error/);
+  assert.ok(!JSON.stringify(partial.evidence).includes('pdf-parser failed'));
+  assert.equal(verdictOf(partial.evidence).complete, false);
+
+  const empty = mapRunnerLine('pdf', { ...fixture('browser/pdf-text'), static: fixture('static/pdf-pdfid-failed').static }, { at: AT, sampleUrl });
+  assert.deepEqual(empty.evidence.filter(item => item.kind === 'emulation-stopped').map(item => item.reason), ['pdfid-failed']);
+  assert.equal(empty.steps.find(item => item.step === 'static').status, 'failed');
+});
+
+test('a run that the sandbox could not start is stopped, not done: exit 126 and 127 mean a missing loader or interpreter', () => {
+  const line = extra => ({ detonationRunner: 1, kind: 'elf', started: true, file: 'Downloads/sample.bin', ...extra });
+  const ok = mapRunnerLine('elf', line({ exitCode: 0 }), { at: AT });
+  assert.deepEqual(ok.steps.map(step => [step.step, step.status]), [['run', 'done']]);
+  const missing = mapRunnerLine('elf', line({ exitCode: 127 }), { at: AT });
+  assert.deepEqual(missing.steps.map(step => [step.step, step.status]), [['run', 'failed']]);
+  assert.deepEqual(missing.evidence.filter(item => item.kind === 'emulation-stopped').map(item => item.reason), ['run-failed']);
+  assert.deepEqual(mapRunnerLine('elf', line({ exitCode: 126 }), { at: AT }).evidence.map(item => item.reason), ['run-failed']);
+});
+
+test('a program that dies on a signal ran, but the run did not finish: exit 128+n is stopped as run-crashed, not a clean run', () => {
+  const line = extra => ({ detonationRunner: 1, kind: 'elf', started: true, file: 'Downloads/sample.bin', ...extra });
+  const crashed = mapRunnerLine('elf', line({ exitCode: 139 }), { at: AT });
+  assert.deepEqual(crashed.steps.map(step => [step.step, step.status]), [['run', 'failed']]);
+  assert.deepEqual(crashed.evidence.map(item => [item.kind, item.reason]), [['emulation-stopped', 'run-crashed']]);
+  assert.match(crashed.evidence[0].detail, /SIGSEGV/);
+  assert.deepEqual(mapRunnerLine('elf', line({ exitCode: 137 }), { at: AT }).evidence.map(item => item.reason), ['run-crashed']);
+  // A normal non-zero exit is still a completed run: the sample's own exit status is its behaviour, not the runner's failure.
+  const tidy = mapRunnerLine('elf', line({ exitCode: 1 }), { at: AT });
+  assert.deepEqual(tidy.evidence, []);
+  assert.deepEqual(tidy.steps.map(step => [step.step, step.status]), [['run', 'done']]);
+});
+
 test('static ps1: encoding gives obfuscation, hidden flags give hidden-command, a download cradle gives suspicious; a plain script gives nothing', () => {
   assert.deepEqual(mapPs1(fixture('static/ps1-hello').static, { at: AT }), []);
   const items = mapPs1(fixture('static/ps1-obfuscated').static, { at: AT });
   assert.deepEqual(kinds(items), ['obfuscation', 'obfuscation', 'hidden-command', 'suspicious']);
   assert.deepEqual(items[2], { source: 'static', kind: 'hidden-command', detail: 'PowerShell uses a hidden window flag.', at: AT, tool: 'powershell', commandPreview: 'powershell -w hidden -nop' });
   assert.deepEqual(verdictOf(items).signals, ['hidden-commands', 'obfuscated', 'other-suspicious']);
+  // A flag without the blob on the same line is still an encoded command: the payload is usually in a variable.
+  assert.deepEqual(kinds(mapPs1({ hits: [{ id: 'encoded-command-flag', count: 1, preview: '-EncodedCommand $encoded' }, { id: 'base64-blob', count: 1, preview: 'AAAA' }] }, { at: AT })), ['obfuscation', 'obfuscation']);
   assert.deepEqual(mapPs1({ hits: [{ id: 'invoke-expression', count: 1 }, { id: 'unknown-id' }, 5, null] }, { at: AT }), []);
-  assert.deepEqual(mapPs1(undefined, { at: AT }), []);
+  assert.deepEqual(mapPs1(undefined, { at: AT }).map(item => [item.kind, item.reason]), [['emulation-stopped', 'ps1-static-failed']]);
+});
+
+test('static ps1 truncation keeps prefix indicators and stops only static coverage', () => {
+  const staticReport = { hits: [{ id: 'char-join', count: 1, preview: '$([char] 65)' }], truncated: true };
+  const items = mapPs1(staticReport, { at: AT });
+  assert.deepEqual(kinds(items), ['obfuscation', 'emulation-stopped']);
+  assert.equal(items[1].reason, 'ps1-static-truncated');
+  const mapped = mapRunnerLine('ps1', { exitCode: 0, static: staticReport }, { at: AT, sampleUrl });
+  assert.deepEqual(mapped.steps.map(({ step, status }) => [step, status]), [['static', 'stopped'], ['run', 'done']]);
+  assert.equal(mapped.steps[0].detail, 'The PowerShell static scan reached its byte cap; prefix indicators are retained.');
+  const verdict = verdictOf(mapped.evidence);
+  assert.equal(verdict.complete, false);
+  assert.ok(verdict.signals.includes('incomplete'));
+  assert.ok(verdict.signals.includes('obfuscated'));
+});
+
+test('static ps1: inherited object names are not pattern IDs', () => {
+  const inheritedIds = ['constructor', 'toString', 'hasOwnProperty', '__proto__'];
+  for (const id of inheritedIds) assert.deepEqual(mapPs1({ hits: [{ id, count: 1, preview: 'candidate' }] }, { at: AT }), [], id);
+  const known = fixture('static/ps1-obfuscated').static;
+  const withUnknown = { ...known, hits: [...known.hits, ...inheritedIds.map(id => ({ id, count: 1, preview: 'candidate' }))] };
+  assert.deepEqual(mapPs1(withUnknown, { at: AT }), mapPs1(known, { at: AT }));
+});
+
+test('static ps1: char-join and execution-policy-bypass remain valid pattern IDs', () => {
+  const items = mapPs1({ hits: [
+    { id: 'char-join', count: 1, preview: '$([char] 65)' },
+    { id: 'execution-policy-bypass', count: 1, preview: 'pwsh -ep bypass' },
+  ] }, { at: AT });
+  assert.deepEqual(items.map(({ kind, technique, commandPreview }) => [kind, technique ?? commandPreview]), [
+    ['obfuscation', 'character-code string building'], ['hidden-command', 'pwsh -ep bypass'],
+  ]);
+});
+
+test('Office static failure remains incomplete even if LibreOffice opened the document', () => {
+  const mapped = mapRunnerLine('office', { office: {
+    olevba: { ok: false, macroCount: 1, analysis: [{ type: 'AutoExec', keyword: 'AutoOpen' }] },
+    libreoffice: { opened: true, timedOut: false },
+  } }, { at: AT, sampleUrl });
+  assert.deepEqual(mapped.steps.map(item => [item.step, item.status]), [['static', 'failed'], ['run', 'done']]);
+  assert.ok(mapped.evidence.some(item => item.kind === 'exploit-indicator' && item.indicator === 'vba auto-exec AutoOpen'));
+  assert.ok(mapped.evidence.some(item => item.reason === 'olevba-failed'));
+  const verdict = verdictOf(mapped.evidence, 'run');
+  assert.equal(verdict.complete, false);
+  assert.ok(verdict.signals.includes('incomplete'));
 });
 
 test('static office: an auto-exec macro is an exploit-indicator, suspicious keywords and IOCs are suspicious, hex strings are obfuscation', () => {
@@ -118,7 +203,7 @@ test('static office: olevba that failed and a LibreOffice that did not open the 
   assert.deepEqual(items.map(item => [item.kind, item.reason]), [['emulation-stopped', 'olevba-failed'], ['emulation-stopped', 'libreoffice-timeout']]);
   assert.equal(verdictOf(items).complete, false);
   assert.deepEqual(mapOffice({ olevba: { ok: true }, libreoffice: { opened: false, timedOut: false } }, { at: AT }).map(item => item.reason), ['libreoffice-failed']);
-  assert.deepEqual(mapOffice(null, { at: AT }).map(item => item.reason), ['libreoffice-failed']);
+  assert.deepEqual(mapOffice(null, { at: AT }).map(item => item.reason), ['olevba-failed', 'libreoffice-failed']);
 });
 
 test('emulator: one api-call item per API name with count; a program that returns normally gives no stop and no finding', () => {
@@ -152,9 +237,23 @@ test('emulator: API calls, files, registry and network of a Run-key program reac
   assert.deepEqual([stop.kind, stop.reason], ['emulation-stopped', 'emulator-error ntdll.NtQuerySystemInformation']);
   assert.deepEqual(emulationCoverage(emulation), { status: 'stopped', detail: 'Stopped at ntdll.NtQuerySystemInformation after 1204551 instructions.' });
   const verdict = verdictOf(items, 'emulate');
-  assert.equal(verdict.depth, 'abyss');
+  assert.equal(verdict.depth, 'twilight');
   assert.deepEqual(verdict.findings.map(finding => finding.id).sort(), ['defence-tamper', 'keylog', 'persistence', 'steal-credentials']);
   assert.ok(verdict.signals.includes('incomplete') && verdict.signals.includes('unknown-hosts'));
+});
+
+test('mono: a fatal runtime exception is a stopped run named after the exception; a clean run says done', () => {
+  const envelope = mono => ({ entryPoints: [], instructions: 0, seconds: 1, timeoutSeconds: 25, maxInstructions: 0, failure: null, mono });
+  const missing = envelope({ engine: 'mono', exitCode: 1, stdout: '', stderr: 'Unhandled Exception: System.IO.FileNotFoundException: Could not load file or assembly Microsoft.VisualBasic' });
+  const stopped = mapEmulation(missing, { at: AT }).filter(item => item.kind === 'emulation-stopped');
+  assert.deepEqual(stopped.map(item => item.reason), ['mono-failed']);
+  assert.match(stopped[0].detail, /System[.]IO[.]FileNotFoundException/);
+  assert.equal(emulationCoverage(missing).status, 'stopped');
+  const clean = envelope({ engine: 'mono', exitCode: 0, stdout: 'done', stderr: '' });
+  assert.deepEqual(mapEmulation(clean, { at: AT }).map(item => item.kind), ['identified']);
+  assert.deepEqual(emulationCoverage(clean), { status: 'done', detail: 'Executed under Mono; exit code 0.' });
+  const killed = envelope({ engine: 'mono', exitCode: null, stopped: 'killed after 25 s', stdout: '', stderr: '' });
+  assert.equal(emulationCoverage(killed).status, 'stopped');
 });
 
 test('emulator: a run that used its whole time limit or could not load the file is emulation-stopped; junk is empty', () => {
@@ -176,8 +275,9 @@ test('unpack: entries are kept with a decoded head; a path outside ~/Downloads/.
   assert.deepEqual([two.evidence, two.stopped], [[], null]);
   const hostile = mapUnpack(fixture('unpack/zip-hostile-entries').unpack, { at: AT });
   assert.deepEqual(hostile.children.map(child => child.name), ['ok.txt']);
-  assert.deepEqual(mapUnpack({ entries: 'x' }, { at: AT }).children, []);
-  assert.deepEqual(mapUnpack(null, { at: AT }), { children: [], evidence: [], stopped: null });
+  const invalid = { children: [], stopped: 'error', evidence: [{ source: 'static', kind: 'emulation-stopped', detail: 'Unpacking stopped: an unreadable archive or invalid runner result.', at: AT, reason: 'unpack-error' }] };
+  assert.deepEqual(mapUnpack({ entries: 'x' }, { at: AT }), invalid);
+  assert.deepEqual(mapUnpack(null, { at: AT }), invalid);
 });
 
 test('unpack: a cap that stopped unpacking is an emulation-stopped item with an unpack-<cap> reason; an email link that hides its target is a phishing indicator', () => {
@@ -185,7 +285,7 @@ test('unpack: a cap that stopped unpacking is an emulation-stopped item with an 
   assert.deepEqual(ratio.evidence.map(item => [item.kind, item.reason]), [['emulation-stopped', 'unpack-ratio']]);
   assert.equal(ratio.children.length, 1);
   assert.deepEqual(mapUnpack(fixture('unpack/zip-unreadable').unpack, { at: AT }).evidence.map(item => item.reason), ['unpack-error']);
-  assert.deepEqual(mapUnpack({ stopped: 'surprise' }, { at: AT }).evidence.map(item => item.reason), ['unpack-limit']);
+  assert.deepEqual(mapUnpack({ entries: [], stopped: 'surprise' }, { at: AT }).evidence.map(item => item.reason), ['unpack-limit']);
   const eml = mapUnpack(fixture('unpack/eml-link-and-attachment').unpack, { at: AT });
   assert.deepEqual(eml.evidence.map(item => [item.kind, item.indicator]), [['phishing-indicator', 'link text differs from target host']]);
   assert.equal(eml.children.length, 1);
@@ -193,7 +293,7 @@ test('unpack: a cap that stopped unpacking is an emulation-stopped item with an 
     { href: 'http://203.0.113.5/login', text: 'Sign in' }, { href: 'http://xn--pple-43d.example/', text: 'Sign in' },
     { href: 'http://shop.example/cart', text: 'shop.example' }, { href: 'https://same.example/a', text: 'https://same.example/' }, { href: 'http://x.example/', text: 'Click here' },
   ];
-  assert.deepEqual(mapUnpack({ links }, { at: AT }).evidence.map(item => item.indicator), ['link to an address or punycode host', 'link to an address or punycode host']);
+  assert.deepEqual(mapUnpack({ entries: [], links }, { at: AT }).evidence.map(item => item.indicator), ['link to an address or punycode host', 'link to an address or punycode host']);
 });
 
 test('coverage steps: each runner kind reports what it did and where it stopped', () => {
@@ -201,6 +301,7 @@ test('coverage steps: each runner kind reports what it did and where it stopped'
   assert.deepEqual(step('browser/plain-html', 'html'), [{ step: 'run', status: 'done', detail: 'Rendered in headless Chromium with no network; screenshots taken.' }]);
   assert.deepEqual(step('browser/harness-timeout', 'html'), [{ step: 'run', status: 'stopped', detail: 'The browser stopped before the page finished.' }]);
   assert.deepEqual(step('static/pdf-open-action-js', 'pdf').map(item => item.step), ['static', 'run']);
+  assert.equal(step('static/pdf-open-action-js', 'pdf')[0].status, 'done');
   assert.match(step('static/pdf-open-action-js', 'pdf')[0].detail, /found 3 exploit indicator/);
   assert.match(step('static/pdf-open-action-js', 'pdf')[1].detail, /not rendered/);
   assert.deepEqual(step('static/ps1-obfuscated', 'ps1').map(item => [item.step, item.status]), [['static', 'done'], ['run', 'done']]);
@@ -213,6 +314,49 @@ test('coverage steps: each runner kind reports what it did and where it stopped'
   assert.deepEqual(mapRunnerLine('exe', null, { at: AT, sampleUrl }).steps, [{ step: 'emulate', status: 'failed', detail: 'The runner printed no result.' }]);
   assert.deepEqual(mapRunnerLine('zip', null, { at: AT, sampleUrl }).steps.map(item => item.step), ['unwrap']);
   assert.deepEqual(mapRunnerLine('inspect', {}, { at: AT, sampleUrl }), { evidence: [], steps: [], children: [] });
+});
+
+test('script runner exit metadata must be a safe integer or coverage is incomplete', () => {
+  const invalid = [
+    ['missing', undefined, false], ['null', null, true], ['string', '0', true], ['boolean', true, true], ['fractional', 1.5, true], ['infinite', Infinity, true],
+  ];
+  for (const kind of ['py', 'sh', 'node', 'ps1']) {
+    for (const [label, exitCode, includeExitCode] of invalid) {
+      const line = kind === 'ps1' ? { static: fixture('static/ps1-hello').static } : {};
+      if (includeExitCode) line.exitCode = exitCode;
+      const mapped = mapRunnerLine(kind, line, { at: AT, sampleUrl });
+      const run = mapped.steps.find(item => item.step === 'run');
+      assert.equal(run.status, 'failed', `${kind} ${label}`);
+      assert.match(run.detail, /missing or malformed exit code/, `${kind} ${label}`);
+      assert.ok(mapped.evidence.some(item => item.kind === 'emulation-stopped' && item.reason === 'runner-invalid-result'), `${kind} ${label}`);
+      const verdict = verdictOf(mapped.evidence);
+      assert.equal(verdict.complete, false, `${kind} ${label}`);
+      assert.ok(verdict.signals.includes('incomplete'), `${kind} ${label}`);
+    }
+  }
+});
+
+test('script runner integer exits zero and nonzero preserve completed run coverage', () => {
+  for (const kind of ['py', 'sh', 'node', 'ps1']) {
+    for (const exitCode of [0, 3]) {
+      const line = kind === 'ps1' ? { exitCode, static: fixture('static/ps1-hello').static } : { exitCode };
+      const run = mapRunnerLine(kind, line, { at: AT, sampleUrl }).steps.find(item => item.step === 'run');
+      const what = kind === 'ps1' ? 'PowerShell 7 ran the script' : 'The script ran';
+      assert.deepEqual(run, { step: 'run', status: 'done', detail: `${what}; exit code ${exitCode}.` });
+    }
+  }
+});
+
+test('invalid PowerShell exit metadata preserves valid static indicators', () => {
+  const staticReport = fixture('static/ps1-obfuscated').static;
+  const indicators = mapPs1(staticReport, { at: AT });
+  const mapped = mapRunnerLine('ps1', { exitCode: null, static: staticReport }, { at: AT, sampleUrl });
+  assert.deepEqual(mapped.evidence.slice(0, indicators.length), indicators);
+  assert.equal(mapped.evidence.at(-1).reason, 'runner-invalid-result');
+  assert.deepEqual(mapped.steps.map(item => [item.step, item.status]), [['static', 'done'], ['run', 'failed']]);
+  const verdict = verdictOf(mapped.evidence);
+  assert.ok(verdict.complete === false && verdict.signals.includes('incomplete'));
+  assert.ok(verdict.signals.includes('obfuscated'));
 });
 
 test('the recorded exe fixture has nothing the rule engine reads: Sunlight when emulated, and the recorded PDF and office lines add no static evidence', () => {

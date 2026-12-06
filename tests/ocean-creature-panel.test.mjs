@@ -24,6 +24,8 @@ test('every base fish with a scene, and every creature behaviour, plays as valid
     assert.ok(fish, run);
     const patches = fishPatches(fish);
     await publish(run, patches, { hub }); // checked against the world model, patch by patch
+    // A quest (a scene with `story`, QUESTS.md) opens on its story card instead of the illustration banner.
+    if (fish.scene && /^story$/m.test(sceneSource(fish.scene))) continue;
     const first = patches[0].notifications.history.find(note => note.title.endsWith(': an illustration'));
     assert.equal(first?.title, `${fish.name}: an illustration`, run);
     if (!fish.scene) assert.match(first.body, /Not a recording of a real run/, run);
@@ -34,7 +36,8 @@ test('every base fish with a scene, and every creature behaviour, plays as valid
 
 test('a run id that names no fish is refused', () => {
   const base = loadBase();
-  assert.equal(fishOfRun(`fish-${base.find(fish => fish.noDesktop).ref}`, base), null, 'a fish with no desktop has no run');
+  // A synthetic entry: every real base fish now has a scene, but a fish with no desktop must still have no run.
+  assert.equal(fishOfRun('fish-b0', [{ name: 'A fish with no desktop', noDesktop: 'a reason' }]), null, 'a fish with no desktop has no run');
   for (const run of ['fish-b999', 'fish-f-made-up-exe', 'fish-f-encrypt-EXE', 'fish-s-abyss-exe', 'fish-x', 'fish-b1x']) assert.equal(fishOfRun(run, base), null, run);
   const server = read('server.mjs');
   assert.match(server, /if \(run\.startsWith\('fish-'\) && !desktopEvents\.has\(run\)\) \{\n\s+const fish = fishOfRun\(run, oceanBase\);\n\s+if \(!fish\) \{\n\s+sendJson\(response, 404/);
@@ -64,7 +67,7 @@ test('the panel offers the desktop only where the server serves it, and writes t
 
 test('every base fish has a desktop scene that compiles, or says why it has none', () => {
   const base = loadBase();
-  assert.equal(base.filter(fish => fish.scene).length, 59, "59 of 60 base fish have a scene (Jerusalem is DOS-only)");
+  assert.equal(base.filter(fish => fish.scene).length, 60, 'all 60 base fish have a scene');
   for (const fish of base) {
     if (!fish.scene) { assert.ok(fish.noDesktop && fish.noDesktop !== 'No desktop scene yet.', `${fish.name}: needs a scene or a reason`); continue; }
     const { os, patches } = compileScene(sceneSource(fish.scene), fish, fish.scene);
@@ -74,6 +77,48 @@ test('every base fish has a desktop scene that compiles, or says why it has none
     const end = patches.reduce((world, patch) => Model.createWorld(world, patch), sceneStartWorld());
     assert.ok(end.windows.length || end.sys.wallpaperUrl || Object.values(end.fs.nodes).some(node => node?.encrypted || node?.trashed), `${fish.name}: shows nothing`);
   }
+});
+
+test('Jerusalem is a safe, clearly labelled DOS replay with virtual size growth and deletion', () => {
+  const fish = loadBase().find(entry => entry.name === 'Jerusalem');
+  assert.ok(fish);
+  assert.equal(fish.scene, 'jerusalem');
+  assert.equal(fish.noDesktop, undefined);
+  const source = sceneSource(fish.scene);
+  const compiled = compileScene(source, fish, fish.scene);
+  const { guide, world } = compiled;
+  assert.equal(compiled.os, 'windows');
+  assert.deepEqual(compiled.warnings, []);
+  assert.match(guide.about, /scripted replay/i);
+  assert.match(guide.about, /No DOS program runs/i);
+  assert.match(guide.about, /Windows 11 and macOS cannot run DOS programs/i);
+  assert.match(guide.about, /Recycle Bin or Trash/i);
+  assert.ok(source.includes(String.raw`C:\LAB\LABCHECK.EXE`), 'the DOS path is only shown as replay text');
+  assert.doesNotMatch(source, /^dialog /m);
+  assert.deepEqual(world.dialogs ?? [], [], 'no modern OS dialog is shown');
+  assert.deepEqual(world.data.processes ?? [], [], 'no host process is simulated');
+  assert.deepEqual(world.data.startup ?? [], [], 'no startup entry is added');
+  assert.ok(Object.values(world.data.views ?? {}).length > 0);
+  assert.ok(Object.values(world.data.views ?? {}).every(view => view.layout === 'console'), 'only scripted DOS console views are used');
+  assert.ok(Object.values(world.data.views ?? {}).every(view => view.app === 'DOS replay'), 'macOS labels the window as a replay, not Terminal');
+  assert.ok(!world.windows.some(window => window.app === 'terminal'), 'the host terminal is never opened');
+
+  const snapshots = new Map();
+  let state = guide.setup ? Model.createWorld(sceneStartWorld(), guide.setup) : sceneStartWorld();
+  for (const step of guide.steps) {
+    state = Model.createWorld(state, step.patch);
+    snapshots.set(step.title, state);
+  }
+  const labcheckAt = title => Object.values(snapshots.get(title)?.fs?.nodes ?? {})
+    .find(node => node.kind === 'file' && node.name === 'LABCHECK.EXE');
+  assert.equal(labcheckAt('The directory: note the size')?.size, 14336, 'the clean program size is shown first');
+  assert.equal(labcheckAt('The directory: the size has changed')?.size, 16384, 'the virtual file grows after the disk tool runs');
+  assert.equal(labcheckAt('The directory: the size has changed')?.trashed, false);
+  const deletion = labcheckAt('Friday: a program run is deleted');
+  assert.equal(deletion?.size, 16384);
+  assert.equal(deletion?.trashed, true, 'the Friday-13 replay moves the virtual file to the bin');
+  const deletionStep = guide.steps.find(step => step.title === 'Friday: a program run is deleted');
+  assert.match(deletionStep?.text ?? '', /Recycle Bin.*Trash.*not be recoverable/i);
 });
 
 test('scene scripts: errors name the line, and nothing outside the fictional world gets through', () => {
@@ -146,4 +191,21 @@ test('Windows opens a document in the WordPad view, the Windows idiom of TextEdi
   const notepad = read('desktop-comparison/win11-final/src/containers/applications/apps/notepad.jsx');
   assert.match(notepad, /const DOCUMENT = \/\\.\(docx\?\|docm\|rtf\|odt\)\$\/i;/);
   assert.match(notepad, /- WordPad/);
+});
+
+test('an uploaded fish plays a written scene for its file type and its creature: named steps, a lesson, the guide follows the trainee', () => {
+  const types = ['exe', 'any', 'docm', 'xlsm', 'pdf', 'js-wsh', 'ps1', 'zip', 'dmg', 'macho', 'scr', 'jpeg'];
+  const runs = [...FINDING_IDS.flatMap(id => types.map(type => `fish-f-${id}-${type}`)), ...types.flatMap(type => [`fish-s-sunlight-${type}`, `fish-s-twilight-${type}`])];
+  for (const run of runs) {
+    const fish = fishOfRun(run, []);
+    assert.ok(fish, run);
+    const guide = fishGuide(fish);
+    assert.ok(guide.steps.length >= 2 && guide.lesson, `${run}: steps and a lesson`);
+    assert.ok(guide.steps.every(step => step.title && !/^Step \d+$/.test(step.title) && step.text && step.look), `${run}: every step is named and explained`);
+  }
+  assert.deepEqual(fishOfRun('fish-f-steal-credentials-js-wsh', []), { name: 'An uploaded file', type: 'js-wsh', findingId: 'steal-credentials' }, 'hyphens in both parts');
+  const macro = fishGuide(fishOfRun('fish-f-encrypt-docm', []));
+  assert.deepEqual(macro.steps.slice(1, 3).map(step => step.when?.kind), ['run', 'run'], 'opening the document and Enable Content are followed');
+  assert.match(macro.steps[0].next.windows, /Double-click/);
+  assert.equal(fishGuide(fishOfRun('fish-f-spread-dmg', [])).os, 'macos');
 });

@@ -1,0 +1,11 @@
+RETRY RUN for 7 targets of brief-b-octopus.txt (read it first: every rule there applies, including the solid magenta background and EXACTLY EIGHT arms). Earlier attempts failed because the moving arm barely changed. This time the change must be BIG and obvious at a glance, while every other arm and the mantle stay exactly as in refs/octopus-reference-on-magenta.png.
+
+For the "mid" targets also attach the accepted end pose named below: draw the moving arm EXACTLY half way between the rest pose and that end pose.
+Targets:
+5 reach1-up-mid   [+ end pose codex/reach1-up-far.png]: the top arm half way to its end pose: clearly longer than at rest, about 1.5x, tip starting to uncurl.
+7 reach1-downleft-mid [+ end pose codex/reach1-downleft-far.png]: the lower-left arm half way to its end pose, clearly longer than at rest.
+9 reach1-down-mid [+ end pose codex/reach1-down-far.png]: the bottom arm half way to its end pose, clearly longer than at rest.
+12 dip1-mid [+ end pose codex/reach1-down-far.png]: the bottom-centre arm straight down, about 1.7x its rest length, tip still curled.
+13 dip1-far: the bottom-centre arm straight down and VERY long: it reaches the bottom edge of the image (make the octopus a little smaller if needed, but keep the mantle where it is relative to the other arms), tip curled into a small hook.
+14 type1 [+ refs/octopus-type-attempt-1.png]: the middle-left arm bends at an elbow halfway along and points its tip DOWN onto an imaginary key below-left, the tip flattened and pressed; clearly a tapping finger, not a reach.
+15 guide1: the lower-left arm sweeps far out to the lower left and then curls back underneath the body, forming a big open C-shaped cradle below-left, as if pushing something down. Clearly different from rest.

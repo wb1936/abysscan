@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fish normal maps: flat vs mapped</title>
+<style>
+  body { margin: 0; background: #14181d; color: #cfd8e3; font: 13px system-ui, sans-serif; }
+  header { padding: 10px 16px; }
+  header b { color: #fff; }
+  #wrap { position: relative; margin: 0 auto; }
+  canvas { display: block; image-rendering: pixelated; }
+  .lbl { position: absolute; font-size: 11px; color: #8fa3b8; text-align: center; pointer-events: none; }
+  .lbl.name { color: #dbe7f3; }
+</style>
+<header>
+  <b>Same fish, same moving light.</b> Left: no normal map (flat surface). Right: with the Sprite Fusion normal map.
+  Move the mouse to steer the light; otherwise it orbits. Frame animates (14-frame swim sheet).
+</header>
+<div id="wrap"><canvas id="c"></canvas></div>
+<script>
+'use strict';
+const S = 3, CELL = 64 * S, COLS = 4, PAD = 14, LBL = 18;
+const params = new URLSearchParams(location.search);
+const fixedT = params.has('t') ? +params.get('t') : null;
+const frameFixed = params.has('frame') ? +params.get('frame') : null;
+const ROOT = '../../ui/abyss/pixel/';
+
+const wrap = document.getElementById('wrap'), cv = document.getElementById('c');
+const gl = cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
+
+const VS = `attribute vec2 p; uniform vec4 r; uniform vec2 res; varying vec2 uv;
+void main(){ uv = p; vec2 px = r.xy + p * r.zw; gl_Position = vec4(px.x/res.x*2.-1., 1.-px.y/res.y*2., 0., 1.); }`;
+const FS = `precision highp float; varying vec2 uv;
+uniform sampler2D col, nrm; uniform float frame, mapped; uniform vec3 light; uniform vec4 r;
+void main(){
+  vec2 t = vec2((uv.x + frame) / 14., uv.y);
+  vec4 c = texture2D(col, t);
+  if (c.a < .5) discard;
+  vec3 n = vec3(0., 0., 1.);
+  if (mapped > .5) { vec3 m = texture2D(nrm, t).rgb * 2. - 1.; n = normalize(vec3(m.x, -m.y, m.z)); } // OpenGL green is up; screen y is down
+  vec2 px = r.xy + uv * r.zw;
+  vec3 d = vec3(light.xy - px, light.z);
+  float dist = length(d);
+  float lam = max(dot(n, d / dist), 0.);
+  float atten = 1.2 / (1. + dist * dist / 40000.);
+  gl_FragColor = vec4(c.rgb * (.28 + 1.35 * lam * atten), 1.);
+}`;
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0, 1,0, 0,1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(prog, n);
+
+const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(src); i.src = src; });
+const tex = (img) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); // normals are data, not sRGB
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+
+(async () => {
+  const fish = (await (await fetch('../../data/fish.json')).json()).fish;
+  const items = [];
+  for (const f of fish) {
+    const base = f.sprite.split('/').pop().replace('.png', '');
+    items.push({ name: f.species, color: tex(await load(ROOT + 'fish/' + base + '.png')), normal: tex(await load(ROOT + 'normals/fish/' + base + '.png')) });
+  }
+  const rows = Math.ceil(items.length / COLS), pairW = CELL * 2 + PAD * 2, cellH = CELL + LBL * 2 + PAD;
+  cv.width = COLS * pairW; cv.height = rows * cellH; wrap.style.width = cv.width + 'px';
+  gl.viewport(0, 0, cv.width, cv.height);
+  items.forEach((it, i) => {
+    it.x = (i % COLS) * pairW; it.y = Math.floor(i / COLS) * cellH + LBL;
+    const mk = (txt, x, y, w, cls) => { const d = document.createElement('div'); d.className = 'lbl ' + cls; d.textContent = txt; Object.assign(d.style, { left: x + 'px', top: y + 'px', width: w + 'px' }); wrap.appendChild(d); };
+    mk(it.name, it.x, it.y - LBL, pairW - PAD, 'name');
+    mk('no map', it.x, it.y + CELL + 2, CELL, ''); mk('normal map', it.x + CELL + PAD, it.y + CELL + 2, CELL, '');
+  });
+  let mouse = null;
+  cv.addEventListener('mousemove', e => { const b = cv.getBoundingClientRect(); mouse = [e.clientX - b.left, e.clientY - b.top]; });
+  cv.addEventListener('mouseleave', () => { mouse = null; });
+
+  function draw(now) {
+    const t = fixedT ?? now / 1000;
+    const frame = frameFixed ?? Math.floor(now / 100) % 14;
+    gl.clearColor(.078, .094, .114, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(U('res'), cv.width, cv.height); gl.uniform1f(U('frame'), frame);
+    gl.uniform1i(U('col'), 0); gl.uniform1i(U('nrm'), 1);
+    for (const it of items) {
+      for (const mapped of [0, 1]) {
+        const x = it.x + mapped * (CELL + PAD), y = it.y;
+        const lx = mouse ? mouse[0] : x + CELL / 2 + Math.cos(t * 1.1) * CELL * .75;
+        const ly = mouse ? mouse[1] : y + CELL / 2 + Math.sin(t * 1.1) * CELL * .5 - CELL * .15;
+        gl.uniform3f(U('light'), lx, ly, 70);
+        gl.uniform4f(U('r'), x, y, CELL, CELL); gl.uniform1f(U('mapped'), mapped);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, it.color);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, it.normal);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+    }
+    if (fixedT === null || frameFixed === null) requestAnimationFrame(draw);
+    document.title = 'ready';
+  }
+  requestAnimationFrame(draw);
+})().catch(e => { document.body.append('Error: ' + e); });
+</script>

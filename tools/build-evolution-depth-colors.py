@@ -83,6 +83,15 @@ def sha_file(path):
     return sha_bytes(Path(path).read_bytes())
 
 
+def pinned_input_matches(evo, rel, pin):
+    raw = (evo / rel).read_bytes()
+    if sha_bytes(raw) == pin:
+        return True
+    # Git normalizes these originally CRLF-pinned JSON manifests to LF in fresh checkouts.
+    return (rel in ("variant-manifest.json", "revisions/squid-kraken-v1/app-preview-manifest.json")
+            and b"\r\n" not in raw and sha_bytes(raw.replace(b"\n", b"\r\n")) == pin)
+
+
 def hex_to_rgb(value):
     value = value.lstrip("#")
     return tuple(int(value[i : i + 2], 16) for i in (0, 2, 4))
@@ -437,7 +446,7 @@ def compute(evo=EVO):
     """Build every source and variant in memory from the pinned inputs."""
     profiles, neutral = load_profiles(evo)
     for rel, pin in INPUT_PINS.items():
-        if sha_file(evo / rel) != pin:
+        if not pinned_input_matches(evo, rel, pin):
             raise RuntimeError(f"Input changed: {rel}")
     neutral_rgb = [hex_to_rgb(neutral[n]) for n in NEUTRALS]
     sources, variants = {}, {}
@@ -733,7 +742,7 @@ def check_disk(result, outdir, evo=EVO, legacy=LEGACY):
     record(checks, "all entries candidate, qvl pending, no approved/final wording", all(e["status"] == "candidate" for e in manifest["sources"] + manifest["variants"]) and all(v["qvl"] == "pending" for v in manifest["variants"]) and not re.search(r"approved|final", manifest_text, re.I))
     originals = [sha_file(evo / s["origin_file"]) == s["origin_sha256"] for s in manifest["sources"]]
     record(checks, "18 original source hashes unchanged", all(originals), sum(originals))
-    pinned = [sha_file(evo / rel) == pin for rel, pin in INPUT_PINS.items()]
+    pinned = [pinned_input_matches(evo, rel, pin) for rel, pin in INPUT_PINS.items()]
     legacy_doc = json.loads((legacy / "depth-variants.json").read_text(encoding="utf-8"))
     legacy_ok = [sha_file(legacy / v[f]) == v[h] for v in legacy_doc["variants"] for f, h in (("file", "sha256"), ("display_file", "display_sha256"))]
     record(checks, "legacy depth-variants (60 files) and pinned inputs unchanged", all(pinned) and all(legacy_ok) and len(legacy_ok) == 60, {"legacy": sum(legacy_ok), "pins": sum(pinned)})

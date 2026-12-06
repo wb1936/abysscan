@@ -26,8 +26,7 @@ export function oceanRevision() {
 }
 
 export async function createLocalOceanServer() {
-  for (const key of Object.keys(process.env)) if (key.startsWith('VULTR_')) delete process.env[key];
-  process.env.VULTR_SANDBOX_MODE = 'local';
+  for (const key of Object.keys(process.env)) if (key.startsWith('INFERENCE_')) delete process.env[key];
   const revision = oceanRevision();
   const { createAppServer } = await import(pathToFileURL(join(root, 'server.mjs')).href);
   const server = createAppServer({

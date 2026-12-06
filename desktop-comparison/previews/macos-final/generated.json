@@ -214,6 +214,18 @@
       "expected": 1
     },
     {
+      "description": "mail: the reader shows the whole sender name and address (it wraps; a cut address hides the lookalike domain)",
+      "expected": 1
+    },
+    {
+      "description": "mail: the sender address breaks anywhere instead of truncating",
+      "expected": 1
+    },
+    {
+      "description": "Safari: cue training favourites by their scene ID",
+      "expected": 1
+    },
+    {
       "description": "Safari: the start page hides an empty Favorites section (the world has no web pages)",
       "expected": 1
     },
@@ -314,6 +326,10 @@
       "expected": 1
     },
     {
+      "description": "lock screen: expose the existing login action as a native button",
+      "expected": 1
+    },
+    {
       "description": "replay: an encrypted file shows a padlock badge on its icon",
       "expected": 1
     },
@@ -342,6 +358,10 @@
       "expected": 1
     },
     {
+      "description": "quest guide: highlight Safari’s new-tab button for the homepage step",
+      "expected": 1
+    },
+    {
       "description": "replay: a new Safari tab opens the world homepage",
       "expected": 1
     },
@@ -361,8 +381,8 @@
   "files": [
     {
       "file": "assets/macos-final.js",
-      "bytes": 2431798,
-      "sha256": "9d5e6e6b7be93dbabb3a1c988a367aa6ebf2df5fdc02b4dbb5fa33701aa4bc6f"
+      "bytes": 2431831,
+      "sha256": "68fb6e8136975148a313ecf18b6aec2e5188cb05f6c03213589d4820c22748c0"
     },
     {
       "file": "index.html",
@@ -376,13 +396,13 @@
     },
     {
       "file": "world-model.js",
-      "bytes": 118404,
-      "sha256": "380750481c47424d99171670bdf87fef055280ca597ee1c88ca11a244a32c579"
+      "bytes": 149374,
+      "sha256": "6e9289d831b3d5c1812c8ccb363262764f88f1125fbe6f8d6e82eabfe0b3a0cd"
     },
     {
       "file": "program-ui.js",
-      "bytes": 58069,
-      "sha256": "895c70d84a51898d961011be7aa987020a387ac74383975b1ed64ffcbb805880"
+      "bytes": 97719,
+      "sha256": "7c3933c77e550379d857e81a172d2967d0a4ec0b266e1060228bc0d45f9f3f54"
     },
     {
       "file": "assets/index-BqrKPhU7.css",

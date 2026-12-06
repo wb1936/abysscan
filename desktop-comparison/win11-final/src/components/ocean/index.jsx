@@ -42,6 +42,8 @@ export const Banners = () => {
           key={n.id}
           className="oceanToast acrylic"
           data-testid="toast"
+          data-ocean-key={"notification:" + n.id}
+          data-ocean-label={"The notification “" + n.title + "”"}
           onClick={() => (openNotification(n), emit({ kind: "notify-dismiss", id: n.id }))}
         >
           <div className="toastHead">

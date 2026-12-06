@@ -71,6 +71,25 @@ const applyOverlays = (next, prev) => {
     store.dispatch({ type: o.quick ? "PANETOGG" : "PANEHIDE" });
 };
 
+// The quest overlay (program-ui.js mountOverlay): what an ocean key is on this screen. Most keys are on the elements
+// themselves (data-ocean-key in the apps); these are the ones found here.
+let overlay = null;
+const questOverlay = () =>
+  (overlay =
+    overlay ||
+    window.OceanProgramUI.mountOverlay(document, {
+      emit,
+      locate: (key) => {
+        const [kind, ref] = [key.slice(0, key.indexOf(":") < 0 ? key.length : key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
+        if (kind == "app") return document.querySelector(`[data-testid="task-${ref}"]`);
+        if (kind == "file") return document.querySelector(`.fx-item[data-node="${ref}"], [data-node="${ref}"]`);
+        if (kind == "net") return document.querySelector("[data-testid=tray-quick]");
+        if (kind == "view")
+          return [...document.querySelectorAll('[data-ocean-view]')].find((el) => el.dataset.oceanView == ref) || null;
+        return null;
+      },
+    }));
+
 function apply(next, prev = world) {
   if (!next || next.v !== VERSION || !store) return;
   applying = true;
@@ -82,6 +101,7 @@ function apply(next, prev = world) {
     store.dispatch({ type: "OCEAN_WORLD_APPLY", world: next });
     if (lookChanged) store.dispatch({ type: "SETTLOAD", payload: settingFromWorld(next) });
     applyOverlays(next, prev);
+    questOverlay().update(next, "windows");
   } finally {
     flyoutBase = flyouts(store.getState());
     applying = false;

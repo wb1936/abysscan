@@ -78,10 +78,10 @@ Checked 2026-10-07 for SPEC §14 items 3, 10, 12 and 13. Sources and evidence: [
 1. "Fall back to Inspect" means static inspection only: no run or emulate role.
 2. Approved fall-backs: ViperMonkey, XLMMacroDeobfuscator, pyOneNote, p7zip (7-Zip replaces it), pyinstxtractor-ng (use pyinstxtractor), cabextract (7-Zip covers CAB), YARA-Forge bundle. **Not** innoextract: it is a parser that runs only inside the sandbox, has no maintained replacement, and AT-20 needs it; ship it with a "stale upstream" note.
 3. Qiling is not shipped. No redistributable Windows DLLs or Apple system files exist for its PE and Mach-O roles, and ELF runs for real. Mach-O stays inspect-only.
-4. Wine prefix: Wine's own DLLs and Wine Mono only. No winetricks downloads of Microsoft components.
+4. Wine prefix: Wine's own DLLs only; Wine Mono is not installed because its prefix copy exceeds the prefix tmpfs, and .NET assemblies are analysed statically. No winetricks downloads of Microsoft components.
 5. YARA: signature-base only (DRL 1.1, attribution in `THIRD-PARTY.md`). No YARA-Forge subset in v1.
 6. Win11React artwork: replaced or withheld before public deployment (SPEC §15.2). Until then production serves the project desktop.
-7. Source-offer policy: licence texts and pinned source URLs ship in each image under `/usr/share/doc/detonation-ocean/`.
-8. Pins: Debian bookworm packages pinned by version for the hackathon build; upgrade only where a test needs it (record the reason here).
+7. Source-offer requirement: released images must include licence texts and exact corresponding-source references under `/usr/share/doc/detonation-ocean/`. The current recipes include selected notices, not yet a complete per-image compliance bundle.
+8. Pinning requirement: Debian bookworm package versions should be pinned for the hackathon build. Current recipes still leave some support packages unversioned; Python artifact-hash locks, analyse transitives and browser-download verification also remain incomplete. Do not describe the current build as fully hash-pinned or reproducible.
 9. Speakeasy: stable 1.6.1, pinned.
 10. Items still unchecked (DIE Qt/db licences, xdis, ILSpy NuGet and .NET runtime, box-js npm dependencies, msitools COPYING) stay out of the image until checked.

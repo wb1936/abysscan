@@ -1,0 +1,29 @@
+.ts { grid-template-columns: minmax(0, 1fr); }
+.ts .drop-title { display: flex; align-items: baseline; gap: 12px; }
+.ts-tag { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--p0); background: var(--p6); padding: 2px 8px; }
+.ts-row { display: flex; gap: 12px; }
+.ts-input { flex: 1; min-width: 0; font: 400 16px/1.4 var(--sans); color: var(--p8); background: var(--p0); border: 1px solid var(--p5); padding: 10px 12px; border-radius: 0; }
+.ts-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.ts-out:empty { display: none; }
+.ts-status { margin: 0; color: var(--p7); font-size: 14px; }
+.ts-card, .ts-build { display: grid; gap: 10px; border-top: 1px solid var(--p4); padding-top: 12px; }
+.ts-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ts-name { font: 400 22px/1.1 var(--serif); color: var(--p8); }
+.ts-badge { font-size: 12px; color: var(--p0); background: var(--coral); padding: 3px 8px; }
+.ts-meta { margin: 0; font-size: 13px; color: var(--p6); }
+.ts-sum, .ts-q { margin: 0; font: 400 15px/1.5 var(--sans); color: var(--p8); }
+.ts-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ts-confirm .ts-q { flex-basis: 100%; }
+.ts-cancel { background: none; border: 1px solid var(--p5); color: var(--p7); padding: 8px 14px; cursor: pointer; }
+.ts-steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; font: 400 14px/1.4 var(--sans); color: var(--p7); }
+.ts-step.on { color: var(--gold); }
+.ts-step.on::after { content: ' …'; }
+.ts-step.done { color: var(--p6); }
+.ts-step.done::after { content: ' ✓'; }
+.ts-code { margin: 0; max-height: 180px; overflow: auto; font-size: 12px; line-height: 1.5; color: var(--p7); background: var(--p0); border: 1px solid var(--p3); padding: 10px; white-space: pre-wrap; }
+.ts-code:empty { display: none; }
+.ts-ready { margin: 0; color: var(--p6); font-size: 13px; }
+.ts-open { justify-self: start; text-decoration: none; }
+
+/* Search replaces the upload panel on the main menu. */
+#upload { display: none; }

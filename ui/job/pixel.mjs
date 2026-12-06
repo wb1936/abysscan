@@ -104,7 +104,8 @@ export function createFish(doc, species, spriteUrl, animate) {
   canvas.width = SWIM_SIZE;
   canvas.height = SWIM_SIZE;
   const context = canvas.getContext('2d');
-  const sheet = doc.createElement('img');
+  let lit = null; // the lit swim sheet (pixel-lit.js), once it has loaded
+  let alive = true;
   const scale = SWIM_SIZE / FISH_W;
   const top = (SWIM_SIZE - FISH_H * scale) / 2;
   let frame = 0;
@@ -112,17 +113,16 @@ export function createFish(doc, species, spriteUrl, animate) {
   let timer = 0;
   const paintFrame = () => {
     context.clearRect(0, 0, SWIM_SIZE, SWIM_SIZE);
-    if (!sheet.naturalWidth) return;
-    context.drawImage(sheet, frame * SWIM_SIZE, 0, SWIM_SIZE, SWIM_SIZE, 0, 0, SWIM_SIZE, SWIM_SIZE);
+    if (!lit) return;
+    context.drawImage(lit, frame * SWIM_SIZE, 0, SWIM_SIZE, SWIM_SIZE, 0, 0, SWIM_SIZE, SWIM_SIZE);
     for (const [x, y, w, h] of NOTCHES.slice(0, bites)) context.clearRect(x * scale, top + y * scale, w * scale, h * scale);
   };
-  sheet.onload = paintFrame;
-  sheet.src = spriteUrl;
+  window.PixelLit.image(spriteUrl).then((sheet) => { if (alive) { lit = sheet; paintFrame(); } }, () => {});
   if (animate) timer = setInterval(() => { frame = (frame + 1) % SWIM_FRAMES; paintFrame(); }, SWIM_FRAME_MS);
   return {
     canvas,
     bite(count) { bites = count; paintFrame(); },
-    clear() { clearInterval(timer); sheet.onload = null; context.clearRect(0, 0, SWIM_SIZE, SWIM_SIZE); },
+    clear() { alive = false; clearInterval(timer); context.clearRect(0, 0, SWIM_SIZE, SWIM_SIZE); },
   };
 }
 

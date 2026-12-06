@@ -1,0 +1,175 @@
+{
+ "pass_bar": "7.5 overall, no blocking defect",
+ "reused_from_comparison": {
+  "barreleye": "../image-gen-comparison/codex/barreleye.png",
+  "tripod-fish": "../image-gen-comparison/codex/tripod-fish.png",
+  "leviathan": "../image-gen-comparison/retrodiffusion/images/compare-leviathan-01.png"
+ },
+ "rejected": {
+  "codex/cuckoo-wrasse.png": "6.8: saturated orange and blue, off-palette",
+  "codex/reach1-up-mid.png,codex/reach1-downleft-mid.png,codex/reach1-down-mid.png,codex/dip1-mid.png,codex/dip1-far.png,codex/type1.png,codex/guide1.png": "5-6.5: moving arm barely differs from rest",
+  "antigravity/dip1-far.png": "6.0: a second arm (upper-left) also changed"
+ },
+ "picks": {
+  "black-swallower": {
+   "file": "codex/black-swallower.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "megamouth-shark": {
+   "file": "codex/megamouth-shark.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "telescopefish": {
+   "file": "codex/telescopefish.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "cuckoo-wrasse": {
+   "file": "antigravity/cuckoo-wrasse.png",
+   "generator": "antigravity",
+   "score": 7.8
+  },
+  "hatchetfish": {
+   "file": "codex/hatchetfish.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "lanternfish": {
+   "file": "codex/lanternfish.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "sea-lamprey": {
+   "file": "codex/sea-lamprey.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "gulper-eel": {
+   "file": "codex/gulper-eel.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "hydra": {
+   "file": "codex/hydra.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "giant-squid": {
+   "file": "codex/giant-squid.png",
+   "generator": "codex",
+   "score": 8.3
+  },
+  "eyes-jormungandr": {
+   "file": "codex/eyes-jormungandr.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "eyes-kraken": {
+   "file": "codex/eyes-kraken.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "eyes-leviathan": {
+   "file": "codex/eyes-leviathan.png",
+   "generator": "codex",
+   "score": 8.3
+  },
+  "eyes-hydra": {
+   "file": "codex/eyes-hydra.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "mark-midnight": {
+   "file": "codex/mark-midnight.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "mark-abyss": {
+   "file": "codex/mark-abyss.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "mark-trench": {
+   "file": "codex/mark-trench.png",
+   "generator": "codex",
+   "score": 7.6
+  },
+  "reach1-left-mid": {
+   "file": "codex/reach1-left-mid.png",
+   "generator": "codex",
+   "score": 7.8
+  },
+  "reach1-left-far": {
+   "file": "codex/reach1-left-far.png",
+   "generator": "codex",
+   "score": 8.2
+  },
+  "reach1-upleft-mid": {
+   "file": "codex/reach1-upleft-mid.png",
+   "generator": "codex",
+   "score": 7.8
+  },
+  "reach1-upleft-far": {
+   "file": "codex/reach1-upleft-far.png",
+   "generator": "codex",
+   "score": 8.2
+  },
+  "reach1-up-mid": {
+   "file": "antigravity/reach1-up-mid.png",
+   "generator": "antigravity",
+   "score": 8.0
+  },
+  "reach1-up-far": {
+   "file": "codex/reach1-up-far.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "reach1-downleft-mid": {
+   "file": "antigravity/reach1-downleft-mid.png",
+   "generator": "antigravity",
+   "score": 8.0
+  },
+  "reach1-downleft-far": {
+   "file": "codex/reach1-downleft-far.png",
+   "generator": "codex",
+   "score": 8.2
+  },
+  "reach1-down-mid": {
+   "file": "antigravity/reach1-down-mid.png",
+   "generator": "antigravity",
+   "score": 7.8
+  },
+  "reach1-down-far": {
+   "file": "codex/reach1-down-far.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "carry1": {
+   "file": "codex/carry1.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "dip1-mid": {
+   "file": "antigravity/dip1-mid.png",
+   "generator": "antigravity",
+   "score": 7.5
+  },
+  "dip1-far": {
+   "file": "codex/dip1-far-attempt-2.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "type1": {
+   "file": "antigravity/type1.png",
+   "generator": "antigravity",
+   "score": 7.6
+  },
+  "guide1": {
+   "file": "antigravity/guide1.png",
+   "generator": "antigravity",
+   "score": 8.2
+  }
+ }
+}

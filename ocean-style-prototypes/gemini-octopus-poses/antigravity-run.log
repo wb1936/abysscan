@@ -1,0 +1,32 @@
+### Outcome
+
+Generated all 5 character poses using built-in image generation tool. Saved files, verified arm counts (8/8) and styles, and recorded generation logs in [`antigravity-report.json`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/antigravity-report.json).
+
+---
+
+### Saved Files and Verification
+
+| File | Pose | Arm Count | Status | Notes |
+| :--- | :--- | :---: | :---: | :--- |
+| [`carry-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/carry-attempt-1.png) | `carry` | 8 | **Pass** | Two left arms curled holding document (folded corner, yellow stripe); 6 relaxed arms; solid magenta background. |
+| [`pry-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/pry-attempt-1.png) | `pry` | 8 | **Pass** | 4 arms reach down gripping/pulling; 4 arms spread up and outward for leverage; solid magenta background. |
+| [`type-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/type-attempt-1.png) | `type` | 8 | **Pass** | Two left arms stretch out with tips bent down touching keyboard position; 6 relaxed arms; solid magenta background. |
+| [`wave-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/wave-attempt-1.png) | `wave` | 8 | **Fail** | Arm on right not distinctly raised high in a wave; pose too relaxed. |
+| [`wave-attempt-2.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/wave-attempt-2.png) | `wave` | 8 | **Pass** | Upper right arm raised high above body, curled at tip waving hello; 7 relaxed arms; solid magenta background. |
+| [`reach-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/reach-attempt-1.png) | `reach` | 8 | **Pass** | Two left arms stretch far out to the left, longer than other arms, nearly straight with curled tips; 6 relaxed arms; solid magenta background. |
+
+---
+
+### Best File Per Pose
+
+- **Carry:** [`carry-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/carry-attempt-1.png)
+- **Pry:** [`pry-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/pry-attempt-1.png)
+- **Type:** [`type-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/type-attempt-1.png)
+- **Wave:** [`wave-attempt-2.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/wave-attempt-2.png)
+- **Reach:** [`reach-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/reach-attempt-1.png)
+
+---
+
+### Errors
+
+- **Quota / Tool Errors:** None. All generation calls completed successfully.

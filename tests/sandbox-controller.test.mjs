@@ -6,9 +6,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createAppServer } from '../server.mjs';
-import { VULTR_APPROVAL_PHRASE } from '../backend/vultr-adapter.mjs';
 import {
-  buildDockerRunArgs, parseRunnerLine, runScenario, verifyContainerIsolation, vultrGateReport,
+  buildDockerRunArgs, parseRunnerLine, runScenario, verifyContainerIsolation,
 } from '../backend/sandbox/controller.mjs';
 import { ATTACK_KINDS, runAttackKind } from '../backend/sandbox/kinds.mjs';
 import { loadScenarioKinds, selectionIds } from '../backend/sandbox/scenarios.mjs';
@@ -205,53 +204,6 @@ test('the events token goes out as a bearer header', async () => {
   const fetchImpl = async (url, init) => { header = init.headers.Authorization; return new Response('{}', { status: 202 }); };
   await runScenario({ scenarioId: 'a', attackKind: 'scareware', runId: 'r-token', mode: 'simulated', baseUrl: 'http://127.0.0.1:1', token: 'fictional-token-0123456789', fetchImpl });
   assert.equal(header, 'Bearer fictional-token-0123456789');
-});
-
-test('vultr mode runs through the adapter, deletes the instance and reports the instance id', async () => {
-  const calls = [];
-  const sandbox = { id: 'inst-123', destroyed: false };
-  const adapter = {
-    async createSandbox({ runId }) { calls.push(['create', runId]); return sandbox; },
-    async runSyntheticAttack(box, { attackKind }) {
-      calls.push(['run', attackKind]);
-      const dir = mkdtempSync(join(tmpdir(), 'brz-v-'));
-      try { return runAttackKind(attackKind, { dir }); } finally { rmSync(dir, { recursive: true, force: true }); }
-    },
-    async destroySandbox(box) { calls.push(['destroy', box.id]); box.destroyed = true; },
-  };
-  const result = await runScenario({ scenarioId: 'mydoom-2004', attackKind: 'mass-mail-worm', runId: 'r-vultr', mode: 'vultr', vultr: { adapter, persona: {} } });
-  assert.equal(result.ok, true, result.error);
-  assert.deepEqual(calls.map(call => call[0]), ['create', 'run', 'destroy']);
-  assert.equal(result.receipt.provider, 'vultr');
-  assert.equal(result.receipt.instance, 'inst-123');
-  assert.equal(result.receipt.teardownConfirmed, true);
-});
-
-test('vultr mode: unconfirmed deletion is reported, and missing gates stop before any call', async () => {
-  const stuck = {
-    async createSandbox() { return { id: 'inst-9' }; },
-    async runSyntheticAttack() { throw new Error('guest unreachable'); },
-    async destroySandbox() { throw new Error('Vultr teardown failed'); },
-  };
-  const failed = await runScenario({ scenarioId: 'a', attackKind: 'scareware', runId: 'r-v2', mode: 'vultr', vultr: { adapter: stuck, persona: {} } });
-  assert.equal(failed.ok, false);
-  assert.equal(failed.receipt.teardownConfirmed, false);
-  assert.equal(failed.receipt.instance, 'inst-9');
-
-  const gated = await runScenario({ scenarioId: 'a', attackKind: 'scareware', runId: 'r-v3', mode: 'vultr', env: {} });
-  assert.equal(gated.ok, false);
-  assert.match(gated.error, /Vultr gates are not satisfied\. Missing: VULTR_API_KEY/);
-  assert.equal(gated.receipt.instance, 'vultr/not-created');
-});
-
-test('gate report lists missing names and never echoes values', () => {
-  assert.equal(vultrGateReport({}).ready, false);
-  assert.ok(vultrGateReport({}).missing.includes('VULTR_SANDBOX_APPROVAL'));
-  const report = vultrGateReport({ VULTR_API_KEY: 'secret-value-123', VULTR_SANDBOX_MODE: 'vultr', VULTR_SANDBOX_APPROVAL: 'wrong phrase' });
-  assert.ok(!JSON.stringify(report).includes('secret-value-123') && !JSON.stringify(report).includes('wrong phrase'));
-  assert.ok(report.wrong.some(item => item.startsWith('VULTR_SANDBOX_APPROVAL')));
-  const all = Object.fromEntries(vultrGateReport({}).missing.map(name => [name, 'x']));
-  assert.equal(vultrGateReport({ ...all, VULTR_SANDBOX_MODE: 'vultr', VULTR_SANDBOX_APPROVAL: VULTR_APPROVAL_PHRASE }).ready, true);
 });
 
 test('scenario kinds are read from the content files; unknown kinds and missing files are reported', () => {

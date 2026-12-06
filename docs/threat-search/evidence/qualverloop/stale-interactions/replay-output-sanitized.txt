@@ -1,0 +1,26 @@
+THREAT_DIR: temporary mocked store (removed after run)
+PASS the retired upload panel is not on the page
+PASS Zeus is badged In the ocean
+PASS it links to the existing Zeus scene
+PASS a build request is declined plainly
+PASS Qakbot is badged New
+PASS the confirmation asks the question
+PASS the confirmation lists sources
+[threat-route] threat research qakbot: 4 entries, missing timeline,response
+[threat-route] threat scene qakbot: written in 1 attempt(s)
+PASS the show reaches its end
+PASS the threat show recovers from an initial status 503
+PASS Play links to the new scene where the desktops are served
+PORT_GUIDE status=200 name=Qakbot os=windows steps=12 sources=3
+PASS the new scene has a Windows guide
+PASS the debrief carries the label and dated sources
+PASS no page errors, console errors or unlit sprites
+PASS no request leaves the site
+video: C:\SyncedProjects\Websites\Vultr-Phishing-Sandbox\docs\threat-search\evidence\qualverloop\stale-interactions\replay-run-sanitized\page@577afb71604641f9a07ed9e808d08fc7.webm
+PASS the Windows desktop opens the Qakbot quest
+PASS the debrief on the desktop carries the illustration label
+PASS the debrief on the desktop lists its dated sources
+PASS the desktop shows no page errors
+PASS the desktop makes no outside request
+E2E checks: 19/19
+screenshots: C:\SyncedProjects\Websites\Vultr-Phishing-Sandbox\docs\threat-search\evidence\qualverloop\stale-interactions\replay-run-sanitized

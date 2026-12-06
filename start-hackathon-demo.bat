@@ -1,20 +1,14 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set "PORT=4173"
-set "SHELLS_PORT=4189"
-set "APP_PUBLIC_ORIGIN="
-set "VULTR_SANDBOX_MODE="
-set "VULTR_HACKATHON_MODE="
-set "VULTR_HACKATHON_PROOF_ENABLED="
-set "VULTR_SANDBOX_APPROVAL="
-set "VULTR_INFERENCE_APPROVAL="
-set "VULTR_API_KEY="
-set "VULTR_INFERENCE_API_KEY="
-set "VULTR_INFERENCE_MODEL="
-set "OAUTH_BROWSER_IMAGE="
-set "ENABLE_TEMPLATE_DESKTOPS=true"
-echo Starting the training desktops: app http://127.0.0.1:4173/, shells http://127.0.0.1:4189/
-echo Cloud gates are cleared only in this local process. A stale server from this project is restarted; other programs are never stopped.
-node tools\start-desktops.mjs
+rem Local hackathon demo with uploads ON: the real gVisor sandbox runs in the WSL distro detonation-ocean
+rem (see deploy\local-wsl\README.md). Nothing reaches the cloud: inference settings are cleared and the AI model stays off.
+netstat -ano | findstr /r /c:"127.0.0.1:4173 .*LISTENING" >nul && (
+  echo Port 4173 is already in use on Windows, probably an older demo window. Close it and run this again.
+  pause
+  exit /b 1
+)
+echo Starting the local sandbox: app http://127.0.0.1:4173/, shells http://127.0.0.1:4189/
+echo Only upload files you are willing to run: they execute inside the local gVisor sandbox.
+wsl -d detonation-ocean -u root -- bash -lc "cd \"$(wslpath '%~dp0.')\" && bash deploy/local-wsl/start-local.sh"
 pause

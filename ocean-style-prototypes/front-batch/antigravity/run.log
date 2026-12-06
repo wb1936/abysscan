@@ -1,0 +1,22 @@
+Failed to acknowledge the mission observer for 'C:\Users\warcr\AppData\Local\Temp\pi-subagents-user-warcr\async-subagent-results\58de238a-7ed4-4b90-8d72-6ef08d6520fc.json'; will retry: Error: Timed out waiting for another process to finish updating C:\Users\warcr\AppData\Local\Temp\pi-subagents-user-warcr\async-subagent-results\result-leases\fc642775ac6244dfbcd79b165a6741b0ee869a1373a4351ff15a47eeb41522f9.
+    at withFileLease (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/shared/file-lease.js:90:19)
+    at withResultRunLease (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/runs/background/result-files.js:229:12)
+    at acknowledgeMissionObserverSnapshot (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/runs/background/result-files.js:298:12)
+    at handleResult (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/runs/background/result-watcher.js:340:25)
+    at file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/runs/background/result-watcher.js:577:21
+    at Timeout._onTimeout (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/shared/file-coalescer.js:13:17)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+### Summary
+
+All 3 retry targets were generated via the built-in image generation tool from their corresponding reference images (`refs/side-<id>.png`), adhering to the head-on eye-level viewpoint and solid flat magenta (`#FF00FF`) background requirements. All completed successfully on their first call with no errors.
+
+### Saved Files
+
+| Target ID | Filename | Path | Status / Errors |
+| :--- | :--- | :--- | :--- |
+| `exfil-attempt` | `exfil-attempt.png` | [exfil-attempt.png](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/front-batch/antigravity/exfil-attempt.png) | None (Success) |
+| `resource-hijack` | `resource-hijack.png` | [resource-hijack.png](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/front-batch/antigravity/resource-hijack.png) | None (Success) |
+| `other-harm` | `other-harm.png` | [other-harm.png](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/front-batch/antigravity/other-harm.png) | None (Success) |
+
+**Errors quoted:** None.

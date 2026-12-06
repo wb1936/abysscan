@@ -71,7 +71,9 @@ function useShortcuts(world) {
       const top = topWindowId(world);
       const win = world.windows.find((w) => w.id == top);
       let handled = true;
-      if (ctrl && key == "escape") dispatch({ type: "STARTOGG" });
+      // Ctrl+Shift+Esc opens Task Manager, as on Windows (the guide offers it to find a running program).
+      if (e.ctrlKey && e.shiftKey && key == "escape") emit({ kind: "open-app", app: "taskmanager" });
+      else if (ctrl && key == "escape") dispatch({ type: "STARTOGG" });
       else if (e.altKey && key == "s") dispatch({ type: "STARTSRC" });
       else if ((ctrl || e.altKey) && (key == "tab" || key == "`")) {
         if (!world.overlays.switcher) toggleOverlay("switcher", true);

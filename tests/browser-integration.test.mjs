@@ -11,11 +11,7 @@ const personas = loadPersonas();
 const personaId = personas.personas[0].id;
 
 async function withServer(options, run) {
-  const previousMode = process.env.VULTR_SANDBOX_MODE;
-  const { vultrSandboxMode = false, ...serverOptions } = options;
-  if (vultrSandboxMode) process.env.VULTR_SANDBOX_MODE = 'vultr';
-  else delete process.env.VULTR_SANDBOX_MODE;
-  const server = createAppServer({ personas, hackathonControllerMode: false, ...serverOptions });
+  const server = createAppServer({ personas, ...options });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', resolve);
@@ -31,8 +27,6 @@ async function withServer(options, run) {
   } finally {
     server.closeAllConnections?.();
     await new Promise(resolve => server.close(resolve));
-    if (previousMode === undefined) delete process.env.VULTR_SANDBOX_MODE;
-    else process.env.VULTR_SANDBOX_MODE = previousMode;
   }
 }
 
@@ -50,12 +44,9 @@ function requestFromPlan(planId, overrides = {}) {
 
 test('proof UI labels host Docker honestly and escapes server evidence labels', () => {
   const template = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
-  assert.match(template, /Host Docker evidence · Vultr hosting is not verified/);
-  assert.match(template, /Injected test evidence · not live/);
   assert.match(template, /Selected profile: Deception · Abyss/);
-  assert.match(template, /harm tier is separate from the historical SEV2 label/);
-  assert.match(template, /\$\{esc\(evidenceLabel\)\}/);
-  assert.doesNotMatch(template, /Vultr browser proof/);
+  assert.match(template, /training category is separate from the historical SEV2 label/);
+  assert.doesNotMatch(template, /Vultr/i);
 });
 
 test('generated chamber inline script parses before its browser interaction smoke checks', () => {
@@ -146,7 +137,7 @@ test('ocean profile matrix links from the main ocean and serves thirty hash-veri
   });
 });
 
-test('third-party desktop templates are local-only and disabled in hackathon controller mode', async () => {
+test('third-party desktop templates are local-only', async () => {
   await withServer({ templateShellsEnabled: true }, async ({ base }) => {
     const status = await (await fetch(`${base}/api/desktop-templates/status`)).json();
     assert.equal(status.enabled, true);
@@ -159,13 +150,6 @@ test('third-party desktop templates are local-only and disabled in hackathon con
     assert.match((await fetch(`${base}/desktop.html`)).headers.get('content-security-policy'), /frame-src 'self' http:\/\/127\.0\.0\.1:4371$/);
   });
   assert.throws(() => createAppServer({ personas, templateShellsEnabled: true, shellOrigin: 'https://shell.example' }), /shellOrigin/);
-  await withServer({ templateShellsEnabled: true, hackathonControllerMode: true }, async ({ base }) => {
-    const status = await (await fetch(`${base}/api/desktop-templates/status`)).json();
-    assert.equal(status.enabled, false);
-    assert.equal(status.shellOrigin, undefined);
-    const desktop = await fetch(`${base}/desktop.html`);
-    assert.doesNotMatch(desktop.headers.get('content-security-policy'), /127\.0\.0\.1:4189/);
-  });
 });
 
 test('the parent desktop serves exactly the two authored scene scripts, only in local template mode', async () => {
@@ -192,7 +176,7 @@ test('the parent desktop serves exactly the two authored scene scripts, only in 
     const posted = await post('/ocean-scenes.js', {});
     assert.equal(posted.status, 404, 'only GET serves the scripts');
   });
-  for (const options of [{}, { templateShellsEnabled: true, hackathonControllerMode: true }, { templateShellsEnabled: true, vultrSandboxMode: true, adapterFactory: () => new LocalSyntheticAdapter() }]) {
+  for (const options of [{}]) {
     await withServer(options, async ({ base }) => {
       for (const route of ['/ocean-scenes.js', '/ocean-fx.js']) {
         const response = await fetch(`${base}${route}`);
@@ -243,21 +227,6 @@ test('local profile API runs only fixed synthetic effects for the selected famil
     assert.equal(closed.status, 200);
     assert.equal((await closed.json()).closed, true);
   });
-});
-
-test('cloud modes refuse local profile-session fallback', async () => {
-  for (const options of [
-    { hackathonControllerMode: true, hackathonProofEnabled: false },
-    { vultrSandboxMode: true, adapterFactory: () => new LocalSyntheticAdapter() },
-  ]) {
-    await withServer(options, async ({ post, base }) => {
-      const response = await post('/api/ocean/session/start', { profileId: 'deception-abyss', optIn: true });
-      assert.equal(response.status, 503);
-      assert.equal((await response.json()).code, 'WORKER_BACKEND_REQUIRED');
-      const health = await (await fetch(`${base}/api/healthz`)).json();
-      assert.notEqual(health.mode, 'local-synthetic');
-    });
-  }
 });
 
 test('local browser-container opt-in selects the runner and returns its screenshots without using the memory fallback', async () => {
@@ -417,8 +386,7 @@ test('default local plan and execution keep using the in-memory adapter', async 
     assert.match(html, /Fictional training desktop/);
     assert.match(html, /id="oauth-browser-opt-in"/);
     assert.match(html, /id="oauth-opt-in"/);
-    assert.match(html, /id="oauth-inference-ack"/);
-    assert.match(html, /\/api\/hackathon\/proof/);
+    assert.doesNotMatch(html, /oauth-inference-ack|\/api\/hackathon\/proof/);
 
     const desktopResponse = await fetch(`${base}/desktop.html`);
     assert.equal(desktopResponse.status, 200);

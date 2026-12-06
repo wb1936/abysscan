@@ -9,7 +9,7 @@ import { createJobController } from '../backend/detonation/jobs.mjs';
 import { runnerKind } from '../backend/detonation/stages.mjs';
 import { answerContainerCall } from './fixtures/detonation/fake-container-calls.mjs';
 
-const ENV = { DETONATION_ENABLED: 'true', UPLOAD_ENCRYPTION_KEY: 'a1'.repeat(32), VULTR_INFERENCE_API_KEY: 'fake-inference-key-0000' };
+const ENV = { DETONATION_ENABLED: 'true', UPLOAD_ENCRYPTION_KEY: 'a1'.repeat(32), INFERENCE_API_KEY: 'fake-inference-key-0000' };
 const NO_MODEL = { available: () => false, complete: async () => { throw new Error('no model'); } };
 const AT = '2026-01-01T00:00:00.000Z';
 const ZIP = Buffer.concat([Buffer.from('PK\x03\x04', 'latin1'), Buffer.alloc(30)]); // typed zip: a local header with an empty name
@@ -23,7 +23,7 @@ const record = role => ({
   role, runtime: role === 'detonate' ? 'runsc-trace' : 'runsc', network: 'none', readOnlyRoot: true, capDrop: ['ALL'], user: '10001:10001',
   memoryBytes: 512 * 1024 * 1024, pidsLimit: 512, nanoCpus: 1_000_000_000, secretEnvVars: 0, createdAt: '2026-01-01T00:00:00.000Z', exit: { code: 0, reason: null },
 });
-const child = (name, data, size = data.length) => ({ name, size, path: `/home/dana/Downloads/.unpacked/0/${Math.floor(Math.random() * 1000)}.dat`, head: data });
+const child = (name, data, { size = data.length, parentIndex = 0, entryIndex = 0 } = {}) => ({ name, size, path: `/home/dana/Downloads/.unpacked/${parentIndex}/${entryIndex}.dat`, head: data });
 const names = job => job.events.map(item => (item.event === 'stage' ? `stage:${item.data.stage}` : item.event));
 const events = (job, name) => job.events.filter(item => item.event === name).map(item => item.data);
 
@@ -67,7 +67,7 @@ async function run({ controller }, file, claimedName) {
 
 test('an archive\'s entries are typed from their first bytes and each gets its own detonate call, coverage event and evidence tag', async () => {
   const harness = setup({
-    plan: ctx => (ctx.itemIndex === 0 ? { children: [child('clean-chart.py', PY), child('obfuscated-hello.ps1', PS1)], coverage: [{ step: 'unwrap', status: 'done', detail: 'Unpacked 2 entries.' }] } : {}),
+    plan: ctx => (ctx.itemIndex === 0 ? { children: [child('clean-chart.py', PY, { parentIndex: ctx.itemIndex, entryIndex: 0 }), child('obfuscated-hello.ps1', PS1, { parentIndex: ctx.itemIndex, entryIndex: 1 })], coverage: [{ step: 'unwrap', status: 'done', detail: 'Unpacked 2 entries.' }] } : {}),
   });
   const job = await run(harness, ZIP, 'bundle.zip');
   assert.equal(job.state, 'done', job.error ?? '');
@@ -87,7 +87,7 @@ test('an archive\'s entries are typed from their first bytes and each gets its o
 test('the job verdict is the deepest child verdict: findings and signals of every item, evidence tagged with the item that produced it', async () => {
   const harness = setup({
     plan: ctx => {
-      if (ctx.itemIndex === 0) return { children: [child('a.py', PY), child('b.ps1', PS1)] };
+      if (ctx.itemIndex === 0) return { children: [child('a.py', PY, { parentIndex: ctx.itemIndex, entryIndex: 0 }), child('b.ps1', PS1, { parentIndex: ctx.itemIndex, entryIndex: 1 })] };
       if (ctx.itemIndex === 2) return { evidence: [{ source: 'static', kind: 'obfuscation', detail: 'base64', at: AT, technique: 'base64 decoding' }] };
       return {};
     },
@@ -104,24 +104,47 @@ test('the job verdict is the deepest child verdict: findings and signals of ever
   assert.deepEqual(job.report.file, { detectedType: 'zip', claimedExtension: 'zip', path: 'inspect', sizeBytes: ZIP.length });
 });
 
+test('the deepest complete child keeps its finding when a sibling is incomplete', async () => {
+  const harness = setup({
+    plan: ctx => {
+      if (ctx.itemIndex === 0) return { children: [child('access.py', PY, { parentIndex: ctx.itemIndex, entryIndex: 0 }), child('partial.py', PY, { parentIndex: ctx.itemIndex, entryIndex: 1 })] };
+      if (ctx.itemIndex === 2) return { evidence: [
+        { source: 'diff', kind: 'added', path: '/home/dana/Documents/READ_ME_TO_DECRYPT.txt', detail: 'ransom note', at: AT, seeded: false },
+        { source: 'static', kind: 'emulation-stopped', detail: 'The child stopped before completion.', at: AT, reason: 'emulator-timeout' },
+      ] };
+      return {};
+    },
+    trace: { 1: [{ source: 'trace', kind: 'file-read', path: '/home/dana/.aws/credentials', detail: 'read', at: AT }] },
+  });
+  const job = await run(harness, ZIP, 'bundle.zip');
+  assert.equal(job.state, 'done', job.error ?? '');
+  // SPEC §290: a ransom note is Trench on its own, so the deepest child sets the depth while the complete sibling's
+  // steal-credentials finding still reaches the job verdict.
+  assert.deepEqual([job.report.verdict.depth, job.report.verdict.complete], ['trench', false]);
+  assert.deepEqual(job.report.verdict.findings.map(finding => finding.id).sort(), ['encrypt', 'steal-credentials']);
+  assert.ok(job.report.verdict.signals.includes('incomplete'));
+  assert.ok(job.report.evidence.some(item => item.item === 2 && item.reason === 'emulator-timeout'));
+});
+
 test('a clean child run completes the archive: Sunlight is possible though the upload is typed inspect', async () => {
-  const harness = setup({ plan: ctx => (ctx.itemIndex === 0 ? { children: [child('a.py', PY)] } : {}) });
+  const harness = setup({ plan: ctx => (ctx.itemIndex === 0 ? { children: [child('a.py', PY, { parentIndex: ctx.itemIndex })] } : {}) });
   const job = await run(harness, ZIP, 'bundle.zip');
   assert.deepEqual([job.report.verdict.depth, job.report.verdict.complete, job.report.verdict.signals], ['sunlight', true, []]);
 });
 
-test('an entry the build does not run (a PNG) is inspected only and makes the verdict incomplete', async () => {
-  const harness = setup({ plan: ctx => (ctx.itemIndex === 0 ? { children: [child('a.py', PY), child('pic.png', PNG)] } : {}) });
+test('an entry the build does not run (a PNG) is inspected only and the verdict still counts as complete', async () => {
+  const harness = setup({ plan: ctx => (ctx.itemIndex === 0 ? { children: [child('a.py', PY, { parentIndex: ctx.itemIndex, entryIndex: 0 }), child('pic.png', PNG, { parentIndex: ctx.itemIndex, entryIndex: 1 })] } : {}) });
   const job = await run(harness, ZIP, 'bundle.zip');
-  const item = job.report.evidence.find(evidence => evidence.kind === 'unsupported-type');
+  const item = job.report.evidence.find(evidence => evidence.kind === 'inspected-only');
   assert.deepEqual([item.item, item.detectedType], [2, 'png']);
-  assert.deepEqual([job.report.verdict.depth, job.report.verdict.complete, job.report.verdict.signals], ['twilight', false, ['incomplete']]);
+  // Nothing more could be done with a PNG than inspecting it, so its inspection is complete coverage, not a gap.
+  assert.deepEqual([job.report.verdict.depth, job.report.verdict.complete, job.report.verdict.signals], ['sunlight', true, []]);
   assert.deepEqual(harness.calls.map(call => call.kind), ['zip', 'py', undefined], 'the PNG still goes to the runner as `inspect`');
   assert.deepEqual(events(job, 'coverage').at(-1), { item: 2, parent: 0, steps: [{ step: 'identify', status: 'done', detail: 'Identified as png: Inspected.' }, { step: 'run', status: 'skipped', detail: 'Inspected only: this type is not run.' }] });
 });
 
 test('a child whose content differs from its extension gets the type-mismatch signal (AT-14 for an entry)', async () => {
-  const harness = setup({ plan: ctx => (ctx.itemIndex === 0 ? { children: [child('invoice.pdf.html', HTML)] } : {}) });
+  const harness = setup({ plan: ctx => (ctx.itemIndex === 0 ? { children: [child('invoice.pdf.html', HTML, { parentIndex: ctx.itemIndex })] } : {}) });
   const job = await run(harness, ZIP, 'bundle.zip');
   const mismatch = job.report.evidence.find(evidence => evidence.kind === 'type-mismatch');
   assert.deepEqual([mismatch.item, mismatch.detectedType, mismatch.claimedExtension], [1, 'html', 'pdf']);
@@ -129,7 +152,7 @@ test('a child whose content differs from its extension gets the type-mismatch si
 });
 
 test('depth cap: an archive nested more than 3 levels deep is not unpacked; coverage says why and the verdict is incomplete (AT-13)', async () => {
-  const harness = setup({ plan: ctx => (ctx.itemIndex < 4 ? { children: [child(`level-${ctx.itemIndex}.zip`, ZIP)] } : {}) });
+  const harness = setup({ plan: ctx => (ctx.itemIndex < 4 ? { children: [child(`level-${ctx.itemIndex}.zip`, ZIP, { parentIndex: ctx.itemIndex })] } : {}) });
   const job = await run(harness, ZIP, 'bomb.zip');
   assert.equal(job.state, 'done', job.error ?? '');
   assert.deepEqual(harness.calls.map(call => call.index), [0, 1, 2], 'levels 1 to 3 are unpacked');
@@ -141,7 +164,7 @@ test('depth cap: an archive nested more than 3 levels deep is not unpacked; cove
 
 test('entry cap: once 50 entries are unpacked no further archive is opened, other entries still run, and the budget shrinks', async () => {
   const harness = setup({
-    plan: ctx => (ctx.itemIndex === 0 ? { children: [child('inner.zip', ZIP), ...Array.from({ length: 49 }, (_, index) => child(`f${index}.py`, PY))] } : {}),
+    plan: ctx => (ctx.itemIndex === 0 ? { children: [child('inner.zip', ZIP, { parentIndex: ctx.itemIndex, entryIndex: 0 }), ...Array.from({ length: 49 }, (_, index) => child(`f${index}.py`, PY, { parentIndex: ctx.itemIndex, entryIndex: index + 1 }))] } : {}),
   });
   const job = await run(harness, ZIP, 'many.zip');
   assert.equal(job.state, 'done', job.error ?? '');
@@ -152,16 +175,16 @@ test('entry cap: once 50 entries are unpacked no further archive is opened, othe
   assert.equal(job.report.verdict.complete, false);
 });
 
-test('byte cap: the 50 MB budget is spent across the whole tree, so a later archive is refused', async () => {
-  const harness = setup({ plan: ctx => (ctx.itemIndex === 0 ? { children: [child('big.py', PY, 50 * 1024 * 1024), child('inner.zip', ZIP)] } : {}) });
+test('byte cap: the 50 MB limit rejects a later entry before it reaches the job queue', async () => {
+  const harness = setup({ plan: ctx => (ctx.itemIndex === 0 ? { children: [child('big.py', PY, { size: 50 * 1024 * 1024, parentIndex: ctx.itemIndex, entryIndex: 0 }), child('inner.zip', ZIP, { parentIndex: ctx.itemIndex, entryIndex: 1 })] } : {}) });
   const job = await run(harness, ZIP, 'big.zip');
   assert.deepEqual(harness.calls.map(call => call.index), [0, 1]);
-  assert.deepEqual(job.report.evidence.filter(evidence => evidence.kind === 'emulation-stopped').map(evidence => evidence.reason), ['unpack-limit']);
+  assert.deepEqual(job.report.evidence.filter(evidence => evidence.kind === 'emulation-stopped').map(evidence => evidence.reason), ['unpack-bytes']);
 });
 
 test('job time budget: an item that would not finish before the reserve for collecting and analysing is skipped, not run', async () => {
   const harness = setup({
-    plan: ctx => (ctx.itemIndex === 0 ? { children: [child('a.py', PY), child('b.py', PY)] } : {}),
+    plan: ctx => (ctx.itemIndex === 0 ? { children: [child('a.py', PY, { parentIndex: ctx.itemIndex, entryIndex: 0 }), child('b.py', PY, { parentIndex: ctx.itemIndex, entryIndex: 1 })] } : {}),
     time: (clock, index) => { clock.now += index === 0 ? 80_000 : 0; },
   });
   const job = await run(harness, ZIP, 'slow.zip');
@@ -198,7 +221,14 @@ test('an exe is typed `emulate` and labelled Emulated; a coverage event is sent 
 test('runnerKind: scripts, documents, pages, executables and archives have a kind; inspect-only types and large files do not, except archives', () => {
   const kind = (detectedType, path = 'run') => runnerKind({ detectedType, path });
   assert.deepEqual(['py', 'sh', 'js-node', 'ps1', 'html', 'svg', 'pdf', 'docx', 'xlsm', 'doc', 'pptx'].map(type => kind(type)), ['py', 'sh', 'node', 'ps1', 'html', 'svg', 'pdf', 'office', 'office', 'office', 'office']);
+  // The image ships every interpreter, so a perl, php, ruby or lua script is run rather than only inspected.
+  assert.deepEqual(['perl', 'php', 'ruby', 'lua'].map(type => kind(type)), ['perl', 'php', 'ruby', 'lua']);
+  // A compiled Java class runs on the JVM; the class name is read from the file so a packaged class still resolves.
+  assert.equal(kind('class'), 'java');
   assert.equal(kind('exe', 'emulate'), 'exe');
-  assert.deepEqual([kind('zip', 'inspect'), kind('eml', 'inspect')], ['zip', 'eml']);
+  assert.deepEqual([kind('zip', 'inspect'), kind('eml', 'inspect'), kind('msg', 'inspect'), kind('rtf', 'inspect')], ['zip', 'eml', 'msg', 'rtf']);
+  // Every container 7zz opens takes the zip path: the JAR and APK containers and the archive formats added for the long tail.
+  assert.deepEqual(['jar', 'apk', '7z', 'rar', 'tar', 'gz', 'bz2', 'xz', 'zst', 'lz4', 'cab', 'iso', 'deb', 'rpm', 'ar', 'cpio'].map(type => kind(type, 'inspect')), Array(16).fill('zip'));
+  assert.equal(kind('elf'), 'elf');
   assert.deepEqual([kind('py', 'inspect'), kind('html', 'inspect'), kind('exe', 'inspect'), kind('bat', 'wine'), kind('png', 'inspect'), kind('vbs', 'wine')], [undefined, undefined, undefined, undefined, undefined, undefined]);
 });

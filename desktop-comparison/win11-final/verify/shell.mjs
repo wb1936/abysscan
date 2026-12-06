@@ -53,8 +53,8 @@ if (only === 'all' || only === 'standalone') {
 
   // Desktop icons from world.fs desktop folder + drag
   const icons = await frame.locator('[data-testid=desktop-icon]').allInnerTexts();
-  check('desktop icons from world.fs', icons.some((t) => t.includes('Welcome.txt')) && icons.some((t) => t.includes('Q3 Planning')), icons.join(','));
-  const welcome = frame.locator('[data-testid=desktop-icon]', { hasText: 'Welcome.txt' });
+  check('desktop icons from world.fs', icons.some((t) => t.includes('Welcome')) && icons.some((t) => t.includes('Q3 Planning')), icons.join(','));
+  const welcome = frame.locator('[data-testid=desktop-icon]', { hasText: 'Welcome' });
   const box = await welcome.boundingBox();
   await page.mouse.move(box.x + 38, box.y + 30);
   await page.mouse.down();
@@ -95,7 +95,7 @@ if (only === 'all' || only === 'standalone') {
   await frame.locator('[data-testid=search-input]').fill('budget');
   await page.waitForTimeout(300);
   const budget = await frame.locator('[data-testid=search-results]').innerText();
-  check('search files', budget.includes('Team budget 2027.txt'), budget.replace(/\n/g, '|'));
+  check('search files', budget.includes('Team budget 2027'), budget.replace(/\n/g, '|'));
   await shot(page, '07-search-files');
   await frame.locator('[data-testid=search-input]').fill('dark');
   await page.waitForTimeout(200);

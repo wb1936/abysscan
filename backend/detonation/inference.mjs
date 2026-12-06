@@ -1,9 +1,19 @@
-// Detonation Ocean inference client (SPEC §8, §7.3, §10). Vultr Serverless Inference only, no base-URL override.
+// Detonation Ocean inference client (SPEC §8, §7.3, §10). OpenAI-compatible chat completions from one of two fixed providers (INFERENCE_PROVIDER), no base-URL override.
+import { appendFileSync, readFileSync } from 'node:fs';
 
-export const INFERENCE_URL = 'https://api.vultrinference.com/v1/chat/completions';
+// The reasoning field differs: OpenRouter takes `reasoning: {effort}`, Vultr Serverless Inference `reasoning_effort`.
+export const PROVIDERS = Object.freeze({
+  openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', threatModel: 'deepseek/deepseek-v4.1-flash-1017', effort: effort => ({ reasoning: { effort } }) },
+  vultr: { url: 'https://api.vultrinference.com/v1/chat/completions', threatModel: 'deepseek-v4.1-flash-1017', effort: effort => ({ reasoning_effort: effort }) },
+});
+export const INFERENCE_URL = PROVIDERS.openrouter.url;
 
 const TIMEOUT_MS = 30_000;
+const MAX_REQUEST_BYTES = 128 * 1024;
+const MAX_COMPLETION_TOKENS = 4096;
 const MAX_RESPONSE_BYTES = 64 * 1024;
+// A caller may ask for a longer reply (a quest scene, quest-writer.mjs), up to this.
+const MAX_COMPLETION_TOKENS_CEILING = 12288;
 const DEFAULT_DAILY_CAP = 300;
 
 export class InferenceError extends Error {
@@ -13,45 +23,106 @@ export class InferenceError extends Error {
   }
 }
 
+async function readBoundedResponseBody(body) {
+  let reader;
+  const chunks = [];
+  let size = 0;
+  try {
+    reader = body.getReader();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!(value instanceof Uint8Array)) throw new InferenceError('request-failed');
+      const nextSize = size + value.byteLength;
+      if (nextSize > MAX_RESPONSE_BYTES) {
+        try { await reader.cancel?.(); } catch {}
+        throw new InferenceError('response-too-large');
+      }
+      chunks.push(Buffer.from(value));
+      size = nextSize;
+    }
+  } catch (error) {
+    if (error instanceof InferenceError) throw error;
+    throw new InferenceError('request-failed');
+  } finally {
+    try { reader?.releaseLock?.(); } catch {}
+  }
+  return Buffer.concat(chunks, size);
+}
+
 // `complete(messages, {model: 'code' | 'vision'})` resolves to the reply text or throws InferenceError
-// (`disabled`, `cap-reached`, `request-failed`, `http-error`, `response-too-large`, `invalid-response`).
-export function createInferenceClient({ env = process.env, fetchImpl = globalThis.fetch, now = () => new Date() } = {}) {
-  const key = env.VULTR_INFERENCE_API_KEY;
+// (`disabled`, `cap-reached`, `request-too-large`, `request-failed`, `http-error`, `response-too-large`, `invalid-response`).
+export function createInferenceClient({ env = process.env, fetchImpl = globalThis.fetch, now = () => new Date(), capFile } = {}) {
+  const provider = PROVIDERS[env.INFERENCE_PROVIDER ?? 'openrouter'];
+  if (!provider) throw new TypeError(`INFERENCE_PROVIDER must be one of: ${Object.keys(PROVIDERS).join(', ')}.`);
+  const key = env.INFERENCE_API_KEY;
   const enabled = env.DETONATION_INFERENCE_ENABLED === 'true' && typeof key === 'string' && key.length > 0;
   const cap = Number.parseInt(env.DAILY_INFERENCE_CALL_CAP ?? '', 10);
   const dailyCap = Number.isInteger(cap) && cap >= 0 ? cap : DEFAULT_DAILY_CAP;
-  const models = { code: env.VULTR_INFERENCE_CODE_MODEL, vision: env.VULTR_INFERENCE_VISION_MODEL };
+  // threat: threat search (backend/threats): naming a match, the research brief and the researched scene.
+  const models = { code: env.INFERENCE_CODE_MODEL, vision: env.INFERENCE_VISION_MODEL, threat: env.INFERENCE_THREAT_MODEL || provider.threatModel };
+  const reasoningEffort = env.INFERENCE_REASONING_EFFORT;
+  // Threat search writes long structured replies: DeepSeek V4.1 Flash spends a whole budget on reasoning even at `minimal`
+  // and answers with nothing, so the threat kind turns reasoning off unless INFERENCE_THREAT_REASONING_EFFORT says otherwise.
+  const efforts = { threat: env.INFERENCE_THREAT_REASONING_EFFORT || 'none' };
   let day = '';
   let used = 0;
+  let ledgerOk = true;
 
   function today() {
     const current = now().toISOString().slice(0, 10);
-    if (current !== day) { day = current; used = 0; }
+    if (current !== day) {
+      day = current; used = 0;
+      if (capFile) {
+        try {
+          const log = readFileSync(capFile, 'utf8');
+          if (log.length > 2 * 1024 * 1024 || (log && !log.endsWith('\n'))) throw new Error('Invalid inference ledger.');
+          const entries = log ? log.trimEnd().split('\n') : [];
+          if (entries.some(entry => !/^\d{4}-\d{2}-\d{2}$/.test(entry))) throw new Error('Invalid inference ledger.');
+          used = entries.filter(entry => entry === current).length;
+        } catch (error) {
+          if (error.code !== 'ENOENT') ledgerOk = false;
+        }
+      }
+    }
     return current;
   }
 
   function available(kind = 'code') {
     today();
-    return enabled && Boolean(models[kind]) && typeof fetchImpl === 'function' && used < dailyCap;
+    return ledgerOk && enabled && Boolean(models[kind]) && typeof fetchImpl === 'function' && used < dailyCap;
   }
 
-  async function complete(messages, { model = 'code' } = {}) {
-    if (!available(model)) throw new InferenceError(enabled && used >= dailyCap ? 'cap-reached' : 'disabled');
+  async function complete(messages, { model = 'code', maxTokens = MAX_COMPLETION_TOKENS } = {}) {
+    if (!available(model)) throw new InferenceError(!ledgerOk ? 'request-failed' : enabled && used >= dailyCap ? 'cap-reached' : 'disabled');
+    const payload = { model: models[model], temperature: 0.2, max_tokens: Math.min(MAX_COMPLETION_TOKENS_CEILING, Math.max(256, Math.floor(Number(maxTokens) || MAX_COMPLETION_TOKENS))), messages };
+    const effort = efforts[model] ?? reasoningEffort;
+    if (effort) Object.assign(payload, provider.effort(effort));
+    const body = JSON.stringify(payload);
+    if (Buffer.byteLength(body, 'utf8') > MAX_REQUEST_BYTES) throw new InferenceError('request-too-large');
+    if (capFile) {
+      try { appendFileSync(capFile, `${day}\n`, { mode: 0o600 }); }
+      catch { ledgerOk = false; throw new InferenceError('request-failed'); }
+    }
     used += 1;
     let response;
     try {
-      response = await fetchImpl(INFERENCE_URL, {
+      response = await fetchImpl(provider.url, {
         method: 'POST',
         headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ model: models[model], temperature: 0.2, messages }),
+        body,
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
     } catch {
       throw new InferenceError('request-failed');
     }
-    if (!response || response.status !== 200 || typeof response.arrayBuffer !== 'function') throw new InferenceError('http-error');
-    const bytes = Buffer.from(await response.arrayBuffer());
-    if (bytes.length > MAX_RESPONSE_BYTES) throw new InferenceError('response-too-large');
+    if (!response || response.status !== 200) throw new InferenceError('http-error');
+    let bytes;
+    if (response.body === null) bytes = Buffer.alloc(0);
+    else {
+      if (!response.body || typeof response.body.getReader !== 'function') throw new InferenceError('http-error');
+      bytes = await readBoundedResponseBody(response.body);
+    }
     let content;
     try { content = JSON.parse(bytes.toString('utf8'))?.choices?.[0]?.message?.content; }
     catch { throw new InferenceError('invalid-response'); }

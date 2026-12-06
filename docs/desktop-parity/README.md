@@ -55,6 +55,8 @@ The parent page owns the state:
 
 ## How to build a simulation
 
+For an easy guided illustration, start with **[Scene Studio](SCENE-STUDIO.md)**: `start-scene-studio.bat` opens a local script editor with examples, validation, import/export and previews on both full desktop forks. No shell editing or catalogue registration is needed. For branching victim-choice scenarios, use the existing workflow below.
+
 1. **Write the scene** as data in `ocean-scenes.js`. Follow [`SCENE-AUTHORING.md`](SCENE-AUTHORING.md) §3: step fields, choice ids, and what each step writes into the world.
 2. **Configure the desktop** for it, if needed, with `data/desktop-profiles/<family-depth>.json`: theme, wallpaper, which of the 21 apps are enabled, user, mailbox, files. No shell code changes.
 3. **Use the existing apps and gestures.** Lures work through the gating table (SCENE-AUTHORING §3.4): a highlighted mail, file, page, MFA prompt, update or process turns an ordinary click into a scene choice in **both** shells.
@@ -108,11 +110,15 @@ Open `http://127.0.0.1:4173/ocean-profiles.html`, pick a cell, tick the opt-in, 
 | [`PARITY.md`](PARITY.md) | Feature and app parity, culls, decisions |
 | [`EVIDENCE.md`](EVIDENCE.md) | What is verified and how |
 | `previews/macos-final/README.md`, `win11-final/verify/README.md`, `tools/e2e/README.md` | Per-shell build and check details |
+| [`SCENE-STUDIO.md`](SCENE-STUDIO.md) | Local script editor, starter examples, validation and dual-OS preview |
+| [`FISH-SCENES.md`](FISH-SCENES.md) | The short script language for the ocean's famous fish (`data/fish-scenes/*.scene`), played from the creature panel |
+| [`FORK-REPLACEMENT.md`](FORK-REPLACEMENT.md) | Standalone macOS/Windows replacement candidates and the rights/parity checks before integration |
 | [`SCENARIOS-60-CONTRACT.md`](SCENARIOS-60-CONTRACT.md) | The 60-scenario interfaces, world fields, attack kinds and file ownership |
 | `requests/` | Open and closed cross-owner requests |
 
 ## Known limits
 
-- The macOS base is an unlicensed Kimi mirror and is for **private local use only**. Public deployment needs rights clearance or a replacement shell.
+- The macOS mirror's original provenance contains no independently verified licence. The operator subsequently specified **0BSD** and authorized reuse for the full local forks; original source notices remain intact. See [`FORK-REPLACEMENT.md`](FORK-REPLACEMENT.md) for the fork outputs, tested local compatibility and retained source records. This work does not authorize a deployment or withdraw the existing service.
+  The live site serves both shells when `DESKTOP_SHELLS_PUBLIC=true` (`deploy/vm/README.md` 5a): at an unguessable `/s/<token>/` path, behind the site's own login for everything but those files. Unsetting the variable withdraws them; no such live change was performed.
 - Task view / Mission Control show icons, not live window previews. The debrief is a parent window, not an in-shell app.
 - Testing so far has been in headless Chromium only, and GPU performance has not been measured.

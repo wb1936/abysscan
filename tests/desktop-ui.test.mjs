@@ -18,6 +18,8 @@ const DEPTHS = ['sunlight', 'twilight', 'midnight', 'abyss', 'trench'];
 
 test('desktop page is only the creature stage: safety gate, one slim control, the OS iframes, the hint, the debrief and one attack overlay', () => {
   assert.match(html, /<title>Creature desktop · Training only<\/title>/);
+  assert.match(html, /<meta name="description" content="A fictional Windows or macOS training desktop/);
+  assert.match(html, /og:image" content="https:\/\/abysscan.com\/og.png"/);
   assert.match(html, /href="\.\/desktop\.css"/);
   assert.match(html, /aria-live="polite"/);
   const stage = html.slice(html.indexOf('id="ocean-stage"'), html.indexOf('id="screen-reader-announcer"'));
@@ -39,11 +41,11 @@ test('desktop page is only the creature stage: safety gate, one slim control, th
   assert.match(stage, /id="windows-shell-frame"[^>]*data-active="true"/);
   assert.match(stage, /id="macos-shell-frame"[^>]*data-active="false" inert/);
   assert.equal((stage.match(/sandbox="allow-scripts" allow="camera 'none'; microphone 'none'/g) ?? []).length, 2, 'both shells: scripts only, no camera or microphone');
-  assert.match(html, /<div id="ocean-stage" class="ocean-stage">/);
+  assert.match(html, /<div id="ocean-stage" class="ocean-stage" role="main">/, "the desktop page has a main landmark");
   const scripts = [...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(match => match[1]);
-  assert.deepEqual(scripts, ['./desktop-model.js', './world-model.js', './ocean-scenes.js', ...DEPTHS.map(depth => `./ocean-scenarios/${depth}.js`),
-    './scenario-profile.js', './ocean-fx.js', './scene-world.js', './desktop.js'],
-  'both models, the scenes, the scenario data, the fx and the projection load before the parent script');
+  assert.deepEqual(scripts, ['./desktop-model.js', './world-model.js', './program-ui.js', './ocean-scenes.js', ...DEPTHS.map(depth => `./ocean-scenarios/${depth}.js`),
+    './scenario-profile.js', './ocean-fx.js', '/ui/abyss/pixel-lit.js', './scene-world.js', './desktop.js'],
+  'both models, the scenes, the scenario data, the fx, the pixel lighting (the lit creature of a fish guide) and the projection load before the parent script');
   assert.doesNotMatch(html, /creature-preview|template-shell-controls|template-shell-switch|profile-session-optin|Win11React|StarKnightt/);
   assert.doesNotMatch(html, /<input\b[^>]*type=["'](?:text|password|email|url)["']/i);
   assert.doesNotMatch(html, /(?:href|src)=["']https?:/i);
@@ -67,10 +69,13 @@ test('cloud and controller modes show a local-simulation notice and never offer 
   assert.match(loader, /if \(!state\.templatesEnabled\) \{[\s\S]*?runs no scripted scene and no in-process session[\s\S]*?return;/);
   assert.match(loader, /if \(!state\.scene\) \{[\s\S]*?The training scene did not load[\s\S]*?return;/, 'missing scene scripts fail closed');
   assert.ok(loader.indexOf('!state.templatesEnabled') < loader.indexOf('createState('), 'no desktop state exists in cloud modes');
-  assert.match(js, /function proofIsAvailable\(\) \{\s*return state\.profile\?\.id === 'deception-abyss' && \(state\.profileSimulationEnabled \|\| state\.hackathonProofAvailable\);/);
+  assert.match(js, /function proofIsAvailable\(\) \{\s*return state\.profile\?\.id === 'deception-abyss' && state\.profileSimulationEnabled;/);
   assert.match(js, /result\.effect === 'request-proof' && proofIsAvailable\(\)/);
   assert.match(js, /const PROOF_URL = '\/chamber\.html\?demo=oauth-2023&profile=deception-abyss'/);
-  assert.match(js, /const SHELL_ORIGIN_RE = \/\^http:\\\/\\\/127\\\.0\\\.0\\\.1:\\d\{2,5\}\$\//, 'shells load only from a loopback origin');
+  // Shells load from a loopback origin (the local shell server) or from this app's own /s/<token> path (the live site): nothing else.
+  const origin = new RegExp(/const SHELL_ORIGIN_RE = (\/.*\/);/.exec(js)[1].slice(1, -1));
+  for (const ok of ['http://127.0.0.1:4189', 'http://127.0.0.1:4371', '/s/D-Tbp4Nhh3ktczFZCLqpWAab0MfrTRCb']) assert.ok(origin.test(ok), ok);
+  for (const bad of ['https://evil.example', 'http://localhost:4189', 'http://127.0.0.1.evil.example', 'http://127.0.0.1:4189/x', '//evil.example', '/s/short', '/s/', '/s/D-Tbp4Nhh3ktczFZCLqpWAab0MfrTRCb/x', '/previews/win11-final', '']) assert.ok(!origin.test(bad), bad);
 });
 
 const FAKE_PROFILE = Object.freeze({
@@ -111,6 +116,7 @@ class StubElement {
 async function runCreatureDesktop({
   mode = 'local-synthetic', inferenceConfigured = false, templates = true, optedIn = false, search = '?profile=deception-abyss',
   reducedMotion = false, scripts = true, profileId = 'deception-abyss', silentShell = null, world: worldResponse = null,
+  shellOrigin = 'http://127.0.0.1:4371',
   profiles = PROFILE_CATALOG, scenarios = null, scenarioData = null, attackApi = false, sandboxStart = () => ({ status: 202 }),
 }) {
   const sandboxPosts = [];
@@ -230,7 +236,7 @@ async function runCreatureDesktop({
       requested.push(url);
       if (url === '/api/ocean/profiles') return json({ profiles, ...(scenarios ? { scenarios } : {}) });
       if (url === '/api/healthz') return json({ ok: true, mode, inferenceConfigured });
-      if (url === '/api/desktop-templates/status') return json(templates ? { enabled: true, shellOrigin: 'http://127.0.0.1:4371' } : { enabled: false });
+      if (url === '/api/desktop-templates/status') return json(templates ? { enabled: true, shellOrigin } : { enabled: false });
       if (url.startsWith('/api/desktop/world')) {
         const answer = worldResponse?.(url);
         if (answer) return answer;
@@ -652,8 +658,7 @@ test('runtime configuration: profile overlay via the API, a broken overlay falls
 
 test('real desktop.js shows a local-simulation notice and no scene when templates are off in cloud modes', async () => {
   for (const options of [
-    { mode: 'vultr-hackathon-ready', inferenceConfigured: false, templates: false },
-    { mode: 'vultr', templates: false },
+    { mode: 'cloud', templates: false },
   ]) {
     const env = await runCreatureDesktop(options);
     await env.waitFor(() => env.body.sessionState === 'preview-error', 'unavailable notice');
@@ -665,10 +670,14 @@ test('real desktop.js shows a local-simulation notice and no scene when template
     assert.deepEqual(env.fx.calls, []);
     assert.equal(env.requested.some(url => url.startsWith('/api/desktop/world')), false, 'no world is fetched');
   }
-  const proof = await runCreatureDesktop({ mode: 'vultr-hackathon-ready', inferenceConfigured: true, templates: false });
-  await proof.waitFor(() => proof.body.sessionState === 'preview-error', 'unavailable notice');
-  assert.equal(proof.element('unavailable-proof').hidden, false);
-  assert.equal(proof.element('unavailable-proof').textContent, 'Open the gated OAuth worker proof');
+});
+
+test('a hosted desktop connection failure tells visitors to reload, not to run a local server', async () => {
+  const env = await runCreatureDesktop({ optedIn: true, silentShell: 'macos', shellOrigin: '/s/abcdefghijklmnopqrstuvwx' });
+  await env.waitFor(() => env.frames.macos.attaches.length > 0, 'attach');
+  await env.advance(15_000);
+  assert.match(env.element('unavailable-detail').textContent, /Reload the page/);
+  assert.doesNotMatch(env.element('unavailable-detail').textContent, /local preview server/);
 });
 
 test('real desktop.js fails closed when the scripts did not load or a shell never answers', async () => {
@@ -683,7 +692,8 @@ test('real desktop.js fails closed when the scripts did not load or a shell neve
   assert.notEqual(silent.body.sessionState, 'preview-error');
   assert.ok(silent.frames.macos.attaches.length >= 2, 'the attach is retried');
   await silent.advance(1);
-  assert.equal(silent.element('unavailable-title').textContent, 'The OS desktops did not connect');
+  assert.equal(silent.element('unavailable-title').textContent, 'The training desktops did not connect');
+  assert.match(silent.element('unavailable-detail').textContent, /local preview server/);
 });
 
 test('desktop.html without a usable profile redirects to the creature matrix and starts nothing', async () => {

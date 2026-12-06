@@ -27,7 +27,7 @@ export function createScene(root, { doc, reduced, sleep }) {
   const dot = el(doc, 'i', 'jv-gauge-dot');
   const readout = el(doc, 'p', 'jv-readout', 'Surface · 0 m');
   readout.setAttribute('aria-live', 'polite');
-  append(gauge, dot, readout);
+  gauge.append(dot);
 
   const pocket = el(doc, 'div', 'jv-pocket');
   const tag = el(doc, 'div', 'jv-fish-tag');
@@ -35,13 +35,14 @@ export function createScene(root, { doc, reduced, sleep }) {
   const tagType = el(doc, 'span', 'jv-tag-type');
   const tagPath = el(doc, 'span', 'jv-tag-path');
   append(tag, tagName, tagType, tagPath);
-  const clam = el(doc, 'div', 'jv-clam'); // giant-clam sheet: open on frame 0, closing to frame 7 (job.css)
+  const clam = el(doc, 'div', 'jv-clam');
+clam.dataset.pixelBg = '/ui/abyss/pixel/creatures/giant-clam-spritesheet.png'; // giant-clam sheet: open on frame 0, closing to frame 7 (job.css)
   const pod = el(doc, 'div', 'jv-pod');
   append(pod, clam, pocket, tag);
 
   const caption = el(doc, 'p', 'jv-caption');
   caption.setAttribute('role', 'status');
-  append(root, water, gauge, pod, caption);
+  append(root, water, gauge, readout, pod, caption);
 
   let fish = null;
   let receiptCard = null;
@@ -55,7 +56,7 @@ export function createScene(root, { doc, reduced, sleep }) {
     creature.dataset.phase = 'far';
     creature.dataset.finding = facts.id;
     if (facts.sprite) {
-      creature.style.backgroundImage = `url("${facts.sprite}")`;
+      creature.dataset.pixelBg = facts.sprite;
       if (spriteFacesRight(facts.sprite)) creature.classList.add('flip');
     } else {
       const silhouette = drawSilhouette(doc);
@@ -138,7 +139,7 @@ export function createScene(root, { doc, reduced, sleep }) {
       const ring = el(doc, 'span', 'jv-bite-ring');
       const sprite = el(doc, 'div', 'jv-bite-creature');
       if (facts.sprite) {
-        sprite.style.backgroundImage = `url("${facts.sprite}")`;
+        sprite.dataset.pixelBg = facts.sprite;
         if (spriteFacesRight(facts.sprite)) sprite.classList.add('flip');
       }
       append(overlay, camera, ring, sprite);

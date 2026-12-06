@@ -175,12 +175,13 @@
     const ref = y.useRef(null);
     const view = world?.data.views?.[payload?.view] ?? null;
     const page = payload?.page ?? 0;
+    const flips = payload?.flips ?? [];
     const dark = world?.sys.theme === 'dark';
-    const key = JSON.stringify([view, page, dark]);
+    const key = JSON.stringify([view, page, flips, dark]);
     y.useEffect(() => { window.OceanProgramUI?.injectStyles(document); }, []);
     y.useEffect(() => {
       if (!ref.current || !window.OceanProgramUI) return;
-      window.OceanProgramUI.renderView(ref.current, { view, page, os: 'macos', dark }, action => {
+      window.OceanProgramUI.renderView(ref.current, { view, id: payload?.view ?? null, page, flips, os: 'macos', dark }, action => {
         const windowId = window.__oceanWorldWindowId?.(winId);
         if (windowId) oceanEmit({ kind: 'view-action', windowId, action });
       });

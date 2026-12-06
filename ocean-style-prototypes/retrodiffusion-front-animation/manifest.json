@@ -1,0 +1,944 @@
+{
+  "budget": 10.0,
+  "outputs": [
+    {
+      "file": "images/lunge-encrypt-a1-01.gif",
+      "job_id": "lunge-encrypt-a1",
+      "group": "lunge",
+      "title": "Kraken lunge",
+      "subject": "encrypt",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 29312,
+      "sha256": "a1d95e0783cf2038b08d19160b110108653ac86f94274eb3d3b8bab24409c93f",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Kraken. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 4910,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-steal-documents-a1-01.gif",
+      "job_id": "lunge-steal-documents-a1",
+      "group": "lunge",
+      "title": "Megamouth shark lunge",
+      "subject": "steal-documents",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 20830,
+      "sha256": "cc5d043d63038c64f7bb892735cf6b889549f994d419e9c2438d02560eb181ea",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Megamouth shark. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5697,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-steal-credentials-a1-01.gif",
+      "job_id": "lunge-steal-credentials-a1",
+      "group": "lunge",
+      "title": "Cookiecutter shark lunge",
+      "subject": "steal-credentials",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 23067,
+      "sha256": "f70eead2889093e20f38baa4b521f5cae12d545cb6f682da84a86a0cd97bb937",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Cookiecutter shark. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5885,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-steal-browser-a1-01.gif",
+      "job_id": "lunge-steal-browser-a1",
+      "group": "lunge",
+      "title": "Black swallower lunge",
+      "subject": "steal-browser",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 21591,
+      "sha256": "c572a8ded65f593b1d58d8029f88796f955733324231eaa3b26623fb9604100e",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Black swallower. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5491,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-keylog-a1-01.gif",
+      "job_id": "lunge-keylog-a1",
+      "group": "lunge",
+      "title": "Barreleye lunge",
+      "subject": "keylog",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 24198,
+      "sha256": "b24d7923f9baa8bc2fe14949a117d17cc7c820562b140fe5e6bf04dd1454f83e",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Barreleye. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 4788,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-capture-a1-01.gif",
+      "job_id": "lunge-capture-a1",
+      "group": "lunge",
+      "title": "Telescopefish lunge",
+      "subject": "capture",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 22591,
+      "sha256": "679623194104de3b5219032bc38944663ef2046e362b9aeadaf441b631c8d0d6",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Telescopefish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 4893,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-clipboard-swap-a1-01.gif",
+      "job_id": "lunge-clipboard-swap-a1",
+      "group": "lunge",
+      "title": "Cuckoo wrasse lunge",
+      "subject": "clipboard-swap",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 25925,
+      "sha256": "a3af58b2934f760cb4b8f0d394ac46f748795d11ba697e21c23d382a5552902e",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Cuckoo wrasse. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5569,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-fake-login-a1-01.gif",
+      "job_id": "lunge-fake-login-a1",
+      "group": "lunge",
+      "title": "Anglerfish lunge",
+      "subject": "fake-login",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 25931,
+      "sha256": "39479d17ae48152b59de3bc2b202b409ed19f8b9c2e84f31cfac42bcd5783a56",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Anglerfish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5126,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-exfil-attempt-a1-01.gif",
+      "job_id": "lunge-exfil-attempt-a1",
+      "group": "lunge",
+      "title": "Snipe eel lunge",
+      "subject": "exfil-attempt",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 22957,
+      "sha256": "f4ce08c44371397ed26afb391b1fced1d22dd9ab86c30b5bb3dce4ca44611b01",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Snipe eel. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5485,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-privilege-escalation-a1-01.gif",
+      "job_id": "lunge-privilege-escalation-a1",
+      "group": "lunge",
+      "title": "Viperfish lunge",
+      "subject": "privilege-escalation",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 20679,
+      "sha256": "3af24eb3178aa01931d99cbefde914e20f68c592349654d403a9cdca1fd2fa0e",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Viperfish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 6208,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-persistence-a1-01.gif",
+      "job_id": "lunge-persistence-a1",
+      "group": "lunge",
+      "title": "Tripod fish lunge",
+      "subject": "persistence",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 17033,
+      "sha256": "69d9152157efd1fe02b64fdda8e7460cb58beb62b4fa9ac50b9653f09eb167ad",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Tripod fish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5326,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-defence-tamper-a1-01.gif",
+      "job_id": "lunge-defence-tamper-a1",
+      "group": "lunge",
+      "title": "Hatchetfish lunge",
+      "subject": "defence-tamper",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 24158,
+      "sha256": "86df7c0cab7428309903e0c8a110fd95d72dc40d591b8591bd6c1215c2043b20",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Hatchetfish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5545,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-traffic-redirect-a1-01.gif",
+      "job_id": "lunge-traffic-redirect-a1",
+      "group": "lunge",
+      "title": "Lanternfish lunge",
+      "subject": "traffic-redirect",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 23511,
+      "sha256": "3af5afc56b86852b137eb9a5c31002fca2797d6272df0444ce41e3eb35105014",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Lanternfish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5767,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-browser-hijack-a1-01.gif",
+      "job_id": "lunge-browser-hijack-a1",
+      "group": "lunge",
+      "title": "Sea lamprey lunge",
+      "subject": "browser-hijack",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 18706,
+      "sha256": "3442aa2a8747a179f018d74cf6bd8fc9ed2546930a5b02a3885b578c9d03ae70",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Sea lamprey. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5572,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-remote-control-a1-01.gif",
+      "job_id": "lunge-remote-control-a1",
+      "group": "lunge",
+      "title": "Siphonophore lunge",
+      "subject": "remote-control",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 14634,
+      "sha256": "7875f8abf9900d3378ad43190c36db8751a68f6cfb636ff0a8ffa03862a3fbae",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Siphonophore. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5603,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-injection-a1-01.gif",
+      "job_id": "lunge-injection-a1",
+      "group": "lunge",
+      "title": "Tongue-eating isopod lunge",
+      "subject": "injection",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 25879,
+      "sha256": "c893a43f240d4155916a14d9c4af404f205713edbeb6384d5346a24d65e80d89",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Tongue-eating isopod. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5100,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-second-stage-a1-01.gif",
+      "job_id": "lunge-second-stage-a1",
+      "group": "lunge",
+      "title": "Gulper eel lunge",
+      "subject": "second-stage",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 18722,
+      "sha256": "01d352ae06e662b9715886ac4371ce20b715b8b3b7be09da6e660bb4e787a7c7",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Gulper eel. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5350,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-resource-hijack-a1-01.gif",
+      "job_id": "lunge-resource-hijack-a1",
+      "group": "lunge",
+      "title": "Vampire squid lunge",
+      "subject": "resource-hijack",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 30783,
+      "sha256": "cf611416a1913ec5675a99c0d4cb04a43ab1a3c0ec2187d8cc741255296758a2",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Vampire squid. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5672,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-system-wipe-a1-01.gif",
+      "job_id": "lunge-system-wipe-a1",
+      "group": "lunge",
+      "title": "J\u00f6rmungandr lunge",
+      "subject": "system-wipe",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 35261,
+      "sha256": "271a28c66997c726b4e13b8303bed39452bbb33ab5a4fba83698b1091866415c",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a J\u00f6rmungandr. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5296,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-destroy-files-a1-01.gif",
+      "job_id": "lunge-destroy-files-a1",
+      "group": "lunge",
+      "title": "Leviathan lunge",
+      "subject": "destroy-files",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 29384,
+      "sha256": "71f23e1a7c9f486e5c37cae06e45818eeab37f646070ddd637117534dfba1dd5",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Leviathan. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5491,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-spread-a1-01.gif",
+      "job_id": "lunge-spread-a1",
+      "group": "lunge",
+      "title": "Hydra lunge",
+      "subject": "spread",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 30259,
+      "sha256": "f8b0591f3a323d3f401f7bad84d2abf5013ba57b2fc4b7e9d9c2847d015694da",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Hydra. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 4776,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-other-harm-a1-01.gif",
+      "job_id": "lunge-other-harm-a1",
+      "group": "lunge",
+      "title": "Giant squid lunge",
+      "subject": "other-harm",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 27963,
+      "sha256": "259809081dc6947e7fdec365e30cb0f81268cfca2ab854f9026ce52176714048",
+      "prompt": "The creature, facing the viewer, surges straight toward the viewer: it grows a little larger as it comes closer, its jaws or mouth open wide, then snap shut in a bite, and it pulls back slightly. The body stays centred; nothing leaves the frame. The creature is a Giant squid. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5152,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-encrypt-a2-01.gif",
+      "job_id": "lunge-encrypt-a2",
+      "group": "lunge",
+      "title": "Kraken lunge",
+      "subject": "encrypt",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 28784,
+      "sha256": "c35adf88fd3910b94e26eac1b2e419565aac4ceb6456bcae3fafc159daad68f0",
+      "prompt": "Its eight arms whip forward toward the viewer and spread wide, its beak opens in the centre between the arms, then the arms snap shut around the viewer. Big obvious motion. The creature is a Kraken. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 4947,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-spread-a2-01.gif",
+      "job_id": "lunge-spread-a2",
+      "group": "lunge",
+      "title": "Hydra lunge",
+      "subject": "spread",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 31864,
+      "sha256": "3ca7b0ea87a04348b519ebe47a31dee3a17d64bc29fdb19e664b418fb9408c9c",
+      "prompt": "The five heads rear back, then all strike forward at the viewer one after another with jaws wide open, snapping shut. Big obvious motion. The creature is a Hydra. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 4813,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-injection-a2-01.gif",
+      "job_id": "lunge-injection-a2",
+      "group": "lunge",
+      "title": "Tongue-eating isopod lunge",
+      "subject": "injection",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 26139,
+      "sha256": "a42ba6f15c747c0bd502b1fb52e708da94200f2e38a9c0281281a88b0c93661f",
+      "prompt": "The host fish opens its mouth wide and the pale isopod inside lunges out of the mouth toward the viewer with its legs spread, then pulls back in. Big obvious motion. The creature is a Tongue-eating isopod. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5137,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-exfil-attempt-a2-01.gif",
+      "job_id": "lunge-exfil-attempt-a2",
+      "group": "lunge",
+      "title": "Snipe eel lunge",
+      "subject": "exfil-attempt",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 23493,
+      "sha256": "97c72eab09b25704fe1a889a486d307135c143b11697e85ca5a8b83aed6e5d73",
+      "prompt": "Its two long thin beak jaws spread wide apart toward the viewer, then snap shut together like tweezers. Big obvious motion. The creature is a Snipe eel. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5522,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-persistence-a2-01.gif",
+      "job_id": "lunge-persistence-a2",
+      "group": "lunge",
+      "title": "Tripod fish lunge",
+      "subject": "persistence",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 16687,
+      "sha256": "fac0066a7d5563b39b19db03b8ce62dde642a6353c6e17a1fd2364dfed4d3666",
+      "prompt": "It rises tall on its three stilt fins, its forward feelers spread wide toward the viewer, then it pounces down and forward, snapping its small mouth. Big obvious motion. The creature is a Tripod fish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5363,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/lunge-remote-control-a2-01.gif",
+      "job_id": "lunge-remote-control-a2",
+      "group": "lunge",
+      "title": "Siphonophore lunge",
+      "subject": "remote-control",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 16146,
+      "sha256": "ad3f23f66226ebcf2d240f5053c1aacdab1310961249fbfec5386f9339e3c2c5",
+      "prompt": "The glowing colony pulses brightly from top to bottom, its trailing stinging tendrils lash out wide toward the viewer, then pull back. Big obvious motion. The creature is a Siphonophore. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5640,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-steal-browser-a1-01.gif",
+      "job_id": "swim-steal-browser-a1",
+      "group": "swim",
+      "title": "Black swallower swim",
+      "subject": "steal-browser",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 18141,
+      "sha256": "fcfab2987b64da91a2ec2c4cd109c2a0cf859f51152b8e9049ce13434a1513a7",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Black swallower. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5491,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-steal-documents-a1-01.gif",
+      "job_id": "swim-steal-documents-a1",
+      "group": "swim",
+      "title": "Megamouth shark swim",
+      "subject": "steal-documents",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 13775,
+      "sha256": "d432af8e478e69e0be35b84e47c0f5537240ca2e3d8efe2f325e8a8eb0e2f318",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Megamouth shark. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5697,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-keylog-a1-01.gif",
+      "job_id": "swim-keylog-a1",
+      "group": "swim",
+      "title": "Barreleye swim",
+      "subject": "keylog",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 16874,
+      "sha256": "1ff5471bed6bd18bc1559a3898a776bf8a6bcb92762560cb48ec2d3bd7246097",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Barreleye. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 4788,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-capture-a1-01.gif",
+      "job_id": "swim-capture-a1",
+      "group": "swim",
+      "title": "Telescopefish swim",
+      "subject": "capture",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 14127,
+      "sha256": "7a897df055032078506685dbae7ee216b8fd4017673aa246b29ae6d2c7206e81",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Telescopefish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 4893,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-clipboard-swap-a1-01.gif",
+      "job_id": "swim-clipboard-swap-a1",
+      "group": "swim",
+      "title": "Cuckoo wrasse swim",
+      "subject": "clipboard-swap",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 17890,
+      "sha256": "ac63432e86e5c25163284f1864ea2704a9fe421d3ef0a65ff92a34f1874e5d9c",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Cuckoo wrasse. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5569,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-persistence-a1-01.gif",
+      "job_id": "swim-persistence-a1",
+      "group": "swim",
+      "title": "Tripod fish swim",
+      "subject": "persistence",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 12492,
+      "sha256": "020316f7c268510e6ec63ca183b51ac432727fd21d34b64323331dd1730a94ad",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Tripod fish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5326,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-defence-tamper-a1-01.gif",
+      "job_id": "swim-defence-tamper-a1",
+      "group": "swim",
+      "title": "Hatchetfish swim",
+      "subject": "defence-tamper",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 16329,
+      "sha256": "778e5a1345c9248ae60e42a380ec20dfa3878d2eefb42a77e303d8e25b15461b",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Hatchetfish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5545,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-traffic-redirect-a1-01.gif",
+      "job_id": "swim-traffic-redirect-a1",
+      "group": "swim",
+      "title": "Lanternfish swim",
+      "subject": "traffic-redirect",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 13338,
+      "sha256": "91a1c484cfbf4e702efbac434921dae7b604575ffdc4c6fb90f4ba50a94d3631",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Lanternfish. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5767,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-browser-hijack-a1-01.gif",
+      "job_id": "swim-browser-hijack-a1",
+      "group": "swim",
+      "title": "Sea lamprey swim",
+      "subject": "browser-hijack",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 10583,
+      "sha256": "37a0fddc28f04a8df8d7e491b3c8a40855a3e89d274f8be03064faf7bfec34a1",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Sea lamprey. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5572,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-second-stage-a1-01.gif",
+      "job_id": "swim-second-stage-a1",
+      "group": "swim",
+      "title": "Gulper eel swim",
+      "subject": "second-stage",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 14700,
+      "sha256": "9c0ae1bccd82e3db9bf9dc8655a160b019dc46669a46fc6dd3fa2316c71428c4",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Gulper eel. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5350,
+      "model": "rd_fast"
+    },
+    {
+      "file": "images/swim-other-harm-a1-01.gif",
+      "job_id": "swim-other-harm-a1",
+      "group": "swim",
+      "title": "Giant squid swim",
+      "subject": "other-harm",
+      "type": "Provider native animation",
+      "style": "rd_advanced_animation__custom_action",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 8,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 16629,
+      "sha256": "d80e11ffbb8cd6fded57b2f26e80e8c5c1b57a50e79bbaf688890114fea13e8a",
+      "prompt": "Gentle seamless swimming loop in place, facing left: a small travelling wave along the body to the tail, fins paddling softly. Small motion, the body stays centred inside generous margins, returns to the starting pose with no loop jump. The creature is a Giant squid. Use the uploaded character's EXACT design, colours, markings and pixel-art style, no redesign, same chunky pixel size. One creature only, no scene, text, particles or camera movement. Transparent background.",
+      "seed": 5152,
+      "model": "rd_fast"
+    }
+  ],
+  "failures": [],
+  "reserved_cost": 9.75,
+  "actual_success_cost": 9.75
+}

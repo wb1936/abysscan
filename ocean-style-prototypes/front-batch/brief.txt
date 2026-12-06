@@ -1,0 +1,40 @@
+TASK: generate FRONT-FACING game sprites of 22 existing pixel-art creatures with your built-in image generation tool, one call per target, attaching that creature's reference image(s) to the call. Use your own image generation only: no API keys, purchases, other providers, web images, and never draw or edit art with code.
+
+FOLDER: C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/front-batch
+References are in refs/. Save each output unchanged as <OUT>/<id>.png (<OUT> is given by the caller). Never overwrite: if a file exists, use <id>-attempt-N.png. Write nothing outside <OUT>. Do not retry or edit outputs. If generation is unavailable or quota runs out, stop and write the exact error and the remaining ids to <OUT>/error.txt.
+
+WHY: in the game the creature first lurks in the dark, then comes straight TOWARD THE VIEWER out of the darkness to bite. Its existing sprite is a SIDE view; we need the SAME creature seen HEAD-ON.
+
+FOR EVERY TARGET:
+- Attach refs/side-<id>.png: the creature's existing side-view sprite. It is the SAME individual: identical colours, markings, pixel-art style, chunky pixel size, outline and level of detail. Only the viewpoint changes.
+- View: FRONT, head-on, the creature facing straight at the viewer, roughly symmetrical, both eyes visible and looking at the viewer, mouth slightly open showing its teeth if it has any. Body and tail recede behind the head (foreshortened); for squid, octopus-like and many-armed creatures the arms spread toward the viewer around the head.
+- Style: RetroDiffusion-style 16-bit pixel-art game sprite, crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark 1-pixel outline, restrained deep-sea palette, about 16-24 colours, faint glow only on light organs. Readable when shrunk to 128 x 128 px.
+- Framing: square image, creature centred, filling about 75% of the frame, generous empty margin, nothing touching the edge. Fully transparent background. No scenery, text, border, bubbles or detached parts.
+
+TRENCH TARGETS (system-wipe, encrypt, destroy-files, spread) ALSO attach refs/eyes-<id>.png: the creature's eyes as already shown glowing in the dark in the game. The front-facing creature's eyes must match those eyes exactly (same shape, colour, spacing and glow), so the eyes in the dark visibly become this face.
+
+TARGETS (<id>: creature, depth, one note):
+steal-credentials: Cookiecutter shark, Midnight: small cigar-shaped shark, round sucking-disc mouth ringed with a saw of teeth.
+steal-browser: Black swallower, Midnight: dark fish with huge hinged jaws and a bulging translucent stomach.
+steal-documents: Megamouth shark, Midnight: enormous wide open mouth with pale lips, bulbous head.
+keylog: Barreleye, Midnight: transparent dome head, two green tube eyes inside looking at the viewer.
+capture: Telescopefish, Midnight: two large forward tubular telescope eyes pointing at the viewer, fangs.
+clipboard-swap: Cuckoo wrasse, Midnight: muted orange body with slate-blue stripes and head.
+fake-login: Anglerfish, Midnight: glowing lure on a stalk dangling in front of the face, huge fanged mouth.
+exfil-attempt: Snipe eel, Midnight: very thin eel with long beak-like jaws curving apart.
+privilege-escalation: Viperfish, Abyss: long needle fangs jutting out of the jaw, big eyes.
+persistence: Tripod fish, Abyss: slim pale fish standing on three long stilt fins, feelers held forward.
+defence-tamper: Hatchetfish, Abyss: thin silvery hatchet-shaped body seen edge-on, huge eyes, glowing blue photophores.
+traffic-redirect: Lanternfish, Abyss: small dark fish with rows of glowing cyan photophores, large eyes.
+browser-hijack: Sea lamprey, Abyss: round sucker-disc mouth full of ivory teeth facing straight at the viewer.
+remote-control: Siphonophore, Abyss: a glowing colonial string of jelly bells and trailing tendrils.
+injection: Tongue-eating isopod, Abyss: segmented pale isopod clinging inside an open fish mouth.
+second-stage: Gulper eel, Abyss: enormous open balloon mouth coming at the viewer, pink-lit tail tip behind.
+resource-hijack: Vampire squid, Abyss: dark red webbed cloak of arms opening toward the viewer, big blue eyes.
+system-wipe: Jormungandr, Trench: the world serpent's huge armoured head, amber slit-pupil eyes.
+encrypt: Kraken, Trench: colossal octopus-like head, glowing orange eyes, arms spreading toward the viewer.
+destroy-files: Leviathan, Trench: armoured sea-serpent head, small burning red eyes under brow ridges, needle teeth.
+spread: Hydra, Trench: five snarling serpent heads fanning out toward the viewer, red eyes.
+other-harm: Giant squid, any depth: huge eye-level view of the mantle, two giant eyes, arms and two long tentacles reaching toward the viewer.
+
+FINISH by listing each saved file (id, filename) and any error, quoted exactly.

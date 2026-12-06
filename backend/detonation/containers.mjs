@@ -44,7 +44,7 @@ const ROLE_IMAGE = Object.freeze({
 });
 const KILL_GRACE_MS = 10_000;
 const JOB_ID_RE = /^[a-z0-9-]{1,48}$/;
-const SECRET_NAME_RE = /VULTR_|KEY|TOKEN|SECRET/;
+const SECRET_NAME_RE = /KEY|TOKEN|SECRET/;
 // Variables the python base image sets that match SECRET_NAME_RE but hold no secret. GPG_KEY is the public 40-hex release-signing
 // fingerprint, or empty in our images (Dockerfile ENV cannot unset it, only blank it, and the name still matches).
 const PUBLIC_IMAGE_VARS = [(name, value) => name === 'GPG_KEY' && /^(?:[0-9A-F]{40})?$/.test(value)];
@@ -134,12 +134,14 @@ export const homeVolumeCreateArgs = jobId => ['volume', 'create', '--label', `${
 export const quotaHomeVolumeCreateArgs = jobId => [
   ...homeVolumeCreateArgs(jobId).slice(0, -1),
   '--driver', 'local', '--opt', 'type=tmpfs', '--opt', 'device=tmpfs',
-  '--opt', `o=size=${HOME_QUOTA},uid=${LIMITS.user.split(':')[0]},gid=${LIMITS.user.split(':')[1]},mode=0700`,
+  '--opt', `o=nosuid,nodev,size=${HOME_QUOTA},uid=${LIMITS.user.split(':')[0]},gid=${LIMITS.user.split(':')[1]},mode=0700`,
   homeVolumeName(jobId),
 ];
 
 /** `docker create` arguments for one container. Every isolation flag of 6.3 lives here so a test can pin them. */
-export function buildContainerArgs({ jobId, role, image, jobDir, itemIndex = 0, attempt = 1, entrypoint, command = [], parserSample }) {
+export function buildContainerArgs({ jobId, role, image, jobDir, itemIndex = 0, attempt = 1, entrypoint, command = [], parserSample, wineApproved = false, appArmor }) {
+  if (role === 'wine' && wineApproved !== true) throw new Error('Wine execution requires explicit approval.');
+  if (role === 'wine' && !['docker-default', 'unavailable'].includes(appArmor)) throw new Error('Wine requires a verified AppArmor capability decision.');
   if (typeof image !== 'string' || !image || image.startsWith('-')) throw new Error('image must be a non-empty image reference.');
   const mounts = mountsFor(jobId, role, jobDir, { parserSample }).flatMap(({ type, source, target, readOnly }) =>
     ['--mount', `type=${type},src=${source},dst=${target}${readOnly ? ',readonly' : ''}`]);
@@ -150,7 +152,7 @@ export function buildContainerArgs({ jobId, role, image, jobDir, itemIndex = 0, 
     '--read-only',
     '--cap-drop', 'ALL',
     '--security-opt', 'no-new-privileges:true',
-    ...(role === 'wine' ? ['--security-opt', `seccomp=${SECCOMP_WINE_FILE}`] : []),
+    ...(role === 'wine' ? ['--security-opt', `seccomp=${SECCOMP_WINE_FILE}`, ...(appArmor === 'docker-default' ? ['--security-opt', 'apparmor=docker-default'] : [])] : []),
     '--user', LIMITS.user,
     '--ulimit', `nproc=${LIMITS.nproc}:${LIMITS.nproc}`,
     '--pids-limit', String(pidsLimitFor(role)),
@@ -265,6 +267,73 @@ const tryDocker = (docker, args, options) => docker(args, options).catch(error =
 export const assertOpen = signal => {
   if (signal?.aborted) throw new Error('The job is closed.');
 };
+// runc nproc counts the real host UID. Serialize Wine in this process, including across controller instances.
+// Unrelated host processes or another controller process are not covered by this gate.
+let wineBusy = false;
+let wineQuarantined = false;
+const wineWaiters = [];
+const wineBudgetError = () => Object.assign(new Error('Wine was not run: the job time budget was used while waiting.'), { code: 'WINE_JOB_BUDGET' });
+
+function quarantineWine() {
+  wineQuarantined = true;
+  for (const waiter of wineWaiters.splice(0)) waiter.reject(new Error('Wine execution is quarantined: a previous stop was unconfirmed.'));
+}
+
+function acquireWine({ signal, timeLeftMs, requiredMs }) {
+  assertOpen(signal);
+  if (wineQuarantined) return Promise.reject(new Error('Wine execution is quarantined: a previous stop was unconfirmed.'));
+  return new Promise((resolve, reject) => {
+    let timer;
+    const remove = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', onAbort);
+      const index = wineWaiters.indexOf(waiter);
+      if (index >= 0) wineWaiters.splice(index, 1);
+    };
+    const waiter = {
+      reject(error) { remove(); reject(error); },
+      grant() {
+        remove();
+        try {
+          assertOpen(signal);
+          if (typeof timeLeftMs === 'function' && timeLeftMs() < requiredMs) throw wineBudgetError();
+        } catch (error) {
+          reject(error);
+          release();
+          return;
+        }
+        wineBusy = true;
+        resolve(release);
+      },
+    };
+    const onAbort = () => waiter.reject(new Error('The job is closed.'));
+    const release = () => {
+      wineBusy = false;
+      if (!wineQuarantined) wineWaiters.shift()?.grant();
+    };
+    if (!wineBusy) waiter.grant();
+    else {
+      wineWaiters.push(waiter);
+      signal?.addEventListener('abort', onAbort, { once: true });
+      if (typeof timeLeftMs === 'function') {
+        const waitMs = timeLeftMs() - requiredMs;
+        if (waitMs <= 0) waiter.reject(wineBudgetError());
+        else timer = setTimeout(() => waiter.reject(wineBudgetError()), waitMs);
+      }
+    }
+  });
+}
+
+/** Daemon capability, not controller-host capability: a remote Docker host may have different LSM support. */
+async function wineAppArmor(docker) {
+  const result = await tryDocker(docker, ['info', '--format', '{{json .SecurityOptions}}']);
+  if (result.code !== 0 || result.truncated || result.timedOut) throw new Error('Docker AppArmor capability could not be determined.');
+  let options;
+  try { options = JSON.parse(result.stdout); } catch { throw new Error('Docker AppArmor capability could not be determined.'); }
+  if (!Array.isArray(options) || !options.every(option => typeof option === 'string')) throw new Error('Docker AppArmor capability could not be determined.');
+  return options.some(option => /^(?:name=)?apparmor(?:,|$)/.test(option)) ? 'docker-default' : 'unavailable';
+}
+
 const lines = result => result.stdout.split('\n').map(line => line.trim()).filter(Boolean);
 const brief = result => result.stderr.trim().slice(0, 200);
 
@@ -277,7 +346,7 @@ export async function removeContainer(jobId, name, { docker = dockerExec } = {})
 
 const isStopped = async (docker, name) => {
   const state = await tryDocker(docker, ['container', 'inspect', '--format', '{{.State.Running}}', name]);
-  return state.code === 0 ? state.stdout.trim() === 'false' : /no such container/i.test(state.stderr);
+  return !state.truncated && !state.timedOut && (state.code === 0 ? state.stdout.trim() === 'false' : /no such container/i.test(state.stderr));
 };
 
 /** `docker kill`, then `docker rm -f -v` if the container still runs; throws unless it is confirmed stopped or gone. */
@@ -293,9 +362,15 @@ async function stopContainer(docker, name) {
  * call throws. The container id goes into `ledger` as soon as inspect shows it, before anything can start it. A `signal` that
  * is aborted before or during creation removes the container too: the job's teardown may already have listed its containers.
  */
-async function createVerified({ docker, secrets = [], ledger = sharedLedger(), imageLock: lock, signal, ...spec }) {
+async function createVerified({ docker, secrets = [], ledger = sharedLedger(), signal, timeLeftMs, wineWallClockMs = 0, wineApproved = false, jobId, role, image, jobDir, itemIndex, attempt, entrypoint, command, parserSample }) {
   assertOpen(signal);
-  const name = containerName(spec.jobId, spec.role, spec.itemIndex, spec.attempt);
+  if (role === 'wine' && wineApproved !== true) throw new Error('Wine execution requires explicit approval.');
+  // Execution never accepts caller-supplied image locks, seccomp profiles or AppArmor claims.
+  const appArmor = role === 'wine' ? await wineAppArmor(docker) : undefined;
+  assertOpen(signal);
+  if (role === 'wine' && typeof timeLeftMs === 'function' && timeLeftMs() < wineWallClockMs + 5_000) throw wineBudgetError();
+  const spec = { jobId, role, image, jobDir, itemIndex, attempt, entrypoint, command, parserSample, wineApproved, appArmor };
+  const name = containerName(jobId, role, itemIndex, attempt);
   const discard = async reason => {
     const { removed } = await removeContainer(spec.jobId, name, { docker });
     throw new Error(`${reason}${removed ? '' : ' (container could not be removed)'}`);
@@ -307,7 +382,7 @@ async function createVerified({ docker, secrets = [], ledger = sharedLedger(), i
   let isolation;
   try {
     ledger.add(JSON.parse(before.stdout)?.[0]?.Id);
-    isolation = verifyIsolation(before.stdout, { ...spec, secrets, imageLock: lock });
+    isolation = verifyIsolation(before.stdout, { jobId, role, jobDir, itemIndex, attempt, parserSample, secrets, imageLock: loadImageLock(), appArmor });
   } catch (error) {
     return discard(error.message);
   }
@@ -321,35 +396,61 @@ async function createVerified({ docker, secrets = [], ledger = sharedLedger(), i
  * `docker kill` (then `rm -f -v`) and a confirmed stop, or throws. Output is capped at 64 KB. The container is left in
  * place for `classifyExit`; `teardown` removes it. `secrets` are values that must not appear in its environment.
  * `outputCapBytes` raises the 64 KB stdout cap for a container whose stdout is a result channel (the analyse harness).
- * `imageLock` and `ledger` default to images.lock.json and the process ledger; tests inject both. A `signal` that is already
+ * Execution always uses images.lock.json and the on-disk seccomp profile; only the ledger is injectable. A `signal` that is already
  * aborted (the job is closed) refuses to create or start anything; one that aborts during the run stops the container.
  */
-export async function runContainer({ docker = dockerExec, wallClockMs, outputCapBytes = OUTPUT_CAP_BYTES, signal, ...spec }) {
+export async function runContainer({ docker = dockerExec, wallClockMs, outputCapBytes = OUTPUT_CAP_BYTES, signal, timeLeftMs, ...spec }) {
   if (!(wallClockMs > 0)) throw new Error('wallClockMs must be positive.');
-  const { name, isolation } = await createVerified({ docker, signal, ...spec });
-
-  let timedOut = false;
-  let stopping;
-  const stop = () => (stopping ??= stopContainer(docker, name));
-  const timer = setTimeout(() => { timedOut = true; stop().catch(() => {}); }, wallClockMs);
-  const onAbort = () => { stop().catch(() => {}); };
-  signal?.addEventListener('abort', onAbort, { once: true });
-  let result;
+  if (spec.role === 'wine' && spec.wineApproved !== true) throw new Error('Wine execution requires explicit approval.');
+  const releaseWine = spec.role === 'wine' ? await acquireWine({ signal, timeLeftMs, requiredMs: wallClockMs + 5_000 }) : null;
+  let name;
   try {
-    result = await docker(['start', '-a', name], { timeoutMs: wallClockMs + KILL_GRACE_MS, maxOutput: outputCapBytes });
+    assertOpen(signal);
+    if (releaseWine && typeof timeLeftMs === 'function' && timeLeftMs() < wallClockMs + 5_000) throw wineBudgetError();
+    name = containerName(spec.jobId, spec.role, spec.itemIndex, spec.attempt);
+    const { isolation } = await createVerified({ ...spec, docker, signal, timeLeftMs, wineWallClockMs: wallClockMs });
+    assertOpen(signal);
+    if (releaseWine && typeof timeLeftMs === 'function' && timeLeftMs() < wallClockMs) throw wineBudgetError();
+
+    let timedOut = false;
+    let stopping;
+    const stop = () => (stopping ??= stopContainer(docker, name));
+    const timer = setTimeout(() => { timedOut = true; stop().catch(() => {}); }, wallClockMs);
+    const onAbort = () => { stop().catch(() => {}); };
+    signal?.addEventListener('abort', onAbort, { once: true });
+    let result;
+    try {
+      assertOpen(signal);
+      result = await docker(['start', '-a', name], { timeoutMs: wallClockMs + KILL_GRACE_MS, maxOutput: outputCapBytes });
+    } catch (error) {
+      await stop();
+      throw error;
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', onAbort);
+    }
+    if (timedOut || result.timedOut) { timedOut = true; await stop(); }
+    if (signal?.aborted || stopping) await stop();
+    const stdout = capBytes(result.stdout, outputCapBytes);
+    const stderr = capBytes(result.stderr);
+    const inspected = await tryDocker(docker, ['container', 'inspect', name]);
+    return {
+      name, code: result.code, timedOut, isolation,
+      stdout: stdout.text, stderr: stderr.text, truncated: stdout.truncated || stderr.truncated || Boolean(result.truncated),
+      inspectJson: inspected.code === 0 ? inspected.stdout : null,
+    };
   } finally {
-    clearTimeout(timer);
-    signal?.removeEventListener('abort', onAbort);
+    if (releaseWine) {
+      try {
+        if (name && !(await isStopped(docker, name))) await stopContainer(docker, name);
+      } catch (error) {
+        quarantineWine();
+        throw error;
+      } finally {
+        releaseWine();
+      }
+    }
   }
-  if (timedOut || result.timedOut) { timedOut = true; await stop(); }
-  const stdout = capBytes(result.stdout, outputCapBytes);
-  const stderr = capBytes(result.stderr);
-  const inspected = await tryDocker(docker, ['container', 'inspect', name]);
-  return {
-    name, code: result.code, timedOut, isolation,
-    stdout: stdout.text, stderr: stderr.text, truncated: stdout.truncated || stderr.truncated || Boolean(result.truncated),
-    inspectJson: inspected.code === 0 ? inspected.stdout : null,
-  };
 }
 
 const sameOptions = (a = '', b = '') => a.split(',').sort().join() === b.split(',').sort().join();
@@ -369,15 +470,18 @@ function loadWineProfile() {
 }
 
 /**
- * Docker shows a `seccomp=<file>` option in SecurityOpt as the profile's JSON text. Every role shows `no-new-privileges` and nothing else,
- * except `wine`, which also shows seccomp-wine.json's profile (compared as JSON, so formatting does not matter).
+ * Docker shows a `seccomp=<file>` option in SecurityOpt as the profile's JSON text. Wine must match the on-disk profile,
+ * plus explicit docker-default when the daemon advertises AppArmor. Other roles show only no-new-privileges.
  */
-function securityOptOk(options, role, expected = loadWineProfile()) {
+function securityOptOk(options, role, appArmor) {
   if (!Array.isArray(options)) return false;
   const seccomp = options.filter(option => String(option).startsWith('seccomp='));
-  const rest = options.filter(option => !String(option).startsWith('seccomp='));
+  const armor = options.filter(option => String(option).startsWith('apparmor='));
+  const rest = options.filter(option => !String(option).startsWith('seccomp=') && !String(option).startsWith('apparmor='));
   if (rest.length !== 1 || !NO_NEW_PRIVILEGES.includes(rest[0])) return false;
-  if (role !== 'wine') return seccomp.length === 0;
+  if (role !== 'wine') return seccomp.length === 0 && armor.length === 0;
+  if (appArmor === 'docker-default' ? armor.length !== 1 || armor[0] !== 'apparmor=docker-default' : armor.length !== 0) return false;
+  const expected = loadWineProfile();
   if (seccomp.length !== 1 || !expected) return false;
   try {
     return isDeepStrictEqual(JSON.parse(seccomp[0].slice('seccomp='.length)), expected);
@@ -392,7 +496,7 @@ function securityOptOk(options, role, expected = loadWineProfile()) {
  * environment. `secrets` are values that must not appear in any variable. The image must be the one pinned for the role in
  * `imageLock` (images.lock.json; tests inject it). The exit code is not checked: a killed sample is classified by `classifyExit`.
  */
-export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 0, attempt = 1, secrets = [], imageLock: lock = loadImageLock(), parserSample, seccompProfile }) {
+export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 0, attempt = 1, secrets = [], imageLock: lock = loadImageLock(), parserSample, appArmor }) {
   const container = JSON.parse(inspectJson)?.[0];
   const host = container?.HostConfig ?? {};
   const networks = Object.keys(container?.NetworkSettings?.Networks ?? {});
@@ -419,7 +523,9 @@ export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 
   if (host.ReadonlyRootfs !== true) problems.push('read-only-root');
   if (!Array.isArray(host.CapDrop) || !host.CapDrop.some(cap => String(cap).toUpperCase() === 'ALL')) problems.push('cap-drop');
   if (host.Privileged === true || host.CapAdd?.length) problems.push('privileged');
-  if (!securityOptOk(host.SecurityOpt, role, seccompProfile)) problems.push('security-opt');
+  if (!securityOptOk(host.SecurityOpt, role, appArmor)) problems.push('security-opt');
+  if (role === 'wine' && (!['docker-default', 'unavailable'].includes(appArmor)
+    || (appArmor === 'docker-default' ? container?.AppArmorProfile !== 'docker-default' : Boolean(container?.AppArmorProfile)))) problems.push('apparmor');
   if (!isEmpty(host.Devices)) problems.push('devices');
   if ([host.PidMode, host.IpcMode, host.UsernsMode].some(joinsOtherNamespace)) problems.push('namespaces');
   if (![host.Binds, host.VolumesFrom, host.Links].every(isEmpty)) problems.push('binds');
@@ -442,6 +548,7 @@ export function verifyIsolation(inspectJson, { jobId, role, jobDir, itemIndex = 
   return {
     role, runtime: host.Runtime, network: host.NetworkMode, readOnlyRoot: host.ReadonlyRootfs, capDrop: host.CapDrop, user: container.Config.User,
     memoryBytes: host.Memory, pidsLimit: host.PidsLimit, nanoCpus: host.NanoCpus, secretEnvVars: 0, createdAt: container.Created,
+    ...(role === 'wine' ? { appArmor } : {}),
   };
 }
 
@@ -583,34 +690,7 @@ export async function runSeed({ wallClockMs = 15_000, ...spec }) {
   return result;
 }
 
-/**
- * `docker run --rm` arguments for the seed step without the create → inspect → verify sequence of `runSeed`, which replaces them.
- * The seed is not one of ROLES, so it never appears in a receipt.
- */
-export function buildSeedArgs({ jobId, image, jobDir }) {
-  if (typeof image !== 'string' || !image || image.startsWith('-')) throw new Error('image must be a non-empty image reference.');
-  const seedDir = checkJobDir(jobDir, jobId).join(jobDir, 'seed');
-  return [
-    'run', '--rm', '--pull', 'never', '--name', `do-${jobId}-seed`,
-    '--runtime', ROLE_RUNTIME.collect,
-    '--network', 'none',
-    '--read-only',
-    '--cap-drop', 'ALL',
-    '--security-opt', 'no-new-privileges:true',
-    '--user', LIMITS.user,
-    '--ulimit', `nproc=${LIMITS.nproc}:${LIMITS.nproc}`,
-    '--pids-limit', String(LIMITS.pidsLimit),
-    '--memory', '512m', '--memory-swap', '512m',
-    '--cpus', '1',
-    '--log-driver', 'none',
-    '--tmpfs', `/tmp:${tmpfsFor('detonate')['/tmp']}`,
-    '--env-file', '/dev/null',
-    ...Object.entries(allowedEnv()).flatMap(([name, value]) => ['--env', `${name}=${value}`]),
-    '--label', `${JOB_LABEL}=${jobId}`, '--label', `${ROLE_LABEL}=seed`,
-    '--stop-timeout', '1',
-    '--mount', `type=bind,src=${seedDir},dst=/seed,readonly`,
-    '--mount', `type=volume,src=${homeVolumeName(jobId)},dst=/home/dana`,
-    '--entrypoint', 'cp', // the detonate image's entrypoint is the runner, which would reject `cp` as a job kind
-    image, '-R', '/seed/.', '/home/dana/',
-  ];
+/** Retained for named-import compatibility only: seeding must use runSeed's create → inspect → verify sequence. */
+export function buildSeedArgs() {
+  throw new Error('buildSeedArgs is disabled; use runSeed for verified seeding.');
 }

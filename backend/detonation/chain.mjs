@@ -2,7 +2,7 @@
 // Each step that runs is its own container with its own 30 s wall clock (`run` goes through `runContainer`, so the 6.3 flags and the isolation
 // check apply to every one); the job's 180 s cap bounds the sum, so a step that no longer fits is skipped and listed as such.
 // Returns what stages.mjs `detonate` returns: `{containers, evidence, coverage, children}` plus the facts the job pipeline needs.
-import { mapRunnerLine, parseRunnerLine } from './runner-result.mjs';
+import { checkUnpackChildren, clampUnpackBudget, mapRunnerLine, parseRunnerLine } from './runner-result.mjs';
 import { mapIdentify, identifyDetail } from './identify.mjs';
 import { mapGeneric, mapStatic } from './static.mjs';
 import { mapUnwrap } from './unwrap.mjs';
@@ -20,6 +20,7 @@ const UNPACK_STDOUT_BYTES = 4 * 1024 * 1024; // up to 50 entries with 32 KB of h
 const PARSER_HEAD_BYTES = 4 * 1024;
 const ASAR_JSON_AT = 16;
 const SAFE_EXTENSION = /^[a-z0-9]{1,8}$/;
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 /** True for the head of an Electron `.asar` archive: a 4-byte pickle size of 4, then the pickled JSON header that starts `{"files":`. */
 export function isAsar(head) {
@@ -28,15 +29,16 @@ export function isAsar(head) {
 
 /**
  * What the chain does with an item, from its detected type and size tier: `pe` (exe, dll), `pe-static` (a PE over 10 MB: identify and static only),
- * `msi`, `wine-script` (bat, vbs, js for wscript, hta), `asar` or `generic`. A part of a PyInstaller bundle or an Electron app (`inspectOnly`) is
+ * `msi`, `msi-static` (unwrap without executing the large wrapper), `wine-script` (bat, vbs, js for wscript, hta), `asar` or `generic`. A part of a PyInstaller bundle or an Electron app (`inspectOnly`) is
  * always `generic`: it is read, never run.
  */
 export function chainFamily(typed, head) {
   if (typed.inspectOnly) return 'generic';
   const full = typed.sizeTier !== 'static';
   if (PE_TYPES.has(typed.detectedType)) return full ? 'pe' : 'pe-static';
-  if (WINE_ONLY_TYPES.has(typed.detectedType) && full) return typed.detectedType === 'msi' ? 'msi' : 'wine-script';
-  if (typed.detectedType === 'unknown' && full && isAsar(head)) return 'asar';
+  if (typed.detectedType === 'msi') return full ? 'msi' : 'msi-static';
+  if (WINE_ONLY_TYPES.has(typed.detectedType) && full) return 'wine-script';
+  if (typed.detectedType === 'unknown' && isAsar(head)) return 'asar';
   return 'generic';
 }
 
@@ -59,7 +61,10 @@ export function createChain({ run, receiptRecord, wineApproved }) {
     let primary = null; // the item's first container: its runsc log is the one parseTrace reads
     let ran = false;
     const at = () => ctx.clock().toISOString();
-    const fits = () => !(typeof ctx.timeLeftMs === 'function' && ctx.timeLeftMs() < STEP_MS);
+    const fits = () => !ctx.signal?.aborted && !(typeof ctx.timeLeftMs === 'function' && ctx.timeLeftMs() < STEP_MS);
+    const budget = clampUnpackBudget(ctx.budget);
+    const unwrapStop = ctx.unwrapDepthExceeded ? 'depth' : budget.entries === 0 ? 'entries' : budget.bytes === 0 ? 'bytes' : null;
+    const unwrapStopDetail = unwrapStop === 'depth' ? 'Not unwrapped: nested more than 3 levels deep.' : 'Not unwrapped: the remaining entry or byte budget was used.';
     const stopped = (reason, detail) => out.evidence.push({ source: 'static', kind: 'emulation-stopped', detail, at: at(), reason });
     const skipForBudget = (step, label) => {
       out.steps.push(stepOf(step, 'skipped', `${label}: skipped (job time budget).`));
@@ -76,11 +81,12 @@ export function createChain({ run, receiptRecord, wineApproved }) {
         primary = { id: JSON.parse(result.inspectJson)[0].Id, record, runnable: false, kind };
         ctx.detonation = primary; // a child's context is a copy of its parent's: always set a fresh one
       }
-      const line = parseRunnerLine(result.stdout);
-      if (!line && record.exit.reason === null) stopped('runner-no-result', 'The runner printed no result.');
+      const parsedLine = parseRunnerLine(result.stdout);
+      const line = parsedLine?.kind === kind && parsedLine.started === true && !result.truncated ? parsedLine : null;
+      if (!line && record.exit.reason === null) stopped('runner-no-result', 'The runner printed no valid result.');
       return { line, record };
     };
-    const fromArgs = from ? ['--from', from] : [];
+    const fromArgs = from ? ['--from', from, '--source-size', String(ctx.item.size)] : [];
     // The first container's limits are reported by parseTrace (stages.mjs), which reads its exit record.
     const limitItems = record => (record === primary?.record ? []
       : record.exit.reason === 'oom' ? [{ source: 'limits', kind: 'oom', detail: 'A step was killed for using more than 512 MB.', at: at() }]
@@ -96,53 +102,58 @@ export function createChain({ run, receiptRecord, wineApproved }) {
       out.evidence.push(...limitItems(record));
       if (!line?.generic) {
         out.steps.push(stepOf('generic', 'failed', 'The generic tools printed no result.'));
+        if (line) stopped('runner-invalid-result', 'The generic result was missing its report.');
         return;
       }
       const mapped = mapGeneric(line.generic, { at: at() });
       out.evidence.push(...mapped.evidence);
-      out.steps.push(stepOf('generic', 'done', mapped.detail));
+      out.steps.push(stepOf('generic', mapped.status, mapped.detail));
       const head = typeof line.generic.head === 'string' && /^[A-Za-z0-9+/]*={0,2}$/.test(line.generic.head) ? Buffer.from(line.generic.head, 'base64') : null;
       if (typed.detectedType === 'unknown' && head?.length) out.parse = { bytes: head.subarray(0, PARSER_HEAD_BYTES) };
     };
     if (family === 'wine-script' || family === 'generic') await generic();
 
+    const keepUnwrapped = mapped => {
+      const checked = checkUnpackChildren(mapped.children, { at: at(), budget, itemIndex, depth: ctx.unwrapDepthExceeded ? 4 : undefined });
+      out.children.push(...checked.children);
+      out.evidence.push(...mapped.evidence, ...checked.evidence);
+      out.steps.push(checked.stopped ? stepOf('unwrap', checked.stopped === 'error' && !checked.children.length ? 'failed' : 'stopped', 'Unwrapping returned invalid children or exceeded the remaining controller budget.') : mapped.step);
+    };
+
     // --- identify and unwrap ---------------------------------------------------------------------------------------------------
     let identified = null;
     if (pe) {
-      const budget = ctx.budget ?? {};
-      const depthStop = ctx.unwrapDepthExceeded === true;
-      const { line, record } = await detonate('identify', ['--ext', extension, '--max-entries', String(depthStop ? 0 : budget.entries ?? 50), '--max-bytes', String(depthStop ? 0 : budget.bytes ?? 50 * 1024 * 1024), ...fromArgs], { outputCapBytes: UNPACK_STDOUT_BYTES });
+      const { line, record } = await detonate('identify', ['--ext', extension, '--max-entries', String(unwrapStop ? 0 : budget.entries), '--max-bytes', String(unwrapStop ? 0 : budget.bytes), ...fromArgs], { outputCapBytes: UNPACK_STDOUT_BYTES });
       out.evidence.push(...limitItems(record));
-      if (!line) {
-        out.steps.push(stepOf('unwrap', 'failed', 'The identify tool printed no result.'));
+      if (!line || !isObject(line.identify) || !Object.hasOwn(line, 'unwrap')) {
+        out.steps.push(stepOf('unwrap', 'failed', 'The identify tool printed no valid result.'));
+        if (line) stopped('runner-invalid-result', 'The identify result was missing its identification or unwrap fields.');
       } else {
         identified = line;
         out.identify = identifyDetail(line.identify);
         out.evidence.push(...mapIdentify(line.identify, line.dotnet, { at: at() }));
-        if (line.unwrap && depthStop) {
-          out.steps.push(stepOf('unwrap', 'skipped', 'Not unwrapped: nested more than 3 levels deep.'));
-          stopped('unpack-depth', 'Not unwrapped: nested more than 3 levels deep.');
-        } else if (line.unwrap) {
-          const mapped = mapUnwrap(line.unwrap, { at: at() });
-          out.children.push(...mapped.children);
-          out.evidence.push(...mapped.evidence);
-          out.steps.push(mapped.step);
-        } else {
+        if (line.unwrap === null) {
           out.steps.push(stepOf('unwrap', 'done', 'Not a packer or installer: nothing to unwrap.'));
+        } else if (unwrapStop) {
+          out.steps.push(stepOf('unwrap', 'skipped', unwrapStopDetail));
+          stopped(`unpack-${unwrapStop}`, unwrapStopDetail);
+        } else {
+          keepUnwrapped(mapUnwrap(line.unwrap, { at: at(), budget, itemIndex }));
         }
       }
-    } else if (family === 'msi' || family === 'asar') {
-      const method = family === 'msi' ? 'msi' : 'asar';
-      const budget = ctx.budget ?? {};
-      const { line, record } = await detonate('unwrap', ['--method', method, '--ext', extension, '--max-entries', String(ctx.unwrapDepthExceeded ? 0 : budget.entries ?? 50), '--max-bytes', String(ctx.unwrapDepthExceeded ? 0 : budget.bytes ?? 50 * 1024 * 1024), ...fromArgs], { outputCapBytes: UNPACK_STDOUT_BYTES });
-      out.evidence.push(...limitItems(record));
-      if (!line) {
-        out.steps.push(stepOf('unwrap', 'failed', 'The unwrap tool printed no result.'));
+    } else if (family === 'msi' || family === 'msi-static' || family === 'asar') {
+      if (unwrapStop) {
+        out.steps.push(stepOf('unwrap', 'skipped', unwrapStopDetail));
+        stopped(`unpack-${unwrapStop}`, unwrapStopDetail);
       } else {
-        const mapped = mapUnwrap(line.unpack, { at: at() });
-        out.children.push(...mapped.children);
-        out.evidence.push(...mapped.evidence);
-        out.steps.push(mapped.step);
+        const method = family === 'asar' ? 'asar' : 'msi';
+        const { line, record } = await detonate('unwrap', ['--method', method, '--ext', extension, '--max-entries', String(budget.entries), '--max-bytes', String(budget.bytes), ...fromArgs], { outputCapBytes: UNPACK_STDOUT_BYTES });
+        out.evidence.push(...limitItems(record));
+        if (!line) {
+          out.steps.push(stepOf('unwrap', 'failed', 'The unwrap tool printed no result.'));
+        } else {
+          keepUnwrapped(mapUnwrap(line.unpack, { at: at(), budget, itemIndex }));
+        }
       }
     }
 
@@ -152,36 +163,52 @@ export function createChain({ run, receiptRecord, wineApproved }) {
     // --- run under Wine --------------------------------------------------------------------------------------------------------
     let wineCompleted = false;
     const wineKind = WINE_KIND[typed.detectedType];
-    if (family === 'pe-static') out.steps.push(stepOf('wine', 'skipped', 'Wine: skipped (the file is over 10 MB: static analysis only).'));
+    if (family === 'pe-static' || family === 'msi-static') out.steps.push(stepOf('wine', 'skipped', 'Wine: skipped (the file is over 10 MB: the wrapper is inspected only).'));
     if (family === 'pe' || family === 'wine-script' || family === 'msi') {
       let skip = null;
       if (unpackedUpx) skip = 'Wine: skipped (analysed through the unpacked program).';
       else if (dotnet) skip = 'Wine: skipped (a .NET assembly needs Wine Mono, which is not installed).';
-      else if (!wineApproved) skip = 'Wine: skipped (not approved)';
+      else if (wineApproved !== true) skip = 'Wine: skipped (not approved)';
       if (skip) {
         out.steps.push(stepOf('wine', 'skipped', skip));
       } else if (!fits()) {
         skipForBudget('wine', 'Wine');
       } else {
-        const exports = (identified?.identify?.exports ?? []).filter(name => typeof name === 'string' && EXPORT_NAME.test(name)).slice(0, MAX_EXPORTS);
-        const result = await run(ctx, 'wine', {
-          wallClockMs: ctx.caps.detonate, outputCapBytes: WINE_STDOUT_BYTES,
-          command: ['--kind', wineKind, '--file', '/in/sample', '--ext', extension, ...(from ? ['--source', from] : []), ...(wineKind === 'dll' && exports.length ? ['--export', exports.join(',')] : [])],
-        });
-        const record = receiptRecord(result);
-        out.containers.push(record);
-        const line = parseRunnerLine(result.stdout);
-        out.evidence.push(...limitItems(record));
-        if (!line?.wine) {
-          out.steps.push(stepOf('wine', 'failed', 'Wine printed no result.'));
-          if (record.exit.reason === null) stopped('runner-no-result', 'Wine printed no result.');
-        } else {
-          const mapped = mapWine(line.wine, { at: at(), item: itemIndex });
-          out.evidence.push(...mapped.evidence);
-          Object.assign(out.artifacts, mapped.artifacts);
-          out.steps.push(stepOf('wine', mapped.status, mapped.detail));
-          wineCompleted = mapped.completed;
-          if (!mapped.couldNotRun) { ran = true; out.label = 'Ran under Wine'; out.path = 'wine'; }
+        const exports = (Array.isArray(identified?.identify?.exports) ? identified.identify.exports : []).filter(name => typeof name === 'string' && EXPORT_NAME.test(name)).slice(0, MAX_EXPORTS);
+        let result;
+        try {
+          result = await run(ctx, 'wine', {
+            wallClockMs: ctx.caps.detonate, outputCapBytes: WINE_STDOUT_BYTES,
+            command: ['--kind', wineKind, '--file', '/in/sample', '--ext', extension, ...(from ? ['--source', from, '--source-size', String(ctx.item.size)] : []), ...(wineKind === 'dll' && exports.length ? ['--export', exports.join(',')] : [])],
+          });
+        } catch (error) {
+          if (error.code !== 'WINE_JOB_BUDGET') throw error;
+          skipForBudget('wine', 'Wine');
+        }
+        if (result) {
+          const record = receiptRecord(result);
+          out.containers.push(record);
+          const parsedLine = parseRunnerLine(result.stdout);
+          const line = parsedLine?.kind === wineKind && parsedLine.started === true && !result.truncated ? parsedLine : null;
+          const wine = line?.wine;
+          out.evidence.push(...limitItems(record));
+          if (!isObject(wine) || typeof wine.booted !== 'boolean' || typeof wine.timedOut !== 'boolean'
+            || !Number.isSafeInteger(wine.commands) || wine.commands < 0 || wine.commands > MAX_EXPORTS
+            || !Number.isFinite(wine.seconds) || wine.seconds < 0 || !(Number.isSafeInteger(wine.exitCode) || (wine.commands === 0 && wine.exitCode === null))) {
+            out.steps.push(stepOf('wine', 'failed', 'Wine printed no valid result.'));
+            if (record.exit.reason === null) stopped('runner-no-result', 'Wine printed no valid result.');
+          } else {
+            const mapped = mapWine(wine, { at: at(), item: itemIndex });
+            out.evidence.push(...mapped.evidence);
+            Object.assign(out.artifacts, mapped.artifacts);
+            const hostLimited = record.exit.reason === 'oom' || record.exit.reason === 'time';
+            const detail = hostLimited
+              ? `Stopped by the container ${record.exit.reason === 'oom' ? 'memory' : 'wall-clock'} limit; ${mapped.detail}`
+              : mapped.detail;
+            out.steps.push(stepOf('wine', hostLimited ? 'stopped' : mapped.status, detail));
+            wineCompleted = mapped.completed && !hostLimited;
+            if (!mapped.couldNotRun) { ran = true; out.label = 'Ran under Wine'; out.path = 'wine'; }
+          }
         }
       }
     }
@@ -189,7 +216,6 @@ export function createChain({ run, receiptRecord, wineApproved }) {
     // --- emulate ---------------------------------------------------------------------------------------------------------------
     if (pe) {
       if (unpackedUpx) out.steps.push(stepOf('emulate', 'skipped', 'Emulation: skipped (analysed through the unpacked program).'));
-      else if (dotnet) out.steps.push(stepOf('emulate', 'skipped', 'Emulation: skipped (a .NET assembly is read statically and not run).'));
       else if (family === 'pe-static') out.steps.push(stepOf('emulate', 'skipped', 'Emulation: skipped (the file is over 10 MB: static analysis only).'));
       else if (wineCompleted) out.steps.push(stepOf('emulate', 'skipped', 'Emulation: not needed (Wine ran the program to its end).'));
       else if (!fits()) skipForBudget('emulate', 'Emulation');
@@ -199,9 +225,14 @@ export function createChain({ run, receiptRecord, wineApproved }) {
         const mapped = mapRunnerLine('exe', line, { at: at(), sampleUrl: 'file:///tmp/dt/sample.exe' });
         out.evidence.push(...mapped.evidence);
         out.steps.push(...mapped.steps);
-        if (line) { ran = true; if (out.path !== 'wine') { out.label = 'Emulated'; out.path = 'emulate'; } }
+        if (line) {
+          ran = true;
+          // A managed assembly is executed by Mono, not emulated: say which engine ran it.
+          if (isObject(line.emulation?.mono)) { out.label = 'Ran under Mono'; out.path = 'mono'; }
+          else if (out.path !== 'wine') { out.label = 'Emulated'; out.path = 'emulate'; }
+        }
       }
-    } else if (family === 'wine-script' || family === 'msi') {
+    } else if (family === 'wine-script' || family === 'msi' || family === 'msi-static') {
       out.steps.push(stepOf('emulate', 'skipped', 'Emulation: no emulator is shipped for this type.'));
     }
 
@@ -214,17 +245,19 @@ export function createChain({ run, receiptRecord, wineApproved }) {
         out.evidence.push(...limitItems(record));
         if (!line?.static) {
           out.steps.push(stepOf('static', 'failed', 'The static tools printed no result.'));
+          if (line) stopped('runner-invalid-result', 'The static result was missing its report.');
         } else {
-          const mapped = mapStatic(line.static, { at: at() });
+          const staticReport = isObject(line.static) ? line.static : {};
+          const mapped = mapStatic({ ...staticReport, capa: isObject(staticReport.capa) ? staticReport.capa : { ok: false } }, { at: at() });
           out.evidence.push(...mapped.evidence);
           out.steps.push(stepOf('static', mapped.status, mapped.detail));
         }
       }
     }
 
-    if (family === 'msi' || family === 'asar') await generic();
+    if (family === 'msi' || family === 'msi-static' || family === 'asar') await generic();
 
-    primary.runnable = ran;
+    if (primary) primary.runnable = ran;
     return out;
   };
 }

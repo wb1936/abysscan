@@ -1,0 +1,11 @@
+Error:
+GenerateContent failed: Error 429, Message: You have exhausted your capacity on this model. Your quota will reset after 1h35m31s., Status: RESOURCE_EXHAUSTED, Details: [map[@type:type.googleapis.com/google.rpc.ErrorInfo domain:cloudcode-pa.googleapis.com metadata:map[model:gemini-3.1-flash-image quotaResetDelay:1h35m31.836780605s quotaResetTimeStamp:2026-10-15T15:48:31Z uiMessage:true] reason:QUOTA_EXHAUSTED] map[@type:type.googleapis.com/google.rpc.RetryInfo retryDelay:5731.836780605s]]
+
+Remaining targets:
+5 reach1-up-mid
+7 reach1-downleft-mid
+9 reach1-down-mid
+12 dip1-mid
+13 dip1-far
+14 type1
+15 guide1

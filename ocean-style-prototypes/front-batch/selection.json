@@ -1,0 +1,124 @@
+{
+ "pass_bar": "7.5, head-on view; best-of-three accepted where noted",
+ "selection": {
+  "steal-credentials": {
+   "file": "codex/steal-credentials.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "steal-browser": {
+   "file": "codex/steal-browser.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "steal-documents": {
+   "file": "codex/steal-documents.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "keylog": {
+   "file": "codex/keylog.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "capture": {
+   "file": "codex/capture.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "clipboard-swap": {
+   "file": "codex/clipboard-swap.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "fake-login": {
+   "file": "codex/fake-login.png",
+   "generator": "codex",
+   "score": 9.0
+  },
+  "exfil-attempt": {
+   "file": "antigravity/exfil-attempt.png",
+   "generator": "antigravity",
+   "score": 7.0
+  },
+  "privilege-escalation": {
+   "file": "codex/privilege-escalation.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "persistence": {
+   "file": "codex/persistence.png",
+   "generator": "codex",
+   "score": 7.6
+  },
+  "defence-tamper": {
+   "file": "codex/defence-tamper.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "traffic-redirect": {
+   "file": "codex/traffic-redirect.png",
+   "generator": "codex",
+   "score": 8.0
+  },
+  "browser-hijack": {
+   "file": "codex/browser-hijack.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "remote-control": {
+   "file": "codex/remote-control.png",
+   "generator": "codex",
+   "score": 7.5
+  },
+  "injection": {
+   "file": "codex/injection.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "second-stage": {
+   "file": "codex/second-stage.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "resource-hijack": {
+   "file": "antigravity/resource-hijack.png",
+   "generator": "antigravity",
+   "score": 8.0
+  },
+  "system-wipe": {
+   "file": "codex/system-wipe.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "encrypt": {
+   "file": "codex/encrypt.png",
+   "generator": "codex",
+   "score": 9.0
+  },
+  "destroy-files": {
+   "file": "codex/destroy-files.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "spread": {
+   "file": "codex/spread.png",
+   "generator": "codex",
+   "score": 8.5
+  },
+  "other-harm": {
+   "file": "antigravity/other-harm.png",
+   "generator": "antigravity",
+   "score": 8.0
+  }
+ },
+ "rejected": {
+  "codex/exfil-attempt.png": "6.0: seen from above",
+  "codex/resource-hijack.png": "6.0: seen from behind",
+  "codex/other-harm.png": "6.5: seen from behind",
+  "retrodiffusion/images/front-exfil-attempt-01.png": "5.0: still a side view ($0.06)"
+ },
+ "notes": {
+  "exfil-attempt": "best of three (7.0): face reads, beak jaws open toward the viewer"
+ }
+}

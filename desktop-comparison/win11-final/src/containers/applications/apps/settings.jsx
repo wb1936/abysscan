@@ -263,6 +263,22 @@ const PageBody = ({ page, world, win }) => {
     case "Apps":
       return (
         <>
+          {/* Settings > Apps > Startup: what starts when the user signs in (world.data.startup, shared with macOS Login Items). */}
+          <div className="subHeading" data-testid="settings-startup">Startup</div>
+          <Row name="Startup apps" desc="Apps can be configured to start when you sign in. Turn off what you do not recognise." />
+          {(world.data.startup || []).length ? (
+            world.data.startup.map((item) => (
+              <div key={item.id} className="tile oceanRow" data-testid="settings-startup-item" data-ocean-key={"startup:" + item.name} title={item.location || ""}>
+                <div className="tile_content">
+                  <p>{item.name}</p>
+                  <p className="tile_desc">{item.publisher || "Unknown publisher"} · {item.command}</p>
+                </div>
+                <span className="tile_desc">On · High impact</span>
+              </div>
+            ))
+          ) : (
+            <Row name="No startup apps" desc="Nothing extra starts when you sign in." />
+          )}
           <div className="subHeading">Installed apps</div>
           {installedApps(world).map((app) => (
             <div key={app.id} className="tile oceanRow">
@@ -360,8 +376,14 @@ const PageBody = ({ page, world, win }) => {
 export const SettingsContent = ({ win }) => {
   const request = useSelector((state) => state.apps);
   const world = useWorld();
-  const [page, setPage] = useState(request.settingsPage || "System");
+  // A world pane (payload { pane }, shared with macOS) picks the page: start-up items live under Apps on Windows 11.
+  const panePage = { startup: "Apps", privacy: "Privacy & security", network: "Network & internet" }[(win && win.payload && win.payload.pane) || ""];
+  const [page, setPage] = useState(panePage || request.settingsPage || "System");
   const [nav, setNav] = useState("");
+
+  useEffect(() => {
+    if (panePage) setPage(panePage);
+  }, [panePage]);
 
   useEffect(() => {
     if (request.settingsPage && PAGES.includes(request.settingsPage)) setPage(request.settingsPage);

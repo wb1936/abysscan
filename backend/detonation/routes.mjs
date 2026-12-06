@@ -1,5 +1,7 @@
 // Detonation HTTP routes (docs/SPEC.md 4.2, 15.4). `handle` returns true when it answered the request, so server.mjs can
-// dispatch to it before its own routes. An upload reserves a slot (global and per-address caps) before its body is read, is
+// dispatch to it before its own routes. Public file upload is retired (the site searches known threats instead): POST /api/jobs
+// answers 410 unless DETONATION_UPLOADS=true (or `uploadsEnabled`, for tests), and /api/health then reports acceptingJobs:false.
+// When enabled, an upload reserves a slot (global and per-address caps) before its body is read, is
 // streamed to a temp file under a deadline with the size cap enforced as it arrives, and is parsed from that file without
 // dependencies; the job controller gets the byte range of the file part and streams it into its encrypted copy, so the upload
 // is never one buffer. The controller deletes the temp file once the job is accepted.
@@ -18,7 +20,7 @@ const MAX_PART_HEADER_BYTES = 8 * 1024;
 const MAX_CONSENT_BYTES = 16;
 const SCAN_BLOCK_BYTES = 1024 * 1024;
 const ROUTE_RE = /^\/api\/jobs\/(j-[0-9a-f]{16})(?:\/(events)|\/artifacts\/([^/]+))?$/;
-const ARTIFACT_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+const ARTIFACT_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.(?:png|svg|json|txt|csv)$/;
 const ARTIFACT_TYPES = {
   png: 'image/png', svg: 'image/svg+xml', json: 'application/json; charset=utf-8', txt: 'text/plain; charset=utf-8', csv: 'text/csv; charset=utf-8',
 };
@@ -120,11 +122,11 @@ export async function parseMultipartFile(handle, size, boundary) {
   const partEnd = Buffer.from(`\r\n--${boundary}`);
   const parts = [];
   let position = await findInFile(handle, delimiter, 0, size);
-  while (position !== -1 && parts.length < MAX_PARTS) {
+  while (position !== -1) {
     position += delimiter.length;
     const marker = (await readRange(handle, position, Math.min(position + 2, size))).toString('latin1');
     if (marker === '--') return parts;
-    if (marker !== '\r\n') return null;
+    if (marker !== '\r\n' || parts.length >= MAX_PARTS) return null;
     const headersEnd = await findInFile(handle, headerEnd, position + 2, Math.min(size, position + 2 + MAX_PART_HEADER_BYTES + headerEnd.length));
     if (headersEnd === -1) return null;
     const next = await findInFile(handle, partEnd, headersEnd + 4, size);
@@ -143,12 +145,13 @@ export async function parseMultipartFile(handle, size, boundary) {
 
 /**
  * `controller` defaults to a job controller built on first use from `env`; with DETONATION_ENABLED=true it is built
- * and started at once. `maxUploadBytes`, `maxConcurrentUploads`, `bodyDeadlineMs` and `uploadDir` (temp files of uploads
+ * and started at once. `uploadsEnabled` (default: DETONATION_UPLOADS=true) turns POST /api/jobs back on; otherwise it answers 410.
+ * `maxUploadBytes`, `maxConcurrentUploads`, `bodyDeadlineMs` and `uploadDir` (temp files of uploads
  * being received; default `<data dir>/uploads`, emptied when first used) are injectable for tests.
  */
 export function createDetonationRoutes({
   env = process.env, controller: provided, maxUploadBytes = MAX_UPLOAD_BYTES, maxConcurrentUploads = MAX_CONCURRENT_UPLOADS, bodyDeadlineMs = BODY_DEADLINE_MS,
-  publicOrigin: fixedOrigin, uploadDir: fixedUploadDir, ...controllerOptions
+  publicOrigin: fixedOrigin, uploadDir: fixedUploadDir, uploadsEnabled = env.DETONATION_UPLOADS === 'true', ...controllerOptions
 } = {}) {
   const uploadDir = fixedUploadDir ?? join(controllerOptions.dataDir || env.DETONATION_DATA_DIR || '/var/lib/detonation-ocean', 'uploads');
   let controller = provided;
@@ -260,12 +263,13 @@ export function createDetonationRoutes({
     const match = ROUTE_RE.exec(pathname);
     const name = pathname === '/api/jobs' ? 'create' : match ? 'job' : pathname === '/api/ocean' ? 'ocean' : pathname === '/api/health' && env.DETONATION_ENABLED === 'true' ? 'health' : null;
     if (!name) return false;
+    if (name === 'create' && !uploadsEnabled) { sendEarly(response, 410, 'File upload has been retired. Search a known threat instead.'); return true; }
     const post = name === 'create';
     if (!originAllowed(request, publicOrigin, post)) { sendEarly(response, 403, 'Trusted application origin required.'); return true; }
     if (request.method !== (post ? 'POST' : 'GET')) { sendEarly(response, 405, 'Method not allowed.', { Allow: post ? 'POST' : 'GET' }); return true; }
     if (post) { await createJob(request, response); return true; }
     if (name === 'ocean') { sendJson(response, 200, getController().oceanView()); return true; }
-    if (name === 'health') { sendJson(response, 200, { ok: true, buildId, ...getController().health() }); return true; }
+    if (name === 'health') { sendJson(response, 200, { ok: true, buildId, ...getController().health(), ...(uploadsEnabled ? {} : { acceptingJobs: false }) }); return true; }
     const jobs = getController();
     const token = bearerToken(request);
     const job = jobs.getJob(match[1]);

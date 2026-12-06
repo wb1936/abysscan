@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: D,Arial,46,&H00FFFFFF,&H00000000,&HA0000000,1,4,14,0,2,200,200,60
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.30,0:00:02.88,D,What would this file do to your computer?
+Dialogue: 0,0:00:02.88,0:00:07.42,D,The Detonation Ocean finds out safely, in a disposable sandbox on Vultr.
+Dialogue: 0,0:00:08.42,0:00:13.34,D,Most people open attachments blind, and real sandbox reports are walls of logs.
+Dialogue: 0,0:00:13.34,0:00:15.52,D,Agents that run code make it worse:
+Dialogue: 0,0:00:15.52,0:00:18.26,D,the blast radius is whatever they can touch.
+Dialogue: 0,0:00:19.26,0:00:22.25,D,One Vultr Cloud Compute VM runs the controller.
+Dialogue: 0,0:00:22.25,0:00:28.04,D,Every file runs in throwaway gVisor containers with no network, no secrets and hard limits.
+Dialogue: 0,0:00:28.04,0:00:35.42,D,DeepSeek on Vultr Serverless Inference writes the analysis code, but fixed rules, not the model, decide the verdict.
+Dialogue: 0,0:00:36.42,0:00:38.56,D,Here's the containment moment, live.
+Dialogue: 0,0:00:38.56,0:00:43.90,D,This invoice script tries to steal credentials, wipe the system and fork bomb the machine.
+Dialogue: 0,0:00:43.90,0:00:48.89,D,The octopus reads the evidence, and the file sinks to the Trench with five findings.
+Dialogue: 0,0:00:48.89,0:00:51.33,D,The fork bomb stops at the process limit.
+Dialogue: 0,0:00:51.33,0:00:57.62,D,Then the sandbox is destroyed, and the receipt confirms every container is gone and the host is unchanged.
+Dialogue: 0,0:01:05.79,0:01:06.95,D,New, in preview:
+Dialogue: 0,0:01:06.95,0:01:07.97,D,threat search.
+Dialogue: 0,0:01:07.97,0:01:10.30,D,Search a known threat like Zeus.
+Dialogue: 0,0:01:10.30,0:01:17.65,D,Parallel checks public reporting that it's real, and the site flags that Zeus isn't in the ocean yet.
+Dialogue: 0,0:01:17.65,0:01:27.55,D,DeepSeek on Vultr Serverless Inference then writes a scene script, every step checked and cited, and builds a simulated Windows desktop.
+Dialogue: 0,0:01:28.55,0:01:29.47,D,Here's Zeus.
+Dialogue: 0,0:01:29.47,0:01:36.69,D,A fake overdue invoice arrives, the warning gets clicked through, and nothing seems to happen.
+Dialogue: 0,0:01:36.69,0:01:45.90,D,Then the bank's real sign-in page asks for a card number and PIN it never asks for, and the details go to the attackers.
+Dialogue: 0,0:01:45.90,0:01:49.43,D,Everything here is fictional, with no network.
+Dialogue: 0,0:01:50.42,0:01:58.09,D,It's for small teams with no security staff, IT helpdesks and security trainers.
+Dialogue: 0,0:01:58.09,0:02:01.54,D,Try it at demo dot abysscan dot com.
+Dialogue: 0,0:02:01.54,0:02:02.98,D,Built on Vultr.

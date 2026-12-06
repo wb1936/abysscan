@@ -1,0 +1,22 @@
+TASK: make in-between animation frames of ONE existing pixel-art game character with your built-in image generation. Use your own image generation tool only: no API keys, no paid services, no web artwork, and never draw the art with code.
+
+FOLDER: C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses
+Write only in this folder. Never modify or delete existing files in it. Do not touch anything else.
+
+REFERENCES (inputs for every image):
+- reference-on-magenta.png: the character at rest. Match it exactly.
+- reach-attempt-1.png, pry-attempt-1.png, carry-attempt-1.png: accepted poses of the same character. Use them as style and size guides.
+
+CRITICAL FOR ANIMATION: these frames are played in sequence. The mantle (head) must stay at EXACTLY the same position, size and angle as in reference-on-magenta.png in every frame, so only the arms move between frames. Same pixel size, same teal colours, same cream and gold sucker dots, same dark outline. Exactly EIGHT arms, all attached. One octopus only, centred like the reference. Background: one solid flat magenta (#FF00FF) everywhere, no gradient, shadow, scenery, bubbles, text or border. Square image.
+
+FRAMES (save each as <name>-attempt-N.png, N = next free number; never overwrite). Earlier attempts at down-mid had NINE arms: draw the four lower arms INSTEAD of the rest-pose lower arms, never in addition to them. Arm count is the most important check.
+1 down-mid: the four LOWER arms are half-way extended straight DOWN below the body (between reference-on-magenta.png and down-far-attempt-1.png), tips beginning to open. The other four arms stay exactly as in down-far-attempt-1.png. Total 8 arms.
+2 dip-mid: ONE arm at the bottom centre is extended half-way straight DOWN, its tip still curled. The other seven arms as in the reference. Total 8 arms.
+3 dip-far: the same ONE bottom-centre arm is extended very far straight DOWN, much longer than any other arm, with its tip curled into a small hook as if holding something. The other seven arms as in the reference. Total 8 arms.
+Also use down-far-attempt-1.png as a reference.
+
+CHECK each image yourself before moving on: count the arm tips (must be 8), check the mantle is in the same place and size as the reference, the pose, the colours, and the plain magenta background. If it fails, keep the file and make one more attempt.
+
+After each saved image, append an entry to antigravity-report.json (keep the existing entries): pose, file, the exact prompt you used, references used, image size, your arm count and your pass/fail note.
+
+FINISH by listing every saved file with its pass/fail note, the best file per frame, and any error (quoted exactly).

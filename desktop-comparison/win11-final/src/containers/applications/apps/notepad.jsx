@@ -1,4 +1,6 @@
-// Notepad over world fs text files: open, edit, save (fs write), save as (fs touch).
+// Notepad over world fs text files: open, edit, save (fs write), save as (fs touch). A document (.doc, .docx, .docm, .rtf,
+// .odt) opens in WordPad's view instead, the Windows idiom of TextEdit opening one as rich text on macOS (PARITY.md
+// texteditor): a Home ribbon and a white page. The ribbon is view chrome (local); the text is the same shared file text.
 import React, { useEffect, useRef, useState } from "react";
 import { childrenOf, emit, fileText, getNode, isImage, newId, uniqueName, useWorld, winPath } from "../../../ocean/world-helpers";
 import { Btn, Dialog, Fa, OceanApp, useContextMenu } from "./ocean/ui";
@@ -53,6 +55,71 @@ const FilePicker = ({ world, mode, initialFolder, initialName, onPick, onClose }
   );
 };
 
+const DOCUMENT = /\.(docx?|docm|rtf|odt)$/i;
+
+// WordPad's Home ribbon. Bold, italic, underline and alignment restyle this view only.
+const Ribbon = ({ look, setLook }) => {
+  const toggle = (key) => setLook({ ...look, [key]: !look[key] });
+  const Tool = ({ i, label, on, onClick }) => (
+    <button type="button" className="wp-tool" data-on={!!on} title={label} aria-label={label} aria-pressed={on === undefined ? undefined : !!on} onClick={onClick}>
+      <Fa i={i} />
+    </button>
+  );
+  return (
+    <div className="wp-ribbon oc-row">
+      <div className="wp-group">
+        <button type="button" className="wp-big" title="Paste">
+          <Fa i="faPaste" />
+          <span>Paste</span>
+        </button>
+        <span className="wp-label">Clipboard</span>
+      </div>
+      <div className="wp-group">
+        <div className="oc-row wp-fontrow">
+          <span className="wp-field wp-font">Calibri</span>
+          <span className="wp-field wp-size">11</span>
+        </div>
+        <div className="oc-row">
+          <Tool i="faBold" label="Bold" on={look.bold} onClick={() => toggle("bold")} />
+          <Tool i="faItalic" label="Italic" on={look.italic} onClick={() => toggle("italic")} />
+          <Tool i="faUnderline" label="Underline" on={look.underline} onClick={() => toggle("underline")} />
+          <Tool i="faHighlighter" label="Text highlight colour" />
+          <Tool i="faFont" label="Text colour" />
+        </div>
+        <span className="wp-label">Font</span>
+      </div>
+      <div className="wp-group">
+        <div className="oc-row">
+          <Tool i="faListUl" label="Start a list" />
+          <Tool i="faIndent" label="Increase indent" />
+        </div>
+        <div className="oc-row">
+          {["left", "center", "right"].map((a) => (
+            <Tool key={a} i={`faAlign${a[0].toUpperCase()}${a.slice(1)}`} label={`Align ${a}`} on={look.align === a} onClick={() => setLook({ ...look, align: a })} />
+          ))}
+        </div>
+        <span className="wp-label">Paragraph</span>
+      </div>
+      <div className="wp-group">
+        <button type="button" className="wp-big" title="Picture">
+          <Fa i="faImage" reg />
+          <span>Picture</span>
+        </button>
+        <span className="wp-label">Insert</span>
+      </div>
+      <div className="wp-group">
+        <div className="wp-edit">
+          <Fa i="faMagnifyingGlass" /> Find
+        </div>
+        <div className="wp-edit">
+          <Fa i="faRightLeft" /> Replace
+        </div>
+        <span className="wp-label">Editing</span>
+      </div>
+    </div>
+  );
+};
+
 const NotepadApp = ({ win }) => {
   const world = useWorld();
   const [fileId, setFileId] = useState(null);
@@ -63,6 +130,7 @@ const NotepadApp = ({ win }) => {
   const [zoom, setZoom] = useState(100);
   const [caret, setCaret] = useState([1, 1]);
   const [openMenu, menu] = useContextMenu();
+  const [look, setLook] = useState({ bold: false, italic: false, underline: false, align: "left" });
   const ref = useRef(null);
   const node = fileId && getNode(world, fileId);
   const saved = node ? fileText(world, node) : "";
@@ -115,6 +183,8 @@ const NotepadApp = ({ win }) => {
   };
 
   const fileName = node ? node.name : "Untitled";
+  const document_ = !!node && DOCUMENT.test(node.name);
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   const menus = {
     File: [
       { label: "New", icon: "faFile", onClick: fresh },
@@ -135,6 +205,69 @@ const NotepadApp = ({ win }) => {
       { label: wrap ? "Word wrap: on" : "Word wrap: off", icon: "faTextWidth", onClick: () => setWrap(!wrap) },
     ],
   };
+
+  const picker_ = picker ? (
+    <FilePicker
+      world={world}
+      mode={picker}
+      initialFolder={node ? node.parentId : "documents"}
+      initialName={node ? node.name : "Untitled.txt"}
+      onClose={() => setPicker(null)}
+      onPick={(v) => (picker === "open" ? (load(v), setPicker(null)) : saveAs(v))}
+    />
+  ) : null;
+
+  if (document_)
+    return (
+      <OceanApp className="np-app wp-app" onKeyDown={keys}>
+        <div className="oc-col oc-grow">
+          <div className="wp-tabs oc-row">
+            <div className="wp-tab wp-file" onClick={(e) => openMenu(e, menus.File)}>
+              File
+            </div>
+            <div className="wp-tab" data-on="true">
+              Home
+            </div>
+            <div className="wp-tab" onClick={(e) => openMenu(e, menus.View)}>
+              View
+            </div>
+            <div className="oc-grow" />
+            <span className="wp-name oc-ellipsis" title={winPath(world, node.id)}>
+              {fileName}
+              {dirty ? " •" : ""} - WordPad
+            </span>
+          </div>
+          <Ribbon look={look} setLook={setLook} />
+          <div className="wp-desk oc-grow oc-scroll">
+            <textarea
+              ref={ref}
+              className="wp-page"
+              aria-label={`${fileName}, document`}
+              style={{
+                fontSize: `${(15 * zoom) / 100}px`,
+                fontWeight: look.bold ? 700 : 400,
+                fontStyle: look.italic ? "italic" : "normal",
+                textDecoration: look.underline ? "underline" : "none",
+                textAlign: look.align,
+              }}
+              value={text}
+              spellCheck={false}
+              onChange={(e) => (setText(e.target.value), setDirty(true), trackCaret(e))}
+              onKeyUp={trackCaret}
+              onClick={trackCaret}
+            />
+          </div>
+          <div className="np-status oc-row">
+            <span>Page 1 of 1</span>
+            <span>{words} words</span>
+            <div className="oc-grow" />
+            <span>{zoom}%</span>
+          </div>
+        </div>
+        {picker_}
+        {menu}
+      </OceanApp>
+    );
 
   return (
     <OceanApp className="np-app" onKeyDown={keys}>
@@ -178,16 +311,7 @@ const NotepadApp = ({ win }) => {
           <span>UTF-8</span>
         </div>
       </div>
-      {picker ? (
-        <FilePicker
-          world={world}
-          mode={picker}
-          initialFolder={node ? node.parentId : "documents"}
-          initialName={node ? node.name : "Untitled.txt"}
-          onClose={() => setPicker(null)}
-          onPick={(v) => (picker === "open" ? (load(v), setPicker(null)) : saveAs(v))}
-        />
-      ) : null}
+      {picker_}
       {menu}
     </OceanApp>
   );

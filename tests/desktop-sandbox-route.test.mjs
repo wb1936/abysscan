@@ -76,7 +76,7 @@ test('the sandbox run route is POST-only, takes exactly {scenarioId}, and refuse
       assert.equal((await post(base, run, { scenarioId: SCENARIO_ID })).status, 400, `run ${run}`);
     }
     assert.equal((await post(base, 'demo-1', '{nope')).status, 400);
-    assert.equal((await post(base, 'demo-1', { scenarioId: SCENARIO_ID, mode: 'vultr' })).status, 400, 'the mode is never a request field');
+    assert.equal((await post(base, 'demo-1', { scenarioId: SCENARIO_ID, mode: 'docker' })).status, 400, 'the mode is never a request field');
     assert.equal((await post(base, 'demo-1', {})).status, 400);
     assert.equal((await post(base, 'demo-1', { scenarioId: 'Not An Id' })).status, 400);
     const unknown = await post(base, 'demo-1', { scenarioId: 'deception-sunlight' });
@@ -180,19 +180,9 @@ test('a runner that throws frees the run id and never crashes the server', async
   }
 });
 
-test('DESKTOP_SANDBOX_MODE: simulated is the default, an unknown mode fails at start-up, vultr needs every gate', async () => {
+test('DESKTOP_SANDBOX_MODE: simulated is the default, an unknown mode fails at start-up', async () => {
   assert.throws(() => createAppServer({ desktopSandboxMode: 'cloud' }), /DESKTOP_SANDBOX_MODE must be one of/);
   const { runner, calls } = gatedRunner();
-  const closed = createAppServer({ desktopSandboxMode: 'vultr', sandboxRunner: runner, sandboxEnv: {} });
-  const closedBase = await listen(closed);
-  try {
-    const refused = await post(closedBase, 'demo-1', { scenarioId: SCENARIO_ID });
-    assert.equal(refused.status, 503);
-    assert.equal((await refused.json()).code, 'SANDBOX_GATE_CLOSED');
-    assert.equal(calls.length, 0, 'the Vultr gates are checked before any run starts');
-  } finally {
-    await stop(closed);
-  }
   const docker = createAppServer({ desktopSandboxMode: 'docker', sandboxRunner: runner });
   const dockerBase = await listen(docker);
   try {

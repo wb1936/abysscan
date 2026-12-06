@@ -14,8 +14,8 @@ wsl -d detonation-ocean -u root -- bash -lc '<command>'
 
 One-time set-up, inside the distro:
 
-1. `bash deploy/local-wsl/setup.sh` installs Docker Engine 29.8.2 and gVisor `runsc` 20260928.0 and registers the `runsc` and
-   `runsc-trace` runtimes from `deploy/vultr-vm/daemon.json` (evidence: `docs/evidence/gvisor-wsl/REPORT.md`).
+1. `bash deploy/local-wsl/setup.sh` installs Docker Engine 29.8.2 and gVisor `runsc` 20261012.0 and registers the `runsc` and
+   `runsc-trace` runtimes from `deploy/vm/daemon.json` (evidence: `docs/evidence/gvisor-wsl/REPORT.md`).
 2. Node 22 or newer (the project needs Node ≥ 22; Ubuntu's apt Node is 18):
    `curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && apt-get install -y nodejs`
 3. `bash deploy/detonation/build-images.sh` builds `detonation-ocean/{detonate,collect,analyse}` and rewrites
@@ -23,6 +23,14 @@ One-time set-up, inside the distro:
 
 Under Git Bash set `MSYS_NO_PATHCONV=1` before `wsl`, and refer to the project as
 `/mnt/c/SyncedProjects/Websites/Vultr-Phishing-Sandbox`.
+
+## Local demo with uploads
+
+`start-hackathon-demo.bat` (project root) runs `start-local.sh` in this distro. It checks readiness with `check.sh`
+(Docker, `runsc-trace`, Node 22+, and every image matching `images.lock.json`), clears all inference settings,
+resets the ocean from `data/demo-ocean-state.json` into `/var/lib/detonation-ocean-local`, and serves
+http://127.0.0.1:4173/ with uploads on. With the model off, the report says "Model unavailable" and the verdict comes from
+the rule engine alone. `node tools/record-upload.mjs <file> <out.mp4>` records one upload through it.
 
 ## Tests
 

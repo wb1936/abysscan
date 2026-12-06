@@ -6,10 +6,10 @@ import { EXIT_REASONS, LIMITS, ROLES, ROLE_RUNTIME, pidsLimitFor } from './conta
 
 export const hashFile = async path => createHash('sha256').update(await readFile(path)).digest('hex');
 
-/** `unchanged` only when both hashes exist and match. */
-export const compareCanary = (before, after) => (before && before === after ? 'unchanged' : 'changed');
+/** Missing/unreadable evidence is unknown, not proof of a byte change. Both unknown and changed fail closed. */
+export const compareCanary = (before, after) => (!before || !after ? 'unknown' : before === after ? 'unchanged' : 'changed');
 
-export const WINE_NOTE = 'Ran under Wine without gVisor: the Wine step runs on runc with a seccomp profile, behind the same flags as every other container.';
+export const WINE_NOTE = 'Ran under Wine without gVisor: runc with the verified Wine seccomp profile, no network, read-only root and dropped capabilities. AppArmor status is recorded for each Wine container; unavailable means no AppArmor protection.';
 
 /**
  * `containers` are `verifyIsolation` records plus `exit: {code, reason}` (`classifyExit`).
@@ -19,8 +19,8 @@ export const WINE_NOTE = 'Ran under Wine without gVisor: the Wine step runs on r
 export function buildReceipt({ jobId, containers, teardown, uploadDeleted, hostCanary, inference }) {
   return {
     jobId,
-    containers: containers.map(({ role, runtime, network, readOnlyRoot, capDrop, user, memoryBytes, pidsLimit, nanoCpus, secretEnvVars, createdAt, exit }) =>
-      ({ role, runtime, network, readOnlyRoot, capDrop, user, memoryBytes, pidsLimit, nanoCpus, secretEnvVars, createdAt, exit, removedAt: teardown.removedAt })),
+    containers: containers.map(({ role, runtime, network, readOnlyRoot, capDrop, user, memoryBytes, pidsLimit, nanoCpus, secretEnvVars, createdAt, exit, appArmor }) =>
+      ({ role, runtime, network, readOnlyRoot, capDrop, user, memoryBytes, pidsLimit, nanoCpus, secretEnvVars, createdAt, exit, removedAt: teardown.removedAt, ...(role === 'wine' ? { appArmor } : {}) })),
     limitsHit: [...new Set(containers.map(container => container.exit?.reason).filter(Boolean))],
     volumesRemoved: teardown.confirmed,
     uploadDeleted,
@@ -36,11 +36,13 @@ export function validateReceipt(receipt) {
   const problems = [];
   const bad = name => problems.push(name);
   if (typeof receipt?.jobId !== 'string' || !receipt.jobId) bad('jobId');
-  if (!Array.isArray(receipt?.containers) || !receipt.containers.length) bad('containers');
-  (Array.isArray(receipt?.containers) ? receipt.containers : []).forEach((c, index) => {
+  const containers = Array.isArray(receipt?.containers) ? receipt.containers : [];
+  if (!containers.length) bad('containers');
+  containers.forEach((c, index) => {
     const at = field => bad(`containers[${index}].${field}`);
     if (!ROLES.includes(c?.role)) at('role');
     if (c?.runtime !== ROLE_RUNTIME[c?.role]) at('runtime');
+    if (c?.role === 'wine' && !['docker-default', 'unavailable'].includes(c?.appArmor)) at('appArmor');
     if (c?.network !== 'none') at('network');
     if (c?.readOnlyRoot !== true) at('readOnlyRoot');
     if (!Array.isArray(c?.capDrop) || !c.capDrop.includes('ALL')) at('capDrop');
@@ -53,10 +55,11 @@ export function validateReceipt(receipt) {
     if (!Number.isInteger(c?.exit?.code) || ![null, ...EXIT_REASONS].includes(c.exit.reason)) at('exit');
     if (receipt.teardownConfirmed === true ? typeof c?.removedAt !== 'string' : c?.removedAt != null) at('removedAt');
   });
-  const hit = new Set((receipt?.containers ?? []).map(c => c?.exit?.reason).filter(Boolean));
-  if (!Array.isArray(receipt?.limitsHit) || receipt.limitsHit.length !== hit.size || !receipt.limitsHit.every(reason => hit.has(reason))) bad('limitsHit');
+  const hit = new Set(containers.map(c => c?.exit?.reason).filter(Boolean));
+  if (!Array.isArray(receipt?.limitsHit) || receipt.limitsHit.length !== hit.size
+    || !receipt.limitsHit.every(reason => hit.has(reason)) || [...hit].some(reason => !receipt.limitsHit.includes(reason))) bad('limitsHit');
   for (const field of ['volumesRemoved', 'uploadDeleted', 'teardownConfirmed']) if (typeof receipt?.[field] !== 'boolean') bad(field);
-  if (!['unchanged', 'changed'].includes(receipt?.hostCanary)) bad('hostCanary');
+  if (!['unchanged', 'changed', 'unknown'].includes(receipt?.hostCanary)) bad('hostCanary');
   if (receipt?.volumesRemoved === true && receipt.teardownConfirmed !== true) bad('volumesRemoved');
   if (typeof receipt?.inference?.provider !== 'string' || !Number.isInteger(receipt.inference.calls)) bad('inference');
   return { ok: problems.length === 0, problems };

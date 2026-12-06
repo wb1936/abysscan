@@ -1,6 +1,6 @@
 {
-  "detonation-ocean/detonate": "sha256:f214b931fdf32543c88d17bead9d8d7079c62f931b95d5ce04cd92b18e49e278",
-  "detonation-ocean/collect": "sha256:c82e77c2fb596638c9caed8097a8531a5672a8d75f0f18d15fd45e9f1a2bc389",
-  "detonation-ocean/analyse": "sha256:517a04584d33f6c24c4a7f981925a0cf7d78a8a468ac97c0ead8ac0f33fc6ccb",
-  "detonation-ocean/wine": "sha256:482535080532afb1eb16af620278ef6f79aeb8a2b455cf108f18b5147b5a3ac3"
+  "detonation-ocean/detonate": "sha256:393c82fa547d1b4b6237b96072ed8d15122a36be266fcfa26d31402e3249569f",
+  "detonation-ocean/collect": "sha256:193f09c9621b90fcf937420d85d6c53de2fa3de0fb0a579d42248f234c57b5dd",
+  "detonation-ocean/analyse": "sha256:5790bb8ae5cea40c442f8667104938d3f59b8971041ed1c547a84f40edfb87a3",
+  "detonation-ocean/wine": "sha256:8619ce679580b5f910f8ef8f9ac3c809bf1554c4ff4a54775ba9a7f35226b89a"
 }

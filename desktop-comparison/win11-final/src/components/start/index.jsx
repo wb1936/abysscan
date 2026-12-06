@@ -153,6 +153,7 @@ export const DesktopApp = () => {
             key={node.id}
             className="dskItem"
             data-testid="desktop-icon"
+            data-ocean-key={node.kind == "app" ? "app:" + node.appId : "file:" + node.id}
             data-dragging={!!(drag && drag.id == node.id)}
             data-selected={selected == node.id}
             data-app={node.kind == "app" ? node.appId : undefined}

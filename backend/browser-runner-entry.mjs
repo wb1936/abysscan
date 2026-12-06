@@ -55,10 +55,10 @@ async function runBrowserScenario(input) {
   const personas = loadPersonas();
   const request = validateInput(input, personas);
   // Always use the local adapter in this image, even if an image is rebuilt with
-  // accidental Vultr-related environment defaults. No secret env is passed by
+  // accidental inference environment defaults. No secret env is passed by
   // the host runner and no cloud mode is allowed inside this training container.
   for (const key of Object.keys(process.env)) {
-    if (key.startsWith('VULTR_')) delete process.env[key];
+    if (key.startsWith('INFERENCE_')) delete process.env[key];
   }
 
   const { chromium } = await import('playwright');

@@ -1,6 +1,6 @@
 # Draft amendment to `safety.md` (SPEC §14 item 1)
 
-**Status: draft, awaiting user approval.** Until approved, no code runs an upload or a sample. When approved, this text becomes section 7 of `safety.md` and the two lines marked "Replace" below change.
+**Status: superseded 2026-10-23 by [`safety-amendment-2026-10-23.md`](safety-amendment-2026-10-23.md), which is in force.** Kept as the record of what was proposed. Until approved, no code runs an upload or a sample. Only an explicitly approved amendment may be merged into `safety.md`; this draft changes no active policy. Approval of the base amendment does not approve the separate Wine exception below, public deployment, spending, or test execution. The current session's no-tests restriction remains in force.
 
 ## Replace
 
@@ -15,14 +15,14 @@ The Detonation Ocean app accepts one file per job from a visitor and runs, emula
 
 - Executing a visitor's upload, or a project-written demo sample, inside a detonate container.
 - Running model-written Python inside an analyse container.
-- Emulating Windows code (Speakeasy, Qiling, box-js, ViperMonkey) and running Windows files under Wine, inside the same container rules.
+- Emulating Windows code with separately licence-checked, approved tools inside the required sandbox. This is not approval to ship every tool named in earlier plans. Wine requires the separate decision below.
 
 ### Required, every time
 
 | Rule | Detail |
 |---|---|
-| Sandbox | gVisor `runsc` runtime, `--network none`, read-only root, `--cap-drop ALL`, `no-new-privileges`, non-root user, pids, memory and CPU caps (SPEC §6.3). The controller's isolation check fails the job if any flag is missing |
-| No secrets | Containers get an empty environment plus the SPEC §7.2 allowlist. No API key, token or host path reaches a container |
+| Sandbox | gVisor is the default boundary, with `--network none`, read-only root, `--cap-drop ALL`, `no-new-privileges`, non-root user and resource caps (SPEC §6.3). Every container must pass the isolation check before it starts. Only an explicitly approved Wine exception below may use a different runtime |
+| No secrets or unrelated host data | Containers get only the SPEC §7.2 environment allowlist and the fixed per-job mounts permitted by §6.3. No real API key, credential or capability token reaches a container. No Docker socket, unrelated host path or additional controller data is mounted |
 | Synthetic data only | The sandbox home holds only the synthetic seed profile. Honey credentials are fake and carry a per-job canary token |
 | No network | No route out. Connection attempts are recorded as evidence and fail |
 | Teardown | Every container, volume and the upload are removed and confirmed absent. An unconfirmed teardown stops new uploads (SPEC §7.4) |
@@ -46,4 +46,4 @@ Tested on 2026-10-08 ([`evidence/gvisor-wsl/PIDS-AND-WINE.md`](evidence/gvisor-w
 - **(a) Wine step under `runc`** with every other §6.3 flag, a tight seccomp profile, no network and the synthetic profile. The receipt says "Ran under Wine without gVisor". Weaker: no gVisor kernel boundary and no gVisor syscall trace for that step. Needed for AT-22–AT-24.
 - **(b) Drop the Wine step.** Windows files are emulated or inspected only. AT-22–AT-24 cannot pass.
 
-Until you choose, the build keeps (a) behind `DETONATION_WINE_RUNC=true`, off by default.
+Until you explicitly choose (a), Wine stays disabled. A flag is an implementation gate, not evidence of approval or containment. Even after a choice, unresolved containment findings and required verification must be closed before release. No flag is enabled, and no tests or runtime probes are authorized by this draft.

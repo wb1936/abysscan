@@ -1,0 +1,35 @@
+### Saved Files and Verification
+
+| File | Frame / Pose | Arm Count | Status | Notes |
+| :--- | :--- | :---: | :---: | :--- |
+| [`reach-mid-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/reach-mid-attempt-1.png) | `reach-mid` | 8 | **Pass** | Two left arms extended half-way left with tips starting to uncurl; 6 relaxed arms; matching mantle and solid magenta background. |
+| [`down-mid-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/down-mid-attempt-1.png) | `down-mid` | 9 | **Fail** | Arm count is 9 (extra arm on flank). |
+| [`down-mid-attempt-2.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/down-mid-attempt-2.png) | `down-mid` | 10 | **Fail** | Arm count is 10 (extra arms generated around lower body). |
+| [`down-far-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/down-far-attempt-1.png) | `down-far` | 8 | **Pass** | 4 lower arms fully extended straight down reaching bottom edge with curled tips; 4 upper/side arms relaxed; matching mantle and solid magenta background. |
+| [`lift-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/lift-attempt-1.png) | `lift` | 11 | **Fail** | Arm count is 11 (multiple extra arms generated around top and sides). |
+| [`lift-attempt-2.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/lift-attempt-2.png) | `lift` | 8 | **Pass** | 4 upper arms spread for leverage; 4 lower arms pulled taut and bent heaving upward; matching mantle and solid magenta background. |
+| [`push-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/push-attempt-1.png) | `push` | 8 | **Pass** | 4 lower arms extended downward with tips flattened sideways pressing down; 4 arms resting; matching mantle and solid magenta background. |
+
+---
+
+### Best File Per Frame
+
+- **reach-mid:** [`reach-mid-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/reach-mid-attempt-1.png) (Pass, 8 arms)
+- **down-mid:** [`down-mid-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/down-mid-attempt-1.png) (Closest attempt, 9 arms)
+- **down-far:** [`down-far-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/down-far-attempt-1.png) (Pass, 8 arms)
+- **lift:** [`lift-attempt-2.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/lift-attempt-2.png) (Pass, 8 arms)
+- **push:** [`push-attempt-1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/push-attempt-1.png) (Pass, 8 arms)
+- **dip-mid:** None (Blocked by model quota exhaustion)
+- **dip-far:** None (Blocked by model quota exhaustion)
+
+---
+
+### Error Encountered
+
+The generation tool reached its rate limit before `dip-mid` could be generated:
+
+```text
+Encountered error in step execution: GenerateContent failed: Error 429, Message: You have exhausted your capacity on this model. Your quota will reset after 25m57s., Status: RESOURCE_EXHAUSTED, Details: [map[@type:type.googleapis.com/google.rpc.ErrorInfo domain:cloudcode-pa.googleapis.com metadata:map[model:gemini-3.1-flash-image quotaResetDelay:25m57.963012037s quotaResetTimeStamp:2026-10-15T10:48:31Z uiMessage:true] reason:QUOTA_EXHAUSTED] map[@type:type.googleapis.com/google.rpc.RetryInfo retryDelay:1557.963012037s]]
+```
+
+All 7 generated attempts have been saved to disk, recorded in [`antigravity-report.json`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/antigravity-report.json), and logged to [`antigravity-run-2.log`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/gemini-octopus-poses/antigravity-run-2.log). Once the ~26-minute quota reset elapses, `dip-mid` and `dip-far` can be resumed immediately.

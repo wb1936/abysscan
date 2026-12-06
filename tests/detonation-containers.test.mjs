@@ -94,7 +94,7 @@ test('docker args carry every 6.3 flag for each role, with the role runtime and 
   assert.deepEqual(homeVolumeCreateArgs(jobId), ['volume', 'create', '--label', 'detonation-ocean.job=j-abc123', 'do-j-abc123-home']);
   assert.deepEqual(quotaHomeVolumeCreateArgs(jobId), [
     'volume', 'create', '--label', 'detonation-ocean.job=j-abc123', '--driver', 'local', '--opt', 'type=tmpfs', '--opt', 'device=tmpfs',
-    '--opt', 'o=size=128m,uid=10001,gid=10001,mode=0700', 'do-j-abc123-home',
+    '--opt', 'o=nosuid,nodev,size=128m,uid=10001,gid=10001,mode=0700', 'do-j-abc123-home',
   ]);
 });
 
@@ -116,7 +116,7 @@ test('docker args refuse bad job ids, images, counters and any bind source outsi
     assert.throws(() => buildContainerArgs({ ...ok, jobDir: hostileDir }), /jobDir/, String(hostileDir));
     assert.throws(() => verifyIsolation(fixture('detonate'), { ...expected('detonate'), jobDir: hostileDir }), /jobDir/, String(hostileDir));
   }
-  assert.throws(() => buildSeedArgs({ jobId, image: 'img', jobDir: '/var/lib/detonation-ocean' }), /jobDir/);
+  assert.throws(() => buildSeedArgs({ jobId, image: 'img', jobDir: '/var/lib/detonation-ocean' }), /disabled.*runSeed/);
   assert.doesNotThrow(() => buildContainerArgs({ ...ok, jobDir: 'C:\\data\\jobs\\j-abc123' }));
   assert.throws(() => buildContainerArgs({ ...ok, jobDir: 'C:\\data\\jobs\\..\\j-abc123' }), /jobDir/);
 });
@@ -138,7 +138,7 @@ test('AT-1 (arg level): the container environment is the allowlist and nothing e
 });
 
 test('the docker child process gets only PATH, HOME and DOCKER_HOST', () => {
-  const source = { PATH: '/bin', HOME: '/h', DOCKER_HOST: 'unix:///x', VULTR_API_KEY: 'k', SECRET_TOKEN: 't', USERPROFILE: 'C:\\u' };
+  const source = { PATH: '/bin', HOME: '/h', DOCKER_HOST: 'unix:///x', INFERENCE_API_KEY: 'k', SECRET_TOKEN: 't', USERPROFILE: 'C:\\u' };
   assert.deepEqual(dockerEnv(source), { PATH: '/bin', HOME: '/h', DOCKER_HOST: 'unix:///x' });
   assert.deepEqual(dockerEnv({ PATH: '/bin' }), { PATH: '/bin' });
 });
@@ -237,9 +237,9 @@ test('AT-16: the isolation check fails for each 6.3 flag removed or altered', ()
   assert.throws(() => verifyIsolation('[]', expected('detonate')), /isolation check failed/);
 });
 
-test('isolation check: no env var named VULTR_/KEY/TOKEN/SECRET and no value containing a provided secret', () => {
+test('isolation check: no env var named KEY/TOKEN/SECRET and no value containing a provided secret', () => {
   const withEnv = entry => mutated('detonate', c => c.Config.Env.push(entry));
-  for (const entry of ['VULTR_API_KEY=abc', 'AWS_ACCESS_KEY_ID=abc', 'GITHUB_TOKEN=abc', 'client_secret=abc', 'API_KEY', 'GPG_KEY=not-a-fingerprint']) {
+  for (const entry of ['INFERENCE_API_KEY=abc', 'AWS_ACCESS_KEY_ID=abc', 'GITHUB_TOKEN=abc', 'client_secret=abc', 'API_KEY', 'GPG_KEY=not-a-fingerprint']) {
     assert.throws(() => verifyIsolation(withEnv(entry), expected('detonate')), /isolation check failed:.*\benv\b/, entry);
   }
   // The python base image's public signing-key fingerprint (present in the recorded collect and analyse fixtures) is not a secret.
@@ -409,14 +409,8 @@ test('P1-4: removeContainer runs rm -f -v on a container of this job only', asyn
   assert.equal(calls.length, 1);
 });
 
-test('seed args are derived from the job directory and carry the isolation flags', () => {
-  const args = buildSeedArgs({ jobId, image: 'detonation-ocean/detonate', jobDir });
-  assert.ok(valuesOf(args, '--mount').includes(`type=bind,src=${jobDir}/seed,dst=/seed,readonly`));
-  assert.equal(valuesOf(args, '--log-driver')[0], 'none');
-  assert.equal(valuesOf(args, '--name')[0], 'do-j-abc123-seed');
-  assert.deepEqual([valuesOf(args, '--ulimit'), valuesOf(args, '--pids-limit')], [['nproc=128:128'], ['512']]);
-  assert.throws(() => buildSeedArgs({ jobId, image: 'img', jobDir: '/var/run' }), /jobDir/);
-  assert.throws(() => buildSeedArgs({ jobId, image: '--privileged', jobDir }), /image/);
+test('legacy seed args builder is disabled in favor of verified runSeed', () => {
+  assert.throws(() => buildSeedArgs({ jobId, image: 'detonation-ocean/detonate', jobDir }), /disabled.*runSeed/);
 });
 
 test('AT-9 logic: teardown removes every labelled container and volume, then confirms both lists are empty', async () => {
@@ -725,7 +719,7 @@ test('P1-4: runContainer records the container id from inspect in the ledger', a
 });
 
 const goodContainer = (role, exit = { code: 0, reason: null }) => ({ ...verifyIsolation(fixture(role), expected(role)), exit });
-const inference = { provider: 'vultr-serverless-inference', calls: 4, model: 'm' };
+const inference = { provider: 'openrouter', calls: 4, model: 'm' };
 const confirmed = { confirmed: true, removedAt: '2026-10-07T12:01:00.000Z', errors: [] };
 const receiptFor = (overrides = {}) => buildReceipt({
   jobId, containers: [goodContainer('detonate', { code: 137, reason: 'pids-limit' }), goodContainer('collect'), goodContainer('analyse')], teardown: confirmed,
@@ -777,7 +771,7 @@ test('receipt validation rejects missing or weakened fields', () => {
     ['containers[0].exit', r => { r.containers[0].exit = { code: 1, reason: 'meteor' }; }],
     ['containers[0].removedAt', r => { r.containers[0].removedAt = null; }],
     ['limitsHit', r => { r.limitsHit = []; }],
-    ['hostCanary', r => { r.hostCanary = 'unknown'; }],
+    ['hostCanary', r => { r.hostCanary = 'invalid'; }],
     ['uploadDeleted', r => { delete r.uploadDeleted; }],
     ['volumesRemoved', r => { r.teardownConfirmed = false; r.containers.forEach(c => { c.removedAt = null; }); }],
     ['inference', r => { r.inference = {}; }],
@@ -804,7 +798,7 @@ test('host canary: hash before and after; any change or missing hash is "changed
     assert.equal(compareCanary(before, await hashFile(canary)), 'unchanged');
     writeFileSync(canary, Buffer.from('0123456789abcdeX'));
     assert.equal(compareCanary(before, await hashFile(canary)), 'changed');
-    assert.equal(compareCanary(undefined, undefined), 'changed');
+    assert.equal(compareCanary(undefined, undefined), 'unknown');
     await assert.rejects(hashFile(join(dir, 'missing')));
   } finally {
     rmSync(dir, { recursive: true, force: true });

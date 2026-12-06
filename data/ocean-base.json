@@ -63,7 +63,7 @@
       "depth": "trench",
       "type": "exe",
       "findingId": "destroy-files",
-      "noDesktop": "A 1987 DOS virus: it is older than the Windows and macOS desktops."
+      "scene": "jerusalem"
     },
     {
       "name": "Morris worm",

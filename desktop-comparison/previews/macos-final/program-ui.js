@@ -20,7 +20,7 @@
     data: ['#6b7280', 'DAT', 'page'], java: ['#d9480f', 'JAR', 'cup'], word: ['#2b579a', 'W', 'letter'], 'word-macro': ['#2b579a', 'W', 'letter-macro'],
     sheet: ['#217346', 'X', 'letter'], 'sheet-macro': ['#217346', 'X', 'letter-macro'], slides: ['#c43e1c', 'P', 'letter'], pdf: ['#d93025', 'PDF', 'band'],
     text: ['#6b7280', '', 'lines'], web: ['#0b7a75', '', 'globe'], mail: ['#1a73e8', '', 'envelope'], image: ['#0f9d58', '', 'picture'],
-    audio: ['#e8710a', '', 'note'], video: ['#a142f4', '', 'film'], certificate: ['#b8860b', '', 'seal'], folder: ['#e8b339', '', 'folder'],
+    audio: ['#e8710a', '', 'note'], video: ['#a142f4', '', 'film'], certificate: ['#b8860b', '', 'seal'], calendar: ['#e8453c', 'ICS', 'band'], contact: ['#5f6368', 'VCF', 'band'], folder: ['#e8b339', '', 'folder'],
     unknown: ['#9aa0a6', '', 'blank'],
   };
   const esc = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -85,6 +85,8 @@
     for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false) node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
     return node;
   }
+  // Element.append(null) would print "null": optional parts (a bar, a button row) are skipped.
+  const put = (node, ...kids) => node.append(...kids.flat(Infinity).filter(kid => kid !== null && kid !== undefined && kid !== false));
   const paras = text => String(text ?? '').split(/\n{2,}/).map(block => h('p', { class: 'opv-p' }, block));
   // Status icons: a circle or shield with a mark, drawn inline.
   const STATUS = {
@@ -124,6 +126,7 @@
   // ---- views ----------------------------------------------------------------------------------------------------
 
   const TIMERS = new WeakMap();
+  const CHECKS = new WeakMap();
   const pad = n => String(n).padStart(2, '0');
   const countdown = seconds => {
     const s = Math.max(0, seconds);
@@ -140,9 +143,12 @@
     TIMERS.get(el).push(timer);
   };
 
-  function section(el, item) {
+  function section(el, item, form = null, at = 0) {
     const tone = item.tone ? ` opv-tone-${item.tone}` : '';
     const box = h('div', { class: `opv-section${tone}` });
+    // On a web page: what malware added can be flagged (QUESTS.md §2), and its fields are typed like the form's.
+    if (form) box.setAttribute('data-ocean-key', `section:${form.pageId}:${at}`);
+    if (form && item.heading) box.setAttribute('data-ocean-label', item.heading);
     if (item.tone === 'injected') box.append(h('div', { class: 'opv-injected-tag' }, 'Added by the malware, not by the site'));
     if (item.heading) box.append(h('div', { class: 'opv-section-heading' }, item.heading));
     if (item.text) box.append(...paras(item.text));
@@ -153,7 +159,17 @@
         h('tbody', {}, item.table.rows.map(row => h('tr', {}, row.map(cell => h('td', {}, cell))))))));
     }
     if (item.items) box.append(h('ul', { class: 'opv-items' }, item.items.map(text => h('li', {}, text))));
-    if (item.checks) box.append(h('div', { class: 'opv-checks' }, item.checks.map(check => h('div', { class: 'opv-check', 'data-checked': check.checked }, h('span', { class: 'opv-box' }, check.checked ? '✓' : ''), check.label))));
+    if (item.checks) {
+      // In a program window a check can be clicked (an installer's pre-ticked offer); the world keeps what was flipped.
+      const ctx = form ? null : CHECKS.get(el);
+      box.append(h('div', { class: 'opv-checks' }, item.checks.map(check => {
+        if (!ctx) return h('div', { class: 'opv-check', 'data-checked': check.checked }, h('span', { class: 'opv-box' }, check.checked ? '✓' : ''), check.label);
+        const n = ctx.n++;
+        const on = ctx.flips.has(`${ctx.page}.${n}`) ? !check.checked : check.checked;
+        return h('button', { class: 'opv-check', type: 'button', role: 'checkbox', 'aria-checked': String(on), 'data-checked': on, 'data-ocean-key': `check:${ctx.id ?? 'view'}:${ctx.page}.${n}`, 'data-ocean-label': `The “${check.label}” box`,
+          onClick: () => ctx.onAction(`check:${n}`) }, h('span', { class: 'opv-box' }, on ? '✓' : ''), check.label);
+      })));
+    }
     if (Number.isInteger(item.progress)) {
       const fill = h('div', { class: 'opv-progress-fill' });
       box.append(h('div', { class: 'opv-progress' }, fill));
@@ -171,8 +187,37 @@
       every(el, 1000, () => { value.textContent = countdown(item.timer.seconds - Math.floor((Date.now() - start) / 1000)); });
     }
     if (item.code) box.append(h('pre', { class: 'opv-code' }, item.code));
+    if (item.fields && form) box.append(fieldList(item.fields, form, form.offsets[at]));
     if (item.note) box.append(h('div', { class: 'opv-note' }, item.note));
     return box;
+  }
+
+  // ---- web forms (QUESTS.md §3): fields with no input element. Each key types the field's next character of the scene's
+  // fictional value, so nothing real can be entered. A full field passes the next key on to the next empty one.
+  const FOCUS = new Map(); // page id -> the field index that has the caret
+  function fieldList(fields, form, offset) {
+    return h('div', { class: 'opg-fields' }, fields.map((field, n) => {
+      const index = offset + n;
+      const count = form.typed?.[index] ?? 0;
+      const full = count >= field.value.length;
+      const text = field.secret && !field.reveal ? '\u2022'.repeat(count) : field.value.slice(0, count);
+      const box = h('div', { class: 'opg-field-box', tabindex: '0', role: 'textbox', 'aria-label': field.label, 'data-field': index, 'data-full': full,
+        'data-ocean-key': `field:${form.pageId}:${index}`, 'data-ocean-label': `The "${field.label}" box` }, h('span', { class: 'opg-field-text' }, text), h('span', { class: 'opg-caret' }));
+      const type = event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || !(event.key.length === 1 || event.key === 'Backspace')) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const total = form.lengths;
+        const next = (form.typed?.[index] ?? 0) < total[index] ? index : total.findIndex((len, k) => k > index && (form.typed?.[k] ?? 0) < len);
+        if (next < 0) return;
+        FOCUS.set(form.pageId, next);
+        form.onType(next);
+      };
+      box.addEventListener('keydown', type);
+      box.addEventListener('focus', () => FOCUS.set(form.pageId, index));
+      box.addEventListener('click', () => box.focus());
+      return h('label', { class: `opg-field${field.reveal ? ' opg-field-reveal' : ''}` }, h('span', { class: 'opg-field-label' }, field.label), box);
+    }));
   }
 
   function buttonsOf(page, layout, pageIndex, pageCount, onAction, os) {
@@ -185,8 +230,10 @@
     }
     if (!buttons?.length && layout === 'message') buttons = [{ label: 'OK', action: 'close', primary: true }];
     if (!buttons?.length) return null;
+    // view-btn:<action> lets the guide cue a wizard's Next and Finish (QUESTS.md §2).
     return h('div', { class: 'opv-buttons' }, buttons.map(button => h('button', {
       class: `opv-button${button.primary ? ' opv-primary' : ''}`, type: 'button', onClick: event => { event.stopPropagation(); onAction(button.action ?? 'close'); },
+      'data-ocean-key': `view-btn:${button.action ?? 'close'}`, 'data-ocean-label': `The "${button.label}" button`,
     }, button.label)));
   }
 
@@ -195,7 +242,13 @@
     if (page.image) parts.push(h('img', { class: 'opv-image', alt: '', src: page.image }));
     if (page.text) parts.push(...paras(page.text));
     for (const item of page.sections ?? []) parts.push(section(el, item));
-    if (page.lines) parts.push(h('pre', { class: 'opv-lines' }, page.lines.join('\n')));
+    if (page.lines) {
+      // Each line of a program window (a console, a request log) can be flagged: line:<view>:<page>.<n> (QUESTS.md §2).
+      const ctx = CHECKS.get(el);
+      parts.push(ctx?.id
+        ? h('pre', { class: 'opv-lines' }, page.lines.map((line, n) => h('span', { class: 'opv-line', 'data-ocean-key': `line:${ctx.id}:${ctx.page}.${n}`, 'data-ocean-label': `The line “${line.slice(0, 60)}”` }, line)))
+        : h('pre', { class: 'opv-lines' }, page.lines.join('\n')));
+    }
     if (page.counter) {
       const line = h('div', { class: 'opv-counter' });
       const { from, to, label } = page.counter;
@@ -220,15 +273,75 @@
     return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? '#141414' : '#fff';
   }
 
-  function renderView(el, { view, page = 0, os = 'windows', dark = false } = {}, onAction = () => {}) {
+  // The app a file opens in, by OS. A view built for a file (world-model docViewOf) stores the neutral name.
+  const APP_BY_OS = {
+    Console: ['Command Prompt', 'Terminal'], Document: ['Word', 'Word'], Spreadsheet: ['Excel', 'Numbers'], Presentation: ['PowerPoint', 'Keynote'], Browser: ['Microsoft Edge', 'Safari'], PDF: ['Microsoft Edge', 'Preview'],
+    Mail: ['Outlook', 'Mail'], Certificate: ['Certificate', 'Keychain Access'], Archive: ['File Explorer', 'Archive Utility'], Disc: ['File Explorer', 'Finder'],
+  };
+  const appName = (name, os) => (APP_BY_OS[name] ? APP_BY_OS[name][os === 'macos' ? 1 : 0] : name);
+  const COLUMN = n => String.fromCharCode(65 + n);
+  const numeric = text => /^[-+(]?[$€£]?\d[\d,]*(\.\d+)?%?\)?$/.test(String(text).trim());
+
+  // A spreadsheet grid: column letters, row numbers, the file's table from row 1, a formula bar that shows the clicked cell.
+  // The selection is local view state, like a hover.
+  function sheetGrid(el, table, os) {
+    const cols = Math.max(8, table.columns.length + 2);
+    const rows = [table.columns, ...table.rows];
+    const count = Math.max(22, rows.length + 4);
+    const nameBox = h('div', { class: 'opv-sheet-name' }, 'A1');
+    const formula = h('div', { class: 'opv-sheet-formula-value' }, rows[0]?.[0]?.trim() ?? '');
+    let selected = null;
+    const pick = (cell, r, c) => {
+      selected?.classList.remove('opv-sheet-sel');
+      selected = cell;
+      cell.classList.add('opv-sheet-sel');
+      nameBox.textContent = `${COLUMN(c)}${r + 1}`;
+      formula.textContent = (rows[r]?.[c] ?? '').trim();
+    };
+    const body = [];
+    for (let r = 0; r < count; r++) {
+      const cells = [h('th', { class: 'opv-sheet-rowhead' }, String(r + 1))];
+      for (let c = 0; c < cols; c++) {
+        const value = (rows[r]?.[c] ?? '').trim();
+        const cell = h('td', { class: `${r === 0 && rows.length > 1 ? 'opv-sheet-head' : ''}${numeric(value) ? ' opv-sheet-num' : ''}` }, value);
+        cell.addEventListener('click', () => pick(cell, r, c));
+        cells.push(cell);
+      }
+      body.push(h('tr', {}, cells));
+    }
+    const grid = h('table', { class: 'opv-sheet-grid' }, h('thead', {}, h('tr', {}, h('th', { class: 'opv-sheet-corner' }), Array.from({ length: cols }, (_, c) => h('th', {}, COLUMN(c))))), h('tbody', {}, body));
+    const first = grid.querySelector('tbody td');
+    if (first) { first.classList.add('opv-sheet-sel'); selected = first; }
+    return [h('div', { class: 'opv-sheet-formula' }, nameBox, h('div', { class: 'opv-sheet-fx' }, os === 'macos' ? '=' : 'fx'), formula),
+      h('div', { class: 'opv-sheet-scroll' }, grid)];
+  }
+  const RIBBON = {
+    sheet: [['File', 'Home', 'Insert', 'Page Layout', 'Formulas', 'Data', 'Review', 'View'], ['Table', 'Chart', 'Text', 'Shape', 'Media', 'Comment', 'Format', 'Organize']],
+    slides: [['File', 'Home', 'Insert', 'Design', 'Transitions', 'Animations', 'Slide Show', 'View'], ['Play', 'Table', 'Chart', 'Text', 'Shape', 'Media', 'Format', 'Animate']],
+    word: [['File', 'Home', 'Insert', 'Layout', 'References', 'Mailings', 'Review', 'View'], ['Insert', 'Table', 'Chart', 'Text', 'Shape', 'Media', 'Comment', 'Format']],
+    pdf: [['Draw', 'Highlight', 'Erase', 'Read aloud', 'Print'], ['Markup', 'Rotate', 'Highlight', 'Share', 'Search']],
+  };
+  // A document window's tool strip: Word's ribbon or a PDF viewer's tools, by the app the view names; null for any other.
+  const docRibbon = view => (['Word', 'Document'].includes(view.app) ? 'word' : view.app === 'PDF' ? 'pdf' : null);
+  // The app's own chrome: a ribbon of tabs on Windows, a toolbar of tools on macOS. Display only.
+  const appBar = (layout, view, os) => h('div', { class: `opv-appbar opv-appbar-${layout}` },
+    h('span', { class: 'opv-appbar-name' }, appName(view.app, os) ?? view.title),
+    h('span', { class: 'opv-appbar-tabs' }, RIBBON[layout][os === 'macos' ? 1 : 0].map((tab, n) => h('span', { class: `opv-appbar-tab${n === 1 && os !== 'macos' ? ' opv-appbar-on' : ''}` }, tab))));
+  const officeBar = (bar, onAction) => (bar ? h('div', { class: `opv-bar opv-bar-${bar.tone ?? 'warn'}` }, h('span', { class: 'opv-bar-text' }, bar.text),
+    bar.button ? h('button', { class: 'opv-button', type: 'button', onClick: () => onAction(bar.action ?? 'next'),
+      'data-ocean-key': `view-btn:${bar.action ?? 'next'}`, 'data-ocean-label': `The "${bar.button}" button` }, bar.button) : null) : null);
+
+  function renderView(el, { view, id = null, page = 0, os = 'windows', dark = false, flips = [] } = {}, onAction = () => {}) {
     clearTimers(el);
     el.replaceChildren();
     if (!view) return;
     const pages = view.pages?.length ? view.pages : [view];
     const index = Math.min(page, pages.length - 1);
+    CHECKS.set(el, { flips: new Set(flips ?? []), page: index, n: 0, onAction, id });
     const current = { ...(view.pages?.length ? {} : view), ...pages[index] };
     const theme = view.theme ?? {};
-    const root = h('div', { class: `opv opv-${view.layout} opv-os-${os}${dark ? ' opv-dark' : ''}`, 'data-view-layout': view.layout, 'data-page': index });
+    // data-ocean-view: the shells find a program window by it (flag key view:<id>).
+    const root = h('div', { class: `opv opv-${view.layout} opv-os-${os}${dark ? ' opv-dark' : ''}`, 'data-view-layout': view.layout, 'data-page': index, ...(id ? { 'data-ocean-view': id } : {}) });
     if (theme.bg) root.style.setProperty('--opv-bg', theme.bg);
     if (theme.fg) root.style.setProperty('--opv-fg', theme.fg);
     if (theme.accent) root.style.setProperty('--opv-accent', theme.accent);
@@ -242,11 +355,11 @@
     const training = h('div', { class: 'opv-training' }, 'Training copy: nothing here is real');
     switch (view.layout) {
       case 'message':
-        root.append(h('div', { class: 'opv-message-main' }, icon, h('div', { class: 'opv-message-text' }, heading, body(el, current, view))), buttons);
+        put(root, h('div', { class: 'opv-message-main' }, icon, h('div', { class: 'opv-message-text' }, heading, body(el, current, view))), buttons);
         break;
       case 'wizard': {
         const steps = view.pages?.length ? h('ol', { class: 'opv-wizard-steps' }, view.pages.map((item, n) => h('li', { 'data-current': n === index, 'data-done': n < index }, item.heading ?? `Step ${n + 1}`))) : null;
-        root.append(h('div', { class: 'opv-wizard-side' }, os === 'macos' ? steps : h('div', { class: 'opv-wizard-brand' }, statusIcon(current.icon ?? 'program', 44), view.app ?? view.title)),
+        put(root, h('div', { class: 'opv-wizard-side' }, os === 'macos' ? steps : h('div', { class: 'opv-wizard-brand' }, statusIcon(current.icon ?? 'program', 44), view.app ?? view.title)),
           h('div', { class: 'opv-wizard-main' }, h('div', { class: 'opv-wizard-head' }, heading, view.publisher ? h('div', { class: 'opv-sub' }, view.publisher) : null),
             h('div', { class: 'opv-wizard-body' }, body(el, current, view)), buttons));
         break;
@@ -256,44 +369,71 @@
         const timed = (current.sections ?? []).filter(item => item.timer);
         const side = timed.length ? h('div', { class: 'opv-ransom-side' }, timed.map(item => section(el, item))) : null;
         const main = side ? { ...current, sections: current.sections.filter(item => !item.timer) } : current;
-        root.append(h('div', { class: 'opv-ransom-head' }, icon ?? statusIcon('lock', 34), heading ?? view.title), training,
+        put(root, h('div', { class: 'opv-ransom-head' }, icon ?? statusIcon('lock', 34), heading ?? view.title), training,
           h('div', { class: `opv-ransom-frame${side ? ' opv-ransom-split' : ''}` }, side, h('div', { class: 'opv-ransom-body' }, body(el, main, view))), buttons);
         break;
       }
       case 'console':
-        root.append(h('div', { class: 'opv-console-body' }, heading ? h('div', { class: 'opv-console-head' }, heading) : null, body(el, current, view)), buttons);
+        put(root, h('div', { class: 'opv-console-body' }, heading ? h('div', { class: 'opv-console-head' }, heading) : null, body(el, current, view)), buttons);
         break;
+      case 'sheet': {
+        const table = (current.sections ?? []).find(item => item.table)?.table ?? { columns: [' '], rows: [] };
+        put(root, appBar('sheet', view, os), officeBar(current.bar, onAction), ...sheetGrid(el, table, os),
+          h('div', { class: 'opv-sheet-tabs' }, h('span', { class: 'opv-sheet-tab' }, os === 'macos' ? 'Sheet 1' : 'Sheet1'), h('span', { class: 'opv-sheet-add' }, '+'),
+            h('span', { class: 'opv-sheet-status' }, current.bar ? 'Read-only' : 'Ready')), buttons);
+        break;
+      }
+      case 'slides': {
+        const thumbs = h('div', { class: 'opv-slides-thumbs' }, pages.map((slide, n) => h('button', {
+          class: 'opv-slides-thumb', type: 'button', 'data-current': n === index, onClick: () => onAction(`page:${n}`),
+        }, h('span', { class: 'opv-slides-num' }, String(n + 1)), h('span', { class: 'opv-slides-mini' }, slide.heading ?? ''))));
+        const slide = h('div', { class: `opv-slides-slide${index === 0 ? ' opv-slides-title' : ''}` }, heading, body(el, { ...current, heading: undefined }, view));
+        const nav = h('div', { class: 'opv-buttons opv-slides-nav' }, h('span', { class: 'opv-slides-count' }, `Slide ${index + 1} of ${pages.length}`),
+          h('button', { class: 'opv-button', type: 'button', disabled: index === 0, onClick: () => onAction('back') }, os === 'macos' ? '‹ Previous' : 'Previous'),
+          h('button', { class: 'opv-button opv-primary', type: 'button', disabled: index >= pages.length - 1, onClick: () => onAction('next'), 'data-ocean-key': 'view-btn:next' }, os === 'macos' ? 'Next ›' : 'Next'));
+        put(root, appBar('slides', view, os), h('div', { class: 'opv-slides-main' }, thumbs, h('div', { class: 'opv-slides-stage' }, slide)), nav);
+        break;
+      }
       case 'document': {
-        const bar = current.bar ? h('div', { class: `opv-bar opv-bar-${current.bar.tone ?? 'warn'}` }, h('span', { class: 'opv-bar-text' }, current.bar.text),
-          current.bar.button ? h('button', { class: 'opv-button', type: 'button', onClick: () => onAction(current.bar.action ?? 'next') }, current.bar.button) : null) : null;
-        root.append(h('div', { class: 'opv-doc-tool' }, view.app ?? 'Document', h('span', { class: 'opv-sub' }, view.title)), bar,
+        const bar = officeBar(current.bar, onAction);
+        // The window's title bar already names the file: the strip under it is the app's own (a ribbon, a viewer's tools).
+        const ribbon = docRibbon(view);
+        put(root, ribbon ? appBar(ribbon, view, os) : h('div', { class: 'opv-doc-tool' }, appName(view.app, os) ?? 'Document', h('span', { class: 'opv-sub' }, view.title)), bar,
           h('div', { class: 'opv-doc-scroll' }, h('div', { class: 'opv-doc-page' }, heading, body(el, current, view))), buttons);
         break;
       }
       case 'screen':
-        root.append(h('div', { class: 'opv-screen-body' }, heading, body(el, current, view), buttons), h('div', { class: 'opv-training opv-screen-training' }, 'Training illustration: nothing here is real'));
+        put(root, h('div', { class: 'opv-screen-body' }, heading, body(el, current, view), buttons), h('div', { class: 'opv-training opv-screen-training' }, 'Training illustration: nothing here is real'));
         break;
       case 'scan':
-        root.append(h('div', { class: 'opv-scan-head' }, icon ?? statusIcon('shield-bad', 34), h('div', {}, heading ?? view.title, view.app ? h('div', { class: 'opv-sub' }, view.app) : null)), training,
+        put(root, h('div', { class: 'opv-scan-head' }, icon ?? statusIcon('shield-bad', 34), h('div', {}, heading ?? view.title, view.app ? h('div', { class: 'opv-sub' }, view.app) : null)), training,
           h('div', { class: 'opv-scan-body' }, body(el, current, view)), buttons);
         break;
       case 'character':
-        root.append(h('div', { class: 'opv-balloon' }, heading, current.balloon ? h('p', { class: 'opv-p' }, current.balloon) : null, body(el, { ...current, balloon: undefined }, view), buttons),
+        put(root, h('div', { class: 'opv-balloon' }, heading, current.balloon ? h('p', { class: 'opv-p' }, current.balloon) : null, body(el, { ...current, balloon: undefined }, view), buttons),
           characterArt(110));
         break;
       default:
-        root.append(h('div', { class: 'opv-panel-head' }, icon, heading), h('div', { class: 'opv-panel-body' }, body(el, current, view)), buttons);
+        put(root, h('div', { class: 'opv-panel-head' }, icon, heading), h('div', { class: 'opv-panel-body' }, body(el, current, view)), buttons);
     }
     el.append(root);
   }
 
   // ---- OS dialogs -------------------------------------------------------------------------------------------------
 
+  // The folder a file is in, as each OS writes it. Under a drive (world-model: a top folder with `drive`): C:\Tools,
+  // E:\ for a USB stick, \\fileserver\ for a share; macOS: /Volumes/<name>. Otherwise the user's home.
   const pathOf = (world, node, os) => {
     const parts = [];
-    for (let at = world.fs.nodes[node?.parentId]; at && at.id !== 'root'; at = world.fs.nodes[at.parentId]) parts.unshift(at.id === 'home' ? world.user.short : at.name);
-    if (os === 'macos') return `/Users/${parts.join('/')}`;
-    return `C:\\Users\\${parts.join('\\')}`;
+    let drive = null;
+    for (let at = world.fs.nodes[node?.parentId]; at && at.id !== 'root'; at = world.fs.nodes[at.parentId]) {
+      if (at.drive) { drive = at; break; }
+      parts.unshift(at.id === 'home' ? world.user.short : at.name);
+    }
+    if (os === 'macos') return drive ? `/Volumes/${[drive.name, ...parts].join('/')}` : `/Users/${parts.join('/')}`;
+    if (!drive) return `C:\\Users\\${parts.join('\\')}`;
+    const root = /^[A-Z]$/i.test(drive.drive) ? `${drive.drive.toUpperCase()}:` : drive.archive === 'share' ? `\\\\${drive.drive}` : drive.archive === 'cd' ? 'D:' : 'E:';
+    return [root, ...parts].join('\\') + (parts.length ? '' : '\\');
   };
   const sizeOf = bytes => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
   const dateOf = iso => { try { return new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }); } catch { return iso; } };
@@ -317,8 +457,9 @@
     const icon = node ? fileIcon(WM.iconTypeOf(node), os, { encrypted: node.encrypted }) : fileIcon('program', os);
     const mac = os === 'macos';
     const winExe = mac && ['program', 'script', 'installer', 'library'].includes(type.type) && type.ext !== 'sh' && type.ext !== 'command' && type.ext !== 'pkg';
-    const button = (label, answer, primary) => h('button', { class: `opd-button${primary ? ' opd-primary' : ''}`, type: 'button', onClick: event => { event.stopPropagation(); onAnswer(answer); } }, label);
-    const root = h('div', { class: `opd opd-${dialog.kind} opd-os-${os}${dark ? ' opd-dark' : ''}`, 'data-dialog-kind': dialog.kind, 'data-dialog-id': dialog.id, role: 'dialog', 'aria-modal': 'true' });
+    const button = (label, answer, primary) => h('button', { class: `opd-button${primary ? ' opd-primary' : ''}`, type: 'button', 'data-ocean-key': `dialog-btn:${answer}`, 'data-ocean-label': `The "${label}" button`, onClick: event => { event.stopPropagation(); onAnswer(answer); } }, label);
+    const root = h('div', { class: `opd opd-${dialog.kind} opd-os-${os}${dark ? ' opd-dark' : ''}`, 'data-dialog-kind': dialog.kind, 'data-dialog-id': dialog.id, role: 'dialog', 'aria-modal': 'true',
+      'data-ocean-key': `dialog:${dialog.kind}:${dialog.programId ?? dialog.fileId ?? dialog.view ?? 'x'}`, 'data-ocean-label': `The ${dialog.kind.replace('-', ' ')} window for ${name}` });
     const fileImg = size => h('img', { class: 'opd-file-icon', alt: '', width: size, height: size, src: icon });
     const rows = list => h('div', { class: 'opd-rows' }, list.filter(Boolean).map(([label, value, cls]) => [h('div', { class: 'opd-row-label' }, label), h('div', { class: `opd-row-value ${cls ?? ''}` }, value)]));
     const title = text => h('div', { class: 'opd-title' }, h('span', {}, text), mac ? null : h('button', { class: 'opd-x', type: 'button', 'aria-label': 'Close', onClick: () => onAnswer('cancel') }, '✕'));
@@ -326,14 +467,14 @@
     switch (dialog.kind) {
       case 'open-warning':
         if (mac) {
-          root.append(h('div', { class: 'opd-mac-alert' }, fileImg(64),
+          put(root, h('div', { class: 'opd-mac-alert' }, fileImg(64),
             h('div', { class: 'opd-heading' }, winExe ? `“${name}” is a Windows program.` : `“${WM.displayName(name, 'macos')}” is an app downloaded from the Internet. Are you sure you want to open it?`),
             h('p', { class: 'opd-text' }, winExe ? 'A Mac cannot run it. This training desktop shows what it does on the Windows PC it was made for.' : `${fromMail ? 'Mail' : 'Safari'} downloaded this file ${dateOf(node?.modified)}.`),
             h('div', { class: 'opd-buttons opd-stack' }, button(winExe ? 'Show what it does' : 'Open', 'run'), button('Cancel', 'cancel', true))));
         } else {
-          root.append(title('Open File - Security Warning'), h('div', { class: 'opd-body' },
+          put(root, title('Open File - Security Warning'), h('div', { class: 'opd-body' },
             h('div', { class: 'opd-question' }, 'Do you want to run this file?'),
-            h('div', { class: 'opd-split' }, fileImg(40), rows([['Name:', pathOf(world, node, os) + '\\' + name, 'opd-strong'],
+            h('div', { class: 'opd-split' }, fileImg(40), rows([['Name:', pathOf(world, node, os).replace(/\\$/, '') + '\\' + name, 'opd-strong'],
               ['Publisher:', publisher ?? 'Unknown Publisher', publisher ? '' : 'opd-link'], ['Type:', type.label], ['From:', pathOf(world, node, os)]])),
             h('div', { class: 'opd-buttons' }, button('Run', 'run'), button('Cancel', 'cancel', true)),
             h('div', { class: 'opd-check' }, h('span', { class: 'opd-box' }, '✓'), 'Always ask before opening this file'),
@@ -342,7 +483,7 @@
         break;
       case 'reputation':
         if (mac) {
-          root.append(h('div', { class: 'opd-mac-alert' }, statusIcon('warning', 58),
+          put(root, h('div', { class: 'opd-mac-alert' }, statusIcon('warning', 58),
             h('div', { class: 'opd-heading' }, `“${WM.displayName(name, 'macos')}” Not Opened`),
             h('p', { class: 'opd-text' }, `Apple could not verify “${WM.displayName(name, 'macos')}” is free of malware that may harm your Mac or compromise your privacy.`),
             h('div', { class: 'opd-buttons opd-stack' }, button('Done', 'cancel', true), button('Move to Trash', 'cancel'), button('Open Anyway', 'run'))));
@@ -350,7 +491,7 @@
           const more = h('div', { class: 'opd-ss-more', hidden: true }, rows([['App:', name], ['Publisher:', publisher ?? 'Unknown publisher']]));
           const run = button('Run anyway', 'run');
           run.hidden = true;
-          root.append(h('div', { class: 'opd-ss' },
+          put(root, h('div', { class: 'opd-ss' },
             h('div', { class: 'opd-ss-title' }, 'Windows protected your PC'),
             h('p', { class: 'opd-ss-text' }, 'Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.'),
             h('button', { class: 'opd-ss-link', type: 'button', onClick: event => { event.currentTarget.hidden = true; more.hidden = false; run.hidden = false; } }, 'More info'),
@@ -360,13 +501,13 @@
       case 'elevation': {
         const verified = Boolean(program?.signed && publisher);
         if (mac) {
-          root.append(h('div', { class: 'opd-mac-alert' }, statusIcon('lock', 54),
+          put(root, h('div', { class: 'opd-mac-alert' }, statusIcon('lock', 54),
             h('div', { class: 'opd-heading' }, `${program?.name ?? WM.displayName(name, 'macos')} wants to make changes.`),
             h('p', { class: 'opd-text' }, 'Enter your password to allow this.'),
             rows([['User Name:', world.user.name], ['Password:', '••••••••  (filled in for the training)']]),
             h('div', { class: 'opd-buttons' }, button('Cancel', 'cancel'), button('OK', 'run', true))));
         } else {
-          root.append(h('div', { class: `opd-uac-head${verified ? ' opd-uac-verified' : ''}` }, 'User Account Control'),
+          put(root, h('div', { class: `opd-uac-head${verified ? ' opd-uac-verified' : ''}` }, 'User Account Control'),
             h('div', { class: 'opd-body' }, h('div', { class: 'opd-question' }, 'Do you want to allow this app to make changes to your device?'),
               h('div', { class: 'opd-split' }, fileImg(36), h('div', { class: 'opd-strong' }, program?.name ?? name)),
               rows([[verified ? 'Verified publisher:' : 'Publisher:', verified ? publisher : 'Unknown'], ['File origin:', 'Hard drive on this computer']]),
@@ -379,11 +520,11 @@
         const why = node?.encrypted ? 'This file was encrypted by ransomware. No app can open it until it is decrypted.'
           : type.type === 'unknown' ? `No app on this computer opens “.${type.ext || '?'}” files.` : `This training desktop has no app for ${type.label} files.`;
         if (mac) {
-          root.append(h('div', { class: 'opd-mac-alert' }, fileImg(64),
+          put(root, h('div', { class: 'opd-mac-alert' }, fileImg(64),
             h('div', { class: 'opd-heading' }, node?.encrypted ? `The document “${name}” could not be opened.` : `There is no application set to open the document “${name}”.`),
             h('p', { class: 'opd-text' }, why), h('div', { class: 'opd-buttons' }, button('Search App Store', 'ok'), button('OK', 'ok', true))));
         } else {
-          root.append(title(''), h('div', { class: 'opd-body' }, h('div', { class: 'opd-heading' }, 'How do you want to open this file?'),
+          put(root, title(''), h('div', { class: 'opd-body' }, h('div', { class: 'opd-heading' }, 'How do you want to open this file?'),
             h('div', { class: 'opd-split' }, fileImg(32), h('div', { class: 'opd-strong' }, name)), h('p', { class: 'opd-text' }, why),
             h('div', { class: 'opd-list' }, h('div', { class: 'opd-list-item' }, statusIcon('web', 22), 'Look for an app in the Microsoft Store')),
             h('div', { class: 'opd-buttons' }, button('OK', 'ok', true))));
@@ -399,21 +540,23 @@
           program?.description ? ['Description:', program.description] : null,
           node?.hidden ? ['Attributes:', 'Hidden, System'] : null,
           node?.parentId === 'downloads' && !mac ? ['Security:', 'This file came from another computer and might be blocked to help protect this computer.'] : null];
-        root.append(title(mac ? '' : `${name} Properties`), h('div', { class: 'opd-body' },
+        put(root, title(mac ? '' : `${name} Properties`), h('div', { class: 'opd-body' },
           h('div', { class: 'opd-split' }, fileImg(48), h('div', {}, h('div', { class: 'opd-strong' }, mac ? WM.displayName(name, 'macos') : name), mac ? h('div', { class: 'opd-sub' }, `${type.label} — ${sizeOf(node?.size ?? 0)}`) : null)),
           rows(details), h('div', { class: 'opd-buttons' }, button('OK', 'ok', true))));
         break;
       }
       case 'detected':
-        root.append(h('div', { class: 'opd-av' }, statusIcon('shield-bad', 34), h('div', { class: 'opd-av-main' },
+        put(root, h('div', { class: 'opd-av' }, statusIcon('shield-bad', 34), h('div', { class: 'opd-av-main' },
           h('div', { class: 'opd-heading' }, mac ? `“${name}” will damage your computer.` : 'Virus & threat protection: threats found'),
-          h('p', { class: 'opd-text' }, mac ? 'macOS detected malware in this file. You should move it to the Trash.' : `Microsoft Defender Antivirus found ${dialog.threat ?? 'a threat'} in ${name}. It was stopped before it ran.`),
+          h('p', { class: 'opd-text' }, mac ? 'You should move it to the Trash.' : `Microsoft Defender Antivirus found ${dialog.threat ?? 'a threat'} in ${name}. It was stopped before it ran.`),
           dialog.threat ? rows([['Threat:', dialog.threat, 'opd-bad'], ['Severity:', 'Severe'], ['File:', name]]) : null,
+          // macOS's own malware alert (XProtect) carries this box, ticked; display only.
+          mac ? h('div', { class: 'opd-check' }, h('span', { class: 'opd-box' }, '✓'), 'Report malware to Apple to protect other users') : null,
           h('div', { class: 'opd-buttons' }, button(mac ? 'Move to Trash' : 'Remove', 'trash', true), button(mac ? 'Cancel' : 'Dismiss', 'ok')))));
         break;
       case 'autoplay': {
         const drive = node ?? { name: 'Removable drive' };
-        root.append(h('div', { class: 'opd-ap' }, h('div', { class: 'opd-heading' }, drive.name),
+        put(root, h('div', { class: 'opd-ap' }, h('div', { class: 'opd-heading' }, drive.name),
           h('div', { class: 'opd-sub' }, mac ? 'A disk was connected. Choose what to do.' : 'Choose what to do with removable drives.'),
           h('div', { class: 'opd-list' }, (dialog.options ?? []).map((option, n) => h('button', { class: 'opd-list-item', type: 'button', onClick: () => onAnswer(`option:${n}`) },
             h('img', { alt: '', width: 26, height: 26, src: fileIcon(/run:/.test(option.action) ? 'program' : 'folder', os) }),
@@ -421,15 +564,31 @@
             h('button', { class: 'opd-list-item', type: 'button', onClick: () => onAnswer('cancel') }, h('span', { class: 'opd-strong' }, 'Take no action')))));
         break;
       }
+      case 'firewall':
+        if (mac) {
+          put(root, h('div', { class: 'opd-mac-alert' }, fileImg(64),
+            h('div', { class: 'opd-heading' }, `Do you want the application “${WM.displayName(name, 'macos')}” to accept incoming network connections?`),
+            h('p', { class: 'opd-text' }, 'Clicking Deny may limit the application’s behaviour. This setting can be changed in the Firewall pane of Network settings.'),
+            h('div', { class: 'opd-buttons' }, button('Deny', 'cancel', true), button('Allow', 'ok'))));
+        } else {
+          put(root, title('Windows Security Alert'), h('div', { class: 'opd-body' },
+            h('div', { class: 'opd-split' }, statusIcon('shield', 40), h('div', { class: 'opd-heading' }, 'Windows Defender Firewall has blocked some features of this app')),
+            h('p', { class: 'opd-text' }, 'Windows Defender Firewall has blocked some features of this app on all public and private networks.'),
+            rows([['Name:', program?.name ?? name, 'opd-strong'], ['Publisher:', publisher ?? 'Unknown', publisher ? '' : 'opd-bad'], ['Path:', `${pathOf(world, node, os).replace(/[\\/]$/, '')}${mac ? '/' : '\\'}${name}`]]),
+            h('p', { class: 'opd-text' }, 'Allow it to communicate on these networks:'),
+            h('div', { class: 'opd-check' }, h('span', { class: 'opd-box' }, '✓'), 'Private networks, such as my home or work network'),
+            h('div', { class: 'opd-buttons' }, button('Allow access', 'ok'), button('Cancel', 'cancel', true))));
+        }
+        break;
       case 'message': {
         const view = world.data.views?.[dialog.view];
         const host = h('div', { class: 'opd-message-host' });
-        renderView(host, { view: view && { ...view, layout: 'message' }, os, dark }, () => onAnswer('ok'));
-        root.append(title(view?.title ?? ''), host);
+        renderView(host, { view: view && { ...view, layout: 'message' }, id: dialog.view, os, dark }, () => onAnswer('ok'));
+        put(root, title(view?.title ?? ''), host);
         break;
       }
       default:
-        root.append(h('div', { class: 'opd-body' }, h('div', { class: 'opd-text' }, dialog.kind), h('div', { class: 'opd-buttons' }, button('OK', 'ok', true))));
+        put(root, h('div', { class: 'opd-body' }, h('div', { class: 'opd-text' }, dialog.kind), h('div', { class: 'opd-buttons' }, button('OK', 'ok', true))));
     }
     el.append(root);
   }
@@ -442,7 +601,7 @@
 .opv-os-macos,.opd-os-macos{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif}
 .opv{height:100%;display:flex;flex-direction:column;background:var(--opv-bg,#fff);overflow:hidden}
 .opv-dark{--opv-bg-d:#202020}
-.opv-dark:not(.opv-ransom):not(.opv-screen):not(.opv-console):not(.opv-scan):not(.opv-character){background:var(--opv-bg,#2b2b2b);color:var(--opv-fg,#f1f1f1)}
+.opv-dark:not(.opv-ransom):not(.opv-screen):not(.opv-console):not(.opv-scan):not(.opv-character):not(.opv-sheet):not(.opv-slides){background:var(--opv-bg,#2b2b2b);color:var(--opv-fg,#f1f1f1)}
 .opv-p{margin:0 0 8px;white-space:pre-wrap}
 .opv-heading{font-size:17px;font-weight:600;margin:0 0 8px}
 .opv-sub{font-size:11.5px;opacity:.7;font-weight:400;margin-left:8px}
@@ -464,6 +623,9 @@
 .opv-table td{padding:3px 8px;border-top:1px solid rgba(127,127,127,.15);overflow-wrap:break-word}
 .opv-items{margin:0;padding-left:18px;list-style:disc outside}.opv-items>li{display:list-item}
 .opv-check{display:flex;gap:8px;align-items:flex-start;margin:3px 0}
+.opv-line{display:block;white-space:pre-wrap}
+button.opv-check{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:default}
+button.opv-check:focus-visible .opv-box{outline:2px solid var(--opv-accent-d);outline-offset:1px}
 .opv-box,.opd-box{flex:none;width:15px;height:15px;border:1px solid #767676;border-radius:3px;display:inline-grid;place-items:center;font-size:11px;line-height:1;background:#fff;color:#fff}
 .opv-check[data-checked=true] .opv-box,.opd-check .opd-box{background:var(--opv-accent-d);border-color:var(--opv-accent-d)}
 .opv-progress{height:8px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden;margin:6px 0}
@@ -552,6 +714,54 @@
 .opv-character-art{flex:none;animation:opv-bob 2.4s ease-in-out infinite}
 @keyframes opv-bob{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.opv-character-art{animation:none}}
+.opv-appbar{flex:none;display:flex;align-items:center;gap:14px;padding:0 12px;height:30px;font-size:12px;background:var(--opv-header,#217346);color:var(--opv-header-fg,#fff)}
+.opv-appbar-slides{background:var(--opv-header,#c43e1c)}
+.opv-appbar-word{background:var(--opv-header,#2b579a)}
+.opv-appbar-pdf{background:#3b3b3b}
+.opv-appbar-name{font-weight:700}
+.opv-appbar-tabs{display:flex;gap:2px;overflow:hidden}
+.opv-appbar-tab{padding:3px 8px;border-radius:3px;white-space:nowrap;opacity:.92}
+.opv-appbar-on{background:rgba(255,255,255,.22)}
+.opv-os-macos .opv-appbar{background:#f1f1f1;color:#333;border-bottom:1px solid #d6d6d6;height:34px}
+.opv-os-macos .opv-appbar-tab{font-size:11px;color:#555}
+.opv-dark.opv-os-macos .opv-appbar{background:#2e2e2e;color:#ddd;border-color:#444}
+.opv-dark.opv-os-macos .opv-appbar-tab{color:#b8b8b8}
+.opv-sheet{background:#fff;color:#1b1b1b}
+.opv-sheet-formula{flex:none;display:flex;align-items:center;gap:8px;padding:3px 8px;border-bottom:1px solid #d4d4d4;font-size:12px;background:#fff}
+.opv-sheet-name{width:64px;border:1px solid #d4d4d4;padding:1px 6px;font-size:11.5px}
+.opv-sheet-fx{font-style:italic;color:#666;padding:0 6px;border-right:1px solid #d4d4d4}
+.opv-sheet-formula-value{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opv-sheet-scroll{flex:1;overflow:auto;background:#fff}
+.opv-sheet-grid{border-collapse:collapse;font-size:12px;table-layout:fixed}
+.opv-sheet-grid th{background:#f3f3f3;color:#555;font-weight:400;border:1px solid #dcdcdc;padding:1px 4px;position:sticky;top:0;min-width:84px;z-index:1}
+.opv-sheet-grid th.opv-sheet-corner,.opv-sheet-grid th.opv-sheet-rowhead{min-width:34px;width:34px;text-align:center;position:sticky;left:0}
+.opv-sheet-grid tbody th.opv-sheet-rowhead{z-index:0}
+.opv-sheet-grid td{border:1px solid #e3e3e3;padding:1px 6px;height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;cursor:cell}
+.opv-sheet-head{font-weight:700;background:#f7fbf8}
+.opv-sheet-num{text-align:right;font-variant-numeric:tabular-nums}
+.opv-sheet-grid td.opv-sheet-sel{outline:2px solid #217346;outline-offset:-2px}
+.opv-os-macos .opv-sheet-grid td.opv-sheet-sel{outline-color:#0a84ff}
+.opv-sheet-tabs{flex:none;display:flex;align-items:center;gap:6px;padding:2px 8px;border-top:1px solid #d4d4d4;background:#f3f3f3;font-size:11.5px}
+.opv-sheet-tab{padding:2px 12px;background:#fff;border-bottom:2px solid #217346;font-weight:600;color:#217346}
+.opv-os-macos .opv-sheet-tab{border-color:#0a84ff;color:#0a84ff}
+.opv-sheet-add{color:#666}
+.opv-sheet-status{margin-left:auto;color:#666}
+.opv-slides{background:#e6e6e6;color:#1b1b1b}
+.opv-slides-main{flex:1;min-height:0;display:flex}
+.opv-slides-thumbs{flex:none;width:132px;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px;background:#f3f3f3;border-right:1px solid #d4d4d4}
+.opv-slides-thumb{display:flex;gap:6px;align-items:flex-start;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.opv-slides-num{font-size:10.5px;color:#666;width:12px}
+.opv-slides-mini{flex:1;aspect-ratio:16/9;background:#fff;border:1px solid #cfcfcf;font-size:8px;line-height:1.2;padding:4px;overflow:hidden}
+.opv-slides-thumb[data-current=true] .opv-slides-mini{border:2px solid #c43e1c}
+.opv-os-macos .opv-slides-thumb[data-current=true] .opv-slides-mini{border-color:#0a84ff}
+.opv-slides-stage{flex:1;min-width:0;display:grid;place-items:center;padding:14px;overflow:auto}
+.opv-slides-slide{width:100%;max-width:560px;aspect-ratio:16/9;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25);padding:7% 8%;overflow:hidden;font-size:14px}
+.opv-slides-slide .opv-heading{font-size:22px;margin-bottom:14px;color:#c43e1c}
+.opv-slides-title{display:flex;flex-direction:column;justify-content:center;text-align:center}
+.opv-slides-title .opv-heading{font-size:28px}
+.opv-slides-nav{border-top:1px solid #d4d4d4;background:#f3f3f3;align-items:center}
+.opv-slides-count{margin-right:auto;font-size:11.5px;color:#555}
+.opv-button:disabled{opacity:.45;cursor:default}
 .opd{background:#f9f9f9;color:#1b1b1b;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.12);overflow:hidden;width:440px;max-width:calc(100vw - 24px)}
 .opd-dark{background:#2b2b2b;color:#f1f1f1}
 .opd-title{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 12px;font-size:12px;background:inherit}
@@ -605,7 +815,7 @@
 .opd-os-macos.opd-properties,.opd-os-macos.opd-detected,.opd-os-macos.opd-autoplay{text-align:left;width:340px}
 .opd-message-host{min-height:120px}
 .opd-message-host .opv{height:auto}
-.opg{font-family:inherit;color:#202124}
+.opg{font-family:inherit;color:#202124;--opv-accent-d:var(--opv-accent,#0067c0)}
 .opg[data-page-part=warning]{background:#fff;min-height:100%;padding:1px 0}.opg.opg-dark[data-page-part=warning]{color:#e8eaed;background:#202124}
 .opg-macos.opg-dark[data-page-part=warning]{background:#1e1e1e}
 .opg[data-page-part=sections]{color:#1d1d1f;font-size:13.5px}
@@ -627,6 +837,40 @@
 .opg-macos .opg-warning{text-align:center}.opg-macos .opg-warning-icon{display:flex;justify-content:center}.opg-macos .opg-warning-buttons{justify-content:center}
 .opg-warning-details{margin-top:16px;font-size:13px}
 .opg-link{background:none;border:none;color:#1a73e8;text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
+.opg[data-page-part=form]{margin:6px 0 4px}
+.opg-fields{display:flex;flex-direction:column;gap:10px;margin:6px 0}
+.opg-field{display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.opg-field-label{font-weight:600;color:#3c4043}
+.opg-field-box{min-height:32px;display:flex;align-items:center;padding:0 10px;border:1px solid #8a8f98;border-radius:4px;background:#fff;color:#1d1d1f;font:14px/1 "Segoe UI",system-ui,sans-serif;cursor:text;letter-spacing:.5px;outline:none}
+.opg-macos .opg-field-box{border-radius:7px;border-color:#c7c7cc}
+.opg-field-box:focus{border-color:#1a73e8;box-shadow:0 0 0 3px rgba(26,115,232,.25)}
+.opg-caret{display:none;width:1px;height:17px;background:#1d1d1f;margin-left:1px;animation:opg-blink 1s steps(1) infinite}
+.opg-field-box:focus .opg-caret{display:inline-block}
+@keyframes opg-blink{50%{opacity:0}}
+.opg-form-hint{font-size:11px;color:#6b7280;margin-top:2px}
+.opv-tone-injected .opg-field-label{color:#3c4043}
+/* the quest overlay */
+.oql{position:fixed;inset:0;pointer-events:none;z-index:2147483600}
+.oql [hidden]{display:none!important}
+.oql-flag{pointer-events:auto;position:fixed;width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.25);background:#fff;color:#c5221f;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:.92}
+.oql-flag:hover{opacity:1;transform:scale(1.08)}
+.oql-flag[data-on=true]{background:#c5221f;color:#fff;border-color:#a50e0e}
+.oql-badge{position:fixed;width:18px;height:18px;border-radius:50%;background:#c5221f;color:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.oql-badge svg{width:11px;height:11px}
+.oql-net{pointer-events:auto;position:fixed;width:22px;height:22px;border-radius:5px;background:rgba(32,33,36,.82);color:#7ee787;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.4);animation:oql-net 0.5s ease-in-out infinite alternate}
+@keyframes oql-net{from{color:#7ee787}to{color:#ffd54f}}
+html[data-ocean-fx=low] .oql-net,html[data-ocean-fx=high] .oql-net{width:30px;height:30px;border-radius:7px;transform-origin:center;animation:oql-net 0.5s ease-in-out infinite alternate,oql-net-ring 0.9s ease-out infinite}
+html[data-ocean-fx=low] .oql-net svg{width:18px;height:18px}
+html[data-ocean-fx=high] .oql-net{width:34px;height:34px}
+html[data-ocean-fx=high] .oql-net svg{width:20px;height:20px}
+@keyframes oql-net-ring{0%{box-shadow:0 0 0 0 rgba(255,213,79,.55),0 1px 4px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 12px rgba(255,213,79,0),0 1px 4px rgba(0,0,0,.4)}}
+.oql-spark{position:fixed;width:6px;height:6px;margin:-3px;background:#fff49c;transform:rotate(45deg);box-shadow:0 0 6px #ffd54f}
+html.oql-busy,html.oql-busy *{cursor:progress!important}
+.ocean-cue{outline:2px solid #ffb300!important;outline-offset:2px;border-radius:6px;box-shadow:0 0 0 4px rgba(255,179,0,.25)!important}
+html[data-ocean-fx=low] .ocean-cue,html[data-ocean-fx=high] .ocean-cue{animation:ocean-cue 1.4s ease-in-out infinite}
+html[data-ocean-fx=high] .ocean-cue{animation-duration:1.1s}
+@keyframes ocean-cue{0%,100%{box-shadow:0 0 0 3px rgba(255,179,0,.25)}50%{box-shadow:0 0 0 7px rgba(255,179,0,.45),0 0 18px rgba(255,179,0,.55)}}
+@media (prefers-reduced-motion:reduce){.ocean-cue,.oql-net{animation:none!important}}
 `;
   function injectStyles(doc = document) {
     if (doc.getElementById('ocean-program-ui-css')) return;
@@ -648,33 +892,43 @@
     malware: { windows: ['This site might harm your computer', '{host} has been reported for hosting malicious software. Microsoft Defender SmartScreen blocked it.', 'Reported malware website'],
       macos: ['This Website May Harm Your Computer', 'This website may attempt to install dangerous software that could harm your computer or steal your personal information.', 'Reported malware website'] },
   };
-  function renderPagePart(el, part, { page, os = 'windows', dark = false } = {}, onProceed = () => {}) {
+  function renderPagePart(el, part, { page, os = 'windows', dark = false, pageId = '', typed = [], onType = () => {} } = {}, onProceed = () => {}) {
+    // The caret survives a redraw (each typed key redraws the page).
+    const hadFocus = el.contains(el.ownerDocument.activeElement);
     clearTimers(el);
     el.replaceChildren();
     if (!page) return;
+    const own = page.fields ?? [];
+    const offsets = [];
+    let next = own.length;
+    for (const item of page.sections ?? []) { offsets.push(next); next += item.fields?.length ?? 0; }
+    const lengths = [...own, ...(page.sections ?? []).flatMap(item => item.fields ?? [])].map(field => field.value.length);
+    const form = { pageId, typed, onType, offsets, lengths };
     injectStyles(el.ownerDocument);
     const root = h('div', { class: `opg opg-${os}${dark ? ' opg-dark' : ''}`, 'data-page-part': part });
     if (part === 'top') {
       for (const name of page.toolbars ?? []) {
-        root.append(h('div', { class: 'opg-toolbar', 'data-toolbar': name },
+        put(root, h('div', { class: 'opg-toolbar', 'data-toolbar': name },
           h('span', { class: 'opg-toolbar-logo' }, name.slice(0, 1).toUpperCase()), h('b', {}, name),
           h('span', { class: 'opg-toolbar-search' }, `Search the web with ${name}\u2026`),
           h('span', { class: 'opg-toolbar-chip' }, 'Weather'), h('span', { class: 'opg-toolbar-chip' }, 'Free games'), h('span', { class: 'opg-toolbar-chip' }, 'Smileys')));
       }
       if (page.issuer) {
-        root.append(h('div', { class: 'opg-issuer', 'data-issuer': page.issuer },
+        put(root, h('div', { class: 'opg-issuer', 'data-issuer': page.issuer },
           h('span', { class: 'opg-lock' }, '\u{1F512}'), os === 'macos' ? 'Safari is using an encrypted connection.' : 'Connection is secure.',
           h('span', { class: 'opg-issuer-by' }, ` Certificate issued by: ${page.issuer}`)));
       }
+    } else if (part === 'form') {
+      if (own.length) put(root, fieldList(own, form, 0), h('div', { class: 'opg-form-hint' }, 'Training desktop: click a box, then press any keys. Each key types the next letter of the saved details.'));
     } else if (part === 'sections') {
-      for (const item of page.sections ?? []) root.append(section(el, item));
+      (page.sections ?? []).forEach((item, at) => put(root, section(el, item, form, at)));
     } else if (part === 'warning' && WARNINGS[page.warning]) {
       const [title, text, code] = WARNINGS[page.warning][os === 'macos' ? 'macos' : 'windows'];
       const host = String(page.url ?? '').replace(/^https?:\/\//, '').split('/')[0];
       const details = h('div', { class: 'opg-warning-details', hidden: true },
         h('p', {}, `${host} uses a certificate that is not trusted${page.issuer ? `: it was issued by ${page.issuer}` : ''}.`),
         h('button', { class: 'opg-link', type: 'button', onClick: () => onProceed() }, os === 'macos' ? 'visit this website' : `Continue to ${host} (unsafe)`));
-      root.append(h('div', { class: `opg-warning opg-warning-${page.warning}`, 'data-warning': page.warning },
+      put(root, h('div', { class: `opg-warning opg-warning-${page.warning}`, 'data-warning': page.warning },
         h('div', { class: 'opg-warning-icon' }, statusIcon(page.warning === 'cert' ? 'warning' : 'shield-bad', 56)),
         h('h1', {}, title), h('p', {}, text.replace('{host}', host)), h('div', { class: 'opg-warning-code' }, code),
         h('div', { class: 'opg-warning-buttons' },
@@ -685,9 +939,316 @@
         details));
     }
     el.append(root);
+    if (hadFocus || (part === 'form' && FOCUS.has(pageId))) {
+      const want = FOCUS.get(pageId);
+      const box = root.querySelector(`[data-field="${want}"]`);
+      if (box && hadFocus) box.focus({ preventScroll: true });
+    }
   }
 
-  const api = Object.freeze({ fileIcon, renderView, renderDialog, dialogFrame, injectStyles, characterArt, countdown, renderPagePart, ICON_STYLE });
+  // ---- the quest overlay (QUESTS.md §2): cue, flags, the network blip, the busy cursor ---------------------------------
+  // Mounted once per shell document. A shell gives locate(key): the element(s) on its screen for an ocean key, or null
+  // (each OS draws Mail, the dock and Finder its own way). The overlay stamps data-ocean-key on what it finds, glows the
+  // first cue key on screen, lets the trainee flag any keyed thing, and shows network activity while a keylogger runs.
+  // emit(intent) sends world intents; nothing here changes the world itself.
+  const FLAG_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1.5v13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.6 2h8.6l-2.1 3.2 2.1 3.2H3.6z" fill="currentColor"/></svg>';
+  const NET_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Every key the overlay looks for on screen, from the world: apps, files and folders, mail, pages, processes, notifications.
+  function candidateKeys(world) {
+    const keys = ['app:mail', 'app:browser', 'app:files', 'app:taskmanager', 'app:settings', 'net'];
+    for (const node of Object.values(world.fs?.nodes ?? {})) if (node && (node.kind === 'file' || node.kind === 'folder') && !node.trashed) keys.push(`file:${node.id}`);
+    for (const message of world.data?.mail?.messages ?? []) {
+      keys.push(`mail:${message.id}`);
+      if (message.link) keys.push(`link:${message.id}`);
+    }
+    for (const [id, page] of Object.entries(world.data?.web?.pages ?? {})) {
+      keys.push(`page:${id}`);
+      for (const choice of page.choices) keys.push(`choice:${choice.choiceId}`);
+    }
+    for (const item of world.data?.processes ?? []) keys.push(`process:${item.name}`);
+    for (const item of world.data?.startup ?? []) keys.push(`startup:${item.name}`);
+    for (const item of world.notifications?.banners ?? []) keys.push(`notification:${item.id}`);
+    for (const win of world.windows ?? []) if (win.app === 'program') keys.push(`view:${win.payload.view}`);
+    for (const dialog of world.dialogs ?? []) if (dialog.kind === 'message' && dialog.view) keys.push(`view:${dialog.view}`);
+    return keys;
+  }
+  // CSS here is this file's stylesheet, so the browser's CSS.escape is reached through the window.
+  const cssEscape = text => (typeof window !== 'undefined' && window.CSS?.escape ? window.CSS.escape(String(text)) : String(text).replace(/["\\]/g, ch => `\\${ch}`));
+  const shown = el => Boolean(el && el.isConnected && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+  const labelOf = el => (el.getAttribute('data-ocean-label') || el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 110) || 'This item';
+  // The first element under root whose text includes text (a Mail row by its subject); the innermost row-like match.
+  function byText(root, selector, text) {
+    if (!root || !text) return null;
+    return [...root.querySelectorAll(selector)].find(el => el.textContent.includes(text)) ?? null;
+  }
+  function mountOverlay(doc, { emit = () => {}, locate = () => null } = {}) {
+    if (doc.__oceanOverlay) return doc.__oceanOverlay;
+    injectStyles(doc);
+    const win = doc.defaultView;
+    let world = null, os = 'windows', fx = 'none', cued = null, sent = 0, netUntil = 0, procs = null, frame = 0, scrolledFor = null;
+    const layer = h('div', { class: 'oql', 'aria-hidden': 'false' });
+    const flagBtn = h('button', { class: 'oql-flag', type: 'button', hidden: true, title: 'Flag as suspicious' });
+    flagBtn.innerHTML = FLAG_SVG;
+    const net = h('div', { class: 'oql-net', hidden: true, 'data-ocean-key': 'net', 'data-ocean-label': 'Network activity while you typed', title: 'Network activity' });
+    net.innerHTML = NET_SVG;
+    const badges = h('div', { class: 'oql-badges' });
+    layer.append(badges, net, flagBtn);
+    doc.body.append(layer);
+    let hovered = null;
+    const flagged = key => (world?.data?.flags ?? []).some(item => item.key === key);
+    const placeFlag = () => {
+      if (!hovered || !shown(hovered)) { flagBtn.hidden = true; return; }
+      const box = hovered.getBoundingClientRect();
+      flagBtn.hidden = false;
+      // Overhanging the top-right corner, so a small target (a taskbar icon) stays clickable under it.
+      const small = box.height < 60;
+      flagBtn.style.left = `${Math.min(win.innerWidth - 26, Math.max(2, box.right - (small ? 12 : 26)))}px`;
+      flagBtn.style.top = `${Math.max(2, Math.min(win.innerHeight - 26, small ? box.top - 16 : box.top + 4))}px`;
+      const on = flagged(hovered.getAttribute('data-ocean-key'));
+      flagBtn.dataset.on = String(on);
+      flagBtn.title = on ? 'Remove your flag' : 'Flag as suspicious';
+    };
+    doc.addEventListener('mouseover', event => {
+      if (event.target === flagBtn || flagBtn.contains(event.target)) return;
+      const keyed = event.target.closest?.('[data-ocean-key]');
+      if (keyed === hovered) return;
+      hovered = keyed;
+      placeFlag();
+    }, true);
+    flagBtn.addEventListener('click', event => {
+      event.stopPropagation();
+      event.preventDefault();
+      if (!hovered) return;
+      const key = hovered.getAttribute('data-ocean-key');
+      const on = !flagged(key);
+      emit({ kind: 'flag', key, label: labelOf(hovered), on });
+      if (on && fx !== 'none') burst(hovered, fx);
+      flagBtn.dataset.on = String(on);
+    });
+    // Juice (Game Polish: coin_pickup_feel, juicy_button_feel): a pop on the flagged thing, and on high a few sparkles.
+    function burst(el, level) {
+      const box = el.getBoundingClientRect();
+      el.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(0.985)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+      if (level !== 'high') return;
+      const cx = box.right - 12, cy = box.top + 10;
+      for (let n = 0; n < 6; n++) {
+        const spark = h('div', { class: 'oql-spark' });
+        spark.style.left = `${cx}px`; spark.style.top = `${cy}px`;
+        layer.append(spark);
+        const angle = (n / 6) * Math.PI * 2 + Math.random() * 0.5;
+        const dist = 18 + Math.random() * 16;
+        spark.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(angle) * dist}px,${Math.sin(angle) * dist}px) scale(.3)`, opacity: 0 }], { duration: 250 + Math.random() * 120, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => spark.remove();
+      }
+    }
+    function stamp() {
+      if (!world) return;
+      for (const key of candidateKeys(world)) {
+        if (key === 'net') continue;
+        let found = locate(key);
+        if (!found) continue;
+        for (const el of Array.isArray(found) ? found : [found]) {
+          if (el && el.getAttribute('data-ocean-key') !== key && !el.closest('.oql')) el.setAttribute('data-ocean-key', key);
+        }
+      }
+    }
+    function refresh() {
+      frame = 0;
+      if (!world) return;
+      stamp();
+      // Cue: the first key in the list with something on screen (most specific first). A thing behind another window is
+      // skipped for the next key (its app's dock or taskbar icon brings it forward); only if nothing is uncovered does the
+      // covered thing glow.
+      // A cued box scrolled out of its page is brought into view once, as a browser does when focus moves to the next box.
+      let target = null;
+      let covered = null;
+      for (const key of world.scene?.cue ?? []) {
+        const els = [...doc.querySelectorAll(`[data-ocean-key="${cssEscape(key)}"]`)].filter(shown);
+        target = els.find(el => onTop(el, true)) ?? null;
+        if (!target && els[0] && scrolledFor !== key && clipped(els[0])) {
+          scrolledFor = key;
+          els[0].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          target = onTop(els[0], true) ? els[0] : null;
+        }
+        if (target) break;
+        covered ??= els[0] ?? null;
+      }
+      target ??= covered;
+      if (cued !== target) {
+        cued?.classList.remove('ocean-cue');
+        target?.classList.add('ocean-cue');
+        cued = target;
+      }
+      doc.documentElement.dataset.oceanFx = fx;
+      // Flag badges on every flagged thing on screen.
+      const marks = [];
+      const places = [];
+      for (const item of world.data?.flags ?? []) {
+        for (const el of doc.querySelectorAll(`[data-ocean-key="${cssEscape(item.key)}"]`)) {
+          if (!shown(el) || el.closest('.oql') || !onTop(el)) continue;
+          const box = el.getBoundingClientRect();
+          const mark = h('div', { class: 'oql-badge', title: `You flagged: ${item.label}` });
+          mark.innerHTML = FLAG_SVG;
+          mark.style.left = `${Math.min(win.innerWidth - 18, Math.max(0, box.right - 16))}px`;
+          mark.style.top = `${Math.max(0, box.top - 6)}px`;
+          marks.push(mark);
+          places.push(item.key, mark.style.left, mark.style.top);
+          break;
+        }
+      }
+      // Redrawn only when a badge moves: the overlay's own changes must not wake its observer again.
+      const placed = places.join('|');
+      if (badges.dataset.placed !== placed) { badges.dataset.placed = placed; badges.replaceChildren(...marks); }
+      // The network blip sits on the tray (Windows) or the menu bar (macOS), where the network icon is.
+      const anchor = locate('net');
+      const live = Date.now() < netUntil;
+      net.hidden = !live;
+      if (live) {
+        const box = anchor && shown(anchor) ? anchor.getBoundingClientRect() : null;
+        net.dataset.os = os;
+        if (box) { net.style.left = `${box.left + box.width / 2 - (net.offsetWidth || 22) / 2}px`; net.style.top = os === 'macos' ? `${box.bottom + 4}px` : `${box.top - (net.offsetHeight || 22) - 4}px`; net.style.right = net.style.bottom = ''; }
+        else { net.style.left = net.style.top = ''; net.style[os === 'macos' ? 'top' : 'bottom'] = os === 'macos' ? '28px' : '54px'; net.style.right = '170px'; }
+      }
+      placeFlag();
+    }
+    // A thing covered by a window is not on screen: its badge would float over the window in front. A cue (centre) needs its
+    // middle uncovered, where a click lands; a badge needs any corner.
+    function onTop(el, centre = false) {
+      const box = el.getBoundingClientRect();
+      const points = [[box.left + box.width / 2, box.top + box.height / 2], [box.right - 4, box.top + 4], [box.left + 4, box.top + 4]];
+      for (const [x, y] of centre ? points.slice(0, 1) : points) {
+        if (x < 0 || y < 0 || x >= win.innerWidth || y >= win.innerHeight) continue;
+        const hit = doc.elementFromPoint(x, y);
+        // A cue must take the click itself: a hit on an ancestor (another window's scroll area over it) does not count.
+        if (hit && (hit === el || el.contains(hit) || (!centre && hit.contains(el)) || hit.closest('.oql'))) return true;
+      }
+      return false;
+    }
+    // Outside the visible part of a scrolling ancestor (a long page in its window).
+    function clipped(el) {
+      const box = el.getBoundingClientRect();
+      for (let p = el.parentElement; p && p !== doc.body; p = p.parentElement) {
+        if (p.scrollHeight <= p.clientHeight + 1 || !/(auto|scroll)/.test(win.getComputedStyle(p).overflowY)) continue;
+        const port = p.getBoundingClientRect();
+        return box.top < port.top || box.bottom > port.bottom;
+      }
+      return false;
+    }
+    const schedule = () => { if (!frame) frame = win.requestAnimationFrame(refresh); };
+    new win.MutationObserver(records => { if (records.some(record => !layer.contains(record.target))) schedule(); }).observe(doc.body, { childList: true, subtree: true });
+    win.addEventListener('scroll', schedule, true);
+    win.addEventListener('resize', schedule);
+    const api = {
+      update(next, nextOs = os) {
+        const before = world;
+        world = next;
+        os = nextOs;
+        fx = next?.scene?.fx ?? 'none';
+        // Each key typed while a keylogger runs leaves the machine: the blip lights up again (QUESTS.md §3).
+        const total = next?.data?.net?.sent ?? 0;
+        if (total > sent && before) { netUntil = Date.now() + 4500; net.animate?.([{ transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 180, easing: 'ease-out' }); win.setTimeout(schedule, 4600); }
+        sent = total;
+        // A program started with no window: the pointer is busy for a moment, as both OSes show (Windows' working cursor,
+        // the Mac's spinning wait cursor).
+        const names = (next?.data?.processes ?? []).filter(item => item.suspicious).map(item => item.name);
+        if (procs && names.some(name => !procs.includes(name))) {
+          doc.documentElement.classList.add('oql-busy');
+          win.setTimeout(() => doc.documentElement.classList.remove('oql-busy'), 2600);
+        }
+        procs = names;
+        schedule();
+      },
+      refresh: schedule,
+    };
+    doc.__oceanOverlay = api;
+    return api;
+  }
+
+  // ---- sounds (both OSes, synthesised: no recordings of either OS) ---------------------------------------------------
+  // OS cues: the parent plays them for the OS on screen, so the hidden shell stays quiet. Each is short, peaks at once and
+  // has a short tail (Game Polish: audio_strong_attack_and_mix). Game cues play only at effects low or high.
+  let audio = null, lastPlay = new Map();
+  const OS_SOUNDS = {
+    windows: {
+      notify: [['sine', 1046.5, 0, 0.09, 0.5], ['sine', 1568, 0.07, 0.22, 0.4]], // the soft two-note toast
+      mail: [['sine', 784, 0, 0.12, 0.45], ['sine', 1174.7, 0.09, 0.3, 0.4]],
+      alert: [['triangle', 523.3, 0, 0.16, 0.5], ['triangle', 392, 0.1, 0.32, 0.4]], // Exclamation for a warning prompt
+      error: [['triangle', 311.1, 0, 0.2, 0.55], ['triangle', 261.6, 0.12, 0.38, 0.45]], // Critical Stop
+      uac: [], // User Account Control is silent on the secure desktop
+      unlock: [['sine', 659.3, 0, 0.18, 0.35], ['sine', 987.8, 0.1, 0.4, 0.3]],
+      trash: [['noise', 0, 0, 0.12, 0.25]],
+      sent: [['sweep', 600, 0, 0.22, 0.25]],
+    },
+    macos: {
+      notify: [['sine', 1318.5, 0, 0.12, 0.4]], // a bright single note
+      mail: [['sine', 1568, 0, 0.1, 0.35], ['sine', 2093, 0.08, 0.26, 0.3]], // New Mail
+      alert: [['sine', 880, 0, 0.14, 0.45], ['sine', 880, 0.15, 0.28, 0.3]], // Funk-like double knock
+      error: [['triangle', 370, 0, 0.18, 0.5]], // Basso-like low note
+      uac: [['sine', 880, 0, 0.14, 0.45], ['sine', 880, 0.15, 0.28, 0.3]],
+      unlock: [],
+      trash: [['noise', 0, 0, 0.18, 0.3]],
+      sent: [['sweep', 900, 0, 0.3, 0.25]],
+    },
+    game: {
+      flag: [['square', 1200, 0, 0.012, 0.12], ['sine', 1760, 0.02, 0.1, 0.25]], // click down, bright click up
+      unflag: [['square', 700, 0, 0.012, 0.1]],
+      task: [['sine', 1046.5, 0, 0.12, 0.35], ['sine', 1318.5, 0.07, 0.2, 0.32], ['sine', 1568, 0.14, 0.36, 0.3]],
+      cue: [['sine', 1975.5, 0, 0.05, 0.12]],
+      step: [['sine', 880, 0, 0.06, 0.15]],
+      type: [['square', 2400, 0, 0.008, 0.05]],
+      leak: [['sine', 2637, 0, 0.03, 0.1], ['sine', 1975.5, 0.03, 0.07, 0.08]],
+      threat: [['sawtooth', 110, 0, 0.35, 0.3], ['sawtooth', 82.4, 0.08, 0.5, 0.25]],
+      reveal: [['sweep', 200, 0, 0.6, 0.3], ['sine', 523.3, 0.55, 1.0, 0.35], ['sine', 784, 0.6, 1.1, 0.3]],
+      score: [['sine', 784, 0, 0.1, 0.3], ['sine', 1046.5, 0.08, 0.2, 0.3], ['sine', 1568, 0.16, 0.5, 0.3]],
+    },
+  };
+  // name: an OS cue (played as the OS on screen) or a game cue. pitch: a multiplier (a rising streak on repeated cues).
+  function sound(name, { os = 'windows', volume = 70, muted = false, pitch = 1 } = {}) {
+    const tones = OS_SOUNDS.game[name] ?? OS_SOUNDS[os === 'macos' ? 'macos' : 'windows'][name];
+    if (!tones?.length || muted || !volume || typeof window === 'undefined') return;
+    // Four voices at most and a 40 ms retrigger cooldown per cue (no machine-gun repeats).
+    const now = Date.now();
+    if (now - (lastPlay.get(name) ?? 0) < 40) return;
+    lastPlay.set(name, now);
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      const t0 = audio.currentTime + 0.005;
+      const master = audio.createGain();
+      master.gain.value = Math.min(1, volume / 100) * 0.5;
+      master.connect(audio.destination);
+      for (const [wave, freq, start, end, peak] of tones) {
+        const gain = audio.createGain();
+        gain.gain.setValueAtTime(0.0001, t0 + start);
+        gain.gain.exponentialRampToValueAtTime(peak, t0 + start + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + end);
+        gain.connect(master);
+        let source;
+        if (wave === 'noise') {
+          const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * (end - start)), audio.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let n = 0; n < data.length; n++) data[n] = (Math.random() * 2 - 1) * (1 - n / data.length);
+          source = audio.createBufferSource();
+          source.buffer = buffer;
+          const filter = audio.createBiquadFilter();
+          filter.type = 'bandpass'; filter.frequency.value = 1800;
+          source.connect(filter).connect(gain);
+        } else {
+          source = audio.createOscillator();
+          source.type = wave === 'sweep' ? 'sine' : wave;
+          source.frequency.setValueAtTime(freq * pitch, t0 + start);
+          if (wave === 'sweep') source.frequency.exponentialRampToValueAtTime(freq * pitch * 2.6, t0 + end);
+          source.connect(gain);
+        }
+        source.start(t0 + start);
+        source.stop(t0 + end + 0.02);
+      }
+    } catch {
+      // No audio device or no gesture yet: sounds are optional.
+    }
+  }
+
+  const api = Object.freeze({ appName, fileIcon, pathOf, renderView, renderDialog, dialogFrame, injectStyles, characterArt, countdown, renderPagePart, ICON_STYLE,
+    mountOverlay, byText, candidateKeys, sound });
   if (typeof window !== 'undefined') window.OceanProgramUI = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

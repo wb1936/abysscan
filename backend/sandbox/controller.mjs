@@ -1,4 +1,4 @@
-// Sandbox controller: one container (or Vultr instance) per run. It streams the runner's events to the desktop
+// Sandbox controller: one container per run. It streams the runner's events to the desktop
 // backend as world.sandbox patches, destroys the container, verifies it is gone and posts the receipt.
 // See docs/desktop-parity/SANDBOX.md.
 import { spawn } from 'node:child_process';
@@ -6,19 +6,12 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ATTACK_KINDS, MAX_RUNNER_EVENTS, runAttackKind } from './kinds.mjs';
-import { VULTR_APPROVAL_PHRASE, createApprovedVultrAdapterFactory } from '../vultr-adapter.mjs';
-import { loadPersonas, findPersona } from '../personas.mjs';
 
 export const DEFAULT_SANDBOX_IMAGE = 'blast-radius-sandbox:local';
-export const SANDBOX_MODES = Object.freeze(['docker', 'vultr', 'simulated']);
+export const SANDBOX_MODES = Object.freeze(['docker', 'simulated']);
 export const RUN_TIMEOUT_MS = 60_000;
 const ID_RE = /^[a-z0-9-]{1,40}$/;
 const WORLD_MAX_EVENTS = 64;
-const VULTR_ENV = [
-  'VULTR_API_KEY', 'VULTR_SANDBOX_MODE', 'VULTR_SANDBOX_APPROVAL', 'VULTR_REGION', 'VULTR_PLAN_ID', 'VULTR_SNAPSHOT_ID',
-  'VULTR_SNAPSHOT_SHA256', 'VULTR_VPC_ID', 'VULTR_VPC_CIDR', 'VULTR_FIREWALL_GROUP_ID', 'VULTR_CONTROLLER_IPV4',
-  'VULTR_MAX_HOURLY_COST_USD', 'VULTR_MAX_RUN_SECONDS', 'VULTR_PERSONA_ID',
-];
 
 /** Docker arguments for one runner container. Every isolation flag lives here so a test can pin them. */
 export function buildDockerRunArgs({ name, image, runId, attackKind, seed }) {
@@ -41,15 +34,6 @@ export function buildDockerRunArgs({ name, image, runId, attackKind, seed }) {
     '--env', 'SANDBOX_REQUIRE_NO_NETWORK=1',
     image,
   ];
-}
-
-/** Names of the environment variables the live Vultr path needs and does not have. Values are never read out. */
-export function vultrGateReport(env = process.env) {
-  const missing = VULTR_ENV.filter(name => typeof env[name] !== 'string' || env[name] === '');
-  const wrong = [];
-  if (env.VULTR_SANDBOX_MODE && env.VULTR_SANDBOX_MODE !== 'vultr') wrong.push('VULTR_SANDBOX_MODE (must be "vultr")');
-  if (env.VULTR_SANDBOX_APPROVAL && env.VULTR_SANDBOX_APPROVAL !== VULTR_APPROVAL_PHRASE) wrong.push('VULTR_SANDBOX_APPROVAL (not the approval phrase)');
-  return { ready: !missing.length && !wrong.length, missing, wrong };
 }
 
 const iso = date => date.toISOString();
@@ -177,44 +161,6 @@ function simulatedBackend({ runId, attackKind, seed }) {
   };
 }
 
-function vultrBackend({ runId, attackKind, seed, vultr = {}, env = process.env }) {
-  let adapter = vultr.adapter;
-  let sandbox = null;
-  let createError = null;
-  return {
-    instance: () => sandbox?.id ?? 'vultr/not-created',
-    async run(onLine) {
-      if (!adapter) {
-        const gates = vultrGateReport(env);
-        if (!gates.ready) throw new Error(`Vultr gates are not satisfied. Missing: ${gates.missing.join(', ') || 'none'}. Wrong: ${gates.wrong.join(', ') || 'none'}.`);
-        const personas = loadPersonas();
-        adapter = createApprovedVultrAdapterFactory({ env, oauthApp: personas.oauth_app })();
-        vultr.persona ??= findPersona(personas, env.VULTR_PERSONA_ID);
-      }
-      try {
-        sandbox = await adapter.createSandbox({ runId, persona: vultr.persona });
-      } catch (error) {
-        createError = error;
-        throw error;
-      }
-      const { events, evidence } = await adapter.runSyntheticAttack(sandbox, { attackKind, seed });
-      events.forEach(event => onLine(JSON.stringify(event)));
-      onLine(JSON.stringify({ evidence }));
-      return { isolation: { privateIPv4: sandbox.privateIPv4, vpcOnly: true, attestation: sandbox.attestation ?? null } };
-    },
-    async destroy() {
-      const label = 'Instance deleted; provider no longer returns it';
-      if (!sandbox) return { confirmed: !adapter || createError?.resourceNotCreated === true || createError?.cleanupConfirmed === true, label };
-      try {
-        await adapter.destroySandbox(sandbox);
-        return { confirmed: sandbox.destroyed === true, label };
-      } catch {
-        return { confirmed: false, label };
-      }
-    },
-  };
-}
-
 function createPublisher({ baseUrl, runId, token, fetchImpl }) {
   const failures = [];
   let posted = 0;
@@ -251,7 +197,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 export async function runScenario({
   scenarioId, attackKind, runId, mode = 'docker', baseUrl, token, seed = `${scenarioId}:${attackKind}`,
   image = DEFAULT_SANDBOX_IMAGE, docker = dockerCommand, fetchImpl = globalThis.fetch, clock = () => new Date(),
-  timeoutMs = RUN_TIMEOUT_MS, paceMs = 0, vultr, env = process.env,
+  timeoutMs = RUN_TIMEOUT_MS, paceMs = 0,
 }) {
   if (!ID_RE.test(scenarioId ?? '')) throw new Error('scenarioId must match [a-z0-9-]{1,40}.');
   if (!ATTACK_KINDS.includes(attackKind)) throw new Error(`attackKind must be one of: ${ATTACK_KINDS.join(', ')}.`);
@@ -259,8 +205,8 @@ export async function runScenario({
   if (!SANDBOX_MODES.includes(mode)) throw new Error(`mode must be one of: ${SANDBOX_MODES.join(', ')}.`);
   if (baseUrl && typeof fetchImpl !== 'function') throw new Error('A fetch implementation is required to post events.');
 
-  const backend = { docker: dockerBackend, vultr: vultrBackend, simulated: simulatedBackend }[mode]({
-    runId, attackKind, seed, image, docker, timeoutMs, vultr, env,
+  const backend = { docker: dockerBackend, simulated: simulatedBackend }[mode]({
+    runId, attackKind, seed, image, docker, timeoutMs,
   });
   const publisher = createPublisher({ baseUrl, runId, token, fetchImpl });
   const state = { runId, scenario: scenarioId, attackKind, mode, status: 'provisioning', events: [] };

@@ -14,10 +14,11 @@ RUN apt-get update \
 
 FROM debian:bookworm-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587 AS installer
 
-ARG INNO_VERSION=6.7.3
-ARG INNO_TAG=is-6_7_3
-# Published asset digest of the immutable GitHub release is-6_7_3 (https://github.com/jrsoftware/issrc/releases/tag/is-6_7_3).
-ARG INNO_SHA256=9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732
+# 6.3.3 is the newest Inno Setup that the innoextract shipped in the detonate image can read (6.3.3 and older).
+ARG INNO_VERSION=6.3.3
+ARG INNO_TAG=is-6_3_3
+# Published asset digest of the immutable GitHub release is-6_3_3 (https://github.com/jrsoftware/issrc/releases/tag/is-6_3_3).
+ARG INNO_SHA256=0bcb2a409dea17e305a27a6b09555cabe600e984f88570ab72575cd7e93c95e6
 
 ENV DEBIAN_FRONTEND=noninteractive WINEPREFIX=/opt/wineprefix WINEARCH=win32 WINEDEBUG=-all DISPLAY=:99
 

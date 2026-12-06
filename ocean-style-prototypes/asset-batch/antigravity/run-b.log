@@ -1,0 +1,28 @@
+Failed to acknowledge the mission observer for 'C:\Users\warcr\AppData\Local\Temp\pi-subagents-user-warcr\async-subagent-results\34563a19-2c6b-4c12-8ec1-2ffddfcb0d42.json'; will retry: Error: Timed out waiting for another process to finish updating C:\Users\warcr\AppData\Local\Temp\pi-subagents-user-warcr\async-subagent-results\result-leases\bbe6f60fa2fe71016a2b015f5424a122092789e2073b984334c4659118472c6b.
+    at withFileLease (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/shared/file-lease.js:90:19)
+    at withResultRunLease (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/runs/background/result-files.js:229:12)
+    at acknowledgeMissionObserverSnapshot (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/runs/background/result-files.js:298:12)
+    at handleResult (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/runs/background/result-watcher.js:340:25)
+    at file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/runs/background/result-watcher.js:577:21
+    at Timeout._onTimeout (file:///C:/Users/warcr/.pi/agent/npm/node_modules/pi-subagents/src/shared/file-coalescer.js:13:17)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+### Saved Files
+
+All 7 retry targets generated successfully using built-in image generation and saved to `<OUT>`:
+
+| Target | Filename |
+|---|---|
+| 5 reach1-up-mid | [`reach1-up-mid.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/asset-batch/antigravity/reach1-up-mid.png) |
+| 7 reach1-downleft-mid | [`reach1-downleft-mid.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/asset-batch/antigravity/reach1-downleft-mid.png) |
+| 9 reach1-down-mid | [`reach1-down-mid.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/asset-batch/antigravity/reach1-down-mid.png) |
+| 12 dip1-mid | [`dip1-mid.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/asset-batch/antigravity/dip1-mid.png) |
+| 13 dip1-far | [`dip1-far.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/asset-batch/antigravity/dip1-far.png) |
+| 14 type1 | [`type1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/asset-batch/antigravity/type1.png) |
+| 15 guide1 | [`guide1.png`](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/asset-batch/antigravity/guide1.png) |
+
+---
+
+### Errors
+
+None.

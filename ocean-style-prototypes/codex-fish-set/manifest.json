@@ -1,0 +1,380 @@
+{
+  "stills": {
+    "lionfish": {
+      "file": "images/still-lionfish-a1-01.png",
+      "sha256": "cdd7bcd1153d13420f2a6aae0b8a3e8a9bcb966d71b4e17ebfefa6e724c62c61",
+      "codex_source": "lionfish-attempt-2.png",
+      "codex_sha256": "ce1e739a31c6e2f0543af7ca79bbaf219173ac41b478b715b61362c7802504e7",
+      "prompt": "Use case: stylized-concept. Generate one original lionfish game sprite, matching only the visual style of the three viewed pufferfish, boxfish, and jack reference sprites, never their anatomy. Subject: lionfish with a red-and-cream striped body, long fanned feathery pectoral fins and venomous dorsal spines; all identifying features clearly visible. Style: small 16-bit game sprite, crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours; restrained deep-sea dark teal, navy, cyan and cream plus red species accents. Composition: exactly one whole fish, strict side view, FACING LEFT (head on left, tail on right), centered with generous empty margin. Background: truly transparent alpha, no scenery, text, border, bubbles or detached parts. Preserve a compact low-resolution pixel-art appearance with sharp pixels, no smooth gradients or antialiasing. Output one PNG. Correct the background defect from the previous attempt: every pixel outside the hard stepped dark fish outline must have alpha exactly zero. NO glow, halo, shadow, vignette, haze, translucent edge cloud or soft feathering. Use hard-edged solid opaque pixel clusters. Empty alpha canvas with only the fish cutout.",
+      "date": "2026-10-13"
+    },
+    "ribbonfish": {
+      "file": "images/still-ribbonfish-a1-01.png",
+      "sha256": "d1c2b268fd1a885fe494d5ac3d98b8988e354ba9c7160a5f04602fbf20355bdd",
+      "codex_source": "ribbonfish-attempt-2.png",
+      "codex_sha256": "68d3c2e17350d3ac8e9177bd3a2783baf77fd1f3e20835458d19f721f13b2d98",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject: ribbonfish: very long thin silver ribbon body, continuous dorsal fin along the back, tapering tail, pointed head. All listed identifying features must be clearly visible. Framing correction: fit the entire long ribbonfish inside the central 65 percent of the canvas width, leaving at least 17 percent completely empty transparent space on BOTH left and right sides. Keep the fish anatomically very long and thin.",
+      "date": "2026-10-13"
+    },
+    "remora": {
+      "file": "images/still-remora-a1-01.png",
+      "sha256": "c94812c666cfd8c832d59e675975037885d719c5e0eded47d0e062e164668649",
+      "codex_source": "remora-attempt-2.png",
+      "codex_sha256": "7bd39bd0e8faf2cf21a83928be9ed4056d693be7ca79f1d0325d02e9a8d29743",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides. remora: slim grey-brown body with the flat oval striped suction disc on top of its head, protruding lower jaw. All identifying features must be visible. Retry correction: use a very wide landscape canvas (3:1). Render a hard-edge remora cutout only, with NOTHING around its outline and NO luminous backdrop. The protruding lower jaw and flat oval striped suction disc on top of its head must remain obvious. Truly transparent empty margin.",
+      "date": "2026-10-13"
+    },
+    "picasso-triggerfish": {
+      "file": "images/still-picasso-triggerfish-a1-01.png",
+      "sha256": "7beadf4e41ab9eb5d505abdab9b9d2012b8e981a10a57f18e689603b9f8b2de9",
+      "codex_source": "picasso-triggerfish-attempt-2.png",
+      "codex_sha256": "0bddee4e36d60e5bb317e4beeac7fad57bd801b45b90f1b69bc81ead08cb5ff3",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. picasso-triggerfish: oval body with bold geometric bands of blue, yellow, black and cream, small mouth with yellow lip, high-set eye. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+      "date": "2026-10-13"
+    },
+    "batfish": {
+      "file": "images/still-batfish-a1-01.png",
+      "sha256": "9f3eb7496a3ebe874c8a22e755413a7ca5643b7855e6a6b2acead6aea27e3ba7",
+      "codex_source": "batfish-attempt-2.png",
+      "codex_sha256": "87b3ae1dec60d01bfbcb053fbe6a8d114d4a0f9aa6632e12d598bd04df3670b9",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. batfish: tall disc-shaped silver body with very tall dorsal and anal fins, dark vertical bands through the eye. All identifying features must be visible. Retry framing correction: make the batfish sprite much smaller on this wide canvas. Its COMPLETE silhouette including the tallest fin tips must occupy only the central 50 percent of canvas HEIGHT. Leave a quarter of the full canvas height EMPTY above and below the fish. Keep the anatomical fins tall relative to the disc-shaped body.",
+      "date": "2026-10-13"
+    },
+    "archerfish": {
+      "file": "images/still-archerfish-a1-01.png",
+      "sha256": "87665a55f333d7007227dad597f59700627ea45e030899bafa37d7bd78d1b345",
+      "codex_source": "archerfish-attempt-2.png",
+      "codex_sha256": "51a85befad7db76c8998a4e950839b993c4e2550fed1e0edaf994c43b9091c46",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. archerfish: deep-bodied silver-white fish with black blotches along the back, pointed snout, large eye near the mouth. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+      "date": "2026-10-13"
+    },
+    "sea-bass": {
+      "file": "images/still-sea-bass-a1-01.png",
+      "sha256": "cf558ac96dfdb6e39357b9eedb2f76e732faef3498ca8775795d8e1ad3b91b2a",
+      "codex_source": "sea-bass-attempt-2.png",
+      "codex_sha256": "64d4ac8b24feef1aa25b9bcd3dee3bcacfe491819ccfcb46983ee246f257d638",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. sea-bass: classic grey-silver bass body, spiny dorsal fin, big mouth, faint horizontal stripes. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+      "date": "2026-10-13"
+    },
+    "goblin-shark": {
+      "file": "images/still-goblin-shark-a1-01.png",
+      "sha256": "907b82b663dd54330a0baaa172cf8d488f3926901edbd3d4081182b367524534",
+      "codex_source": "goblin-shark-attempt-2.png",
+      "codex_sha256": "29ce2b911c481db2954132a3adcdec7ff25a8a97e7f2807b5d8a5962e8b63da5",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. goblin-shark: pink-grey shark with a long flat blade-like snout over protruding jaws with needle teeth, soft flabby body. All identifying features must be visible. Retry corrections: make the WHOLE shark substantially smaller, occupying only the central 60 percent of canvas WIDTH, so left and right margins are each 20 percent empty transparent canvas. Keep its long flat blade snout, soft pink-grey flabby body, and clearly protruding open jaws with visibly slender pointed needle-like teeth, each a narrow sharp pixel spike rather than square blocks.",
+      "date": "2026-10-13"
+    },
+    "jawfish": {
+      "file": "images/still-jawfish-a1-01.png",
+      "sha256": "262b3ddc88bf75862b2e49b94ab02fcb2aa4788904888d7454256bb4634a94ff",
+      "codex_source": "jawfish-attempt-2.png",
+      "codex_sha256": "b4c434ec5a9927e5f176ec0e251034d5273972e8a625be4b58572b2ccb47a622",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. jawfish: pale yellow-tan body with an oversized head, huge mouth and big eyes, long dorsal fin, a pebble held in its mouth. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+      "date": "2026-10-13"
+    },
+    "pocket-shark": {
+      "file": "images/still-pocket-shark-a1-01.png",
+      "sha256": "cbda6582c8963906f141ff6d7f6030c3cbaf61617d3ae588d0fd21c9ba8f2c83",
+      "codex_source": "pocket-shark-attempt-2.png",
+      "codex_sha256": "d0cd3628925dad8cbebe5613dd45877516d1b651bbfd6cdf2d3f8cc78fdec0d7",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. pocket-shark: small dark grey round-headed shark, tiny pocket gland slit behind the pectoral fin, short snout. All identifying features must be visible. Retry anatomical correction: because the shark faces LEFT, place the tiny pocket gland slit on the body immediately BEHIND the pectoral fin, on the RIGHT side of that fin's attachment toward the tail. The slit must be visibly separate from and posterior to the pectoral fin, not beside the gills in front of it. Keep the small dark-grey round head and short snout.",
+      "date": "2026-10-13"
+    },
+    "mackerel": {
+      "file": "images/still-mackerel-a1-01.png",
+      "sha256": "de7c83da65c69b5aaf9df873a754d7934bae67ecce4fe266bb34d04ed21f4ed7",
+      "codex_source": "mackerel-attempt-2.png",
+      "codex_sha256": "026d9751f19d4bd1cfa689d199a81fcf0515574652bf3426671aec3d2f017409",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. mackerel: streamlined blue-green back with wavy black tiger stripes, silver belly, row of small finlets before a forked tail. All identifying features must be visible. Retry correction: absolutely NO writing, labels, signatures, watermark, logos, tiny text-like marks or any pixels away from the one fish. In particular the entire top-left corner and ALL margins must be fully empty transparent alpha. Only the centered mackerel cutout may appear.",
+      "date": "2026-10-13"
+    },
+    "java-rabbitfish": {
+      "file": "images/still-java-rabbitfish-a1-01.png",
+      "sha256": "9c309bd6fb84e44024bb0e4db2e762f098a2c1398197324f406275b208be01e8",
+      "codex_source": "java-rabbitfish-attempt-2.png",
+      "codex_sha256": "a10967231d8f2550b616517d0ffabb77d059dbf4aa43d67a9d40e06654d27443",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. java-rabbitfish: oval yellow-green body with blue wavy lines, small rabbit-like mouth, spiny dorsal fin, dark tail. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+      "date": "2026-10-13"
+    },
+    "sole": {
+      "file": "images/still-sole-a1-01.png",
+      "sha256": "7ebe532e5354c9c3128520db74a22f59a2064b71f91d1f09fef5cb89da5827b7",
+      "codex_source": "sole-attempt-2.png",
+      "codex_sha256": "f14e0092aa44a60eabd7aa4fb5cb5dde947ff9ec2f009616b50241f83ae96525",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. sole: flat oval brown speckled body with both eyes on top, fringing fin all around the edge, rounded tail. Show the eyed upper flank broadside, both migrated eyes visible on the upper surface, head LEFT and tail RIGHT. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+      "date": "2026-10-13"
+    },
+    "butterflyfish": {
+      "file": "images/still-butterflyfish-a1-01.png",
+      "sha256": "58edefee246c67ee54b74acd2dddfe13e67da5cbe7b2d8c2f424ef402927bf12",
+      "codex_source": "butterflyfish-attempt-2.png",
+      "codex_sha256": "b6383d6867e54bd74cff29cdc48e7d6a1d4449a57313cc7a97eb2cc0cb087972",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. butterflyfish: round flat yellow-white body, black eye stripe, false eyespot near the tail, small pointed snout. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+      "date": "2026-10-13"
+    },
+    "plaice": {
+      "file": "images/still-plaice-a1-01.png",
+      "sha256": "9cc8411defc1b50edd8a277310c7725506c4de0412394dd33af1a3b4dc9323d3",
+      "codex_source": "plaice-attempt-2.png",
+      "codex_sha256": "76b712698bead377d6114678c94bebfabb2566bb8f019eca39bb3c745c478a75",
+      "prompt": "Use case: stylized-concept. Generate one original small 16-bit game fish sprite. Match only the STYLE of the viewed pufferfish, boxfish and jack sprites, never their anatomy: crisp square pixel clusters, stepped contours, flat 2-3 step shading, dark outline, about 16-24 colours, restrained deep-sea dark teal, navy, cyan and cream plus species accent colours. Exactly one whole fish in side view, FACING LEFT (head left, tail right), centered with generous empty margin. Truly transparent background: alpha exactly zero outside the hard pixel outline. Solid opaque pixel clusters. No glow, halo, shadow, vignette, haze, gradients, scenery, text, border, bubbles, detached parts, antialiasing or feathered edges. Output one PNG. Subject:  Framing: fish must fit inside the central 65 percent of canvas width and height, with at least 17 percent empty transparent margin on all sides.  Use a very wide 3:1 landscape canvas. Render a hard-edge fish cutout only, with nothing around its outline. plaice: flat oval brown body with bright orange spots, both eyes on top, fringing fins all around. Show the eyed upper flank broadside, both migrated eyes visible on the upper surface, head LEFT and tail RIGHT. Generate a STRICTLY palette-limited 16-bit bitmap sprite with EXACTLY 20 distinct visible RGB colors total. Only two or three flat color shades per material. No interpolation, no texture grain, no near-color variations, no dither blending, no smooth shading, no antialiasing. Every square pixel cluster is one solid palette color. Output native crisp pixel clusters on transparent alpha, no resampling or smoothing. This is the one allowed retry to fix excess palette colors.",
+      "date": "2026-10-13"
+    }
+  },
+  "outputs": [],
+  "failures": [
+    {
+      "job_id": "anim-lionfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "94eecdc3-8d87-49f2-a109-a0944d4fd8f7"
+      }
+    },
+    {
+      "job_id": "anim-ribbonfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "42526625-3d65-47b8-8b7a-9586963807df"
+      }
+    },
+    {
+      "job_id": "anim-remora-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "35b401f8-16f8-4c9d-a6fa-9222ff3061ed"
+      }
+    },
+    {
+      "job_id": "anim-picasso-triggerfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "362388b7-ed11-4a70-b93b-76b2d612a6f5"
+      }
+    },
+    {
+      "job_id": "anim-batfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "aa8e531f-e21d-4657-8a65-32af24e9c6e9"
+      }
+    },
+    {
+      "job_id": "anim-archerfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "d9a28b27-3458-4aa1-8147-b84a2e436c59"
+      }
+    },
+    {
+      "job_id": "anim-sea-bass-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "979031af-2d04-4626-93ce-ed5ca5afcc07"
+      }
+    },
+    {
+      "job_id": "anim-goblin-shark-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "e5063a5b-23e2-4e8e-bf98-90f5094c190a"
+      }
+    },
+    {
+      "job_id": "anim-jawfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "8586967a-6538-4833-92e7-a7541217e4fc"
+      }
+    },
+    {
+      "job_id": "anim-pocket-shark-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "3bed0b12-9bbc-4726-822b-c5a821700f97"
+      }
+    },
+    {
+      "job_id": "anim-mackerel-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "1201133c-d490-4cd4-b456-907c2a3b3694"
+      }
+    },
+    {
+      "job_id": "anim-java-rabbitfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "aa8a0ca1-ffb4-4265-a172-0b115fe468f3"
+      }
+    },
+    {
+      "job_id": "anim-sole-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "ca02c141-9085-42c7-a197-44f903091177"
+      }
+    },
+    {
+      "job_id": "anim-butterflyfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "115721ec-4d46-415c-977a-075116c4d45a"
+      }
+    },
+    {
+      "job_id": "anim-plaice-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "bfc134c6-5b13-43d5-8148-3a22d3c46838"
+      }
+    },
+    {
+      "job_id": "anim-pufferfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "f5aec62a-ffa8-4fb0-adf2-67959abdb729"
+      }
+    },
+    {
+      "job_id": "anim-flounder-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "bd053342-9ea7-4204-8dd8-6b78fce8fdcf"
+      }
+    },
+    {
+      "job_id": "anim-leafy-seadragon-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "8f770844-22ed-409c-85bd-5d167c1fd2a5"
+      }
+    },
+    {
+      "job_id": "anim-boxfish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "48f2c79d-904d-4d2d-bc5e-e60c05b91869"
+      }
+    },
+    {
+      "job_id": "anim-barracuda-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "a585a3d5-f1ae-48f5-afaf-8fdc36762d92"
+      }
+    },
+    {
+      "job_id": "anim-mandarin-dragonet-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "18291546-efff-40fd-8d80-5955891966c9"
+      }
+    },
+    {
+      "job_id": "anim-flying-fish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "61239c65-30ab-45e4-9d06-38abf797fad3"
+      }
+    },
+    {
+      "job_id": "anim-pilot-fish-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "d4bdb891-6674-46d6-8a8c-c7845e4698c0"
+      }
+    },
+    {
+      "job_id": "anim-coelacanth-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "54802b83-2183-4572-baab-7053fc5d2bd1"
+      }
+    },
+    {
+      "job_id": "anim-snake-eel-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "ed9eb597-2033-4810-9347-4e1b6528f99b"
+      }
+    },
+    {
+      "job_id": "anim-jack-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "69f02f96-9764-4f71-9dfc-294fee20a826"
+      }
+    },
+    {
+      "job_id": "anim-torpedo-ray-a1",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "4718aff0-8a0a-420a-b978-070d63fef252"
+      }
+    },
+    {
+      "job_id": "anim-archerfish-a2",
+      "error": {
+        "status_code": 502,
+        "code": "inference_failed",
+        "message": "Unable to run inference.",
+        "request_id": "f92f7f7a-b320-4ead-a760-40be03106496"
+      }
+    }
+  ],
+  "stopped": null
+}

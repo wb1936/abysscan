@@ -74,8 +74,14 @@
   const nearRect = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(key => Math.abs(a[key] - b[key]) <= 2);
 
   // ---- intents out ----
+  function playMacSound(name, next = world) {
+    if (!active || !next?.sys || typeof window.OceanProgramUI?.sound !== 'function') return;
+    window.OceanProgramUI.sound(name, { os: 'macos', volume: next.sys.volume, muted: next.sys.muted });
+  }
+
   function emit(intent) {
     if (applying || !active) return;
+    if (intent.kind === 'fs' && intent.op === 'trash') playMacSound('trash');
     queue.push(intent);
     if (queue.length === 1) queueMicrotask(flush);
   }
@@ -242,7 +248,17 @@
     const desktopPositions = {};
     const onDesktop = Object.values(next.fs.nodes).filter(item => item.parentId === 'desktop' && !item.trashed);
     for (const item of onDesktop) {
-      if (item.desktopPos) desktopPositions[item.id] = { x: Math.round(item.desktopPos.x * area.w / 1000), y: Math.round(item.desktopPos.y * area.h / 600) };
+      if (!item.desktopPos) continue;
+      // Windows keeps a scene's files in the top-left strip beside the Recycle Bin (x < 200: QUESTS.md §2). On macOS the left
+      // holds the widgets and the guide, and every window covers the right, so they lie in a row along the bottom, between
+      // the windows and the Dock, where nothing covers them.
+      let { x, y } = item.desktopPos;
+      if (x < 200) {
+        const slot = (x >= 170 ? 3 : 0) + Math.round((y - 30) / 80);
+        x = 430 + slot * 90;
+        y = 500;
+      }
+      desktopPositions[item.id] = { x: Math.round(x * area.w / 1000), y: Math.round(y * area.h / 600) };
     }
     // Icons without a world position take the first free cell of the right-hand grid, so none overlap.
     const taken = Object.values(desktopPositions);
@@ -275,11 +291,14 @@
     if (payload?.messageId) return { messageId: payload.messageId };
     if (payload?.url) return { url: payload.url };
     if (payload?.view) return programPayload(payload);
+    if (payload?.pane && win.app === 'settings' && SETTINGS_PANE[payload.pane]) return { pane: SETTINGS_PANE[payload.pane] };
     return undefined;
   }
-  // A program window's payload, exactly as the world has it: { view, page? }.
+  // World Settings panes (world-model SETTINGS_PANES) and the native panes that show them: start-up items are Login Items.
+  const SETTINGS_PANE = Object.freeze({ startup: 'loginitems', privacy: 'privacy', network: 'network' });
+  // A program window's payload, exactly as the world has it: { view, page?, flips? }.
   function programPayload(payload) {
-    return payload.page === undefined ? { view: payload.view } : { view: payload.view, page: payload.page };
+    return { view: payload.view, ...(payload.page === undefined ? {} : { page: payload.page }), ...(payload.flips ? { flips: payload.flips } : {}) };
   }
   function programTitle(win) {
     return world?.data.views?.[win.payload?.view]?.title ?? 'Program';
@@ -420,6 +439,9 @@
   function applyNotifications(next, prev) {
     if (!changed(prev, next, w => w.notifications, 'notifications')) return;
     M.notify.setState({ banners: next.notifications.banners.map(nativeNotification), history: next.notifications.history.map(nativeNotification) });
+    const old = new Set((prev?.notifications?.banners ?? []).map(item => item.id));
+    const fresh = next.notifications.banners.find(item => !old.has(item.id));
+    if (fresh) playMacSound(fresh.app === 'mail' ? 'mail' : 'notify', next);
   }
 
   // ---- per-app data ----
@@ -891,11 +913,13 @@
       applyOverlays(next, prev);
       applyNotifications(next, prev);
       applyDialogs(next);
+      refreshScenePages();
+      questOverlay()?.update(next, 'macos');
       // The menu bar and Activity Monitor name a program window by its program ("Wana Decrypt0r 2.0"), as macOS does.
       {
         const top = [...(next.order ?? [])].reverse().map(id => next.windows.find(win => win.id === id)).find(win => win?.app === 'program');
         const view = top && next.data.views?.[top.payload?.view];
-        window.__oceanProgramName = (view?.app || view?.title || 'Program').slice(0, 40);
+        window.__oceanProgramName = ((view?.app && window.OceanProgramUI?.appName ? window.OceanProgramUI.appName(view.app, 'macos') : view?.app) || view?.title || 'Program').slice(0, 40);
       }
       base = nativeBaseline();
       sentSinceApply.clear();
@@ -1107,6 +1131,9 @@
     if (typeof payload?.messageId === 'string' && world.data.mail.messages.some(item => item.id === payload.messageId)) return { messageId: payload.messageId };
     if (typeof payload?.url === 'string' && /^scene:[a-z0-9-]{1,40}$/.test(payload.url)) return { url: payload.url };
     if (native.appId === 'oceanprogram' && typeof payload?.view === 'string' && world.data.views?.[payload.view]) return programPayload(payload);
+    // Only a pane the world named: a Settings window the trainee opened on another pane stays a plain Settings window.
+    const pane = native.appId === 'settings' ? Object.keys(SETTINGS_PANE).find(key => SETTINGS_PANE[key] === payload?.pane) : null;
+    if (pane) return { pane };
     return undefined;
   }
   // Activity Monitor's Inspect window: a scene process's parent, command, network and publisher (PROGRAMS.md).
@@ -1507,46 +1534,83 @@
   const proceededPages = new Set();
   // Finder View > Show All Filename Extensions: the shared setting both desktops honour (Explorer shows it too).
   window.__oceanToggleExtensions = () => emit({ kind: 'set-sys', patch: { showExtensions: !world?.sys.showExtensions } });
-  window.__oceanScenePage = (url, jsx) => {
-    const page = world?.data.web?.pages[url.slice(6)];
-    if (!page) {
-      return jsx.jsx('div', { className: 'w-full h-full grid place-items-center surface-window text-label', children: jsx.jsxs('div', { style: { textAlign: 'center', maxWidth: 420, padding: 24 }, children: [
-        jsx.jsx('div', { style: { fontSize: 18, fontWeight: 600, marginBottom: 6 }, children: 'Training page' }),
-        jsx.jsx('div', { className: 'text-label-2', style: { fontSize: 12 }, children: `${url.slice(6)} · this page is part of the exercise and is not a real website.` }),
-      ] }) });
+  // Safari keeps the element it rendered for an address, so a scene page is a host the adapter draws into and redraws on
+  // every world change: a sign-in that succeeds shows the page behind it, and each typed key shows in its box.
+  const pageHosts = new Set();
+  window.__oceanScenePage = (url, jsx) => jsx.jsx('div', { className: 'w-full h-full', 'data-scene-url': url, ref: el => {
+    if (!el) return;
+    el.dataset.sceneUrl = url;
+    pageHosts.add(el);
+    drawScenePage(el);
+  } });
+  function refreshScenePages() {
+    for (const host of [...pageHosts]) {
+      if (!host.isConnected) pageHosts.delete(host);
+      else drawScenePage(host);
     }
-    const button = choice => jsx.jsx('button', {
-      onClick: () => emit({ kind: 'scene-choice', choiceId: choice.choiceId }),
-      style: choice.style === 'secondary'
-        ? { padding: '8px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, background: '#fff', color: '#0A64D8', boxShadow: 'inset 0 0 0 1px #0A64D8' }
-        : { padding: '8px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, background: '#0A64D8', color: '#fff' },
-      children: choice.label,
-    }, choice.choiceId);
-    // Shared page parts (PROGRAMS.md §3b), drawn by OceanProgramUI as on Windows. Proceeding past a warning is per view.
-    const dark = world?.sys.theme === 'dark';
-    const part = (name, extra = {}, onProceed) => jsx.jsx('div', { 'data-testid': `page-${name}`, ...extra, ref: el => { if (el && window.OceanProgramUI) {
-      const key = JSON.stringify([name, page, dark]);
-      if (el.dataset.key !== key) { el.dataset.key = key; window.OceanProgramUI.renderPagePart(el, name, { page, os: 'macos', dark }, onProceed); }
-    } } }, name);
-    const pageId = url.slice(6);
-    // The warning covers the page until the trainee chooses to visit it; it then hides itself (no re-render needed).
-    const warning = page.warning && !proceededPages.has(pageId) && part('warning', { style: { position: 'absolute', inset: 0, overflow: 'auto', zIndex: 2,
-      background: dark ? '#1E1E1E' : '#fff', color: dark ? '#F5F5F7' : '#1D1D1F' } }, function () { proceededPages.add(pageId); document.querySelectorAll(`[data-warning-page="${pageId}"]`).forEach(el => { el.hidden = true; }); });
-    return jsx.jsxs('div', { className: 'w-full h-full overflow-auto', style: { background: '#F5F6F8', color: '#1D1D1F', position: 'relative' }, children: [warning && jsx.jsx('div', { 'data-warning-page': pageId, style: { position: 'absolute', inset: 0, zIndex: 2 }, children: warning }), jsx.jsxs('div', { style: { maxWidth: 540, margin: '40px auto', background: '#fff', borderRadius: 14, boxShadow: '0 6px 24px rgba(0,0,0,0.08)', overflow: 'hidden' }, children: [
-      (page.toolbars || page.issuer) && part('top'),
-      jsx.jsxs('div', { style: { display: 'flex', alignItems: 'center', gap: 10, padding: '12px 28px', background: '#1D3557', color: '#fff' }, children: [
-        jsx.jsx('div', { style: { fontSize: 15, fontWeight: 700, flex: 1 }, children: page.brand ?? page.title }),
-        page.insecure && jsx.jsx('div', { style: { fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 6, background: '#FF3B30' }, children: 'Not Secure' }),
-      ] }),
-      jsx.jsxs('div', { style: { padding: 28 }, children: [
-        jsx.jsx('div', { style: { fontSize: 11, color: '#6E6E73', marginBottom: 6 }, children: page.url }),
-        jsx.jsx('div', { style: { fontSize: 22, fontWeight: 600, marginBottom: 12 }, children: page.heading ?? page.title }),
-        ...page.body.split(/\n{2,}/).map((text, index) => jsx.jsx('p', { style: { fontSize: 14, lineHeight: 1.5, margin: '0 0 12px', whiteSpace: 'pre-wrap' }, children: text }, index)),
-        page.sections && part('sections'),
-        jsx.jsx('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }, children: page.choices.map(button) }),
-      ] }),
-    ] })] });
+  }
+  const el = (tag, style = {}, attrs = {}, ...kids) => {
+    const node = document.createElement(tag);
+    Object.assign(node.style, style);
+    for (const [key, value] of Object.entries(attrs)) {
+      if (key === 'onClick') node.addEventListener('click', value);
+      else if (value !== undefined && value !== null && value !== false) node.setAttribute(key, value);
+    }
+    for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    return node;
   };
+  function drawScenePage(host) {
+    const url = host.dataset.sceneUrl ?? '';
+    // A page behind a sign-in shows its sign-in page until the trainee signs in there (world-model shownPage).
+    const pageId = world ? WM.shownPage(world, url.slice(6)) ?? url.slice(6) : url.slice(6);
+    const page = world?.data.web?.pages[pageId];
+    const dark = world?.sys.theme === 'dark';
+    const typed = page ? WM.typedOf(world, pageId) : [];
+    const key = JSON.stringify([pageId, page, dark, typed, proceededPages.has(pageId)]);
+    if (host.dataset.key === key) return;
+    // A redraw that only typed a letter keeps the boxes (and the caret): the shared parts redraw themselves.
+    const sameShape = host.dataset.page === JSON.stringify([pageId, page, dark, proceededPages.has(pageId)]);
+    host.dataset.key = key;
+    const UI = window.OceanProgramUI;
+    const drawPart = (node, name, onProceed) => UI?.renderPagePart(node, name, { page, os: 'macos', dark, pageId, typed, onType: field => emit({ kind: 'page-type', page: pageId, field }) }, onProceed);
+    if (sameShape) {
+      for (const node of host.querySelectorAll('[data-scene-part]')) drawPart(node, node.dataset.scenePart);
+      return;
+    }
+    host.dataset.page = JSON.stringify([pageId, page, dark, proceededPages.has(pageId)]);
+    if (!page) {
+      host.replaceChildren(el('div', { display: 'grid', placeItems: 'center', height: '100%' }, { class: 'surface-window text-label' },
+        el('div', { textAlign: 'center', maxWidth: '420px', padding: '24px' }, {},
+          el('div', { fontSize: '18px', fontWeight: '600', marginBottom: '6px' }, {}, 'Training page'),
+          el('div', { fontSize: '12px' }, { class: 'text-label-2' }, `${url.slice(6)} · this page is part of the exercise and is not a real website.`))));
+      return;
+    }
+    const part = name => { const node = el('div', {}, { 'data-testid': `page-${name}`, 'data-scene-part': name }); drawPart(node, name); return node; };
+    const button = choice => el('button', choice.style === 'secondary'
+      ? { padding: '8px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: '600', background: '#fff', color: '#0A64D8', boxShadow: 'inset 0 0 0 1px #0A64D8', border: '0', cursor: 'pointer' }
+      : { padding: '8px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: '600', background: '#0A64D8', color: '#fff', border: '0', cursor: 'pointer' },
+      { 'data-ocean-key': `choice:${choice.choiceId}`, 'data-ocean-label': `The “${choice.label}” button`, onClick: () => emit({ kind: 'scene-choice', choiceId: choice.choiceId }) }, choice.label);
+    // The browser's warning covers the page until the trainee chooses to visit it (a per-view choice).
+    let warning = null;
+    if (page.warning && !proceededPages.has(pageId)) {
+      warning = el('div', { position: 'absolute', inset: '0', overflow: 'auto', zIndex: '2', background: dark ? '#1E1E1E' : '#fff', color: dark ? '#F5F5F7' : '#1D1D1F' }, { 'data-testid': 'page-warning', 'data-warning-page': pageId });
+      UI?.renderPagePart(warning, 'warning', { page, os: 'macos', dark }, () => { proceededPages.add(pageId); refreshScenePages(); });
+    }
+    host.replaceChildren(el('div', { width: '100%', height: '100%', overflow: 'auto', background: '#F5F6F8', color: '#1D1D1F', position: 'relative' }, {},
+      warning,
+      el('div', { maxWidth: '540px', margin: '40px auto', background: '#fff', borderRadius: '14px', boxShadow: '0 6px 24px rgba(0,0,0,0.08)', overflow: 'hidden' }, {},
+        (page.toolbars || page.issuer) && part('top'),
+        el('div', { display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 28px', background: '#1D3557', color: '#fff' }, {},
+          el('div', { fontSize: '15px', fontWeight: '700', flex: '1' }, {}, page.brand ?? page.title),
+          page.insecure && el('div', { fontSize: '11px', fontWeight: '600', padding: '2px 8px', borderRadius: '6px', background: '#FF3B30' }, {}, 'Not Secure')),
+        el('div', { padding: '28px' }, { 'data-ocean-key': `page:${pageId}`, 'data-ocean-label': `The page ${page.url}` },
+          el('div', { fontSize: '11px', color: '#6E6E73', marginBottom: '6px' }, {}, page.url),
+          el('div', { fontSize: '22px', fontWeight: '600', marginBottom: '12px' }, {}, page.heading ?? page.title),
+          ...page.body.split(/\n{2,}/).filter(Boolean).map(text => el('p', { fontSize: '14px', lineHeight: '1.5', margin: '0 0 12px', whiteSpace: 'pre-wrap' }, {}, text)),
+          page.fields && part('form'),
+          page.sections && part('sections'),
+          el('div', { display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px' }, {}, page.choices.map(button))))));
+  }
 
   // ---- transport ----
   window.addEventListener('message', event => {
@@ -1573,6 +1637,73 @@
     adapter.ready.then(() => port.postMessage({ type: 'ready', version: 3, shell: 'macos', apps: [...WM.CANONICAL_APPS] }));
   });
   window.addEventListener('pagehide', () => port?.close(), { once: true });
+  // ---- the quest overlay (program-ui.js mountOverlay): where an ocean key is on this Mac's screen ----
+  // The bundle's own DOM has no world ids, so most keys are found here: the dock by app, a desktop or Finder icon by its
+  // node, a Mail row by its subject, a notification by its title.
+  let overlay = null;
+  const nativeOf = app => NATIVE[app];
+  function questOverlay() {
+    if (overlay || !window.OceanProgramUI?.mountOverlay) return overlay;
+    const UI = window.OceanProgramUI;
+    overlay = UI.mountOverlay(document, {
+      emit,
+      locate: key => {
+        const at = key.indexOf(':');
+        const kind = at < 0 ? key : key.slice(0, at);
+        const ref = at < 0 ? '' : key.slice(at + 1);
+        if (kind === 'app') return document.querySelector(`[data-dock-app="${nativeOf(ref)}"]`);
+        if (kind === 'file') {
+          const node = world?.fs.nodes[ref];
+          const icon = document.querySelector(`img[data-file-icon="${ref}"]`);
+          const tile = icon?.closest('button, [role=button], [draggable=true]') ?? icon?.parentElement ?? null;
+          const listed = document.querySelectorAll(`[data-item="${ref}"], button[data-fdt="folder:${ref}"]`);
+          // A Mail attachment chip (bundle-hook __oceanMailExtras) names the file in full.
+          const pane = document.querySelector('[data-native-app="mail"]');
+          const chip = node && pane ? [...pane.querySelectorAll('button')].find(el => el.textContent.trim() === node.name) : null;
+          if (chip) chip.setAttribute('data-ocean-label', `The attachment “${node.name}”`);
+          return [tile, ...listed, chip].filter(Boolean);
+        }
+        if (kind === 'mail') {
+          const message = world?.data.mail.messages.find(item => item.id === ref);
+          const pane = document.querySelector('[data-native-app="mail"]');
+          if (!message || !pane) return null;
+          const row = [...pane.querySelectorAll('.group')].find(el => el.textContent.includes(message.subject));
+          if (row) row.setAttribute('data-ocean-label', `The email “${message.subject}”`);
+          return row ?? null;
+        }
+        if (kind === 'link') {
+          const pane = document.querySelector('[data-native-app="mail"]');
+          const label = window.__oceanMailExtrasFor?.(ref)?.linkLabel;
+          return label && pane ? [...pane.querySelectorAll('button')].find(el => el.textContent.trim() === label) ?? null : null;
+        }
+        if (kind === 'notification') {
+          const item = world?.notifications.banners.find(entry => entry.id === ref);
+          if (!item) return null;
+          // A banner top right, or its card in Notification Center (an older banner a newer one replaced is still there).
+          const hit = [...document.querySelectorAll('div')].filter(el => el.children.length < 8 && el.textContent.includes(item.title) && el.getBoundingClientRect().left > window.innerWidth / 2);
+          return hit.sort((a, b) => a.getBoundingClientRect().width * a.getBoundingClientRect().height - b.getBoundingClientRect().width * b.getBoundingClientRect().height).find(el => el.getBoundingClientRect().height > 40) ?? null;
+        }
+        // Login Items rows (bundle-hook OceanLoginItems) by the item's name.
+        if (kind === 'startup') {
+          const list = document.querySelector('[data-testid="login-items"]');
+          const label = list && [...list.querySelectorAll('span')].find(el => el.children.length === 0 && el.textContent.trim() === ref);
+          return label?.closest('div.w-full') ?? label?.parentElement?.parentElement ?? null;
+        }
+        // A Safari favourites-bar item, by the page's title.
+        if (kind === 'fav') {
+          const title = world?.data.web?.pages?.[ref]?.title;
+          const pane = document.querySelector('[data-native-app="safari"]');
+          return title && pane ? [...pane.querySelectorAll('button, a, [role=button]')].find(el => el.textContent.trim() === title) ?? null : null;
+        }
+        if (kind === 'process') return [...document.querySelectorAll('[data-native-app="activitymonitor"] tr, [data-native-app="activitymonitor"] [role=row]')].find(el => el.textContent.includes(ref)) ?? null;
+        if (kind === 'view') return [...document.querySelectorAll('[data-ocean-view]')].find(el => el.dataset.oceanView === ref) ?? null;
+        if (kind === 'net') return document.querySelector('.glass-menubar [aria-label*="Wi" i]') ?? null;
+        return null;
+      },
+    });
+    return overlay;
+  }
+
   // ---- dialogs (world.dialogs): Gatekeeper, the auth sheet, XProtect, Get Info and the rest, drawn by OceanProgramUI ----
   // Like the Windows shell, nothing here keeps state the world does not have: the layer is redrawn from world.dialogs.
   let dialogLayer = null;

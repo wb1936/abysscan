@@ -34,7 +34,7 @@ All data stays fictional (`.example` / `.invalid` addresses). With the defaults 
 | Route | Response |
 |---|---|
 | `GET /api/desktop/world?profile=<slug>` | 200 World v3 (`SCENE-AUTHORING.md` §4–5). 400 bad slug, 500 invalid local overlay, 502 upstream failure. |
-| `GET /api/desktop/events?run=<id>` | `text/event-stream`. Each message is `id: <boot>-<seq>` plus `data: {"type":"patch","patch":{…}}` or `data: {"type":"replace","world":{…}}`. `retry: 2000`; a `: ping` comment every 15 s. Replays the events after `Last-Event-ID` (or `?last=<id>`) from the last 32 of the run (1 MB at most). 403 for a foreign `Origin`, 503 when the run has 8 subscribers. |
+| `GET /api/desktop/events?run=<id>` | `text/event-stream`. Each message is `id: <boot>-<seq>` plus `data: {"type":"patch","patch":{…}}` or `data: {"type":"replace","world":{…}}`. `retry: 2000`; a `: ping` comment every 15 s. Replays the events after `Last-Event-ID` (or `?last=<id>`) from the last 32 of the run (1 MB at most). A job's evidence replay (a 40-character replay id, or `mock-<fixture>` locally) is a finished recording: a first connection gets all of its kept events. 403 for a foreign `Origin`, 503 when the run has 8 subscribers. |
 | `POST /api/desktop/events?run=<id>` | Body: exactly `{type:'patch', patch}` or `{type:'replace', world}`, `application/json`, at most 320 KB. 202 `{ok: true, id, delivered}` (`delivered` = open subscribers). 400 bad run or JSON, 401/403 not allowed, 413 too large, 415 wrong content type, 422 invalid event. |
 | `POST /api/desktop/sandbox/run?run=<id>` | Body: exactly `{scenarioId}`, `application/json`. Starts one sandbox run for that run id and answers at once: 202 `{ok, runId, scenarioId, attackKind, mode}`. The run streams its events to `/api/desktop/events?run=<id>` as `world.sandbox` patches. Loopback peer and local origin only (403 otherwise). 400 bad run, body or `scenarioId`; 404 unknown scenario; 409 `SANDBOX_BUSY` while that run id has an active sandbox; 429 `SANDBOX_LIMIT` at 4 active runs; 503 when `DESKTOP_SANDBOX_MODE=vultr` and the gates are not satisfied, or in hackathon controller mode. |
 | `GET /api/health` | `{ok: true, buildId}` |
@@ -107,7 +107,7 @@ DESKTOP_WORLD_URL=https://controller.vultr.example DESKTOP_WORLD_ALLOW_HOSTS=con
 
 ### Detonation replay
 
-`backend/detonation/replay.mjs` is a controller of this stream (SPEC §9.1). `evidenceToPatches(evidence, {path, label})` returns the patches for one job: a first patch with the seeded user (Dana) and files, then one patch per evidence item that changes the desktop, merged down to at most 30 so the hub's 32-event history keeps the whole replay. `publish(jobId, patches, {hub | baseUrl, token})` posts them in order to `run=<jobId>`. `/desktop.html?job=<jobId>` follows that run (and uses the neutral `data/desktop-profiles/detonation-replay.json` profile when `profile` is missing). New world fields: `fs.nodes[].encrypted`, `data.startup`, `data.screenshots`, `data.web.homepage` ([`SYNC-AUDIT.md`](SYNC-AUDIT.md) §4). The replay owns `data.processes`, `data.startup`, `data.screenshots` and the notification lists for its run, so it sends them whole (see Limits).
+`backend/detonation/replay.mjs` is a controller of this stream (SPEC §9.1). `evidenceToPatches(evidence, {path, label})` returns the patches for one job: a first patch with the seeded user (Dana) and files, then one patch per evidence item that changes the desktop, merged down to at most 30 so the hub's 32-event history keeps the whole replay. `publish(jobId, patches, {hub | baseUrl, token})` posts them in order to `run=<jobId>`. `/desktop.html?job=<jobId>` follows that run, from its first event however late the page opens (and uses the neutral `data/desktop-profiles/detonation-replay.json` profile when `profile` is missing). New world fields: `fs.nodes[].encrypted`, `data.startup`, `data.screenshots`, `data.web.homepage` ([`SYNC-AUDIT.md`](SYNC-AUDIT.md) §4). The replay owns `data.processes`, `data.startup`, `data.screenshots` and the notification lists for its run, so it sends them whole (see Limits).
 
 ## 4. Tests and evidence
 
@@ -129,3 +129,32 @@ node tools/e2e/desktops-e2e.mjs replay              # invoice.py replay in both 
 - The event history is in memory: a server restart forgets it, and a parent that missed events across a restart keeps its world as it was.
 - `GET /api/desktop/events` has no token. It sends only what POSTs published, and it is limited to the local (or `APP_PUBLIC_ORIGIN`) origin.
 - No Vultr controller has been connected; the upstream path is tested against a loopback controller only.
+
+## Quest generation (Vultr Serverless Inference)
+
+An uploaded fish keeps no link to its file, so its scene is written for its **kind**: creature behaviour × file type
+(`fish-f-keylog-exe`). `backend/detonation/quest-writer.mjs` asks the inference code model for a quest
+([QUESTS.md](QUESTS.md)) for that kind, compiles it and checks it like a hand-written one (`check-quest`), and sends any
+problems back to the model for up to three attempts. Generated quests have a stricter gate: 6–12 steps, under 16,000
+characters, at least four hard flags and one soft flag, plus the normal scene checks. Only a passing cache suppresses a
+new job; a stale or invalid cached scene is replaced after a new one passes. A passing quest is cached in
+`<data dir>/generated-quests/<kind>.scene` when `DETONATION_DATA_DIR` (or the default `/var/lib/detonation-ocean`) exists;
+otherwise the local checkout uses `data/generated-quests/<kind>.scene`. Set `GENERATED_QUEST_DIR` to override it. The Vultr
+service runs from a root-owned `/opt` checkout, so its cache must stay in the writable data directory. Until a quest exists,
+the guide plays the scene `upload-scenes.mjs` writes, so nothing waits on the model.
+
+- The brief is QUESTS.md, FISH-SCENES.md, `zeus.scene` as the reference, and the fallback scene as the facts to keep.
+  See it with `node tools/generate-quests.mjs --prompt keylog-exe` (no call).
+- Nothing from an upload reaches the model: only the behaviour id and the file type.
+- Server: with `QUEST_WRITER_ENABLED=true` and inference configured (`DETONATION_INFERENCE_ENABLED=true`,
+  `VULTR_INFERENCE_API_KEY`, `VULTR_INFERENCE_CODE_MODEL`), the first guide request for a kind with no quest starts one
+  background job for it. `deploy/vm/env.example` enables this for new kinds; the master inference switch is still off by
+  default. The VM setup preserves an existing `/etc/detonation-ocean/env`, so set the flag there when enabling it on an existing
+  deployment. The server's quest, detonation and threat callers share one inference client and cap. The CLI appends to the same
+  persistent ledger, but a separately running CLI client keeps its own in-memory count; avoid running it concurrently with the
+  service if `DAILY_INFERENCE_CALL_CAP` must bound combined calls.
+  Filesystem/cache failures are logged and leave the fallback guide available; they do not fail the desktop request.
+- Batch: `node tools/generate-quests.mjs keylog-exe encrypt-docm`, or `--all --types exe,docm,pdf,zip,js`; `--force` rewrites.
+  The script uses the same persistent daily call ledger as the server when the data directory exists, and prints the resolved cache path.
+- Review that path with `node tools/check-quest.mjs <quest-dir>/keylog-exe.scene`, then play it at
+  `/desktop.html?job=fish-f-keylog-exe&os=windows`. Delete the cached file to fall back.

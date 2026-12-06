@@ -5,7 +5,7 @@
   'use strict';
   const S = (globalThis.OceanScenarioData ||= {});
 
-  const CONTAINMENT = 'In the Vultr-backed version the sandbox revokes the access and is torn down here. This local training desktop only describes that step; no Vultr sandbox ran.';
+  const CONTAINMENT = 'In a live-sandbox version the sandbox revokes the access and is torn down here. This local training desktop only describes that step; no sandbox ran.';
 
   S['bec'] = {
     depth: 'abyss', family: 'deception', year: 2024, date: '2024-09-12T13:40:00Z',

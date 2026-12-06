@@ -1,0 +1,81 @@
+{
+  "model": "gemini-3-pro-image",
+  "outputs": [
+    {
+      "pose": "reach",
+      "attempt": 1,
+      "file": "reach-attempt-1.jpg",
+      "prompt": "Edit this pixel-art game sprite. Keep it the SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle seen from above with two small dark eyes near its base, and the same body size. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Change ONLY the pose, as described: The two arms on its LEFT side stretch far out to the left, almost straight, with their tips curled as if about to grab something. The other six arms stay relaxed as in the original. One octopus only, centred with a generous empty margin. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square image.",
+      "model": "gemini-3-pro-image",
+      "reference": "reference-on-magenta.png",
+      "reference_sha256": "42b36cd46b3b2a06a0527f92a3971a2482e90f9ec28cc6eb8100b56abf3475d6",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "9170a8e9eed86f48493dc558718703347a161833fa7f1284d9ae4c37b8c00d99",
+      "date": "2026-10-15",
+      "usage": {
+        "promptTokenCount": 444,
+        "candidatesTokenCount": 1294,
+        "totalTokenCount": 1925,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 186
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 258
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1120
+          }
+        ],
+        "thoughtsTokenCount": 187,
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "pose": "swim",
+      "attempt": 1,
+      "file": "swim-attempt-1.jpg",
+      "prompt": "Edit this pixel-art game sprite. Keep it the SAME octopus character: identical retro pixel-art style, identical chunky pixel size, identical teal-green colours and darker teal shading, the same cream and gold sucker dots along the arms, the same dark outline, the same rounded mantle seen from above with two small dark eyes near its base, and the same body size. It must have exactly EIGHT arms, all attached to the body, each with a curled tip. Change ONLY the pose, as described: It jet-swims to the LEFT: the mantle leads on the left side, and all eight arms trail together behind it to the right, close together and gently wavy. One octopus only, centred with a generous empty margin. Keep the background a single solid flat magenta (#FF00FF) everywhere, with no gradient, shadow, scenery, bubbles, text or border. Square image.",
+      "model": "gemini-3-pro-image",
+      "reference": "reference-on-magenta.png",
+      "reference_sha256": "42b36cd46b3b2a06a0527f92a3971a2482e90f9ec28cc6eb8100b56abf3475d6",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "d438ddcb5500f1178057d3782b18ac4f4f64d1c0751069ed9e22bd5cdc790bb3",
+      "date": "2026-10-15",
+      "usage": {
+        "promptTokenCount": 440,
+        "candidatesTokenCount": 1269,
+        "totalTokenCount": 1869,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 182
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 258
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1120
+          }
+        ],
+        "thoughtsTokenCount": 160,
+        "serviceTier": "standard"
+      }
+    }
+  ]
+}

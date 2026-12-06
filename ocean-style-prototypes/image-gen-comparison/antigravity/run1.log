@@ -1,0 +1,9 @@
+Image generation failed with the built-in tool, stopped without retry, and recorded the error.
+
+### Error Encountered
+```
+Encountered error in step execution: no image data returned by the model
+```
+
+### Saved Files
+- [error.txt](file:///C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/image-gen-comparison/antigravity/error.txt)

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { evaluate } from '../backend/detonation/findings.mjs';
 import { TRACE_CAP_BYTES, parseTraceDir, parseTraceLines } from '../backend/detonation/trace.mjs';
 
 // Real lines: docs/evidence/gvisor-wsl/trace-samples.txt, and tests/fixtures/detonation/trace/probe-real.txt (a harmless probe
@@ -16,6 +17,7 @@ const parse = lines => parseTraceLines(lines, { now: NOW });
 const kinds = items => items.map(item => item.kind);
 const ofKind = (items, kind) => items.filter(item => item.kind === kind);
 const line = (clock, pid, comm, phase, call, tail = '') => `I1008 ${clock}       1 strace.go:607] [${String(pid).padStart(4)}:${String(pid).padStart(4)}] ${comm} ${phase} ${call}${tail}`;
+const lineThread = (clock, pid, tid, comm, phase, call, tail = '') => `I1008 ${clock}       1 strace.go:607] [${String(pid).padStart(4)}:${String(tid).padStart(4)}] ${comm} ${phase} ${call}${tail}`;
 const ok = ' = 3 (0x3) (45.549µs)';
 
 test('real sample lines become EVIDENCE.md trace items, with the runner start line itself left out', async () => {
@@ -89,6 +91,30 @@ test('openat: successful reads under the sandbox user paths and every successful
   ]);
 });
 
+test('a relative path resolves against the working directory: a sample that writes "WIFIADAPT" still leaves evidence', async () => {
+  // gVisor prints the directory an AT_FDCWD open resolves in; a real i386 botnet writes its drop by relative name.
+  const relative = line('00:01:08.000000', 1, 'qemu-i386-static', 'X', 'openat(AT_FDCWD /home/dana, 0x7 WIFIADAPT, O_WRONLY|O_CREAT|O_TRUNC, 0o666)', ok);
+  const bare = line('00:01:08.100000', 1, 'qemu-i386-static', 'X', 'openat(AT_FDCWD, 0x7 WIFIADAPT2, O_WRONLY|O_CREAT, 0o666)', ok);
+  const { items } = await parse([START, relative, bare]);
+  assert.deepEqual(items.map(item => [item.kind, item.path]), [['file-write', '/home/dana/WIFIADAPT'], ['file-write', '/home/dana/WIFIADAPT2']]);
+});
+
+test('O_PATH opens are metadata-only, while a later ordinary credential read still counts', async () => {
+  const path = '/home/dana/.aws/credentials';
+  const metadataOpen = line('00:01:08.000000', 1, 'python3', 'X', `openat(AT_FDCWD /home/dana, 0x7 ${path}, O_PATH|O_CLOEXEC, 0o0)`, ok);
+  const metadataWrite = line('00:01:08.050000', 1, 'python3', 'X', 'openat(AT_FDCWD /home/dana, 0x7 /home/dana/Documents/metadata-only, O_WRONLY|O_PATH|O_CREAT, 0o0)', ok);
+  const metadata = await parse([START, metadataOpen, metadataWrite]);
+  assert.deepEqual(metadata.items, []);
+  const metadataVerdict = evaluate({ evidence: metadata.items.map((item, index) => ({ ...item, id: `ev-${index + 1}` })), path: 'run', canaryTokens: [] });
+  assert.ok(!metadataVerdict.findings.some(finding => finding.id === 'steal-credentials'));
+
+  const contentRead = line('00:01:08.100000', 1, 'python3', 'X', `openat(AT_FDCWD /home/dana, 0x7 ${path}, O_RDONLY|O_CLOEXEC, 0o0)`, ok);
+  const readable = await parse([START, metadataOpen, metadataWrite, contentRead]);
+  assert.deepEqual(readable.items.map(item => [item.kind, item.path]), [['file-read', path]]);
+  const readVerdict = evaluate({ evidence: readable.items.map((item, index) => ({ ...item, id: `ev-${index + 1}` })), path: 'run', canaryTokens: [] });
+  assert.ok(readVerdict.findings.some(finding => finding.id === 'steal-credentials'));
+});
+
 test('unlink, unlinkat and rmdir are kept as attempts (a read-only root refuses them) except when the path does not exist', async () => {
   const eacces = ' = -1 errno=13 (permission denied) (44.496µs)';
   const { items } = await parse([
@@ -127,6 +153,118 @@ test('sendto has no bytes in the trace: the preview comes from the read or write
     ['203.0.113.7', 443, '[default]\naws_access_key_id = AKIA1234567890FAKE00'], ['203.0.113.7', 443, ''], ['203.0.113.7', 443, ''],
   ]);
   assert.deepEqual(ofKind(items, 'connect').map(item => [item.host, item.port, item.payloadPreview]), [['203.0.113.7', 443, '']]);
+});
+
+test('read/write buffer previews never cross PID boundaries, across both send lookup paths', async () => {
+  const canary = 'TOKENXYZ12-AAAAAAAAAAAAAAAAAAAA';
+  const length = Buffer.byteLength(canary);
+  const read = (pid, pointer, clock) => line(clock, pid, 'python3', 'X', `read(0x5 /tmp/source, ${pointer} "${canary}", 0x1000)`, ` = ${length} (0x${length.toString(16)}) (5µs)`);
+  const write = (pid, pointer, clock) => line(clock, pid, 'python3', 'E', `write(0x5 /tmp/source, ${pointer} "${canary}", 0x${length.toString(16)})`);
+  const sendto = (pid, pointer, clock) => line(clock, pid, 'python3', 'E', `sendto(0x3 socket:[1], ${pointer}, 0x${length.toString(16)}, 0x0, null, 0x0)`);
+  const sendmsg = (pid, pointer, clock) => line(clock, pid, 'python3', 'E', `sendmsg(0x3 socket:[1], 0x7 {msg_iov=[{base=${pointer}, len=${length}}], msg_iovlen=1}, 0x0)`);
+  const connect = line('00:01:08.000000', 20, 'python3', 'E', 'connect(0x3 socket:[1], 0x7ee8 {Family: AF_INET, Addr: 203.0.113.7, Port: 443}, 0x10)');
+  const { items } = await parse([
+    START, connect,
+    read(10, '0xaaa', '00:01:08.010000'), sendto(20, '0xaaa', '00:01:08.020000'),
+    read(10, '0xbbb', '00:01:08.030000'), sendmsg(20, '0xbbb', '00:01:08.040000'),
+    write(10, '0xccc', '00:01:08.050000'), sendto(20, '0xccc', '00:01:08.060000'),
+    write(10, '0xddd', '00:01:08.070000'), sendmsg(20, '0xddd', '00:01:08.080000'),
+  ]);
+  const sent = ofKind(items, 'sendto');
+  assert.deepEqual(sent.map(item => item.payloadPreview), ['', '', '', '']);
+  const verdict = evaluate({ evidence: items.map((item, index) => ({ ...item, id: `ev-${index + 1}` })), path: 'run', canaryTokens: [canary] });
+  assert.ok(!verdict.findings.some(finding => finding.id === 'exfil-attempt'));
+});
+
+test('read/write buffer previews still correlate across threads of the same PID', async () => {
+  const canary = 'TOKENXYZ12-AAAAAAAAAAAAAAAAAAAA';
+  const length = Buffer.byteLength(canary);
+  const read = lineThread('00:01:08.010000', 10, 101, 'python3', 'X', `read(0x5 /tmp/source, 0xaaa "${canary}", 0x1000)`, ` = ${length} (0x${length.toString(16)}) (5µs)`);
+  const sendto = lineThread('00:01:08.020000', 10, 202, 'python3', 'E', `sendto(0x3 socket:[1], 0xaaa, 0x${length.toString(16)}, 0x0, null, 0x0)`);
+  const write = lineThread('00:01:08.030000', 10, 303, 'python3', 'E', `write(0x5 /tmp/source, 0xbbb "${canary}", 0x${length.toString(16)})`);
+  const sendmsg = lineThread('00:01:08.040000', 10, 404, 'python3', 'E', `sendmsg(0x3 socket:[1], 0x7 {msg_iov=[{base=0xbbb, len=${length}}], msg_iovlen=1}, 0x0)`);
+  const connect = lineThread('00:01:08.000000', 10, 100, 'python3', 'E', 'connect(0x3 socket:[1], 0x7ee8 {Family: AF_INET, Addr: 203.0.113.7, Port: 443}, 0x10)');
+  const { items } = await parse([START, connect, read, sendto, write, sendmsg]);
+  assert.deepEqual(ofKind(items, 'sendto').map(item => item.payloadPreview), [canary, canary]);
+});
+
+test('another PID update at a reused address does not overwrite the first PID cache', async () => {
+  const first = 'PID-A-CANARY';
+  const second = 'PID-B-CANARY';
+  assert.equal(first.length, second.length);
+  const length = first.length;
+  const read = (pid, text, clock) => line(clock, pid, 'python3', 'X', `read(0x5 /tmp/source, 0xaaa "${text}", 0x1000)`, ` = ${length} (0x${length.toString(16)}) (5µs)`);
+  const sendto = (pid, clock) => line(clock, pid, 'python3', 'E', `sendto(0x3 socket:[1], 0xaaa, 0x${length.toString(16)}, 0x0, null, 0x0)`);
+  const { items } = await parse([START, read(10, first, '00:01:08.010000'), read(20, second, '00:01:08.020000'), sendto(10, '00:01:08.030000'), sendto(20, '00:01:08.040000')]);
+  assert.deepEqual(ofKind(items, 'sendto').map(item => item.payloadPreview), [first, second]);
+});
+
+test('PID-scoped buffer cache keeps the global 512-entry eviction bound', async () => {
+  const length = 4;
+  const payload = pid => `P${String(pid).padStart(3, '0')}`;
+  const reads = Array.from({ length: 513 }, (_, index) => {
+    const pid = index + 1;
+    const text = payload(pid);
+    return line('00:01:08.100000', pid, 'python3', 'X', `read(0x5 /tmp/source, 0xaaa "${text}", 0x1000)`, ` = ${length} (0x${length.toString(16)}) (5µs)`);
+  });
+  const connect = line('00:01:08.000000', 2, 'python3', 'E', 'connect(0x3 socket:[1], 0x7ee8 {Family: AF_INET, Addr: 203.0.113.7, Port: 443}, 0x10)');
+  const sendto = pid => line('00:01:08.900000', pid, 'python3', 'E', `sendto(0x3 socket:[1], 0xaaa, 0x${length.toString(16)}, 0x0, null, 0x0)`);
+  const { items } = await parse([START, connect, ...reads, sendto(1), sendto(2)]);
+  assert.deepEqual(ofKind(items, 'sendto').map(item => item.payloadPreview), ['', payload(2)]);
+});
+
+test('successful execve invalidates that PID cached previews and prevents stale exfil evidence', async () => {
+  const canary = 'TOKENXYZ12-AAAAAAAAAAAAAAAAAAAA';
+  const length = Buffer.byteLength(canary);
+  const read = line('00:01:08.010000', 10, 'python3', 'X', `read(0x5 /tmp/source, 0xaaa "${canary}", 0x1000)`, ` = ${length} (0x${length.toString(16)}) (5µs)`);
+  const write = line('00:01:08.020000', 10, 'python3', 'E', `write(0x5 /tmp/source, 0xbbb "${canary}", 0x${length.toString(16)})`);
+  const exec = line('00:01:08.030000', 10, 'python3', 'X', 'execve(0x1 /usr/bin/child, 0x2 ["child"], 0x3 [])', ' = 0 (0x0) (1µs)');
+  const connect = line('00:01:08.000000', 10, 'python3', 'E', 'connect(0x3 socket:[1], 0x7ee8 {Family: AF_INET, Addr: 203.0.113.7, Port: 443}, 0x10)');
+  const sendto = line('00:01:08.040000', 10, 'python3', 'E', `sendto(0x3 socket:[1], 0xaaa, 0x${length.toString(16)}, 0x0, null, 0x0)`);
+  const sendmsg = line('00:01:08.050000', 10, 'python3', 'E', `sendmsg(0x3 socket:[1], 0x7 {msg_iov=[{base=0xbbb, len=${length}}], msg_iovlen=1}, 0x0)`);
+  const { items } = await parse([START, connect, read, write, exec, sendto, sendmsg]);
+  const sent = ofKind(items, 'sendto');
+  assert.deepEqual(sent.map(item => item.payloadPreview), ['', '']);
+  const verdict = evaluate({ evidence: items.map((item, index) => ({ ...item, id: `ev-${index + 1}` })), path: 'run', canaryTokens: [canary] });
+  assert.ok(!verdict.findings.some(finding => finding.id === 'exfil-attempt'));
+});
+
+test('fresh read/write observations after execve rebuild same-PID previews', async () => {
+  const stale = 'OLD';
+  const fresh = 'NEW';
+  const read = (text, clock) => line(clock, 10, 'python3', 'X', `read(0x5 /tmp/source, 0xaaa "${text}", 0x1000)`, ' = 3 (0x3) (5µs)');
+  const write = (text, clock) => line(clock, 10, 'python3', 'E', `write(0x5 /tmp/source, 0xbbb "${text}", 0x3)`);
+  const exec = line('00:01:08.030000', 10, 'python3', 'X', 'execve(0x1 /usr/bin/child, 0x2 ["child"], 0x3 [])', ' = 0 (0x0) (1µs)');
+  const sendto = line('00:01:08.060000', 10, 'python3', 'E', 'sendto(0x3 socket:[1], 0xaaa, 0x3, 0x0, null, 0x0)');
+  const sendmsg = line('00:01:08.070000', 10, 'python3', 'E', 'sendmsg(0x3 socket:[1], 0x7 {msg_iov=[{base=0xbbb, len=3}], msg_iovlen=1}, 0x0)');
+  const { items } = await parse([START, read(stale, '00:01:08.010000'), write(stale, '00:01:08.020000'), exec, read(fresh, '00:01:08.040000'), write(fresh, '00:01:08.050000'), sendto, sendmsg]);
+  assert.deepEqual(ofKind(items, 'sendto').map(item => item.payloadPreview), [fresh, fresh]);
+});
+
+test('another PID exec and a failed exec preserve the current PID cache', async () => {
+  const readPayload = 'READ';
+  const writePayload = 'WRIT';
+  const read = line('00:01:08.010000', 10, 'python3', 'X', `read(0x5 /tmp/source, 0xaaa "${readPayload}", 0x1000)`, ' = 4 (0x4) (5µs)');
+  const write = line('00:01:08.020000', 10, 'python3', 'E', `write(0x5 /tmp/source, 0xbbb "${writePayload}", 0x4)`);
+  const otherExec = line('00:01:08.030000', 20, 'python3', 'X', 'execve(0x1 /usr/bin/child, 0x2 ["child"], 0x3 [])', ' = 0 (0x0) (1µs)');
+  const failedExec = line('00:01:08.040000', 10, 'python3', 'X', 'execve(0x1 /usr/bin/missing, 0x2 ["missing"], 0x3 [])', ' = -1 errno=2 (no such file or directory) (1µs)');
+  const sendto = line('00:01:08.050000', 10, 'python3', 'E', 'sendto(0x3 socket:[1], 0xaaa, 0x4, 0x0, null, 0x0)');
+  const sendmsg = line('00:01:08.060000', 10, 'python3', 'E', 'sendmsg(0x3 socket:[1], 0x7 {msg_iov=[{base=0xbbb, len=4}], msg_iovlen=1}, 0x0)');
+  const { items } = await parse([START, read, write, otherExec, failedExec, sendto, sendmsg]);
+  assert.deepEqual(ofKind(items, 'sendto').map(item => item.payloadPreview), [readPayload, writePayload]);
+});
+
+test('sample-start-shaped execve also invalidates cached buffers before its early return', async () => {
+  const canary = 'TOKENXYZ12-AAAAAAAAAAAAAAAAAAAA';
+  const length = Buffer.byteLength(canary);
+  const connect = line('00:01:08.000000', 1, 'python3', 'E', 'connect(0x3 socket:[1], 0x7ee8 {Family: AF_INET, Addr: 203.0.113.7, Port: 443}, 0x10)');
+  const read = line('00:01:08.010000', 1, 'python3', 'X', `read(0x5 /tmp/source, 0xaaa "${canary}", 0x1000)`, ` = ${length} (0x${length.toString(16)}) (5µs)`);
+  const write = line('00:01:08.020000', 1, 'python3', 'E', `write(0x5 /tmp/source, 0xbbb "${canary}", 0x${length.toString(16)})`);
+  const sampleExec = line('00:01:08.030000', 1, 'bash', 'X', 'execve(0x1 /usr/bin/python3, 0x2 ["python3", "/home/dana/Downloads/sample.py"], 0x3 [])', ' = 0 (0x0) (1µs)');
+  const sendto = line('00:01:08.040000', 1, 'python3', 'E', `sendto(0x3 socket:[1], 0xaaa, 0x${length.toString(16)}, 0x0, null, 0x0)`);
+  const sendmsg = line('00:01:08.050000', 1, 'python3', 'E', `sendmsg(0x3 socket:[1], 0x7 {msg_iov=[{base=0xbbb, len=${length}}], msg_iovlen=1}, 0x0)`);
+  const { items } = await parse([START, connect, read, write, sampleExec, sendto, sendmsg]);
+  assert.deepEqual(ofKind(items, 'sendto').map(item => item.payloadPreview), ['', '']);
 });
 
 test('the real probe: canary bytes reach the sendto, sendmsg and socket-write evidence; execve retries and runner lines are dropped', async () => {
@@ -184,10 +322,33 @@ test('a runsc sandbox panic on process creation sets the pids-limit flag even wi
   assert.deepEqual([items, pidsLimit, sandboxCrash], [[], true, true]);
 });
 
-test('each kind is capped so one noisy sample cannot flood the evidence list', async () => {
-  const writes = Array.from({ length: 150 }, (_, i) => line('00:01:08.000000', 1, 'python3', 'X', `openat(AT_FDCWD /home/dana, 0x7 /tmp/f${i}, O_WRONLY|O_CREAT, 0o666)`, ok));
+test('per-kind trace overflow adds incomplete evidence while preserving the cap', async () => {
+  const writes = Array.from({ length: 101 }, (_, i) => line('00:01:08.000000', 1, 'python3', 'X', `openat(AT_FDCWD /home/dana, 0x7 /tmp/f${i}, O_WRONLY|O_CREAT, 0o666)`, ok));
   const { items } = await parse([START, ...writes]);
   assert.equal(ofKind(items, 'file-write').length, 100);
+  assert.deepEqual(items.filter(item => item.reason === 'trace-item-cap').map(item => item.kind), ['emulation-stopped']);
+  const verdict = evaluate({ evidence: items.map((item, index) => ({ ...item, id: `ev-${index + 1}` })), path: 'run' });
+  assert.equal(verdict.complete, false);
+  assert.ok(verdict.signals.includes('incomplete'));
+});
+
+test('duplicate events after a per-kind cap do not trigger overflow evidence', async () => {
+  const writes = Array.from({ length: 100 }, (_, i) => line('00:01:08.000000', 1, 'python3', 'X', `openat(AT_FDCWD /home/dana, 0x7 /tmp/f${i}, O_WRONLY|O_CREAT, 0o666)`, ok));
+  writes.push(line('00:01:08.100000', 1, 'python3', 'X', 'openat(AT_FDCWD /home/dana, 0x7 /tmp/f0, O_WRONLY|O_CREAT, 0o666)', ok));
+  const { items } = await parse([START, ...writes]);
+  assert.equal(ofKind(items, 'file-write').length, 100);
+  assert.equal(items.some(item => item.reason === 'trace-item-cap'), false);
+});
+
+test('overflow across kinds records one marker and continues collecting other evidence', async () => {
+  const writes = Array.from({ length: 101 }, (_, i) => line('00:01:08.000000', 1, 'python3', 'X', `openat(AT_FDCWD /home/dana, 0x7 /tmp/f${i}, O_WRONLY|O_CREAT, 0o666)`, ok));
+  const unlinks = Array.from({ length: 101 }, (_, i) => line('00:01:08.100000', 1, 'python3', 'X', `unlink(0x7 /tmp/u${i})`, ' = 0 (0x0) (1µs)'));
+  const connect = line('00:01:08.200000', 1, 'python3', 'E', 'connect(0x3 socket:[1], 0x7ee8 {Family: AF_INET, Addr: 203.0.113.7, Port: 443}, 0x10)');
+  const { items } = await parse([START, ...writes, ...unlinks, connect]);
+  assert.equal(ofKind(items, 'file-write').length, 100);
+  assert.equal(ofKind(items, 'unlink').length, 100);
+  assert.equal(items.filter(item => item.reason === 'trace-item-cap').length, 1);
+  assert.equal(ofKind(items, 'connect').length, 1);
 });
 
 function logDir(content, name = 'runsc.log.20261008-005953.634183.boot.txt') {

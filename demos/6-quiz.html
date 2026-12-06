@@ -145,7 +145,7 @@ function renderCard(focusHeading){
   const a = deck[idx];
   const bar = el("div",{cls:"bar"},
     el("span",{}, "Card ", el("strong",{text:String(idx+1)}), " of "+deck.length),
-    el("span",{}, "Score ", el("strong",{text:String(score)}), " / "+answers.length));
+    el("span",{cls:"quiz-score"}, "Score ", el("strong",{text:String(score)}), " / "+answers.length));
   const h = el("h2",{id:"card-title",tabindex:"-1",text:a.name});
   const card = el("article",{cls:"card","aria-labelledby":"card-title",style:"--vh:"+vecVar(a.vector)},
     h,
@@ -177,8 +177,9 @@ function answer(guess, choices, reveal){
     if (s === guess) b.classList.add("picked");
     if (s === a.sev) b.classList.add("truth");
   });
-  app.querySelector(".bar strong:last-child").textContent = String(score);
-  app.querySelector(".bar span:last-child").lastChild.textContent = " / "+answers.length;
+  const tally = app.querySelector(".quiz-score");
+  tally.querySelector("strong").textContent = String(score);
+  tally.lastChild.textContent = " / "+answers.length;
   const last = idx === deck.length-1;
   const next = el("button",{type:"button",cls:"btn primary",text:last?"See your results":"Next card",
     onclick:()=>{ idx++; last ? renderEnd() : renderCard(true); }});

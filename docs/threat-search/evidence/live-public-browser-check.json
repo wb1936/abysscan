@@ -1,0 +1,10 @@
+{
+  "attemptedAtApproximate": "2026-11-09T14:13Z",
+  "method": "Playwright Chromium browser navigation",
+  "url": "https://demo.abysscan.com/api/health",
+  "result": "TimeoutError after 20 seconds while waiting for navigation to load",
+  "httpStatus": null,
+  "responseBody": null,
+  "lastSuccessfulReceipt": "live-public-check.json (2026-11-09T13:53:02.586Z)",
+  "applicationChangesAfterLastSuccess": false
+}

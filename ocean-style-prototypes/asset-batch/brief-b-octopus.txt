@@ -1,0 +1,24 @@
+TASK: generate animation key poses of ONE existing pixel-art character with your built-in image generation tool, one call per target, attaching the reference images to each call. Use your own image generation only: no API keys, purchases, other providers, web images, and never draw or edit art with code.
+
+FOLDER: C:/SyncedProjects/Websites/Vultr-Phishing-Sandbox/ocean-style-prototypes/asset-batch
+Reference images are in refs/. Save each output unchanged as <OUT>/<name>.png, where <OUT> is given by the caller. Never overwrite: if a file exists, use <name>-attempt-N.png. Write nothing outside <OUT>. Do not retry or edit outputs. If generation is unavailable or quota runs out, stop and write the exact error and the remaining targets to <OUT>/error.txt.
+
+ATTACH TO EVERY CALL: refs/octopus-reference-on-magenta.png (the character at rest: match it EXACTLY) and refs/octopus-reach-mid-attempt-1.png (an accepted pose, showing how a pose changes only some arms).
+
+THE CHARACTER: the same top-down teal pixel-art octopus as the reference: identical chunky pixel size, teal-green colours with darker teal shading, cream and gold sucker dots along the arms, dark outline, rounded mantle. EXACTLY EIGHT arms, all attached at the mantle. CRITICAL FOR ANIMATION: the mantle (head) stays at EXACTLY the same position, size and angle as in the reference; only the arms named in the target move, every other arm stays exactly as in the reference. Background: one solid flat magenta (#FF00FF) everywhere, no gradient, shadow, scenery, bubbles, text or border. Square image, framed exactly like the reference.
+
+"LEFT" means the left side of the image. Every target moves ONE arm only, the arm on that side nearest the direction.
+REACH (one arm stretches toward something; "mid" = about half way, tip starting to uncurl; "far" = fully stretched, about twice its rest length, tip curled into a small grabbing hook):
+1 reach1-left-mid    2 reach1-left-far: the middle arm on the LEFT side reaches straight LEFT.
+3 reach1-upleft-mid  4 reach1-upleft-far: the upper-left arm reaches diagonally UP and LEFT.
+5 reach1-up-mid      6 reach1-up-far: the top arm reaches straight UP.
+7 reach1-downleft-mid 8 reach1-downleft-far: the lower-left arm reaches diagonally DOWN and LEFT.
+9 reach1-down-mid    10 reach1-down-far: the bottom arm reaches straight DOWN.
+ACTIONS (also attach the extra reference named):
+11 carry1 [+ refs/octopus-carry-attempt-1.png]: ONE arm on the left side curls around a small paper document (white page, grey text lines, a yellow band), holding it close to the body at the left. Seven arms as in the reference.
+12 dip1-mid: ONE arm at the bottom centre extends half way straight DOWN, tip still curled. Seven arms as in the reference.
+13 dip1-far: the same ONE bottom-centre arm extends very far straight DOWN, about three times its rest length, tip curled into a small hook as if holding something. Seven arms as in the reference.
+14 type1 [+ refs/octopus-type-attempt-1.png]: ONE arm on the left side bent forward with its tip pressed down flat, as if tapping a key. Seven arms as in the reference.
+15 guide1: ONE arm on the lower-left side sweeps out and curves down and around, as if gently pushing something below it downward. Seven arms as in the reference.
+
+FINISH by listing each saved file (target, filename) and any error, quoted exactly.

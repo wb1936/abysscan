@@ -1,0 +1,81 @@
+{
+  "budget": 0.19,
+  "style": "rd_plus__retro",
+  "outputs": [
+    {
+      "file": "images/compare-barreleye-01.png",
+      "job_id": "compare-barreleye",
+      "group": "comparison",
+      "title": "Comparison: barreleye",
+      "subject": "barreleye",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 11669,
+      "sha256": "f1524919c3cbf03af12a4395a6efa51dd94d6804b263e57905a7936f35bc7f56",
+      "prompt": "a RetroDiffusion-style 16-bit pixel-art game sprite. Match the style reference exactly (style only, not anatomy): crisp square pixel clusters, stepped contours, flat 2-3 step shading, a dark 1-pixel outline, a restrained deep-sea palette (dark teal, navy, violet, cream) of about 16-24 colours, a faint glow on light organs. One whole creature, side view, FACING LEFT, centred with a generous empty margin, on a fully transparent background (if transparency is impossible, one flat solid #FF00FF magenta background). No scenery, text, border, bubbles or detached parts. Square image. a small deep-sea barreleye fish with a transparent dome-shaped head showing two glowing green tubular eyes looking upward inside it, a tiny mouth, a dark compact body and large fan-like pectoral fins. Midnight zone, eerie and delicate.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/compare-tripod-fish-01.png",
+      "job_id": "compare-tripod-fish",
+      "group": "comparison",
+      "title": "Comparison: tripod-fish",
+      "subject": "tripod-fish",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 8791,
+      "sha256": "bbfbd9a350469a9189eb1e796ccaf19ef228362f6a6efbb0ece924c68319bac3",
+      "prompt": "a RetroDiffusion-style 16-bit pixel-art game sprite. Match the style reference exactly (style only, not anatomy): crisp square pixel clusters, stepped contours, flat 2-3 step shading, a dark 1-pixel outline, a restrained deep-sea palette (dark teal, navy, violet, cream) of about 16-24 colours, a faint glow on light organs. One whole creature, side view, FACING LEFT, centred with a generous empty margin, on a fully transparent background (if transparency is impossible, one flat solid #FF00FF magenta background). No scenery, text, border, bubbles or detached parts. Square image. a deep-sea tripod fish standing on the seafloor on three extremely long thin stilt-like fin rays (two pelvic, one tail), a slim pale body, long feelers held forward like antennae. Abyss zone, patient and alien.",
+      "seed": 416,
+      "model": "rd_plus"
+    },
+    {
+      "file": "images/compare-leviathan-01.png",
+      "job_id": "compare-leviathan",
+      "group": "comparison",
+      "title": "Comparison: leviathan",
+      "subject": "leviathan",
+      "type": "RD Plus text-to-image",
+      "style": "rd_plus__retro",
+      "variation": 1,
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 15812,
+      "sha256": "400e7324362d7546a18edb8ba3611c181546121e68fd4ac88f057ccaf5e53240",
+      "prompt": "a RetroDiffusion-style 16-bit pixel-art game sprite. Match the style reference exactly (style only, not anatomy): crisp square pixel clusters, stepped contours, flat 2-3 step shading, a dark 1-pixel outline, a restrained deep-sea palette (dark teal, navy, violet, cream) of about 16-24 colours, a faint glow on light organs. One whole creature, side view, FACING LEFT, centred with a generous empty margin, on a fully transparent background (if transparency is impossible, one flat solid #FF00FF magenta background). No scenery, text, border, bubbles or detached parts. Square image. a colossal ancient sea serpent leviathan: armoured overlapping plates, a long coiled body, a huge jaw full of needle teeth, small burning red eyes, ridged dorsal spines. Trench zone, menacing and enormous, drawn to fill the frame.",
+      "seed": 416,
+      "model": "rd_plus"
+    }
+  ],
+  "failures": [],
+  "reserved_cost": 0.18,
+  "actual_success_cost": 0.18
+}

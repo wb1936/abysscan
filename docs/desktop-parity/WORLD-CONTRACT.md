@@ -58,7 +58,7 @@ Only `set-phase`, `set-sys`, `notify-dismiss` and `notify-clear` are accepted ou
 
 | Kind | Exact fields | Effect and refusals |
 |---|---|---|
-| `open-app` | `app`, `payload?`: one of `{folderId}`, `{fileId}`, `{messageId}`, `{url: 'scene:<id>'}` | Opens window `w-<app>-<n>` (default rect, cascaded) and focuses it. Single-instance apps focus their window instead; `files`, `texteditor`, `stickies` open one window per payload. `not-installed`, `no-such-folder`, `no-such-file`, `no-such-message`, `too-many-windows` (24) |
+| `open-app` | `app`, `payload?`: one of `{folderId}`, `{fileId}`, `{messageId}`, `{url: 'scene:<id>'}`, or for `settings` only `{pane: 'startup'|'privacy'|'network'}` (Windows: Apps › Startup, Privacy & security, Network & internet; macOS: Login Items, Privacy, Network) | Opens window `w-<app>-<n>` (default rect, cascaded) and focuses it. Single-instance apps focus their window instead; `files`, `texteditor`, `stickies` open one window per payload. `not-installed`, `no-such-folder`, `no-such-file`, `no-such-message`, `too-many-windows` (24) |
 | `close-window`, `focus-window`, `minimize`, `restore`, `maximize`, `fullscreen` | `id` | `restore` also clears `tile`. `no-such-window` |
 | `set-rect` | `id`, `rect: {x,y,w,h}` (finite numbers) | Rounded and clamped into 1000×600, minimum 200×120; mode becomes `normal`, `tile` null. Send at drag or resize end only |
 | `tile` | `id`, `tile`: `left` `right` `top` `bottom` `tl` `tr` `bl` `br` or `null` | Sets the half or quarter rect; `null` only clears the tile |

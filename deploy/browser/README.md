@@ -1,6 +1,6 @@
 # Local OAuth browser-container runner
 
-This optional path runs the bundled fictional OAuth desktop, local synthetic API, and Chromium in one Docker container. It does not provision Vultr resources, use a real identity provider, contact an outside target, collect credentials, or claim host/daemon attestation. The default local exercise remains the Node-process in-memory adapter.
+This optional path runs the bundled fictional OAuth desktop, local synthetic API, and Chromium in one Docker container. It provisions no cloud resources, use a real identity provider, contact an outside target, collect credentials, or claim host/daemon attestation. The default local exercise remains the Node-process in-memory adapter.
 
 ## Build the image
 

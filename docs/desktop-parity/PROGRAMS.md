@@ -22,14 +22,25 @@ by `backend/detonation/fish-scenes.mjs` and replayed through the same reducer th
 | Type | Extensions (examples) | Double-click |
 |---|---|---|
 | `program` | exe com scr pif | Its scene program, else the OS warning if it is in Downloads, else it "starts" |
-| `script` | vbs js jse wsf bat cmd ps1 hta sh reg | Its scene program, else it "starts" |
+| `script` | vbs js jse wsf bat cmd ps1 hta sh reg | Its scene program. Else: `.ps1` opens in the text editor (Windows never runs one on a double-click); `.bat` `.cmd` `.sh` `.command` show a console that echoes each command (nothing runs); `.reg` shows Registry Editor's "Are you sure you want to continue?" with the keys it would add, then its success message (nothing changes); the rest "start" silently, as Windows Script Host does |
 | `installer` / `macapp` / `java` | msi pkg / app / jar | As `program` |
 | `pdf` | pdf | Read-only document view (Edge / Preview) |
-| `word` `sheet` `slides` (+ `-macro`) | doc docx docm, xls xlsx xlsm, ppt pptx | Text editor (WordPad / TextEdit rich view) |
-| `text` `web` `mail` | txt log csv md, html htm, eml | Text editor |
+| `word` (+ `-macro`) | doc docx docm rtf odt | From Downloads or a mail: Word's Protected View (Enable Editing, then Enable Content for a macro file). Else the text editor (WordPad / TextEdit rich view) |
+| `sheet` (+ `-macro`) | xls xlsx xlsm csv | Spreadsheet window (Excel / Numbers): a grid built from the file's CSV text, or a fictional table that fits the file name. Downloaded: Protected View bar; macro file: Enable Content bar |
+| `slides` | ppt pptx | Presentation window (PowerPoint / Keynote): one slide per blank-line block of the file's text (first line the title) |
+| `web` | html htm mht | Read-only saved page (Edge / Safari): its title and text; scripts are dropped |
+| `mail` | eml | Read-only message (Outlook / Mail): From, To, Date, Subject and body |
+| `certificate` | cer crt pem | Certificate viewer: an untrusted, self-issued root, with Install Certificate… |
+| `archive` / `diskimage` (a file) | zip rar 7z, iso img dmg | The compressed folder / mounted disc. An archive *folder* (`archive` on a folder) opens in the file manager |
+| `text` | txt log md ini … | Text editor |
 | `image` / `audio` / `video` | png jpg …, mp3 wav …, mp4 mov … | Photos / Media |
-| `library` `data` `certificate` `diskimage` `archive` `unknown` | dll sys ocx, dat bin, cer crt, iso img dmg, zip rar 7z | "Can't open this file" |
+| `library` `data` `unknown` | dll sys ocx, dat bin tmp, anything else | "Can't open this file" |
 | (any) encrypted | | "Can't open this file" |
+
+A file's app window is a read-only program window (`data.views['doc-<file id>']`), drawn by `program-ui.js`. The view stores
+a neutral app name (`Spreadsheet`, `Presentation`, `Document`, `Browser`, `Mail`, `Console`, …); each shell shows its own
+(`appName`: Excel or Numbers, PowerPoint or Keynote, Command Prompt or Terminal). Any address in the file outside the
+fictional domains is defused (`name at domain`).
 
 What each desktop shows:
 
@@ -71,7 +82,8 @@ Opening a file whose `program` is set:
    trash (`program-detected`).
 4. Otherwise it runs (`program-run`):
    - its process appears in Task Manager / Activity Monitor;
-   - its start-up entry appears in Startup apps / Login Items;
+   - its start-up entry appears in Startup apps / Login Items, and the OS says so: a Settings banner "New startup item: …"
+     (Windows 11's Startup App Notification, macOS's "Background Items Added"). A scene's `startup` command raises it too;
    - its notification appears;
    - it deletes its file when `selfDelete` is set;
    - its `view` opens.
@@ -93,6 +105,8 @@ A view is the content of a program window (`app: 'program'`, `payload: { view, p
 | `screen` | Full screen: a lock screen, a fake blue screen, a "your PC is blocked" page |
 | `scan` | A fake antivirus scan: a progress bar, an infections table, a "Fix all" button |
 | `character` | A desktop buddy with a speech `balloon`, drawn as an original green blob |
+| `sheet` | A spreadsheet: ribbon or toolbar, formula bar, a lettered grid with the first `table` from row 1, sheet tabs. A page `bar` is Office's Protected View or macro bar |
+| `slides` | A presentation: slide thumbnails, the current slide (a page), Previous / Next |
 
 Every view has a `title`. It may also have:
 
@@ -170,6 +184,7 @@ screen. Each dialog is `{ id, kind, fileId?, programId?, step?, threat?, options
 | `detected` | A program with `detected` | `trash` (Remove) · `ok` |
 | `autoplay` | A scene, for a drive | `option:N` (its action runs) · `cancel` |
 | `message` | A scene: a `view` shown as a dialog | Its buttons |
+| `firewall` | A scene (`dialog firewall <path>`): a program opened a port to listen. Windows Security Alert ("Windows Defender Firewall has blocked some features of this app") / macOS "accept incoming network connections?" | `ok` (Allow access / Allow) · `cancel` (Cancel / Deny) |
 
 ## 5. Intents
 
@@ -247,10 +262,12 @@ open taskmanager
 | `show <view>` | `page <n>` | Opens a view as a window |
 | `press <view> <action>` | | The trainee presses a button in an open view (default `next`) |
 | `close <app or view>` | | Closes its windows |
-| `dialog <kind> [path\|drive\|view]` | `threat …`, `option <Label> -> <action>` (autoplay, ≤4) | Raises an OS dialog (§4) |
+| `dialog <kind> [path\|drive\|view]` | `threat …`, `option <Label> -> <action> [\| <Subtitle>]` (autoplay, ≤4) | Raises an OS dialog (§4) |
 | `run <process name>` | also `parent`, `command`, `net`, `disk` | A process with no program behind it |
 | `startup <name> <command…>` | `location …`, `publisher …` | A start-up entry with its registry key or folder |
-| `step <title>` | also `when <prompt\|run\|cancel\|detected\|page\|done\|choose> [id] [page]` | The step plays itself when the trainee does that (§5); Next still works. `when choose <page id> [n]` waits for button `n` (1 = first, the default) on a scene web page, so a page's Sign in, Download or Continue button can lead to the next step |
+| `step <title>` | also `when <prompt\|run\|cancel\|detected\|page\|done\|choose> [id] [page]` | The step plays itself when the trainee does that (§5); Next still works. `when page <view> <n>` waits for page `n` of the view, counted from 1 like a button. A step without `when` gets one from its own last gesture when the trainee can make it as the step starts; `check-fish-scenes` fails a `when` the trainee cannot reach `when choose <page id> [n]` waits for button `n` (1 = first, the default) on a scene web page, so a page's Sign in, Download or Continue button can lead to the next step |
+
+For `dialog autoplay`, the first `|` after `->` begins the optional subtitle; the rest is literal, including further `|` and `->`. A subtitle requires an explicit action, blank suffixes are omitted, and subtitles are limited to 120 characters. An indented `| prose` line on its own remains scene text.
 
 **View lines.** Page lines go to the current page, and section lines to the current section. A `page` or `section` line
 starts a new one; without them everything goes to a single page.
@@ -266,7 +283,7 @@ starts a new one; without them everything goes to a single page.
   - `| text`.
 - **Section lines:**
   - `section [heading]`, `row <Label> = <Value>`, `item …`;
-  - `check [x] <label>` or `check [ ] <label>`;
+  - `check [x] <label>` or `check [ ] <label>` (in a program window the trainee can click it: the guide praises an unticked offer, and the scene plays on as written; cue it with `cue view-btn:check:<n>`, n counting the page's checks from 0);
   - `progress <0-100>`, `timer <Label> = <seconds>`;
   - `columns a | b | c`, then `cells x | y | z` for each row;
   - `code …`, `tone <tone>`, `note …`, `| text`.

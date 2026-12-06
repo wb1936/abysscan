@@ -14,11 +14,13 @@ const favoritesOf = (world) => (world.data.web && world.data.web.favorites) || [
 // The page a new tab and the Home button open: the world homepage (replay: a hijacked one), else the start page.
 const homeOf = (world) => (world.data.web && world.data.web.homepage) || "start:";
 
+// A page behind a sign-in shows its sign-in page until the trainee signs in there (world-model shownPage).
 const pageFor = (world, url, typed) => {
   const m = SCENE.exec(url);
   if (m) {
-    const p = pagesOf(world)[m[1]];
-    return p ? { kind: "scene", ...p, display: p.url } : { kind: "unavailable", title: "Page unavailable", display: "" };
+    const id = window.OceanWorldModel.shownPage(world, m[1]) || m[1];
+    const p = pagesOf(world)[id];
+    return p ? { kind: "scene", ...p, id, display: p.url } : { kind: "unavailable", title: "Page unavailable", display: "" };
   }
   if (url === "history:") return { kind: "history", title: "History", display: "edge://history" };
   if (url === "unavailable:") return { kind: "unavailable", title: "Can't reach this page", display: typed || "" };
@@ -86,18 +88,18 @@ const HistoryPage = ({ history, go }) => (
 
 // A shared page part (toolbars and issuer strip, sections, or the full-page warning), drawn by OceanProgramUI so
 // Safari shows the same thing (docs/desktop-parity/PROGRAMS.md §3b).
-const PagePart = ({ part, page, dark, onProceed }) => {
+const PagePart = ({ part, page, dark, onProceed, typed }) => {
   const ref = useRef(null);
-  const key = JSON.stringify([part, page, dark]);
+  const key = JSON.stringify([part, page, dark, typed]);
   useEffect(() => {
-    if (ref.current) window.OceanProgramUI.renderPagePart(ref.current, part, { page, os: "windows", dark }, onProceed);
+    if (ref.current) window.OceanProgramUI.renderPagePart(ref.current, part, { page, os: "windows", dark, pageId: page.id, typed, onType: (field) => emit({ kind: "page-type", page: page.id, field }) }, onProceed);
   }, [key]);
   return <div ref={ref} data-testid={"page-" + part} />;
 };
 
 // Scene page: { title, url, body, choices: [{ label, choiceId, style? }], brand?, heading?, insecure?, sections?,
 // toolbars?, issuer?, warning? }. No inputs: choices are buttons only. Proceeding past a warning is per tab view state.
-const ScenePage = ({ page, onChoice, reader, dark }) => {
+const ScenePage = ({ page, onChoice, reader, dark, typed }) => {
   const [proceeded, setProceeded] = useState(null);
   if (page.warning && proceeded !== page.url) {
     return (
@@ -113,17 +115,18 @@ const ScenePage = ({ page, onChoice, reader, dark }) => {
       <b>{page.brand || page.title}</b>
     </div>
     <div className="br-site-body br-scene">
-      <div className="oc-card br-scene-card">
+      <div className="oc-card br-scene-card" data-ocean-key={"page:" + page.id} data-ocean-label={"The page " + page.url}>
         <h1>{page.heading || page.title}</h1>
         {String(page.body || "")
           .split(/\n\n+/)
           .map((p, i) => (
             <p key={i} style={{ whiteSpace: "pre-line" }}>{p}</p>
           ))}
-        {page.sections ? <PagePart part="sections" page={page} dark={dark} /> : null}
+        {page.fields ? <PagePart part="form" page={page} dark={dark} typed={typed} /> : null}
+        {page.sections ? <PagePart part="sections" page={page} dark={dark} typed={typed} /> : null}
         <div className="oc-row br-choices">
           {page.choices.map((c) => (
-            <button key={c.choiceId} type="button" className={`br-choice ${c.style === "secondary" ? "secondary" : ""}`} onClick={() => onChoice(c.choiceId)}>
+            <button key={c.choiceId} type="button" data-ocean-key={"choice:" + c.choiceId} data-ocean-label={"The “" + c.label + "” button"} className={`br-choice ${c.style === "secondary" ? "secondary" : ""}`} onClick={() => onChoice(c.choiceId)}>
               {c.label}
             </button>
           ))}
@@ -253,7 +256,7 @@ const BrowserApp = ({ win }) => {
               </div>
             );
           })}
-          <button type="button" className="br-plus" title="New tab" onClick={() => addTab()} disabled={tabs.length >= 16}>
+          <button type="button" className="br-plus" title="New tab" aria-label="New tab" data-ocean-key="browser:new-tab" onClick={() => addTab()} disabled={tabs.length >= 16}>
             <Fa i="faPlus" />
           </button>
         </div>
@@ -290,7 +293,7 @@ const BrowserApp = ({ win }) => {
         <div className="br-favbar oc-row">
           {links.length ? (
             links.map((f) => (
-              <span key={f.url} className="br-favitem" onClick={() => go(f.url)}>
+              <span key={f.url} className="br-favitem" onClick={() => go(f.url)} data-ocean-key={SCENE.test(f.url) ? "fav:" + f.url.slice(6) : undefined} data-ocean-label={"The favourite \u201c" + f.title + "\u201d"}>
                 <Fa i="faGlobe" /> {f.title}
               </span>
             ))
@@ -305,7 +308,7 @@ const BrowserApp = ({ win }) => {
           ) : page.kind === "history" ? (
             <HistoryPage history={browser.history} go={go} />
           ) : page.kind === "scene" ? (
-            <ScenePage page={page} reader={reader} dark={world.sys.theme == "dark"} onChoice={(c) => (emit({ kind: "scene-choice", choiceId: c }), c === "close-tab" && tab && close(tab.id, true))} />
+            <ScenePage page={page} reader={reader} dark={world.sys.theme == "dark"} typed={window.OceanWorldModel.typedOf(world, page.id)} onChoice={(c) => (emit({ kind: "scene-choice", choiceId: c }), c === "close-tab" && tab && close(tab.id, true))} />
           ) : (
             <ErrorPage page={page} />
           )}

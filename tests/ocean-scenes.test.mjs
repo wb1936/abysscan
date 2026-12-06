@@ -191,8 +191,8 @@ test('deception-abyss plays the 7-stage business email compromise journey in ord
   assert.match(scene.debrief.anchorNote, /^Inspired by Business email compromise/);
   assert.match(journey.consentNote, /2017 Google Docs OAuth worm/);
   const containment = journey.stages.at(-1).detail;
-  assert.match(containment, /In the Vultr-backed version the sandbox revokes the token and is torn down here/);
-  assert.match(containment, /no Vultr sandbox ran/);
+  assert.match(containment, /In a live-sandbox version the sandbox revokes the token and is torn down here/);
+  assert.match(containment, /no sandbox ran/);
 
   const byId = Object.fromEntries(scene.steps.map(step => [step.id, step]));
   assert.deepEqual(scene.steps.map(step => step.app), ['toast', 'mail', 'browser', 'mail', 'mail', 'browser']);
@@ -236,7 +236,7 @@ test('network-abuse-abyss plays the OAuth worm journey: lure, consent, contacts 
   assert.match(scene.debrief.anchorNote, /^Inspired by Google Docs OAuth worm \(2017\)/);
   assert.deepEqual(journey.stages.map(stage => stage.id), ['lure', 'consent', 'mailbox', 'attack', 'containment']);
   assert.deepEqual(journey.stages.flatMap(stage => stage.stepIds), scene.steps.map(step => step.id));
-  assert.match(journey.stages.at(-1).detail, /no Vultr sandbox ran/);
+  assert.match(journey.stages.at(-1).detail, /no sandbox ran/);
   const byId = Object.fromEntries(scene.steps.map(step => [step.id, step]));
   assert.match(byId.consent.page.perms.join(' '), /email/);
   assert.match(byId.consent.page.perms.join(' '), /contacts/);

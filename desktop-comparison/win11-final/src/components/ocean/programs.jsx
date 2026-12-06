@@ -12,13 +12,14 @@ export const ProgramView = ({ win }) => {
   const ref = useRef(null);
   const view = world.data.views ? world.data.views[win.payload.view] : null;
   const page = win.payload.page || 0;
+  const flips = win.payload.flips || [];
   const dark = world.sys.theme == "dark";
-  const key = JSON.stringify([view, page, dark]);
+  const key = JSON.stringify([view, page, flips, dark]);
   useEffect(() => {
     UI().injectStyles(document);
   }, []);
   useEffect(() => {
-    if (ref.current) UI().renderView(ref.current, { view, page, os: "windows", dark }, (action) => emit({ kind: "view-action", windowId: win.id, action }));
+    if (ref.current) UI().renderView(ref.current, { view, id: win.payload.view, page, flips, os: "windows", dark }, (action) => emit({ kind: "view-action", windowId: win.id, action }));
   }, [key, win.id]);
   return <div ref={ref} className="oceanProgram" data-testid="program-view" data-view={win.payload.view} />;
 };
@@ -26,10 +27,14 @@ export const ProgramView = ({ win }) => {
 // What the window frame needs to know about a program window.
 export const programMeta = (world, win) => {
   const view = (world.data.views || {})[win.payload && win.payload.view] || {};
+  // A file's own app window (world-model docViewOf) reads like the app: "budget.xlsx - Excel", with the app's file icon.
+  const docIcon = { Spreadsheet: "sheet", Presentation: "slides", Document: "word", PDF: "pdf", Browser: "web", Mail: "mail", Certificate: "certificate", Archive: "archive", Disc: "diskimage" }[view.app];
+  const appLabel = docIcon ? UI().appName(view.app, "windows") : null;
+  const app = appLabel && appLabel !== view.title && !/ - /.test(view.title || "") ? appLabel : null;
   return {
-    name: view.title || "Program",
+    name: app ? `${view.title} - ${app}` : view.title || "Program",
     layout: view.layout || "panel",
-    iconSrc: UI().fileIcon("program", "windows"),
+    iconSrc: UI().fileIcon(docIcon || "program", "windows"),
     component: ProgramView,
   };
 };
