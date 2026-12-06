@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Abysscan vs other malware sandboxes (2026) — Abysscan</title>
+  <meta name="description" content="Abysscan compared with ANY.RUN, Joe Sandbox, VMRay, Cuckoo and CAPE: price model, isolation, execution depth, privacy and who each tool fits. Honest limits for every entry, including ours.">
+  <meta property="og:title" content="Abysscan vs other malware sandboxes (2026)">
+  <meta property="og:description" content="Compared with ANY.RUN, Joe Sandbox, VMRay, Cuckoo and CAPE: price, isolation, execution depth, privacy and who each fits. Honest limits for every entry.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abysscan.com/compare">
+  <meta property="og:image" content="https://abysscan.com/og.png">
+  <meta property="og:site_name" content="Abysscan">
+  <link rel="canonical" href="https://abysscan.com/compare">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#01060a">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#07162a}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%2307162a%22 d=%22M0 0h16v16H0z%22/%3E%3Cpath fill=%22%236fe0d4%22 d=%22M7 2h2v8H7zM5 10h6v4H5z%22/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/ui/abyss/fonts/Jersey10-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/ui/abyss/retro-pixel.css">
+  <link rel="stylesheet" href="/ui/abyss/site.css">
+</head>
+<body data-site="content" class="pg">
+  <a class="pg-skip" href="#main">Skip to the content</a>
+  <header class="pg-bar">
+    <a class="pg-brand" href="/"><span class="pg-mark" aria-hidden="true"></span><span><b>Abysscan</b></span></a>
+    <nav class="pg-nav" aria-label="Page">
+      <a href="/#threat-search">Search</a>
+      <a href="/bestiary">Bestiary</a>
+      <a href="/about">How it works</a>
+      <a href="/compare" aria-current="page">Compare</a>
+    </nav>
+  </header>
+
+  <main class="pg-main" id="main">
+    <h1>Abysscan vs other malware sandboxes</h1>
+    <p class="pg-lede">Abysscan is a free, open-source detonation sandbox with rule-based severity verdicts and deletion receipts. This page compares it with the sandboxes buyers usually shortlist. We wrote it — that bias is declared — and every competitor fact below links to the vendor's own page, dated. Order is alphabetical, not a ranking.</p>
+
+    <section aria-labelledby="h-table">
+      <h2 id="h-table">At a glance</h2>
+      <table class="pg-table">
+        <thead><tr><th scope="col">Tool</th><th scope="col">Price model</th><th scope="col">Execution</th><th scope="col">Privacy of free tier</th><th scope="col">Self-host</th><th scope="col">Best for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="/compare/any-run">ANY.RUN</a></th><td>Free community plan (public analyses); paid Hunter/Enterprise (vendor pricing page, checked Dec 2026)</td><td>Interactive VMs, Windows/Linux/Android/macOS (beta)</td><td>Public on free plan</td><td>No</td><td>Analysts who want to click around a live VM themselves</td></tr>
+          <tr><th scope="row"><a href="/compare/joe-sandbox">Joe Sandbox</a></th><td>Cloud Basic free (public); paid tiers credit-based or quoted (joesecurity.org, checked Dec 2026)</td><td>Windows, macOS (incl. Apple Silicon), Linux; deep reports</td><td>Public on Basic</td><td>No (appliance on enterprise tiers)</td><td>Deep, long reports; broad OS coverage</td></tr>
+          <tr><th scope="row"><a href="/compare/vmray">VMRay</a></th><td>Quoted, platform licence (vmray.com, checked Dec 2026)</td><td>Hypervisor-based, agentless; built to resist evasion</td><td>Private (paid product)</td><td>No</td><td>Enterprise SOC automation and safe detonation of evasive samples</td></tr>
+          <tr><th scope="row"><a href="/compare/cuckoo-cape">Cuckoo Sandbox</a></th><td>Free, open source (GPL) — cuckoosandbox.org, checked Dec 2026</td><td>Windows-focused; community-maintained</td><td>Yours entirely</td><td>Yes — that is the point</td><td>Teams who want to own the machinery</td></tr>
+          <tr><th scope="row"><a href="/compare/cuckoo-cape">CAPE Sandbox</a></th><td>Free, open source (GPL) — capev2, checked Dec 2026</td><td>Windows-focused; malware config extraction</td><td>Yours entirely</td><td>Yes</td><td>Config extraction from families; self-hosted pipelines</td></tr>
+          <tr><th scope="row"><a href="/malware-sandbox">Abysscan (us)</a></th><td>Free, open source (MIT); hosted uploads login-gated (this site's <a href="/pricing">pricing</a>, checked Dec 2026)</td><td>gVisor containers, emulated or static; Wine disabled</td><td>Private always; report expires in 1 hour; receipt proves deletion</td><td>Yes (deploy/vm kit)</td><td>A fast, isolated, free second opinion with evidence you can hand to a manager</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-diff">
+      <h2 id="h-diff">What actually differs</h2>
+      <ul>
+        <li><strong>Execution depth.</strong> ANY.RUN and Joe Sandbox run samples on real or fully instrumented OS images; VMRay runs them under a hypervisor built to defeat evasion. Abysscan deliberately trades depth for safety and speed: gVisor user-space isolation, no network, 30 seconds, Wine disabled. Some Windows samples will not finish here — our reports say so in the coverage section.</li>
+        <li><strong>Verdict model.</strong> Most sandboxes score with signature engines plus analyst review. Abysscan's depth verdict comes from fixed rules over collected evidence, so the same evidence always yields the same verdict, and every finding names the behaviour that caused it.</li>
+        <li><strong>Privacy on the free path.</strong> The free tiers of the commercial tools generally publish your sample; privacy starts with payment. Abysscan has no paid tier to buy privacy with — it is private by design and deletes the sample with a receipt.</li>
+        <li><strong>Scale.</strong> No team features, no API for bulk submission, one small VM, hackathon build. If you need volume, interop or an SLA, the commercial tools will fit better; we would rather say that than pretend otherwise.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-method">
+      <h2 id="h-method">How this page is written</h2>
+      <p>Every competitor row was checked against the vendor's own site or documentation in December 2026 and links to it. Where a fact could not be verified from a primary source, the table does not state it. We update the dated rows when vendors change their plans. We do not rank the tools; each row's "best for" says who should pick what.</p>
+    </section>
+
+    <p class="pg-foot"><a href="/malware-sandbox">The malware sandbox</a> · <a href="/pricing">Pricing</a> · <a href="/incident-response">Incident response</a></p>
+  </main>
+  <script src="/ui/abyss/site-nav.js"></script>
+</body>
+</html>

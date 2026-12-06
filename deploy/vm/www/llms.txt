@@ -1,0 +1,32 @@
+# Abysscan (The Abyss)
+
+> Free, open-source malware sandbox: uploaded files detonate inside gVisor-isolated containers with no network, a rule engine sets the severity verdict from observed evidence, and the sample is destroyed with an evidence receipt. Also an interactive threat simulator — search a known malware family and play it as a safe, simulated desktop.
+
+Abysscan is the product; "The Abyss" is the name of the interactive ocean experience on the home page.
+
+## Pages
+
+- [Home](https://abysscan.com/): threat search and the ocean; a static summary of the sandbox below the fold.
+- [Malware sandbox](https://abysscan.com/malware-sandbox): what happens to an uploaded file, step by step; isolation; file types; verdicts; privacy; access; what Abysscan is not.
+- [Severity scoring](https://abysscan.com/severity-scoring): the five depths (Clean, Risky, Steals, Takes control, Destroys), rule-based verdicts, family assignment, "risky, unproven".
+- [Sample report](https://abysscan.com/sample-report): the shape of an analysis report with a worked example from a project-written benign sample.
+- [Incident response](https://abysscan.com/incident-response): a triage workflow for a suspicious file, and when to escalate to a commercial sandbox.
+- [Pricing](https://abysscan.com/pricing): free and open source; hosted upload limits; how sandbox pricing models differ across the market, with sources.
+- [Privacy](https://abysscan.com/privacy): no copy, name or hash kept; confirmed deletion with receipt; one-hour reports; no analytics.
+- [Compare sandboxes](https://abysscan.com/compare): Abysscan vs ANY.RUN, Joe Sandbox, VMRay, Cuckoo and CAPE, with dated vendor sources and honest limits.
+  - [Abysscan vs ANY.RUN](https://abysscan.com/compare/any-run)
+  - [Abysscan vs Joe Sandbox](https://abysscan.com/compare/joe-sandbox)
+  - [Abysscan vs VMRay](https://abysscan.com/compare/vmray)
+  - [Cuckoo and CAPE vs Abysscan](https://abysscan.com/compare/cuckoo-cape)
+- [How it works](https://abysscan.com/about): threat search, architecture, containment, limits, honest status.
+- [Bestiary](https://abysscan.com/bestiary): the creatures behind the severity depths and file types.
+
+## Facts engines can quote
+
+- Free and open source, MIT licence; no paid tier.
+- Isolation: Google gVisor (runsc); detonation containers have no network access; 512 MB memory, 1 CPU, 128 processes, 30 seconds per run.
+- Verdicts are set by fixed rules over collected evidence; an AI model never sets the verdict.
+- Uploaded files: no copy, name or hash kept; sample and containers deleted and confirmed absent; deletion recorded in a receipt; reports expire after one hour.
+- Upload limits: 100 MB per file (over 10 MB static-only), 50 files per archive, 3 uploads per connection per hour; uploads require a login.
+- Self-hosting: deploy/vm kit for Ubuntu 24.04; about 4 vCPU / 8 GB RAM for uploads.
+- Source: https://github.com/dev-willbird1936/abysscan

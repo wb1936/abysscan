@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cuckoo Sandbox and CAPE vs Abysscan (2026) — Abysscan</title>
+  <meta name="description" content="The open-source sandboxes (Cuckoo, CAPE) and Abysscan compared honestly: two self-hosted Windows detonation platforms versus a hosted or self-hosted gVisor pipeline with rule-based verdicts. Facts dated and sourced.">
+  <meta property="og:title" content="Cuckoo Sandbox and CAPE vs Abysscan (2026)">
+  <meta property="og:description" content="Two self-hosted Windows detonation platforms versus a hosted or self-hosted gVisor pipeline with rule-based verdicts. Facts sourced and dated.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abysscan.com/compare/cuckoo-cape">
+  <meta property="og:image" content="https://abysscan.com/og.png">
+  <meta property="og:site_name" content="Abysscan">
+  <link rel="canonical" href="https://abysscan.com/compare/cuckoo-cape">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#01060a">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#07162a}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%2307162a%22 d=%22M0 0h16v16H0z%22/%3E%3Cpath fill=%22%236fe0d4%22 d=%22M7 2h2v8H7zM5 10h6v4H5z%22/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/ui/abyss/fonts/Jersey10-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/ui/abyss/retro-pixel.css">
+  <link rel="stylesheet" href="/ui/abyss/site.css">
+</head>
+<body data-site="content" class="pg">
+  <a class="pg-skip" href="#main">Skip to the content</a>
+  <header class="pg-bar">
+    <a class="pg-brand" href="/"><span class="pg-mark" aria-hidden="true"></span><span><b>Abysscan</b></span></a>
+    <nav class="pg-nav" aria-label="Page">
+      <a href="/#threat-search">Search</a>
+      <a href="/bestiary">Bestiary</a>
+      <a href="/about">How it works</a>
+      <a href="/compare" aria-current="page">Compare</a>
+    </nav>
+  </header>
+
+  <main class="pg-main" id="main">
+    <h1>Cuckoo Sandbox and CAPE vs Abysscan</h1>
+    <p class="pg-lede">Cuckoo and CAPE are the classic self-hosted open-source detonation platforms: free software, your virtual machines, your operations. Abysscan is also open source, but ships as a complete pipeline — controller, isolation, verdict rules and receipts — that runs hosted or self-hosted. We make Abysscan; Cuckoo and CAPE facts below come from their own sites and repositories, dated.</p>
+
+    <section aria-labelledby="h-table">
+      <h2 id="h-table">Side by side</h2>
+      <table class="pg-table">
+        <thead><tr><th scope="col"></th><th scope="col">Abysscan</th><th scope="col">Cuckoo Sandbox</th><th scope="col">CAPE Sandbox</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Licence</th><td>MIT (github.com/dev-willbird1936/abysscan)</td><td>Open source, GPL (cuckoosandbox.org, checked Dec 2026)</td><td>Open source, GPL (github.com/kevoreilly/CAPEv2, checked Dec 2026)</td></tr>
+          <tr><th scope="row">What you install</th><td>A kit: <code>deploy/vm</code> installs Node controller, Caddy, Docker with gVisor and three sandbox images on Ubuntu 24.04</td><td>The analysis platform: you provide and maintain Windows VMs, networking, and the surrounding infrastructure</td><td>Same model as Cuckoo (CAPE derives from it): your VMs and infrastructure</td></tr>
+          <tr><th scope="row">Isolation</th><td>gVisor user-space kernels; containers with no network; hard resource caps; no Windows VMs to manage</td><td>Full Windows VMs inside your hypervisor; you manage escape surface and updates</td><td>Full Windows VMs inside your hypervisor</td></tr>
+          <tr><th scope="row">Execution</th><td>Emulation and static inspection; Wine disabled; 30 s per item</td><td>Real Windows execution with behavioural monitoring</td><td>Real Windows execution; strong malware configuration extraction</td></tr>
+          <tr><th scope="row">Verdicts</th><td>Fixed rules over collected evidence set the depth (Clean → Destroys); deterministic</td><td>Behavioural signatures; you interpret the output</td><td>Behavioural signatures and family config extraction; you interpret</td></tr>
+          <tr><th scope="row">Hosted option</th><td>Yes — the public site (uploads login-gated)</td><td>Community public submissions exist separately; the software itself is self-hosted</td><td>Same: self-hosted software</td></tr>
+          <tr><th scope="row">Ops burden</th><td>One small VM (4 vCPU / 8 GB); no VM images to keep current</td><td>Higher: VM templates, updates, breakages are yours</td><td>Higher, same reasons</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-choose">
+      <h2 id="h-choose">Choose Cuckoo or CAPE when…</h2>
+        <ul>
+        <li>You need real Windows execution under your own control and you have the people to maintain VMs and infrastructure. That is their strength; our emulation cannot replace it.</li>
+        <li>You specifically need CAPE's malware configuration extraction for family tracking at depth.</li>
+        <li>You want to integrate detonation into your own tooling at the platform level — their APIs and extension points are mature.</li>
+      </ul>
+      <p>Choose Abysscan when you want the fastest path to an isolated detonation with a rule-based verdict and a deletion receipt — hosted with a login, or self-hosted on one VM without maintaining Windows images. If real-Windows depth is the requirement, the established open-source platforms are the better tool and have earned their place.</p>
+    </section>
+
+    <section aria-labelledby="h-sources">
+      <h2 id="h-sources">Sources</h2>
+      <ul>
+        <li><a href="https://cuckoosandbox.org/">cuckoosandbox.org</a> (checked December 2026).</li>
+        <li><a href="https://github.com/kevoreilly/CAPEv2">github.com/kevoreilly/CAPEv2</a> (checked December 2026).</li>
+        <li>Abysscan capabilities and limits: <a href="/malware-sandbox">this site's sandbox page</a> and <a href="https://github.com/dev-willbird1936/abysscan">github.com/dev-willbird1936/abysscan</a>.</li>
+      </ul>
+    </section>
+
+    <p class="pg-foot"><a href="/compare">All comparisons</a></p>
+  </main>
+  <script src="/ui/abyss/site-nav.js"></script>
+</body>
+</html>

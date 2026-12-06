@@ -1,0 +1,2313 @@
+{
+  "brand": "Abysscan",
+  "summary": {
+    "answers": 50,
+    "brand_named": "1/50",
+    "own_site_cited": "0/50",
+    "named_first": "1/50",
+    "by_engine": {
+      "exa": {
+        "named": "1/25",
+        "own_site_cited": "0/25",
+        "recommended": "1/25"
+      },
+      "parallel": {
+        "named": "0/25",
+        "own_site_cited": "0/25",
+        "recommended": "0/25"
+      }
+    },
+    "by_type": {
+      "alternatives": {
+        "named": "0/4",
+        "own_site_cited": "0/4",
+        "recommended": "0/4"
+      },
+      "best": {
+        "named": "1/10",
+        "own_site_cited": "0/10",
+        "recommended": "1/10"
+      },
+      "howto": {
+        "named": "0/10",
+        "own_site_cited": "0/10",
+        "recommended": "0/10"
+      },
+      "persona": {
+        "named": "0/16",
+        "own_site_cited": "0/16",
+        "recommended": "0/16"
+      },
+      "price": {
+        "named": "0/4",
+        "own_site_cited": "0/4",
+        "recommended": "0/4"
+      },
+      "vs": {
+        "named": "0/6",
+        "own_site_cited": "0/6",
+        "recommended": "0/6"
+      }
+    },
+    "by_words": {
+      "buyer": {
+        "named": "1/30",
+        "own_site_cited": "0/30",
+        "recommended": "1/30"
+      },
+      "category": {
+        "named": "0/20",
+        "own_site_cited": "0/20",
+        "recommended": "0/20"
+      }
+    },
+    "times_named_per_brand": {
+      "ANY.RUN": 25,
+      "Joe Sandbox": 16,
+      "VMRay": 12,
+      "Cuckoo Sandbox": 10,
+      "CAPE Sandbox": 6,
+      "Abysscan": 1
+    },
+    "top_cited_third_party_domains": [
+      [
+        "github.com",
+        15
+      ],
+      [
+        "reversinglabs.com",
+        8
+      ],
+      [
+        "docs.flare.io",
+        8
+      ],
+      [
+        "statwharf.com",
+        7
+      ],
+      [
+        "support.recordedfuture.com",
+        7
+      ],
+      [
+        "threat.zone",
+        6
+      ],
+      [
+        "joesecurity.org",
+        5
+      ],
+      [
+        "cyble.com",
+        4
+      ],
+      [
+        "gtidocs.virustotal.com",
+        4
+      ],
+      [
+        "lancegrover.com",
+        4
+      ],
+      [
+        "itechguides.com",
+        4
+      ],
+      [
+        "malwareanalyzer.com",
+        4
+      ],
+      [
+        "malwation.com",
+        4
+      ],
+      [
+        "docs.anomali.com",
+        4
+      ],
+      [
+        "armorpoint.com",
+        3
+      ]
+    ],
+    "answers_naming_no_tracked_brand": [
+      "exa/p01",
+      "exa/p03",
+      "exa/p09",
+      "exa/p11",
+      "exa/p14",
+      "exa/p20",
+      "exa/p23",
+      "exa/p24",
+      "parallel/p01",
+      "parallel/p02",
+      "parallel/p03",
+      "parallel/p09",
+      "parallel/p11",
+      "parallel/p20",
+      "parallel/p24",
+      "parallel/p25"
+    ],
+    "recommended_names_matching_no_tracked_brand": {},
+    "recommended_lists_filled": "50/50",
+    "brand_recommended": "1/50",
+    "brand_mentioned_not_recommended": "0/50",
+    "brand_recommended_first": "1/50",
+    "brand_positions_when_recommended": [
+      "1 of 1"
+    ],
+    "share_of_voice": {
+      "ANY.RUN": "35.7%",
+      "Joe Sandbox": "22.9%",
+      "VMRay": "17.1%",
+      "Cuckoo Sandbox": "14.3%",
+      "CAPE Sandbox": "8.6%",
+      "Abysscan": "1.4%"
+    },
+    "recommended_no_vendor": [
+      "exa/p01",
+      "exa/p03",
+      "exa/p09",
+      "exa/p11",
+      "exa/p14",
+      "exa/p20",
+      "exa/p23",
+      "exa/p24",
+      "parallel/p01",
+      "parallel/p02",
+      "parallel/p03",
+      "parallel/p09",
+      "parallel/p11",
+      "parallel/p20",
+      "parallel/p24",
+      "parallel/p25"
+    ],
+    "skipped_files": []
+  },
+  "answers": [
+    {
+      "engine": "exa",
+      "id": "p01",
+      "prompt": "What's the best way to safely examine suspicious files without risking our network during incident response?",
+      "type": "howto",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "academy.cyart.io",
+        "armorpoint.com",
+        "aws.amazon.com",
+        "dfidwiz-sketch.github.io",
+        "first.org",
+        "itu.int",
+        "rapid7.com",
+        "reverseengineering.app"
+      ],
+      "cited_urls": [
+        "https://academy.cyart.io/learn/analyst/malware-analysis-for-responders/building-a-safe-triage-lab",
+        "https://aws.amazon.com/blogs/security/malware-analysis-on-aws-setting-up-a-secure-environment/",
+        "https://dfidwiz-sketch.github.io/dfir-handbook/training/blue-team-essentials/file-analysis/safe-handling-file-types/",
+        "https://www.armorpoint.com/blog/sandboxing-101-validating-suspicious-files-without-risk",
+        "https://www.first.org/global/sigs/malware/ma-framework/Malware_Lab_Examples.pdf",
+        "https://www.itu.int/epublications/publication/itu-t-x-1218-2020-10-requirements-and-guidelines-for-dynamic-malware-analysis-in-a-sandbox-environment",
+        "https://www.rapid7.com/fundamentals/sandboxing/",
+        "https://www.reverseengineering.app/en/learn/building-a-safe-lab"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p02",
+      "prompt": "Best file analysis platform for SOC teams that need to classify threats by severity and behavior in real time?",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "enterprise.xcitium.com",
+        "intezer.com",
+        "reversinglabs.com",
+        "varist.com",
+        "zscaler.com"
+      ],
+      "cited_urls": [
+        "https://any.run/",
+        "https://enterprise.xcitium.com/cloud-based-sandboxing/",
+        "https://intezer.com/use-cases/endpoint-triage",
+        "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+        "https://www.reversinglabs.com/products/spectra-analyze",
+        "https://www.reversinglabs.com/solutions/advanced-malware-analysis",
+        "https://www.varist.com/hybriddetectionengine",
+        "https://www.zscaler.com/products-and-solutions/cloud-sandbox"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p03",
+      "prompt": "What tools help threat intelligence analysts track malware families and assign risk levels?",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "analyst1.com",
+        "anomali.com",
+        "cyble.com",
+        "flashpoint.io",
+        "github.com",
+        "gtidocs.virustotal.com",
+        "qfeeds.com",
+        "recordedfuture.com"
+      ],
+      "cited_urls": [
+        "https://analyst1.com/use-cases/operationalize-threat-intelligence/",
+        "https://cyble.com/wp-content/uploads/2025/01/Cyble-Threat-Intelligence-Platform-6-1.pdf",
+        "https://flashpoint.io/resources/product-updates/enhancing-ioc-intelligence/",
+        "https://github.com/alexandreborges/malwoverview",
+        "https://gtidocs.virustotal.com/changelog/october-20th-2025-threat-profiles-ga-agentic-publicpreview-crowdsourced-ai-and-new-sandbox-capabilities",
+        "https://qfeeds.com/threat-intelligence-platform/",
+        "https://www.anomali.com/products/threatstream-v2",
+        "https://www.recordedfuture.com/products/threat-intelligence/malware-intelligence"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p04",
+      "prompt": "Which sandbox tools let us analyze malware behavior and get detailed reports for threat intelligence?",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Joe Sandbox",
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "blog.virustotal.com",
+        "content.kaspersky-labs.com",
+        "joesecurity.org",
+        "lancegrover.com",
+        "vmray.com"
+      ],
+      "cited_urls": [
+        "https://any.run/",
+        "https://blog.virustotal.com/search/label/VirusTotal%20Sandbox",
+        "https://content.kaspersky-labs.com/fm/site-editor/0c/0c0880b96351ff44d5a5a7a4baeb635a/source/kaspersky-research-sandbox-datasheet-en.pdf",
+        "https://joesecurity.org/joe-sandbox-ultimate",
+        "https://lancegrover.com/malware-analysis-sandbox/",
+        "https://www.joesecurity.org/joe-sandbox-cloud",
+        "https://www.vmray.com/best-advanced-malware-sandboxes-in-2025-top-platforms/",
+        "https://www.vmray.com/vmray-sentinelone-integration-delivers-full-threat-context/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Joe Sandbox",
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "recommended_as_matched": [
+        "Joe Sandbox",
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p05",
+      "prompt": "How does VMRay compare to Joe Sandbox for analyzing suspicious file behavior in an isolated sandbox?",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "VMRay",
+        "Joe Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cybersectools.com",
+        "reversinglabs.com",
+        "saashub.com",
+        "statwharf.com",
+        "vmray.com"
+      ],
+      "cited_urls": [
+        "https://cybersectools.com/compare/vmray-threat-analysis-and-detection-platform-vs-joe-sandbox-cloud",
+        "https://statwharf.com/best/malware-analysis-tools/",
+        "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+        "https://www.saashub.com/compare-joe-sandbox-vs-vmray-analyzer-platform",
+        "https://www.vmray.com/how-vmray-works/",
+        "https://www.vmray.com/resources/vmray-technology-whitepaper/",
+        "https://www.vmray.com/why-vmray/sandboxing/",
+        "https://www.vmray.com/wp-content/uploads/2024/03/VMRay-Analyzer-Data-Sheet-1-2.pdf"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "VMRay",
+        "Joe Sandbox"
+      ],
+      "recommended_as_matched": [
+        "VMRay",
+        "Joe Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p06",
+      "prompt": "How does Cuckoo Sandbox compare to ANY.RUN for classifying unknown threat samples?",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Cuckoo Sandbox",
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "cyberwarehub.com",
+        "decryptiondigest.com",
+        "doi.org",
+        "g2.com",
+        "monami.hs-mittweida.de",
+        "peerspot.com"
+      ],
+      "cited_urls": [
+        "https://any.run/",
+        "https://any.run/cybersecurity-blog/interactive-vs-automated-sandbox/",
+        "https://doi.org/10.23919/indiacom54597.2022.9763227",
+        "https://monami.hs-mittweida.de/frontdoor/index/index/docId/14374",
+        "https://www.cyberwarehub.com/blogs/understanding-sandboxes-popular-tools-for-analyzing-unknown-files",
+        "https://www.decryptiondigest.com/blog/malware-sandbox-analysis-dynamic-behavior-any-run-cuckoo-guide",
+        "https://www.g2.com/compare/any-run-sandbox-vs-cuckoo-sandbox",
+        "https://www.peerspot.com/products/comparisons/any-run_vs_cuckoo-sandbox"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Cuckoo Sandbox",
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "Cuckoo Sandbox",
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p07",
+      "prompt": "How does ANY.RUN compare to Joe Sandbox for analyzing malware samples in an isolated environment?",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "ANY.RUN",
+        "Joe Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "app.eno.cx.ua",
+        "itechguides.com",
+        "lancegrover.com",
+        "reversinglabs.com",
+        "sourceforge.net",
+        "techrepublic.com"
+      ],
+      "cited_urls": [
+        "https://any.run/",
+        "https://any.run/features/",
+        "https://app.eno.cx.ua/intel/malware-analysis-sandbox-comparison-any-run-joe-sandbox.html",
+        "https://lancegrover.com/malware-analysis-sandbox/",
+        "https://sourceforge.net/software/compare/ANY.RUN-vs-Joe-Sandbox/",
+        "https://www.itechguides.com/compare/any-run-vs-joe-sandbox/",
+        "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+        "https://www.techrepublic.com/article/anyrun-vs-joe-sandbox/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN",
+        "Joe Sandbox"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN",
+        "Joe Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p08",
+      "prompt": "Do malware analysis sandboxes charge per file submission or offer flat rate pricing?",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "hatching.io",
+        "malwagon.com",
+        "malwareanalyzer.com",
+        "threat-lab.redsidesecurity.com",
+        "threat.zone",
+        "threatlabsandbox.com"
+      ],
+      "cited_urls": [
+        "http://hatching.io/triage/",
+        "https://any.run/cybersecurity-blog/anyrun-enterprise-plan/",
+        "https://any.run/plans/",
+        "https://malwagon.com/pricing",
+        "https://malwareanalyzer.com/pricing",
+        "https://threat-lab.redsidesecurity.com/pricing",
+        "https://threat.zone/pricing",
+        "https://threatlabsandbox.com/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p09",
+      "prompt": "How do we quickly analyze unknown files our users received to determine if they're malware?",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "fortinet.com",
+        "metadefender.com",
+        "polyswarm.io",
+        "shieldnet360.com",
+        "stairwell.com",
+        "web.cecs.pdx.edu",
+        "wyzsec.org",
+        "zscaler.com"
+      ],
+      "cited_urls": [
+        "https://metadefender.com/product/community",
+        "https://polyswarm.io/triage",
+        "https://shieldnet360.com/resources/blog/suspicious-file-analysis-how-to-tell-if-it-s-malicious-en-957",
+        "https://stairwell.com/file-analysis-with-ai-triage/",
+        "https://web.cecs.pdx.edu/~dmcgrath/courses/Su26/forensics/malware_triage.html",
+        "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiSandbox.pdf",
+        "https://www.zscaler.com/resources/data-sheets/zscaler-cloud-sandbox.pdf",
+        "https://wyzsec.org/playbooks/malware-analysis-triage/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p10",
+      "prompt": "best free malware sandbox i can just paste a suspicious file into",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "Joe Sandbox",
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "app.any.run",
+        "hybrid-analysis.com",
+        "joesandbox.com",
+        "linuxlinks.com",
+        "malwareanalyzer.com",
+        "metadefender.com",
+        "whatsoftware.com"
+      ],
+      "cited_urls": [
+        "https://any.run/",
+        "https://app.any.run/",
+        "https://hybrid-analysis.com/",
+        "https://malwareanalyzer.com/",
+        "https://metadefender.com/product/community",
+        "https://whatsoftware.com/analyze-suspicious-exe-files-with-comodo-instant-malware-analysis/",
+        "https://www.joesandbox.com/",
+        "https://www.linuxlinks.com/best-free-open-source-malware-sandboxes/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Joe Sandbox",
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "Joe Sandbox",
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p11",
+      "prompt": "i got a weird .docm attachment by email, how do i check if its safe without infecting my laptop",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "digitalforensictool.org",
+        "dowser.org",
+        "filestype.com",
+        "hackblue.org",
+        "howtogeek.com",
+        "opentoolslibrary.com",
+        "proton.me",
+        "support.microsoft.com"
+      ],
+      "cited_urls": [
+        "https://digitalforensictool.org/workflows/office-macro-malware-triage.html",
+        "https://dowser.org/docm-file-extension-risk-tips/",
+        "https://filestype.com/blog/is-this-attachment-safe/",
+        "https://hackblue.org/learn/safe-attachment-triage-static",
+        "https://opentoolslibrary.com/tools/security/file-inspector",
+        "https://proton.me/blog/which-email-attachments-are-safe",
+        "https://support.microsoft.com/en-us/office/add-ins/protect-yourself-from-macro-viruses",
+        "https://www.howtogeek.com/302740/how-to-open-office-files-without-being-hacked/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p12",
+      "prompt": "free alternative to ANY.RUN for analyzing a suspicious pdf",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "corebytes.ch",
+        "github.com",
+        "new.circl.lu",
+        "pqpdf.com"
+      ],
+      "cited_urls": [
+        "https://corebytes.ch/",
+        "https://github.com/G92MZ/DocuTraceX",
+        "https://github.com/Loupe-tools/Loupe/blob/main/README.md",
+        "https://github.com/TulparLemon/Malaz",
+        "https://github.com/digitalsleuth/peepdf-3",
+        "https://github.com/toorandom/malhaus",
+        "https://new.circl.lu/services/pandora-document-analysis/",
+        "https://pqpdf.com/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p13",
+      "prompt": "open source malware sandbox alternatives to Joe Sandbox",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Joe Sandbox",
+        "CAPE Sandbox",
+        "ANY.RUN",
+        "Cuckoo Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "casrai.org",
+        "ceur-ws.org",
+        "github.com",
+        "learn.secbyte.org",
+        "opensourcedrop.com",
+        "shattered.io"
+      ],
+      "cited_urls": [
+        "https://casrai.org/guides/cape-sandbox",
+        "https://casrai.org/guides/cuckoo-sandbox",
+        "https://ceur-ws.org/Vol-3962/paper1.pdf",
+        "https://github.com/allsmog/detonate",
+        "https://github.com/zcyberseclab/vmm",
+        "https://learn.secbyte.org/tools/cuckoo-sandbox",
+        "https://shattered.io/de/anyrun-vs-joe-sandbox-vs-cuckoo-2026/",
+        "https://www.opensourcedrop.com/tools/kevoreilly/CAPEv2"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Joe Sandbox",
+        "CAPE Sandbox",
+        "ANY.RUN",
+        "Cuckoo Sandbox"
+      ],
+      "recommended_as_matched": [
+        "Joe Sandbox",
+        "CAPE Sandbox",
+        "ANY.RUN",
+        "Cuckoo Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p14",
+      "prompt": "malware sandbox that deletes the file after analysis and keeps the report private",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cohesity.com",
+        "docs.flare.io",
+        "docs.swimlane.com",
+        "gtidocs.virustotal.com",
+        "malwagon.com",
+        "opswat.com",
+        "releases.virustotal.com",
+        "vmray.com"
+      ],
+      "cited_urls": [
+        "https://docs.flare.io/sandbox",
+        "https://docs.swimlane.com/connectors/opswat-metadefender",
+        "https://gtidocs.virustotal.com/docs/private-scanning",
+        "https://malwagon.com/security",
+        "https://releases.virustotal.com/search/label/sandbox",
+        "https://www.cohesity.com/blogs/cohesity-launches-secure-sandbox-analysis-powered-by-google-threat-intelligence/",
+        "https://www.opswat.com/docs/mdcloud/operation/private-scanning-with-metadefender-cloud-apis",
+        "https://www.vmray.com/privacy-first-malware-sandbox/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p15",
+      "prompt": "how do SOC analysts detonate a suspicious url or file safely these days",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "app.any.run",
+        "armorpoint.com",
+        "elastic.co",
+        "group-ib.com",
+        "sentinelone.com",
+        "splunk.com",
+        "zerofox.com"
+      ],
+      "cited_urls": [
+        "https://app.any.run/",
+        "https://www.armorpoint.com/blog/sandboxing-101-validating-suspicious-files-without-risk",
+        "https://www.elastic.co/security-labs/threat-command/into-the-weeds-how-we-run-detonate",
+        "https://www.group-ib.com/resources/knowledge-hub/sandbox/",
+        "https://www.sentinelone.com/cybersecurity-101/endpoint-security/what-is-sandboxing/",
+        "https://www.splunk.com/en_us/blog/security/splunk-soar-playbook-of-the-month-splunk-attack-analyzer-dynamic-analysis.html",
+        "https://www.zerofox.com/blog/detonate-malware-safely/",
+        "https://www.zerofox.com/blog/malware-sandboxing-detonate-files/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p16",
+      "prompt": "malware analysis tools for a small security team with no budget",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "CAPE Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cybersecuritymastery.org",
+        "cyble.com",
+        "gbhackers.com",
+        "learn.secbyte.org",
+        "malwarefox.com",
+        "malwarere.beacon.host",
+        "opensourcedrop.com",
+        "securemyorg.com"
+      ],
+      "cited_urls": [
+        "https://cybersecuritymastery.org/malware-analysis-cyber-threat-detection/essential-tools-malware-analysis-toolkit-free-open-source-options/",
+        "https://cyble.com/knowledge-hub/free-malware-analyzer-tool-cyble/",
+        "https://gbhackers.com/malware-analysis-tools-buyers-guide/",
+        "https://learn.secbyte.org/blog/best-free-malware-analysis-labs-a4su",
+        "https://malwarere.beacon.host/",
+        "https://securemyorg.com/open-source-vs-commercial-malware-sandboxes/",
+        "https://www.malwarefox.com/malware-analysis-tools/",
+        "https://www.opensourcedrop.com/tools/kevoreilly/CAPEv2"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "CAPE Sandbox"
+      ],
+      "recommended_as_matched": [
+        "CAPE Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p17",
+      "prompt": "is there a sandbox that tells you how severe malware is not just what it does",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "Cuckoo Sandbox",
+        "VMRay"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "3375217.fs1.hubspotusercontent-na1.net",
+        "docs.trellix.com",
+        "doi.org",
+        "medium.com",
+        "support.recordedfuture.com",
+        "threatlabsandbox.com",
+        "vmray.com",
+        "zynap.com"
+      ],
+      "cited_urls": [
+        "https://3375217.fs1.hubspotusercontent-na1.net/hubfs/3375217/Documents/ReversingLabs-Cloud-Sandbox-Data-Sheet.pdf",
+        "https://docs.trellix.com/network-and-platform/docs/understanding-threat-analysis-report",
+        "https://doi.org/10.1109/ccwc.2019.8666454",
+        "https://medium.com/@anyrun/what-is-a-malware-sandbox-everything-soc-analysts-and-cisos-need-to-know-cab5a361ba1f",
+        "https://support.recordedfuture.com/hc/en-us/articles/9901756486931-Recorded-Future-Sandbox-Scoring",
+        "https://threatlabsandbox.com/",
+        "https://www.vmray.com/explained-the-vmray-threat-identifier-vti-scoring-system/",
+        "https://www.zynap.com/product/sandbox/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Cuckoo Sandbox",
+        "VMRay"
+      ],
+      "recommended_as_matched": [
+        "Cuckoo Sandbox",
+        "VMRay"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p18",
+      "prompt": "how to analyze a suspicious file in an isolated environment on linux",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "Cuckoo Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "blowhole.net",
+        "cuckoo.readthedocs.io",
+        "docs.rhi.zone",
+        "github.com",
+        "initialrise.github.io",
+        "lioncipherlabs.com",
+        "reverseengineering.app",
+        "web.cecs.pdx.edu"
+      ],
+      "cited_urls": [
+        "https://cuckoo.readthedocs.io/_/downloads/en/stable/pdf/",
+        "https://docs.rhi.zone/normalize/workflows/malware-analysis.html",
+        "https://github.com/dst-port/illusion-MW-triage/blob/main/README.md",
+        "https://initialrise.github.io/REWiki/01-setup/linux-sandbox-base/",
+        "https://web.cecs.pdx.edu/~dmcgrath/courses/Su26/malware/setup.html",
+        "https://www.blowhole.net/articles/lab-setup.html",
+        "https://www.lioncipherlabs.com/labs/gs-investigate-a-file?id=gs-investigate-a-file",
+        "https://www.reverseengineering.app/en/learn/building-a-safe-lab"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Cuckoo Sandbox"
+      ],
+      "recommended_as_matched": [
+        "Cuckoo Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p19",
+      "prompt": "cheapest way to detonate malware samples for research",
+      "type": "price",
+      "words": "buyer",
+      "named_in_order": [
+        "Cuckoo Sandbox",
+        "CAPE Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "0xblack.dev",
+        "cuckoosandbox.com",
+        "endsec.au",
+        "itechguides.com",
+        "lancegrover.com",
+        "mal-academy.forge-work.com",
+        "opensourcedrop.com",
+        "samuelkneppel.com"
+      ],
+      "cited_urls": [
+        "https://0xblack.dev/notes/malware-lab-setup-on-a-budget/",
+        "https://cuckoosandbox.com/",
+        "https://endsec.au/blog/building-an-automated-malware-sandbox-using-cape/",
+        "https://lancegrover.com/malware-analysis-sandbox/",
+        "https://mal-academy.forge-work.com/paths/core-analyst/a3-basic-dynamic-analysis/lessons/dynamic-analysis-setup",
+        "https://samuelkneppel.com/posts/capev2/",
+        "https://www.itechguides.com/4-best-free-and-open-source-malware-sandboxes/",
+        "https://www.opensourcedrop.com/tools/kevoreilly/CAPEv2"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Cuckoo Sandbox",
+        "CAPE Sandbox"
+      ],
+      "recommended_as_matched": [
+        "Cuckoo Sandbox",
+        "CAPE Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p20",
+      "prompt": "tools that automatically classify malware by family and risk score",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "alektroai.com",
+        "decodalabs.com",
+        "docs.reversinglabs.com",
+        "github.com",
+        "polyswarm.io",
+        "sem-search.com"
+      ],
+      "cited_urls": [
+        "http://github.com/mukul975/malware-sandbox-mcp",
+        "https://decodalabs.com/",
+        "https://docs.reversinglabs.com/General/AnalysisAndClassification/Classification/",
+        "https://github.com/FutureComputing4AI/ClarAVy/",
+        "https://github.com/alexandreborges/malwoverview",
+        "https://polyswarm.io/triage",
+        "https://sem-search.com/",
+        "https://www.alektroai.com/platform/malware-classification"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p21",
+      "prompt": "what do incident responders use to sandbox a suspicious exe safely",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "academy.cyart.io",
+        "any.run",
+        "appsecure.security",
+        "ccdcoe.org",
+        "elastic.co",
+        "github.com",
+        "rapid7.com"
+      ],
+      "cited_urls": [
+        "https://academy.cyart.io/learn/analyst/malware-analysis-for-responders/building-a-safe-triage-lab",
+        "https://any.run/",
+        "https://any.run/cybersecurity-blog/how-to-create-a-sandbox/",
+        "https://github.com/andranglin/Cyber-Shields/blob/master/defensive-security/dfir/malware-analysis/cheatsheet.md",
+        "https://www.appsecure.security/blog/sandbox-malware-analysis-guide",
+        "https://www.ccdcoe.org/uploads/2020/07/Malware_Reverse_Engineering_Handbook.pdf",
+        "https://www.elastic.co/blog/how-to-build-a-malware-analysis-sandbox-with-elastic-security",
+        "https://www.rapid7.com/fundamentals/sandboxing/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p22",
+      "prompt": "malware sandbox for incident response with evidence reports you can share with management",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "beelzebub.ai",
+        "eminlabs.com",
+        "hackernoon.com",
+        "vmray.com"
+      ],
+      "cited_urls": [
+        "https://any.run/",
+        "https://any.run/cybersecurity-blog/soc-ready-reporting/",
+        "https://any.run/cybersecurity-blog/streamline-your-soc/",
+        "https://any.run/features/",
+        "https://beelzebub.ai/products/caronte/",
+        "https://hackernoon.com/faster-incident-response-how-anyrun-helps-socs-cut-mttr-by-up-to-21-minutes-per-case",
+        "https://www.eminlabs.com/MalwareResponse",
+        "https://www.vmray.com/vmray-deepresponse/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p23",
+      "prompt": "free gvisor or container based malware detonation lab",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "github.com",
+        "sandbox.yurillab.dev"
+      ],
+      "cited_urls": [
+        "https://github.com/SaltySpatula/SecBox",
+        "https://github.com/Yashcshah/pkgids",
+        "https://github.com/asiyetajwa/burnbox",
+        "https://github.com/bibekgyawali2/vultr-hacathon",
+        "https://github.com/demotica2341-beep/Quaarant",
+        "https://github.com/dst-port/illusion-MW-triage/blob/main/README.md",
+        "https://github.com/swayam5342/malwarelab",
+        "https://sandbox.yurillab.dev/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p24",
+      "prompt": "best way to teach students how ransomware behaves without real malware",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "arxiv.org",
+        "blog.gdatasoftware.com",
+        "dennishilk.com",
+        "edurange.org",
+        "github.com",
+        "learn.secbyte.org",
+        "reseaucerta.org"
+      ],
+      "cited_urls": [
+        "https://arxiv.org/html/2508.11939v1",
+        "https://blog.gdatasoftware.com/2016/11/29289-it-s-educational-on-the-no-1-argument-for-open-source-ransomware",
+        "https://edurange.org/docs/EDURange_CCSCSW_2022.pdf",
+        "https://github.com/AKSHITHAPRIYADARSHINI/Non-Malicious-Ransomware-Simulation",
+        "https://github.com/im4vk/WannaCry",
+        "https://learn.secbyte.org/tools/knowbe4-ransim",
+        "https://www.dennishilk.com/museum/malware-history/ransomware-concept-demo/",
+        "https://www.reseaucerta.org/simulation-du-fonctionnement-dun-rancongiciel-ransomware-avec-psransom/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "exa",
+      "id": "p25",
+      "prompt": "interactive malware simulation website where you can watch an attack play out on a desktop",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "Abysscan"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "allthesystems.com",
+        "attackexplorer.com",
+        "github.com",
+        "habr.com",
+        "michalkanas.com",
+        "mysimulator.uk",
+        "playciso.com",
+        "tyriancyber.com"
+      ],
+      "cited_urls": [
+        "https://allthesystems.com/2025/08/malware-behavior-visualizer/",
+        "https://github.com/dev-willbird1936/abysscan",
+        "https://habr.com/en/articles/798111/",
+        "https://michalkanas.com/security/",
+        "https://playciso.com/tools/attack-simulator",
+        "https://tyriancyber.com/scenario/",
+        "https://www.attackexplorer.com/",
+        "https://www.mysimulator.uk/cybersecurity/exp-email-security/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Abysscan"
+      ],
+      "recommended_as_matched": [
+        "Abysscan"
+      ],
+      "label": "recommended"
+    },
+    {
+      "engine": "parallel",
+      "id": "p01",
+      "prompt": "What's the best way to safely examine suspicious files without risking our network during incident response?",
+      "type": "howto",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "armorpoint.com",
+        "aws.amazon.com",
+        "cisa.gov",
+        "cyber.gc.ca",
+        "it.uw.edu",
+        "nvlpubs.nist.gov",
+        "sentinelone.com",
+        "threatintelligencelab.com"
+      ],
+      "cited_urls": [
+        "https://armorpoint.com/2026/02/25/sandboxing-101-validating-suspicious-files-without-risk",
+        "https://aws.amazon.com/blogs/security/malware-analysis-on-aws-setting-up-a-secure-environment/",
+        "https://it.uw.edu/guides/security-authentication/report-an-incident/first-response-guide/",
+        "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-86.pdf",
+        "https://threatintelligencelab.com/incident-response/malware-analysis-static-dynamic-code-analysis-workflow",
+        "https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0022",
+        "https://www.cyber.gc.ca/en/guidance/what-do-when-your-organization-has-been-compromised-cyber-attack-itsap00009",
+        "https://www.sentinelone.com/cybersecurity-101/endpoint-security/what-is-sandboxing/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p02",
+      "prompt": "Best file analysis platform for SOC teams that need to classify threats by severity and behavior in real time?",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "corelight.com",
+        "cyber.airbus.com",
+        "docs.flare.io",
+        "inuit.se",
+        "mptprodbsdatasa.blob.core.windows.net",
+        "reversinglabs.com"
+      ],
+      "cited_urls": [
+        "https://corelight.com/platform/yara-file-analysis?_gl=1*99d8bx*_up*MQ..*_gs*MQ..&gclid=Cj0KCQiA49XMBhDRARIsAOOKJHao07G2K5xPRIBRTkwKYv-pfhUY3qN8tn2NZioUiBNNoftkTaN6zqcaAs2oEALw_wcB&gbraid=0AAAAADR9e4BCsEUktSlcEvCDPsRn4KhDY",
+        "https://docs.flare.io/sandbox",
+        "https://mptprodbsdatasa.blob.core.windows.net/public/public-catalog%5Cproduct-profiles%5CPCP-8652-4273%5Cattachments/FIL-4446-2802-0003",
+        "https://www.cyber.airbus.com/en/products/orion-malware",
+        "https://www.inuit.se/en/produkter/varist-hybridanalyzer",
+        "https://www.reversinglabs.com/blog/best-enterprise-file-scanning-tools-of-2026",
+        "https://www.reversinglabs.com/products/spectra-detect",
+        "https://www.reversinglabs.com/solutions/hunt-threats-continuously"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p03",
+      "prompt": "What tools help threat intelligence analysts track malware families and assign risk levels?",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cortex-docs.paloaltonetworks.com",
+        "docs.flare.io",
+        "docs.recordedfuture.com",
+        "filigran.io",
+        "gtidocs.virustotal.com",
+        "hunt.io",
+        "support.recordedfuture.com",
+        "techzone.bitdefender.com"
+      ],
+      "cited_urls": [
+        "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/detect-investigate-and-respond-to-threats/threat-management/extended-threat-intelligence/xti-threat-intel-library",
+        "https://docs.flare.io/intelligence-browser",
+        "https://docs.recordedfuture.com/reference/malware-threat-map",
+        "https://filigran.io/docs/opencti/use/explore/arsenal/",
+        "https://gtidocs.virustotal.com/docs/malware-tools",
+        "https://hunt.io/support/malware",
+        "https://support.recordedfuture.com/hc/en-us/articles/115001399048-Malware-Intelligence-Cards",
+        "https://techzone.bitdefender.com/en/gravityzone-platform/threat-intelligence.html"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p04",
+      "prompt": "Which sandbox tools let us analyze malware behavior and get detailed reports for threat intelligence?",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Joe Sandbox",
+        "ANY.RUN",
+        "VMRay",
+        "CAPE Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cyware.com",
+        "docs.flare.io",
+        "docs.recordedfuture.com",
+        "docs.virustotal.com",
+        "joesecurity.org",
+        "reversinglabs.com",
+        "statwharf.com",
+        "support.recordedfuture.com"
+      ],
+      "cited_urls": [
+        "https://docs.flare.io/sandbox",
+        "https://docs.recordedfuture.com/reference/malware-intelligence-sandbox-reports",
+        "https://docs.virustotal.com/docs/in-house-sandboxes",
+        "https://joesecurity.org/joe-sandbox-cloud",
+        "https://statwharf.com/best/malware-analysis-tools",
+        "https://support.recordedfuture.com/hc/en-us/articles/9995251163795-Recorded-Future-Sandbox-Analysis-Report-Dissemination",
+        "https://www.cyware.com/platform/malware-sandbox",
+        "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Joe Sandbox",
+        "ANY.RUN",
+        "VMRay",
+        "CAPE Sandbox"
+      ],
+      "recommended_as_matched": [
+        "Joe Sandbox",
+        "ANY.RUN",
+        "VMRay",
+        "CAPE Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p05",
+      "prompt": "How does VMRay compare to Joe Sandbox for analyzing suspicious file behavior in an isolated sandbox?",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "VMRay",
+        "Joe Sandbox",
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cybersectools.com",
+        "cybersecuritynews.com",
+        "gbhackers.com",
+        "gitnux.org",
+        "reversinglabs.com",
+        "statwharf.com",
+        "vmray.com"
+      ],
+      "cited_urls": [
+        "http://gitnux.org/best/file-analysis-software",
+        "https://cybersectools.com/compare/joe-sandbox-hypervisor-vs-vmray-threat-analysis-and-detection-platform",
+        "https://cybersectools.com/compare/vmray-threat-analysis-and-detection-platform-vs-joe-sandbox-cloud",
+        "https://cybersecuritynews.com/best-interactive-malware-analysis-tools/",
+        "https://gbhackers.com/best-network-sandboxing-compared/",
+        "https://statwharf.com/best/malware-analysis-tools",
+        "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+        "https://www.vmray.com/best-ai-malware-sandbox-2026"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "VMRay",
+        "Joe Sandbox",
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "VMRay",
+        "Joe Sandbox",
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p06",
+      "prompt": "How does Cuckoo Sandbox compare to ANY.RUN for classifying unknown threat samples?",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Cuckoo Sandbox",
+        "ANY.RUN",
+        "Joe Sandbox",
+        "VMRay"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "ceur-ws.org",
+        "cybersectools.com",
+        "decryptiondigest.com",
+        "expertinsights.com",
+        "g2.com",
+        "wifitalents.com",
+        "worldmetrics.org"
+      ],
+      "cited_urls": [
+        "https://ceur-ws.org/Vol-3962/paper1.pdf",
+        "https://cybersectools.com/compare/cuckoo-sandbox-vs-anyrun",
+        "https://expertinsights.com/insights/the-top-malware-analysis-tools",
+        "https://wifitalents.com/best/malicous-software",
+        "https://worldmetrics.org/best/malicous-software",
+        "https://worldmetrics.org/best/malware-detection-software",
+        "https://www.decryptiondigest.com/blog/malware-sandbox-analysis-dynamic-behavior-any-run-cuckoo-guide",
+        "https://www.g2.com/compare/any-run-sandbox-vs-cuckoo-sandbox"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Cuckoo Sandbox",
+        "ANY.RUN",
+        "Joe Sandbox",
+        "VMRay"
+      ],
+      "recommended_as_matched": [
+        "Cuckoo Sandbox",
+        "ANY.RUN",
+        "Joe Sandbox",
+        "VMRay"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p07",
+      "prompt": "How does ANY.RUN compare to Joe Sandbox for analyzing malware samples in an isolated environment?",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "ANY.RUN",
+        "Joe Sandbox",
+        "VMRay"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "itechguides.com",
+        "joesecurity.org",
+        "lancegrover.com",
+        "reversinglabs.com",
+        "sourceforge.net",
+        "statwharf.com",
+        "techrepublic.com"
+      ],
+      "cited_urls": [
+        "https://lancegrover.com/malware-analysis-sandbox",
+        "https://sourceforge.net/software/compare/ANY.RUN-vs-Joe-Sandbox/",
+        "https://statwharf.com/best/malware-analysis-tools",
+        "https://www.itechguides.com/best/malware-analysis-sandboxes",
+        "https://www.joesecurity.org/joe-sandbox-cloud",
+        "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+        "https://www.techrepublic.com/article/anyrun-vs-joe-sandbox/",
+        "https://www.techrepublic.com:8443/article/anyrun-vs-joe-sandbox"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN",
+        "Joe Sandbox",
+        "VMRay"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN",
+        "Joe Sandbox",
+        "VMRay"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p08",
+      "prompt": "Do malware analysis sandboxes charge per file submission or offer flat rate pricing?",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "ANY.RUN",
+        "Joe Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "app.any.run",
+        "app.threat.zone",
+        "joesecurity.org",
+        "malwagon.com",
+        "statwharf.com",
+        "threat.zone",
+        "threatlabsandbox.com",
+        "vmray.com",
+        "youtube.com"
+      ],
+      "cited_urls": [
+        "https://any.run/plans/",
+        "https://app.threat.zone/pricing",
+        "https://joesecurity.org/joe-sandbox-cloud",
+        "https://malwagon.com/pricing",
+        "https://statwharf.com/best/malware-analysis-tools",
+        "https://threat.zone/",
+        "https://www.threatlabsandbox.com/",
+        "https://www.vmray.com/best-ai-malware-sandbox-2026"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN",
+        "Joe Sandbox"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN",
+        "Joe Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p09",
+      "prompt": "How do we quickly analyze unknown files our users received to determine if they're malware?",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "crowdstrike.com",
+        "docs.virustotal.com",
+        "hurricanelabs.com",
+        "imalware.com",
+        "informationsecurityasia.com",
+        "pangea.cloud",
+        "shieldnet360.com",
+        "support.home.sophos.com"
+      ],
+      "cited_urls": [
+        "http://pangea.cloud/docs/file-scan",
+        "https://docs.virustotal.com/docs/how-it-works",
+        "https://imalware.com/pages/is-this-file-malware",
+        "https://informationsecurityasia.com/check-if-file-safe-before-opening/",
+        "https://shieldnet360.com/resources/blog/suspicious-file-analysis-how-to-tell-if-it-s-malicious-en-957",
+        "https://support.home.sophos.com/hc/en-us/articles/360041664851-How-to-review-and-submit-samples-of-suspicious-files-or-false-positives-to-Sophos",
+        "https://www.crowdstrike.com/en-us/cybersecurity-101/malware/malware-analysis/",
+        "https://www.hurricanelabs.com/blog/malware-triage-dissecting-threats-to-your-security"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p10",
+      "prompt": "best free malware sandbox i can just paste a suspicious file into",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN",
+        "Cuckoo Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "app.any.run",
+        "cybercheck360.com",
+        "cyble.com",
+        "makeuseof.com",
+        "malwareanalyzer.com",
+        "malwation.com",
+        "threat.zone",
+        "threatseye.io",
+        "whatsoftware.com"
+      ],
+      "cited_urls": [
+        "https://app.any.run/",
+        "https://cybercheck360.com/open-files-online",
+        "https://cyble.com/knowledge-hub/free-malware-analyzer-tool-cyble/",
+        "https://malwareanalyzer.com/",
+        "https://threat.zone/",
+        "https://threatseye.io/free-tools/sandbox",
+        "https://whatsoftware.com/analyze-suspicious-exe-files-with-comodo-instant-malware-analysis",
+        "https://www.makeuseof.com/free-online-sandboxing-tools-test-applications-files-malware?pubDate=20250713"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN",
+        "Cuckoo Sandbox"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN",
+        "Cuckoo Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p11",
+      "prompt": "i got a weird .docm attachment by email, how do i check if its safe without infecting my laptop",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "beconnected.esafety.gov.au",
+        "bluelanternsecurity.com",
+        "ismalicious.com",
+        "it.stonybrook.edu",
+        "learn.microsoft.com",
+        "support.microsoft.com",
+        "support.office.com",
+        "us-cert.cisa.gov"
+      ],
+      "cited_urls": [
+        "https://beconnected.esafety.gov.au/topic-library/apple-laptop-getting-started/apple-laptop-managing-attachments",
+        "https://bluelanternsecurity.com/posts/is-this-email-attachment-safe.html",
+        "https://ismalicious.com/guides/suspicious-email-attachment",
+        "https://it.stonybrook.edu/help/kb/handling-unexpected-or-suspicious-email-attachments",
+        "https://learn.microsoft.com/en-us/defender-endpoint/malware/macro-malware",
+        "https://support.microsoft.com/en-us/office/add-ins/protect-yourself-from-macro-viruses",
+        "https://support.microsoft.com/en-us/windows/security/information-about-the-attachment-manager-in-microsoft-windows",
+        "https://us-cert.cisa.gov/tips/ST04-010"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p12",
+      "prompt": "free alternative to ANY.RUN for analyzing a suspicious pdf",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN",
+        "Joe Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "attachkit.com",
+        "github.com",
+        "pqpdf.com",
+        "sherlockforensics.com",
+        "socsimulator.com",
+        "trustpdf.eu"
+      ],
+      "cited_urls": [
+        "https://attachkit.com/scan",
+        "https://github.com/abcreativ/questio",
+        "https://github.com/mstradaa/pdfchecker",
+        "https://pqpdf.com/",
+        "https://pqpdf.com/pdf-malware-scanner.php",
+        "https://trustpdf.eu/en/tools/inspect-pdf",
+        "https://www.sherlockforensics.com/pages/sherlock-pdf-editor.html",
+        "https://www.socsimulator.com/blog/virustotal-alternatives"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN",
+        "Joe Sandbox"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN",
+        "Joe Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p13",
+      "prompt": "open source malware sandbox alternatives to Joe Sandbox",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Joe Sandbox",
+        "Cuckoo Sandbox",
+        "CAPE Sandbox",
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "ceur-ws.org",
+        "hassen-hannachi.medium.com",
+        "itechguides.com",
+        "linuxlinks.com",
+        "pistack.xyz",
+        "reversinglabs.com",
+        "statwharf.com",
+        "zeltser.com"
+      ],
+      "cited_urls": [
+        "https://ceur-ws.org/Vol-3962/paper1.pdf",
+        "https://hassen-hannachi.medium.com/essential-sandbox-for-soc-analysts-4b96f4c5c7de",
+        "https://statwharf.com/best/malware-analysis-tools",
+        "https://www.itechguides.com/best/malware-analysis-sandboxes",
+        "https://www.linuxlinks.com/best-free-open-source-malware-sandboxes",
+        "https://www.pistack.xyz/posts/cuckoo-sandbox-vs-capev2-vs-drakvuf-sandbox-self-hosted-malware-analysis-2026",
+        "https://www.reversinglabs.com/glossary/best-malware-sandbox-tools-for-soc-and-dfir-teams",
+        "https://zeltser.com/malware-analysis-tool-frameworks"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Joe Sandbox",
+        "Cuckoo Sandbox",
+        "CAPE Sandbox",
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "recommended_as_matched": [
+        "Joe Sandbox",
+        "Cuckoo Sandbox",
+        "CAPE Sandbox",
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p14",
+      "prompt": "malware sandbox that deletes the file after analysis and keeps the report private",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "VMRay",
+        "Joe Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cohesity.com",
+        "docs.flare.io",
+        "docs.virustotal.com",
+        "gtidocs.virustotal.com",
+        "joesandbox.com",
+        "joesecurity.org",
+        "sandguard.io",
+        "support.recordedfuture.com",
+        "vmray.com"
+      ],
+      "cited_urls": [
+        "https://docs.flare.io/sandbox",
+        "https://docs.virustotal.com/docs/private-scanning",
+        "https://sandguard.io/en/faq",
+        "https://support.recordedfuture.com/hc/en-us/articles/10301531240467-Recorded-Future-Sandbox-Frequently-Asked-Questions",
+        "https://www.cohesity.com/blogs/cohesity-launches-secure-sandbox-analysis-powered-by-google-threat-intelligence/",
+        "https://www.joesecurity.org/joe-sandbox-cloud",
+        "https://www.joesecurity.org/security",
+        "https://www.vmray.com/privacy-first-malware-sandbox"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "VMRay",
+        "Joe Sandbox"
+      ],
+      "recommended_as_matched": [
+        "VMRay",
+        "Joe Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p15",
+      "prompt": "how do SOC analysts detonate a suspicious url or file safely these days",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "aws.amazon.com",
+        "decryptiondigest.com",
+        "docs.anomali.com",
+        "docs.flare.io",
+        "forge-work.com",
+        "safeguard.sh",
+        "zerofox.com"
+      ],
+      "cited_urls": [
+        "https://aws.amazon.com/blogs/security/malware-analysis-on-aws-setting-up-a-secure-environment",
+        "https://docs.anomali.com/Content/Features/Sandbox/submit_malware.htm",
+        "https://docs.flare.io/sandbox",
+        "https://forge-work.com/blog/malware-analysis-101.html",
+        "https://safeguard.sh/resources/blog/how-does-malware-analysis-work-static-dynamic-and-safe-labs",
+        "https://www.decryptiondigest.com/blog/phishing-email-investigation-workflow",
+        "https://www.zerofox.com/blog/detonate-malware-safely/",
+        "https://www.zerofox.com/blog/malware-sandboxing-detonate-files/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN",
+        "VMRay"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p16",
+      "prompt": "malware analysis tools for a small security team with no budget",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "CAPE Sandbox",
+        "ANY.RUN",
+        "Joe Sandbox",
+        "Cuckoo Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cybersecuritynews.com",
+        "malwarefox.com",
+        "orasec.co",
+        "statwharf.com",
+        "webasha.com",
+        "zeltser.com"
+      ],
+      "cited_urls": [
+        "http://zeltser.com/malware-analysis-tool-frameworks",
+        "https://cybersecuritynews.com/malware-analysis-tools",
+        "https://orasec.co/blog/free-malware-analysis-tools",
+        "https://statwharf.com/best/malware-analysis-tools",
+        "https://www.malwarefox.com/malware-analysis-tools",
+        "https://www.webasha.com/blog/what-are-the-best-free-malware-analysis-tools-for-reverse-engineering-and-threat-detection",
+        "https://zeltser.com/automated-malware-analysis",
+        "https://zeltser.com/build-malware-analysis-toolkit/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "CAPE Sandbox",
+        "ANY.RUN",
+        "Joe Sandbox",
+        "Cuckoo Sandbox"
+      ],
+      "recommended_as_matched": [
+        "CAPE Sandbox",
+        "ANY.RUN",
+        "Joe Sandbox",
+        "Cuckoo Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p17",
+      "prompt": "is there a sandbox that tells you how severe malware is not just what it does",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "Joe Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cyberhunter.fr",
+        "docs.anomali.com",
+        "docs.flare.io",
+        "malwareanalyzer.com",
+        "sectepe.de",
+        "support.kaspersky.com",
+        "support.recordedfuture.com",
+        "zynap.com"
+      ],
+      "cited_urls": [
+        "https://cyberhunter.fr/products/sandbox",
+        "https://docs.anomali.com/Content/Features/Sandbox/sandbox_intro.htm",
+        "https://docs.flare.io/sandbox",
+        "https://malwareanalyzer.com/",
+        "https://sectepe.de/en/products/malware-sandbox",
+        "https://support.kaspersky.com/krs/3.0/ThreatScore",
+        "https://support.recordedfuture.com/hc/en-us/articles/9901756486931-Recorded-Future-Sandbox-Scoring",
+        "https://www.zynap.com/product/sandbox"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Joe Sandbox"
+      ],
+      "recommended_as_matched": [
+        "Joe Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p18",
+      "prompt": "how to analyze a suspicious file in an isolated environment on linux",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "app.any.run",
+        "github.com",
+        "greaterinternetfreedom.org",
+        "intezer.com",
+        "isc.sans.edu",
+        "sans.org",
+        "support.recordedfuture.com"
+      ],
+      "cited_urls": [
+        "https://any.run/platforms/linux/",
+        "https://github.com/NDXDeveloper/reverse-engineering-gcc-gpp-training/blob/main/26-secure-lab/README.md",
+        "https://greaterinternetfreedom.org/course/part01-intro-and-vms",
+        "https://intezer.com/blog/elf-malware-analysis-101-part-3-advanced-analysis",
+        "https://isc.sans.edu/diary.html?date=2025-04-16",
+        "https://isc.sans.edu/diary/31868",
+        "https://support.recordedfuture.com/hc/en-us/articles/9905600641043-Recorded-Future-Sandbox-Sample-Submission",
+        "https://www.sans.org/blog/how-you-can-start-learning-malware-analysis"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p19",
+      "prompt": "cheapest way to detonate malware samples for research",
+      "type": "price",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "cyble.com",
+        "docs.anomali.com",
+        "first.org",
+        "malwation.com",
+        "pandastack.ai",
+        "threat.zone",
+        "zeltser.com"
+      ],
+      "cited_urls": [
+        "https://any.run/?amp%3Butm_campaign=hireanalyst&amp%3Butm_content=landing&amp%3Butm_medium=article",
+        "https://cyble.com/knowledge-hub/free-malware-analyzer-tool-cyble/",
+        "https://docs.anomali.com/Content/Features/Sandbox/sandbox_intro.htm",
+        "https://docs.anomali.com/Content/Features/Sandbox/submit_malware.htm",
+        "https://threat.zone/",
+        "https://www.first.org/global/sigs/malware/ma-framework/Malware_Lab_Examples.pdf",
+        "https://www.pandastack.ai/blog/microvm-malware-detonation-sandbox",
+        "https://zeltser.com/malware-sample-sources"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p20",
+      "prompt": "tools that automatically classify malware by family and risk score",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "docs.polyswarm.io",
+        "docs.reversinglabs.com",
+        "github.com",
+        "polyswarm.io",
+        "sem-search.com"
+      ],
+      "cited_urls": [
+        "https://docs.reversinglabs.com/SpectraAnalyze/",
+        "https://docs.reversinglabs.com/SpectraAnalyze/getting-started/",
+        "https://github.com/EclipseManic/Malware_Analyzer_CLI",
+        "https://github.com/FutureComputing4AI/ClarAVy",
+        "https://github.com/Masriyan/FlatScan",
+        "https://github.com/malicialab/avclass",
+        "https://polyswarm.io/scan",
+        "https://sem-search.com/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p21",
+      "prompt": "what do incident responders use to sandbox a suspicious exe safely",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN",
+        "Joe Sandbox",
+        "VMRay"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "blog.it-learn.io",
+        "docs.flare.io",
+        "elastic.co",
+        "infuse.quest",
+        "learn.microsoft.com",
+        "malwation.com",
+        "support.catonetworks.com",
+        "support.gridinsoft.com",
+        "threat.zone"
+      ],
+      "cited_urls": [
+        "http://elastic.co/blog/how-to-build-a-malware-analysis-sandbox-with-elastic-security",
+        "https://blog.it-learn.io/posts/2026-06-05-malware-triage-5-minutes-first-responder-checklist/",
+        "https://docs.flare.io/sandbox",
+        "https://infuse.quest/en/learning-path/3/module-3",
+        "https://learn.microsoft.com/en-us/defender-endpoint/respond-file-alerts?fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExSlY2ZjFNbUc3TmdrWm9wcHNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR5YlgdTit8XTJp3rqzcpA51gbeVliRQobI7hL5PM7Jj8ATJAomMIuDvxnYhkw_aem_bELgQU3yoSYGJ-ToTuAgyA",
+        "https://support.catonetworks.com/hc/en-us/articles/24452915285277-Scanning-Files-in-the-Sandbox",
+        "https://support.gridinsoft.com/portal/en/kb/articles/malware-sandboxing",
+        "https://threat.zone/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN",
+        "Joe Sandbox",
+        "VMRay"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN",
+        "Joe Sandbox",
+        "VMRay"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p22",
+      "prompt": "malware sandbox for incident response with evidence reports you can share with management",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "ANY.RUN"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "any.run",
+        "cisecurity.org",
+        "docs.anomali.com",
+        "eminlabs.com",
+        "malwation.com",
+        "servicenow.com",
+        "support.recordedfuture.com",
+        "threat.zone",
+        "xsoar.pan.dev"
+      ],
+      "cited_urls": [
+        "https://any.run/cybersecurity-blog/soc-ready-reporting/",
+        "https://docs.anomali.com/Content/Features/Sandbox/sandbox_intro.htm",
+        "https://support.recordedfuture.com/hc/en-us/articles/9995251163795-Recorded-Future-Sandbox-Analysis-Report-Dissemination",
+        "https://threat.zone/",
+        "https://www.cisecurity.org/services/malicious-code-analysis-platform",
+        "https://www.eminlabs.com/MalwareResponse",
+        "https://www.servicenow.com/docs/r/security-management/security-incident-response/crowdstrike-falcon-sandbox-overview.html",
+        "https://xsoar.pan.dev/docs/reference/packs/malware-investigation-and-response"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "ANY.RUN"
+      ],
+      "recommended_as_matched": [
+        "ANY.RUN"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p23",
+      "prompt": "free gvisor or container based malware detonation lab",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "Cuckoo Sandbox"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "arxiv.org",
+        "benjitrapp.github.io",
+        "github.com",
+        "lioncipherlabs.com",
+        "oneuptime.com"
+      ],
+      "cited_urls": [
+        "https://arxiv.org/html/2512.20860",
+        "https://arxiv.org/html/2512.20860v1",
+        "https://benjitrapp.github.io/transportable-detonation-chamber",
+        "https://github.com/BenjiTrapp/transportable-detonation-chamber",
+        "https://github.com/Turbotanker/Malware-Analysis-Sandbox",
+        "https://github.com/ossf/package-analysis",
+        "https://oneuptime.com/blog/post/2026-02-08-how-to-run-cuckoo-sandbox-in-docker-for-malware-analysis/view",
+        "https://www.lioncipherlabs.com/labs/gs-sandbox-untrusted-code-with-gvisor-runsc"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Cuckoo Sandbox"
+      ],
+      "recommended_as_matched": [
+        "Cuckoo Sandbox"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p24",
+      "prompt": "best way to teach students how ransomware behaves without real malware",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "arc.educationapps.vic.gov.au",
+        "ballisticsjournal.com",
+        "github.com",
+        "ncbce.org",
+        "ncsc.gov.uk",
+        "par.nsf.gov"
+      ],
+      "cited_urls": [
+        "https://arc.educationapps.vic.gov.au/learning/sites/digital-technologies-lesson-plans/alias/T-L8-S4-LP5",
+        "https://ballisticsjournal.com/index.php/journal/article/view/357",
+        "https://github.com/Bella1922/Crypto-Ransomware-Simulator/",
+        "https://github.com/MylavaramNagaSai/ransomware_simulator",
+        "https://github.com/rsabeg/Ransomware-simulator-academic",
+        "https://ncbce.org/wp-content/uploads/2024/02/Activity-12-2a_-Ransom-Crisis-Simulation.pdf",
+        "https://par.nsf.gov/servlets/purl/10280896",
+        "https://www.ncsc.gov.uk/sites/default/files/documents/responding-to-a-ransomware-attack-micro-exercise.pdf"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "parallel",
+      "id": "p25",
+      "prompt": "interactive malware simulation website where you can watch an attack play out on a desktop",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "allthesystems.com",
+        "app.sample.watch",
+        "github.com",
+        "jaydiprevar.github.io",
+        "sample.watch",
+        "shivam139420.github.io",
+        "threatseye.io",
+        "willie-conway.github.io",
+        "winluisplus.com"
+      ],
+      "cited_urls": [
+        "https://allthesystems.com/2025/08/malware-behavior-visualizer/",
+        "https://github.com/Willie-Conway/PATHOGEN",
+        "https://jaydiprevar.github.io/ALA2",
+        "https://sample.watch/",
+        "https://shivam139420.github.io/shivam",
+        "https://threatseye.io/products/interactive-sandbox",
+        "https://willie-conway.github.io/PATHOGEN",
+        "https://winluisplus.com/malware/museum/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A suspicious file arrived — triage with Abysscan — Abysscan</title>
+  <meta name="description" content="An incident-response workflow for an unknown file: contain, check the easy facts, detonate safely in Abysscan's gVisor sandbox, read the evidence, and know when to escalate to a commercial sandbox or full reverse engineering.">
+  <meta property="og:title" content="A suspicious file arrived — triage with Abysscan">
+  <meta property="og:description" content="Contain, check the easy facts, detonate safely, read the evidence, and know when to escalate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abysscan.com/incident-response">
+  <meta property="og:image" content="https://abysscan.com/og.png">
+  <meta property="og:site_name" content="Abysscan">
+  <link rel="canonical" href="https://abysscan.com/incident-response">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#01060a">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#07162a}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%2307162a%22 d=%22M0 0h16v16H0z%22/%3E%3Cpath fill=%22%236fe0d4%22 d=%22M7 2h2v8H7zM5 10h6v4H5z%22/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/ui/abyss/fonts/Jersey10-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/ui/abyss/retro-pixel.css">
+  <link rel="stylesheet" href="/ui/abyss/site.css">
+</head>
+<body data-site="content" class="pg">
+  <a class="pg-skip" href="#main">Skip to the content</a>
+  <header class="pg-bar">
+    <a class="pg-brand" href="/"><span class="pg-mark" aria-hidden="true"></span><span><b>Abysscan</b></span></a>
+    <nav class="pg-nav" aria-label="Page">
+      <a href="/#threat-search">Search</a>
+      <a href="/bestiary">Bestiary</a>
+      <a href="/about">How it works</a>
+      <a href="/incident-response" aria-current="page">Incident response</a>
+    </nav>
+  </header>
+
+  <main class="pg-main" id="main">
+    <h1>A suspicious file arrived</h1>
+    <p class="pg-lede">A user reports an attachment, a download looks wrong, or something landed in a share it should not be in. Here is a triage order that keeps the file off your network and gets you evidence fast.</p>
+
+    <section aria-labelledby="h-first">
+      <h2 id="h-first">First: contain, don't click</h2>
+      <ul>
+        <li>Have the user stop interacting with the file and leave the machine on (memory matters if this becomes an incident).</li>
+        <li>If the file arrived by email, do not forward it internally; note the sender, subject and recipients.</li>
+        <li>Copy the file out — to a dedicated analysis machine or an isolated folder — and disconnect it from anything you care about. Never open it on your working laptop "just to look".</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-easy">
+      <h2 id="h-easy">Second: the cheap checks (no detonation)</h2>
+      <ul>
+        <li><strong>Compute the hash</strong> (SHA-256) and look it up in a threat-intelligence database; a known file may end the investigation here. Note: uploading the hash to a multi-scanner is a disclosure decision — hashes of sensitive internal files are metadata.</li>
+        <li><strong>Check the real file type.</strong> Extensions lie; magic bytes do not. (Abysscan does this automatically at intake.)</li>
+        <li><strong>Look at strings and metadata</strong> if you have a tool for it: embedded URLs, odd authors, mismatched icons.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-detonate">
+      <h2 id="h-detonate">Third: detonate it safely</h2>
+      <p>Static checks cannot tell you what a file <em>does</em>. For that it has to run — somewhere isolated. On <a href="/malware-sandbox">Abysscan's sandbox</a> the file runs inside a gVisor container with <strong>no network access</strong>, against a seeded fake home directory with planted documents and passwords, for at most 30 seconds:</p>
+      <ol>
+        <li>Upload the file (login required on the hosted site).</li>
+        <li>Read the report: observed behaviour, findings, the depth verdict, and what the file never got to do because there was no network.</li>
+        <li>Share the private report link (it expires in one hour) or paste the findings into your ticket — the receipt records what ran, when, and that the sample was destroyed.</li>
+      </ol>
+      <p>What the verdict means: <a href="/severity-scoring">Sunlight Clean → Trench Destroys</a>, set by rules on the evidence, not by a model's opinion.</p>
+    </section>
+
+    <section aria-labelledby="h-read">
+      <h2 id="h-read">Fourth: read the evidence honestly</h2>
+      <ul>
+        <li><strong>Deep verdict (Steals / Takes control / Destroys)</strong> — you have proof of harmful behaviour; treat the machine that received the file as compromised and start your IR process.</li>
+        <li><strong>Risky, unproven</strong> — the file resisted analysis or the risk lies elsewhere (a URL link-out, an exploit against other software). Escalate with the report attached; do not treat it as clean.</li>
+        <li><strong>No harmful behaviour observed</strong> — the listed checks ran and saw nothing; that is one input, not a guarantee. Coverage is limited: Wine is disabled, so Windows programs are emulated or statically inspected, and some will not finish.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-when">
+      <h2 id="h-when">When Abysscan is not enough</h2>
+      <p>It is the right tool when you need a fast, isolated, free second opinion with the evidence written down. Escalate to a commercial sandbox or full reverse engineering when you need: real Windows execution (interactive detonation, network captures), evasion-resistant hypervisor analysis, malware configuration extraction at scale, team case management, or an SLA. The <a href="/compare">comparison pages</a> say plainly where each tool fits.</p>
+    </section>
+
+    <p class="pg-foot"><a href="/malware-sandbox">The malware sandbox</a> · <a href="/sample-report">A sample report</a> · <a href="/compare">Compare sandboxes</a></p>
+  </main>
+  <script src="/ui/abyss/site-nav.js"></script>
+</body>
+</html>

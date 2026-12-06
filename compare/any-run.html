@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Abysscan vs ANY.RUN (2026) — Abysscan</title>
+  <meta name="description" content="Abysscan and ANY.RUN compared honestly: free private gVisor detonation with rule-based verdicts versus an interactive cloud sandbox with live VMs. Facts dated and sourced to any.run.">
+  <meta property="og:title" content="Abysscan vs ANY.RUN (2026)">
+  <meta property="og:description" content="Free private gVisor detonation versus an interactive cloud sandbox with live VMs. Facts sourced and dated.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abysscan.com/compare/any-run">
+  <meta property="og:image" content="https://abysscan.com/og.png">
+  <meta property="og:site_name" content="Abysscan">
+  <link rel="canonical" href="https://abysscan.com/compare/any-run">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#01060a">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#07162a}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%2307162a%22 d=%22M0 0h16v16H0z%22/%3E%3Cpath fill=%22%236fe0d4%22 d=%22M7 2h2v8H7zM5 10h6v4H5z%22/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/ui/abyss/fonts/Jersey10-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/ui/abyss/retro-pixel.css">
+  <link rel="stylesheet" href="/ui/abyss/site.css">
+</head>
+<body data-site="content" class="pg">
+  <a class="pg-skip" href="#main">Skip to the content</a>
+  <header class="pg-bar">
+    <a class="pg-brand" href="/"><span class="pg-mark" aria-hidden="true"></span><span><b>Abysscan</b></span></a>
+    <nav class="pg-nav" aria-label="Page">
+      <a href="/#threat-search">Search</a>
+      <a href="/bestiary">Bestiary</a>
+      <a href="/about">How it works</a>
+      <a href="/compare" aria-current="page">Compare</a>
+    </nav>
+  </header>
+
+  <main class="pg-main" id="main">
+    <h1>Abysscan vs ANY.RUN</h1>
+    <p class="pg-lede">ANY.RUN is the best-known interactive malware sandbox: you watch and drive a real VM while the sample runs. Abysscan is a free, open-source, unattended detonation sandbox. We make Abysscan; ANY.RUN's facts below come from its own site, dated.</p>
+
+    <section aria-labelledby="h-table">
+      <h2 id="h-table">Side by side</h2>
+      <table class="pg-table">
+        <thead><tr><th scope="col"></th><th scope="col">Abysscan</th><th scope="col">ANY.RUN</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>Free, MIT open source; hosted uploads login-gated (<a href="/pricing">pricing</a>)</td><td>Community plan free forever with public analyses; Hunter (private analyses) and Enterprise Suite billed yearly per seat (any.run/plans, checked Dec 2026)</td></tr>
+          <tr><th scope="row">Interaction</th><td>Unattended: file runs for up to 30 s while containers record it; you read the report after</td><td>Interactive: watch the VM, click through malware behaviour in real time (ANY.RUN's core feature)</td></tr>
+          <tr><th scope="row">Isolation</th><td>gVisor user-space kernels, no network, non-root, hard resource caps</td><td>Cloud-hosted virtual machines: Windows 7–11 and Server 2025, Linux Ubuntu/Debian, Android 14; macOS Sequoia (ARM) on Enterprise (any.run/plans, checked Dec 2026)</td></tr>
+          <tr><th scope="row">Verdicts</th><td>Fixed rules over collected evidence set the depth (Clean → Destroys)</td><td>Behavioural signatures and detections in the VM session</td></tr>
+          <tr><th scope="row">Privacy</th><td>Private always; report expires in 1 hour; deletion receipt</td><td>Public analyses on the free plan; privacy on paid tiers</td></tr>
+          <tr><th scope="row">Scale and team features</th><td>One small VM; no team features, no bulk API; hackathon build</td><td>Team services, TI feeds, enterprise options</td></tr>
+          <tr><th scope="row">Self-hosting</th><td>Yes — deploy/vm kit on Ubuntu 24.04</td><td>No (cloud service)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-choose">
+      <h2 id="h-choose">Choose ANY.RUN when…</h2>
+      <ul>
+        <li>You want to drive the investigation live: open the sample yourself, click the lure, watch the process tree in real time. That interactivity is their strength and we do not have it.</li>
+        <li>You want broad OS coverage — Windows 7 through Server 2025, Ubuntu and Debian Linux, Android, and macOS on the enterprise tier — plus community threat intel at scale (any.run/plans, checked Dec 2026).</li>
+      </ul>
+      <p>Choose Abysscan when the requirement is a safe, quick, free detonation with the evidence and verdict written down — private by default, sample deleted with a receipt — or when you want to self-host the pipeline. If interactivity is the job, ANY.RUN deserves its reputation.</p>
+    </section>
+
+    <section aria-labelledby="h-report">
+      <h2 id="h-report">What an ANY.RUN report gives you that ours does not</h2>
+      <p>A real ANY.RUN session produces a live process tree, network traffic you can watch form, MITRE ATT&CK mapping, behaviour graphs, and (on paid tiers) malware configuration extraction and AI threat summaries. Our report is deliberately narrower: an execution trace, a before/after diff of a seeded home directory, named findings tied to evidence lines, a rule-set depth verdict, and a deletion receipt. If you need the full forensic dossier, that is ANY.RUN's or Joe Sandbox's territory — the comparison table above says where each fits.</p>
+    </section>
+
+    <section aria-labelledby="h-sources">
+      <h2 id="h-sources">Sources</h2>
+      <ul>
+        <li>ANY.RUN plans and features: <a href="https://any.run/plans/">any.run/plans</a> (checked December 2026).</li>
+        <li>Abysscan capabilities and limits: <a href="/malware-sandbox">this site's sandbox page</a> and <a href="https://github.com/dev-willbird1936/abysscan">github.com/dev-willbird1936/abysscan</a>.</li>
+      </ul>
+    </section>
+
+    <p class="pg-foot"><a href="/compare">All comparisons</a></p>
+  </main>
+  <script src="/ui/abyss/site-nav.js"></script>
+</body>
+</html>

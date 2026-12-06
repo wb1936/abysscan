@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pricing — Abysscan (The Abyss)</title>
+  <meta name="description" content="Abysscan is free and open source (MIT). Hosted uploads need a login; limits are 100 MB per file, 3 uploads per hour. How per-submission and flat-rate malware sandbox pricing compare, with sources.">
+  <meta property="og:title" content="Pricing — Abysscan">
+  <meta property="og:description" content="Free and open source. Hosted uploads need a login; limits are 100 MB per file, 3 uploads per hour. Plus an honest explainer of how sandbox pricing models differ.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abysscan.com/pricing">
+  <meta property="og:image" content="https://abysscan.com/og.png">
+  <meta property="og:site_name" content="Abysscan">
+  <link rel="canonical" href="https://abysscan.com/pricing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#01060a">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#07162a}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%2307162a%22 d=%22M0 0h16v16H0z%22/%3E%3Cpath fill=%22%236fe0d4%22 d=%22M7 2h2v8H7zM5 10h6v4H5z%22/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/ui/abyss/fonts/Jersey10-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/ui/abyss/retro-pixel.css">
+  <link rel="stylesheet" href="/ui/abyss/site.css">
+</head>
+<body data-site="content" class="pg">
+  <a class="pg-skip" href="#main">Skip to the content</a>
+  <header class="pg-bar">
+    <a class="pg-brand" href="/"><span class="pg-mark" aria-hidden="true"></span><span><b>Abysscan</b></span></a>
+    <nav class="pg-nav" aria-label="Page">
+      <a href="/#threat-search">Search</a>
+      <a href="/bestiary">Bestiary</a>
+      <a href="/about">How it works</a>
+      <a href="/pricing" aria-current="page">Pricing</a>
+    </nav>
+  </header>
+
+  <main class="pg-main" id="main">
+    <h1>Pricing</h1>
+    <p class="pg-lede">Abysscan costs nothing. The source is MIT-licensed, the hosted site is free, and there is no paid tier, trial or credit system.</p>
+
+    <section aria-labelledby="h-model">
+      <h2 id="h-model">What free means here</h2>
+      <table class="pg-table">
+        <thead><tr><th scope="col">Item</th><th scope="col">Cost</th><th scope="col">Limits</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Browsing, threat search, historical quests</th><td>Free, no account</td><td>Fair use; search uses live web checks and may be rate-limited when busy.</td></tr>
+          <tr><th scope="row">File detonation (hosted)</th><td>Free, login required</td><td>100 MB per file; files over 10 MB get static analysis only; 50 files per archive after unpacking; 30 s per item, 3 min per job; 3 uploads per connection per hour.</td></tr>
+          <tr><th scope="row">Self-hosting</th><td>Free (MIT)</td><td>Your own VM: about 4 vCPU / 8 GB RAM for uploads; installs from <code>deploy/vm</code> in the repository. You pay your own cloud bill; the code and images cost nothing.</td></tr>
+        </tbody>
+      </table>
+      <p>Why the login on uploads: each detonation consumes real compute (three containers per run on a single small VM), and a public no-auth endpoint would invite abuse. Ask the operator for an account.</p>
+    </section>
+
+    <section aria-labelledby="h-market">
+      <h2 id="h-market">How malware sandbox pricing usually works</h2>
+      <p>If you are comparing sandboxes, the billing models differ more than the feature lists. The three common shapes, with vendor pages as sources (checked December 2026):</p>
+      <ul>
+        <li><strong>Free tier with public analyses, paid tiers for privacy.</strong> The vendor's free plan publishes your sample and report; privacy and higher limits are paid. Joe Sandbox's Cloud Basic, for example, is free with public sharing, while its paid Cloud tiers keep analyses private (joesecurity.org/joe-sandbox-cloud); ANY.RUN's community plan is free with public analyses, with paid Hunter and Enterprise plans (any.run pricing).</li>
+        <li><strong>Per-submission or credit-based.</strong> Some products meter analyses: Joe Sandbox Cloud Light is credit-based with a fixed bundle of non-expiring analyses, and hosted research sandboxes commonly sell submission bundles or API credits. You pay per detonation or per block of detonations.</li>
+        <li><strong>Flat-rate seats or platform licences.</strong> Enterprise sandboxes (VMRay, Joe Sandbox Cloud Pro/Enterprise, Recorded Future Sandbox) quote per team or platform, usually on request, with volume included.</li>
+        <li><strong>Self-hosted open source.</strong> Cuckoo Sandbox and CAPEv2 cost nothing but your hosting and ops time; you run the VMs, maintain the machinery and get no vendor SLA.</li>
+      </ul>
+      <p>Abysscan sits in the last camp even when hosted: no paid tier exists, uploads are login-gated rather than pay-gated, and your sample is never published — reports expire after one hour and the receipt records deletion. The trade-off is scale: one small VM, a hackathon build, no SLA. If you need high-volume private detonation with vendor support, a commercial sandbox will fit better; if you need a fast, isolated, free second opinion with the evidence in hand, that is what this does.</p>
+    </section>
+
+    <p class="pg-foot"><a href="/malware-sandbox">The malware sandbox</a> · <a href="/compare">Compare sandboxes</a></p>
+  </main>
+  <script src="/ui/abyss/site-nav.js"></script>
+</body>
+</html>

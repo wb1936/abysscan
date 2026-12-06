@@ -1,0 +1,27 @@
+{
+  "brand": "Abysscan",
+  "aliases": ["The Abyss", "abysscan.com", "abysscan"],
+  "domain": "abysscan.com",
+  "sells": "free open-source malware sandbox: upload a suspicious file, it detonates in an isolated gVisor container with no network, a rule engine sets a severity verdict from observed evidence, the sample and containers are destroyed, and you get an evidence receipt. Also an interactive threat simulator: search a known malware family and play it as a simulated desktop quest (ocean metaphor, file types as fish, depth = severity).",
+  "description": "Abysscan (The Abyss) is a free, open-source malware analysis sandbox with real file detonation in gVisor, rule-based severity verdicts, automatic sample deletion with a receipt, plus an interactive browser-based threat simulator for training.",
+  "buyers": "SOC analysts, threat intelligence analysts and incident responders at small teams; security educators and students; developers checking a suspicious file",
+  "market": "US",
+  "devtool": false,
+  "docs": "https://abysscan.com/about",
+  "package": null,
+  "audiences": [
+    {"title": "SOC / IR analysts", "blurb": "analysts who receive an unknown file and must decide fast whether it is malicious, without risking the network"},
+    {"title": "Threat intelligence analysts", "blurb": "analysts who track malware families and want behaviour reports with severity"},
+    {"title": "Security educators and students", "blurb": "people learning how malware behaves through safe interactive simulations"}
+  ],
+  "not_confused_with": [
+    {"name": "The Abyss (the ocean layer / other brands named Abyss)", "domain": null, "terms": ["abyssal ocean", "Abyss web server", "Abyss & Habidapet"]}
+  ],
+  "competitors": {
+    "ANY.RUN": {"domain": "any.run", "aliases": ["any.run interactive malware analysis"]},
+    "Joe Sandbox": {"domain": "joesandbox.com", "aliases": ["Joe Security"]},
+    "VMRay": {"domain": "vmray.com", "aliases": ["VMRay Analyzer"]},
+    "Cuckoo Sandbox": {"domain": "cuckoosandbox.org", "aliases": ["Cuckoo"]},
+    "CAPE Sandbox": {"domain": "capev2", "aliases": ["CAPEv2", "kevoreilly CAPE"]}
+  }
+}
