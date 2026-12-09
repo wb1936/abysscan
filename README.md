@@ -1,29 +1,37 @@
 # Abysscan
 
-Abysscan turns famous malware into short training games. A visitor searches for a threat by name, such as Zeus or WannaCry, and plays it as a **quest** on a simulated Windows or macOS desktop. They do an ordinary job, the attack arrives as part of it, the desktop reacts the way a real one would, and they flag the signs they spot. A grade card shows which real signs they found and how to stay safe. Everything on the desktop is fictional: no malware file is downloaded, uploaded or run.
+**Abysscan is a free, open-source (MIT) malware sandbox and interactive historical malware simulator.**
 
-Built for the Vultr Agent Rush hackathon, track **Blast Radius Zero**. The product runs on one Vultr Cloud Compute VM. The scene writer is DeepSeek V4.1 Flash on Vultr Serverless Inference.
+- **Live site:** https://abysscan.com (`demo.abysscan.com` and `www.abysscan.com` permanently redirect here)
+- **Isolated malware sandbox:** https://abysscan.com/malware-sandbox — detonates uploaded files inside gVisor containers (`--network none`, read-only root, all capabilities dropped), scores severity across five depths from observed runtime evidence with a deterministic rule engine, and deletes the sample and containers with a deletion receipt.
+- **Interactive historical malware simulations:** https://abysscan.com/malware-simulation — **60 deterministic training quests** on simulated Windows and macOS desktops (397 graded hard signs, 91 hygiene checks); search any threat by name (such as Zeus or WannaCry) and flag the real OS signs.
+- **Malware history reference & reproducible dataset:** https://abysscan.com/malware · [Empirical findings](https://abysscan.com/malware/findings) · [Raw JSON dataset (MIT)](https://abysscan.com/malware.json) — 50 sourced cyberattacks (1989–2025, 119 references), 7 category guides, 16 attack writeups.
+- **Analysis guides & comparisons:** [Malware analysis tools](https://abysscan.com/malware-analysis-tools) · [Static vs dynamic analysis](https://abysscan.com/static-vs-dynamic-analysis) · [Compare vs VMRay, ANY.RUN, Joe Sandbox, Cuckoo/CAPE](https://abysscan.com/compare) · [Pricing (free, MIT)](https://abysscan.com/pricing) · [Privacy & deletion](https://abysscan.com/privacy) · [Terms](https://abysscan.com/terms)
 
 | | |
 |---|---|
-| **Live demo** | https://demo.abysscan.com (public, no login) |
-| **Demo video** | [`detonation-ocean-demo.mp4`, release v1.0-hackathon](https://github.com/dev-willbird1936/abysscan/releases/tag/v1.0-hackathon) (39 MB) |
+| **Live site** | https://abysscan.com (browsing, threat search, and all 60 quests are public with no login; hosted file uploads require a free login) |
+| **Demo video** | [`detonation-ocean-demo.mp4`, release v1.0-hackathon](https://github.com/wb1936/abysscan/releases/tag/v1.0-hackathon) (39 MB) |
 | **Slides** | [`docs/demo-video/detonation-ocean-slides.pdf`](docs/demo-video/detonation-ocean-slides.pdf) |
 | **Licence** | [MIT](LICENSE); third-party notices in [`THIRD-PARTY.md`](THIRD-PARTY.md) |
 
-The project was first called Detonation Ocean; that name survives in some paths and some documents.
+Originally built for the Vultr Agent Rush hackathon (track **Blast Radius Zero**) under the working name Detonation Ocean (and briefly nicknamed "The Abyss" in early drafts); migrated on 2026-12-07 to Hetzner Cloud + OpenRouter under the single canonical brand **Abysscan**.
 
 <p>
 <img src="docs/images/search-result.png" alt="The live search for Zeus: Zeus (2007), In the ocean, with a Play it on Windows button" width="49%">
 <img src="docs/images/quest-briefing.png" alt="Briefing before the Zeus quest: what happens, flag what looks wrong, you stay in control" width="49%">
 </p>
 
-## What works today, and what does not
+## What works today, and what is gated
 
-- **Live at https://demo.abysscan.com:** the ocean, **all 59 historical quests** playing on both desktops, the guide, flags and grade card, and the **threat search**. Searching a threat that is already in the ocean (Zeus, WannaCry) shows "In the ocean" and a "Play it on Windows" button. A threat that is not there is checked by Parallel Decisions, researched by Parallel Search and written into a scene by DeepSeek V4.1 Flash on Vultr Serverless Inference, with uncited steps cut. Every scenario is an illustration based on public reporting, not observed malware.
-- **Threat search code** (Parallel Decisions, Parallel Search, DeepSeek V4.1 Flash on Vultr Serverless Inference, a checker that cuts uncited steps): the automated tests are 29 unit tests and 18 browser checks, all on mocked services, so they do not exercise the live services. How it was put on the VM: [`docs/threat-search/DEPLOY.md`](docs/threat-search/DEPLOY.md).
-- **Retired:** file upload. `POST /api/jobs` answers 410 unless `DETONATION_UPLOADS=true`, and `/api/health` reports `acceptingJobs:false`. The gVisor sandbox pipeline that analysed uploads is still in the code and is the basis of the containment story below. The public site no longer lets anyone run it.
+- **Public without login at https://abysscan.com:** the ocean UI, all **60 historical quests** on simulated Windows and macOS desktops, threat search, the 50-incident [malware history reference](https://abysscan.com/malware), [empirical dataset findings](https://abysscan.com/malware/findings), and the raw [MIT JSON dataset](https://abysscan.com/malware.json). Every simulated desktop scenario is an illustration based on public reporting, not live malware.
+- **Hosted file uploads (`POST /api/jobs`):** **active and login-gated** via Caddy basic auth on the hosted VM (`/api/health` reports `acceptingJobs:true`). Hosted limits: 100 MB per file (static-only over 10 MB), 50 files per archive, 30-second detonation cap, 3 uploads per connection per hour; samples and containers are deleted after the run with a verification receipt. Request a free login via [GitHub issues](https://github.com/wb1936/abysscan/issues), or self-host the entire gVisor pipeline with no account.
+- **Threat search code** (Parallel Decisions, Parallel Search, DeepSeek V4.1 Flash via OpenRouter, a checker that cuts uncited steps): automated tests cover 29 unit tests and 18 browser checks on mocked services. Deployment notes: [`docs/threat-search/DEPLOY.md`](docs/threat-search/DEPLOY.md).
 - **Withheld from this repository:** the upstream Win11React artwork (icons and wallpapers; no recorded licence), bulk art-generation material and recordings. A Windows desktop built from a clone therefore shows missing icons and wallpapers. See [`THIRD-PARTY.md`](THIRD-PARTY.md).
+
+## AI usage disclosure
+
+Abysscan is developed with substantial generative-AI assistance for implementation, automated tests, documentation, and historical-page drafting. The repository and audit files retain source citations and deterministic verification checks. In the runtime sandbox, hosted inference is optional and only writes explanatory analysis from recorded evidence; fixed deterministic rules—not an AI model—assign every sandbox severity verdict.
 
 ## How a quest plays
 
@@ -39,7 +47,7 @@ Details: [`docs/QUEST-GAME.md`](docs/QUEST-GAME.md).
 
 A **guide** follows the trainee: it says what to do next, plays the next step when the trainee does the move themselves, explains safe choices taken off the path (cancelling a warning, pressing "No thanks"), and counts the damage so far. One quest plays on both desktops; guide text such as `{Task Manager|Activity Monitor}` shows each OS its own word.
 
-Every quest is a plain-text `.scene` script ([`data/fish-scenes/`](data/fish-scenes/), 59 of them), compiled into desktop changes and checked by the same world model that both desktops use (`node tools/check-quest.mjs <file.scene>`, `node tools/check-fish-scenes.mjs`). Writing rules: [`docs/desktop-parity/QUESTS.md`](docs/desktop-parity/QUESTS.md).
+Every quest is a plain-text `.scene` script ([`data/fish-scenes/`](data/fish-scenes/), 60 of them), compiled into desktop changes and checked by the same world model that both desktops use (`node tools/check-quest.mjs <file.scene>`, `node tools/check-fish-scenes.mjs`). Writing rules: [`docs/desktop-parity/QUESTS.md`](docs/desktop-parity/QUESTS.md).
 
 ## How threat search works
 
@@ -50,29 +58,29 @@ visitor query
   -> Parallel Decisions   is this a real, specific threat? does it ask for build instructions? (refused if so)
   -> already in the ocean?  open its quest
   -> Parallel Search      research brief: how it got in, what ran, what changed, how it was stopped (each entry has a source URL)
-  -> DeepSeek V4.1 Flash  writes the .scene (Vultr Serverless Inference, deepseek-v4.1-flash-1017)
+  -> DeepSeek V4.1 Flash  writes the .scene (OpenRouter, deepseek/deepseek-v4.1-flash-1017)
   -> checker              steps without a citation to a brief entry are cut; compile + quest rules; up to 3 repair rounds
   -> quest plays on the Windows desktop, with the sources listed in the debrief
 ```
 
-Rules enforced in code and tests: web text reaches the model only inside `<untrusted>` tags; real URLs, hashes and working commands are blocked from scenes; the debrief says "Illustration based on public reporting, not observed malware."; per-address and daily caps bound spend; keys come from the server's environment only (`PARALLEL_API_KEY`, `VULTR_INFERENCE_API_KEY`). Tests: [`tests/threat-search.test.mjs`](tests/threat-search.test.mjs), [`tests/threat-search-panel.test.mjs`](tests/threat-search-panel.test.mjs), browser run `npm run e2e:threats` (needs Playwright).
+Rules enforced in code and tests: web text reaches the model only inside `<untrusted>` tags; real URLs, hashes and working commands are blocked from scenes; the debrief says "Illustration based on public reporting, not observed malware."; per-address and daily caps bound spend; keys come from the server's environment only (`PARALLEL_API_KEY`, `OPENROUTER_API_KEY`). Tests: [`tests/threat-search.test.mjs`](tests/threat-search.test.mjs), [`tests/threat-search-panel.test.mjs`](tests/threat-search-panel.test.mjs), browser run `npm run e2e:threats` (needs Playwright).
 
-## Architecture and Vultr services
+## Architecture and hosting
 
 ![Architecture: browser, Caddy, controller, Vultr Serverless Inference, gVisor containers, data directory](docs/architecture.svg)
 
 Source: [`docs/architecture.svg`](docs/architecture.svg). Trust boundaries: [`docs/SPEC.md`](docs/SPEC.md) section 3. The diagram shows the sandbox pipeline; the search path (above) runs in the same controller process.
 
-| Vultr service | Used for | Where |
+| Service | Used for | Where |
 |---|---|---|
-| **Cloud Compute** (one `vc2-2c-4gb` VM, Los Angeles, Ubuntu 24.04) | Runs Caddy (TLS), the Node controller under systemd, Docker with gVisor `runsc` | [`deploy/vultr-vm/`](deploy/vultr-vm/README.md) (`setup.sh`, systemd unit, Caddyfile, firewall rules) |
-| **Serverless Inference** (`deepseek-v4.1-flash-1017`) | Writes scene scripts for searched threats and quests for file types; writes analysis code for the sandbox pipeline | [`backend/detonation/inference.mjs`](backend/detonation/inference.mjs) (client, daily call cap), [`backend/threats/scene-writer.mjs`](backend/threats/scene-writer.mjs), [`backend/detonation/quest-writer.mjs`](backend/detonation/quest-writer.mjs), [`backend/detonation/analysis-loop.mjs`](backend/detonation/analysis-loop.mjs) |
+| **Hetzner Cloud VM** (one `cpx12` VM, Ubuntu 24.04; migrated from Vultr on 2026-12-07) | Runs Caddy (TLS), the Node controller under systemd, Docker with gVisor `runsc` | [`deploy/vultr-vm/`](deploy/vultr-vm/README.md) (`setup.sh`, systemd unit, Caddyfile, firewall rules) |
+| **OpenRouter Inference** (`deepseek/deepseek-v4.1-flash-1017`) | Writes scene scripts for searched threats and quests for file types; writes analysis code for the sandbox pipeline | [`backend/detonation/inference.mjs`](backend/detonation/inference.mjs) (client, daily call cap), [`backend/threats/scene-writer.mjs`](backend/threats/scene-writer.mjs), [`backend/detonation/quest-writer.mjs`](backend/detonation/quest-writer.mjs), [`backend/detonation/analysis-loop.mjs`](backend/detonation/analysis-loop.mjs) |
 
-Parallel (Decisions and Search) is not a Vultr service; it supplies the web research for threat search.
+Parallel (Decisions and Search) supplies the web research for threat search.
 
 ## Containment: the four required properties
 
-The sandbox pipeline ran uploads in disposable gVisor containers on the VM. Fixed rules, not the model, decide the verdict. Flags and limits are set in [`backend/detonation/containers.mjs`](backend/detonation/containers.mjs); the controller refuses to start a container whose `docker inspect` output is missing one.
+The sandbox pipeline runs uploads in disposable gVisor containers on the VM. Fixed rules, not the model, decide the verdict. Flags and limits are set in [`backend/detonation/containers.mjs`](backend/detonation/containers.mjs); the controller refuses to start a container whose `docker inspect` output is missing one.
 
 | Property | Control | Tests that prove it |
 |---|---|---|
@@ -90,13 +98,13 @@ Quests themselves execute nothing: they are scripts played by a browser-side des
 Needs Node 22 or newer. There are no npm dependencies, so there is no `npm ci` step.
 
 ```sh
-git clone https://github.com/dev-willbird1936/abysscan.git && cd abysscan
+git clone https://github.com/wb1936/abysscan.git && cd abysscan
 node server.mjs                   # ocean at http://127.0.0.1:4173 (PORT overrides), desktops on 4189; no Docker, uploads off
 node --test "tests/*.test.mjs"    # full Node suite; tests needing Docker, gVisor or a browser skip
 node tools/check-fish-scenes.mjs  # all 59 quests compile into valid desktop worlds
 ```
 
-Without `PARALLEL_API_KEY` and a Vultr inference key (see [`deploy/vultr-vm/env.example`](deploy/vultr-vm/env.example)) the search box reports that search is switched off. Ports and troubleshooting: [`docs/desktop-parity/RUNNING.md`](docs/desktop-parity/RUNNING.md). Browser checks (`npm run e2e:*`) need `playwright-core` and Chromium: [`tools/CHECKS.md`](tools/CHECKS.md). The sandbox pipeline needs Docker and gVisor: [`deploy/local-wsl/README.md`](deploy/local-wsl/README.md).
+Without `PARALLEL_API_KEY` and an OpenRouter key (see [`deploy/vultr-vm/env.example`](deploy/vultr-vm/env.example)) the search box reports that search is switched off. Ports and troubleshooting: [`docs/desktop-parity/RUNNING.md`](docs/desktop-parity/RUNNING.md). Browser checks (`npm run e2e:*`) need `playwright-core` and Chromium: [`tools/CHECKS.md`](tools/CHECKS.md). The sandbox pipeline needs Docker and gVisor: [`deploy/local-wsl/README.md`](deploy/local-wsl/README.md).
 
 ## Deployment
 
@@ -107,7 +115,7 @@ Without `PARALLEL_API_KEY` and a Vultr inference key (see [`deploy/vultr-vm/env.
 
 - **Test results:** `node --test "tests/*.test.mjs"` in a fresh copy of this repository (Windows, Node 24, no Docker, no browser): 1154 tests, 1148 pass, 0 fail, 6 skipped. Tests that need Docker, gVisor or Playwright skip on a bare machine, so that is not full coverage. The wallpaper-exists checks are not enforced for the withheld Win11React artwork (`tests/fixtures/withheld-artwork.mjs`). One wording check skips because bulk art-generation material is withheld.
 - **The live site is not an exact copy of this checkout.** It has had selective file deploys, so file versions on the VM can differ from this repository.
-- **Quests:** all 59 historical quests compile, pass the quest rules, and are deployed on the live site. About half have had an independent review pass; every one replayed so far plays through on both desktops with every hard flag placed. Known gaps: macOS Safari has no favourites bar, and a mailbox forwarding rule cannot be shown yet ([`docs/QUEST-GAME.md`](docs/QUEST-GAME.md)).
+- **Quests:** all 60 historical quests compile, pass the quest rules, and are deployed on the live site. About half have had an independent review pass; every one replayed so far plays through on both desktops with every hard flag placed. Known gaps: macOS Safari has no favourites bar, and a mailbox forwarding rule cannot be shown yet ([`docs/QUEST-GAME.md`](docs/QUEST-GAME.md)).
 - **Sandbox limits:** gVisor is a strong boundary, not a proof. The service user is in the `docker` group, so the VM holds nothing but this app. The Wine step is off. A file that is only inspected can reach Twilight at most. See [`docs/FILE-COVERAGE.md`](docs/FILE-COVERAGE.md).
 - **Search spend:** the public site has no login. Search is bounded by 10 searches and 3 creates per address per hour, 100 Parallel calls a day, and cached briefs and scenes ([`docs/threat-search/DEPLOY.md`](docs/threat-search/DEPLOY.md)).
 - **Every scenario is a fictional illustration based on public reporting, not observed malware.**
