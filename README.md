@@ -41,7 +41,7 @@ vendor's own documentation in December 2026, and the longer versions with dates 
 ## What works today, and what is gated
 
 - **Public without login at https://abysscan.com:** the ocean UI, all **60 historical quests** on simulated Windows and macOS desktops, threat search, the 50-incident [malware history reference](https://abysscan.com/malware), [empirical dataset findings](https://abysscan.com/malware/findings), and the raw [MIT JSON dataset](https://abysscan.com/malware.json). Every simulated desktop scenario is an illustration based on public reporting, not live malware.
-- **Hosted file uploads (`POST /api/jobs`):** **active and login-gated** via Caddy basic auth on the hosted VM (`/api/health` reports `acceptingJobs:true`). Hosted limits: 100 MB per file (static-only over 10 MB), 50 files per archive, 30-second detonation cap, 3 uploads per connection per hour; samples and containers are deleted after the run with a verification receipt. Request a free login via [GitHub issues](https://github.com/wb1936/abysscan/issues), or self-host the entire gVisor pipeline with no account.
+- **Hosted file uploads (`POST /api/jobs`):** **active and login-gated** via Caddy basic auth on the hosted VM (`/api/health` reports `acceptingJobs:true`). Hosted limits: 100 MB per file (static-only over 10 MB), 50 files per archive, 30-second detonation cap, 3 uploads per IP address in a rolling hour and 50 across the whole site in a rolling 24 hours; samples and containers are deleted after the run with a verification receipt. Request a free login via [GitHub issues](https://github.com/wb1936/abysscan/issues), or self-host the entire gVisor pipeline with no account.
 - **Threat search code** (Parallel Decisions, Parallel Search, DeepSeek V4.1 Flash via OpenRouter, a checker that cuts uncited steps): automated tests cover 29 unit tests and 18 browser checks on mocked services. Deployment notes: [`docs/threat-search/DEPLOY.md`](docs/threat-search/DEPLOY.md).
 - **Withheld from this repository:** the upstream Win11React artwork (icons and wallpapers; no recorded licence), bulk art-generation material and recordings. A Windows desktop built from a clone therefore shows missing icons and wallpapers. See [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
@@ -135,7 +135,7 @@ Hosted uploads need one free login. The limits are the only thing resembling a q
 
 - 100 MB per file, and files over 10 MB get static analysis only.
 - 30 seconds per item and 3 minutes per job, with 50 files after unpacking an archive.
-- 3 uploads per connection per hour and 50 per day.
+- 3 uploads per IP address in a rolling hour and 50 across the whole site in a rolling 24 hours.
 
 When you self-host, you pay for the VM. File size and runtime limits still apply. For uploads, we recommend 4 vCPU and 8 GB RAM. See the [quickstart](https://abysscan.com/quickstart#h-selfhost) and the [deployment kit](deploy/vultr-vm/README.md) in the public repository.
 
