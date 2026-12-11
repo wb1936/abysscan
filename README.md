@@ -135,7 +135,9 @@ Self-hosting removes those caps because you pay your own cloud bill: about 4 vCP
 
 The hosted limits, the other billing models in this market and the vendor sources behind them are on the site:
 <https://abysscan.com/pricing>. How it compares with nine sandboxes is at <https://abysscan.com/compare>, including a
-[vendor-versus-vendor comparison](https://abysscan.com/compare/vmray-vs-joe-sandbox) that does not involve Abysscan.
+[vendor-versus-vendor comparison](https://abysscan.com/compare/vmray-vs-joe-sandbox) that does not involve Abysscan. Both
+pages also answer as plain Markdown, which is easier to read from a script: <https://abysscan.com/pricing.md> and
+<https://abysscan.com/compare.md>.
 
 ## Status and limits
 
