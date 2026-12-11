@@ -22,6 +22,16 @@ Originally built for the Vultr Agent Rush hackathon (track **Blast Radius Zero**
 <img src="docs/images/quest-briefing.png" alt="Briefing before the Zeus quest: what happens, flag what looks wrong, you stay in control" width="49%">
 </p>
 
+## How it compares
+
+Four questions people actually ask, answered the same way the site answers them. Every vendor fact below is taken from that
+vendor's own documentation in December 2026, and the longer versions with dates live on [the comparison pages](https://abysscan.com/compare).
+
+- **VMRay vs Joe Sandbox.** VMRay monitors the guest from underneath with no agent inside it, which is aimed at samples that detect instrumentation. Joe Sandbox sells hosted analysis or an on-premise appliance, with a free Cloud Basic tier that publishes analyses publicly. Both are commercial and quoted.
+- **Cuckoo Sandbox vs ANY.RUN.** Cuckoo is open source you deploy and maintain, so you own the data and also the patching. ANY.RUN is a hosted service where you watch a Windows virtual machine live, with a free community plan that publishes what you run.
+- **ANY.RUN vs Joe Sandbox.** The split is interactive versus automated depth: ANY.RUN is built around a live session you steer, Joe Sandbox around automated deep reports, hosted or on an appliance for teams that cannot send samples out.
+- **Where Abysscan sits.** It is the free first pass: uploaded files run in no-network gVisor containers for up to 30 seconds, fixed rules assign the severity verdict, and the sample is deleted with a receipt. It uses containers rather than Windows virtual machines, so some Windows samples will not complete, and it does not replace an enterprise SOC platform.
+
 ## What works today, and what is gated
 
 - **Public without login at https://abysscan.com:** the ocean UI, all **60 historical quests** on simulated Windows and macOS desktops, threat search, the 50-incident [malware history reference](https://abysscan.com/malware), [empirical dataset findings](https://abysscan.com/malware/findings), and the raw [MIT JSON dataset](https://abysscan.com/malware.json). Every simulated desktop scenario is an illustration based on public reporting, not live malware.
