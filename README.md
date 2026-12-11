@@ -1,10 +1,10 @@
 # Abysscan
 
-**Abysscan is a free, open-source (MIT) malware sandbox and interactive historical malware simulator.**
+**Abysscan is a free, open-source (MIT) container-based malware detonation lab and interactive historical malware simulator.**
 
 - **Live site:** https://abysscan.com (`demo.abysscan.com` and `www.abysscan.com` permanently redirect here)
 - **Isolated malware sandbox:** https://abysscan.com/malware-sandbox — detonates uploaded files inside gVisor containers (`--network none`, read-only root, all capabilities dropped), scores severity across five depths from observed runtime evidence with a deterministic rule engine, and deletes the sample and containers with a deletion receipt.
-- **Interactive historical malware simulations:** https://abysscan.com/malware-simulation — **60 deterministic training quests** on simulated Windows and macOS desktops (397 graded hard signs, 91 hygiene checks); search any threat by name (such as Zeus or WannaCry) and flag the real OS signs.
+- **Interactive historical malware simulations:** https://abysscan.com/malware-simulation — **60 deterministic training quests** on simulated Windows and macOS desktops (397 graded hard signs, 91 hygiene checks) where you watch a documented attack play out step by step; search any threat by name (such as Zeus or WannaCry) and flag the real OS signs.
 - **Malware history reference & reproducible dataset:** https://abysscan.com/malware · [Empirical findings](https://abysscan.com/malware/findings) · [Raw JSON dataset (MIT)](https://abysscan.com/malware.json) — 50 sourced cyberattacks (1989–2025, 119 references), 7 category guides, 16 attack writeups.
 - **Analysis guides & comparisons:** [Malware analysis tools](https://abysscan.com/malware-analysis-tools) · [Static vs dynamic analysis](https://abysscan.com/static-vs-dynamic-analysis) · [Compare vs VMRay, ANY.RUN, Joe Sandbox, Cuckoo/CAPE](https://abysscan.com/compare) · [Pricing (free, MIT)](https://abysscan.com/pricing) · [Privacy & deletion](https://abysscan.com/privacy) · [Terms](https://abysscan.com/terms)
 
