@@ -133,6 +133,10 @@ Hosted uploads need one free login. The limits are the only thing resembling a q
 
 Self-hosting removes those caps because you pay your own cloud bill: about 4 vCPU and 8 GB RAM carries uploads ([`deploy/vm`](deploy/vm)).
 
+The hosted limits, the other billing models in this market and the vendor sources behind them are on the site:
+<https://abysscan.com/pricing>. How it compares with nine sandboxes is at <https://abysscan.com/compare>, including a
+[vendor-versus-vendor comparison](https://abysscan.com/compare/vmray-vs-joe-sandbox) that does not involve Abysscan.
+
 ## Status and limits
 
 - **Test results:** `node --test "tests/*.test.mjs"` in a fresh copy of this repository (Windows, Node 24, no Docker, no browser): 1154 tests, 1148 pass, 0 fail, 6 skipped. Tests that need Docker, gVisor or Playwright skip on a bare machine, so that is not full coverage. The wallpaper-exists checks are not enforced for the withheld Win11React artwork (`tests/fixtures/withheld-artwork.mjs`). One wording check skips because bulk art-generation material is withheld.
