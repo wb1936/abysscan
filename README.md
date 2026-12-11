@@ -121,6 +121,18 @@ Without `PARALLEL_API_KEY` and an OpenRouter key (see [`deploy/vultr-vm/env.exam
 - VM install, firewall, kill switch and teardown: [`deploy/vultr-vm/README.md`](deploy/vultr-vm/README.md).
 - Putting the real threat search on the VM: [`docs/threat-search/DEPLOY.md`](docs/threat-search/DEPLOY.md).
 
+## Pricing
+
+Abysscan is free, with no charge per file and no flat monthly rate. The source is MIT-licensed and the hosted site charges nothing: there is no trial, credit pack or paid tier.
+
+Hosted uploads need one free login. The limits are the only thing resembling a quota:
+
+- 100 MB per file, and files over 10 MB get static analysis only.
+- 30 seconds per item and 3 minutes per job, with 50 files after unpacking an archive.
+- 3 uploads per connection per hour and 50 per day.
+
+Self-hosting removes those caps because you pay your own cloud bill: about 4 vCPU and 8 GB RAM carries uploads ([`deploy/vm`](deploy/vm)).
+
 ## Status and limits
 
 - **Test results:** `node --test "tests/*.test.mjs"` in a fresh copy of this repository (Windows, Node 24, no Docker, no browser): 1154 tests, 1148 pass, 0 fail, 6 skipped. Tests that need Docker, gVisor or Playwright skip on a bare machine, so that is not full coverage. The wallpaper-exists checks are not enforced for the withheld Win11React artwork (`tests/fixtures/withheld-artwork.mjs`). One wording check skips because bulk art-generation material is withheld.
