@@ -35,7 +35,7 @@ Vultr Cloud Compute, Vultr Serverless Inference, DeepSeek, Docker, gVisor, Node.
 ## Application (step 3)
 
 ### GitHub Repository
-https://github.com/dev-willbird1936/abysscan
+https://github.com/wb1936/abysscan
 
 ### Demo Application Platform
 Vultr (or Other, if Vultr isn't listed)
@@ -46,4 +46,4 @@ https://demo.abysscan.com
 ### Additional Information
 Live on one Vultr Cloud Compute VM (Los Angeles), no login needed. Try: search "Zeus" or "WannaCry" (already in the ocean) and play the quest on Windows or macOS. A new name is checked by Parallel Decisions, researched by Parallel Search and written into a scene by DeepSeek V4.1 Flash on Vultr Serverless Inference; queries that ask for build instructions are refused. Public file upload is retired (`POST /api/jobs` 410). Containment: the sandbox pipeline still runs selected files in throwaway gVisor containers (no network, read-only root, no capabilities, non-root, no secrets, memory/CPU/process/time limits); each run ends with a receipt confirming every container was removed and the host canary unchanged. Model: DeepSeek V4.1 Flash on Vultr Serverless Inference writes analysis code and scene scripts; fixed rules, not the model, decide verdicts. All scenarios are fictional illustrations based on public reporting, not observed malware.
 
-Public repository: https://github.com/dev-willbird1936/abysscan (current search, quests and retired uploads).
+Public repository: https://github.com/wb1936/abysscan (current search, quests and retired uploads).

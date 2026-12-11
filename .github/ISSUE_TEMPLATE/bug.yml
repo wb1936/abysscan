@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Security problems: do **not** use this form. Use [private vulnerability reporting](https://github.com/dev-willbird1936/abysscan/security/advisories/new).
+        Security problems: do **not** use this form. Use [private vulnerability reporting](https://github.com/wb1936/abysscan/security/advisories/new).
         Live demo: https://demo.abysscan.com
   - type: textarea
     id: what

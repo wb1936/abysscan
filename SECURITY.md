@@ -9,7 +9,7 @@
 
 Please **do not** open a public issue for a security problem in the live site, the sandbox pipeline, or the threat-search keys.
 
-Email **willbird1936@gmail.com** with:
+Use [GitHub's private reporting form](https://github.com/wb1936/abysscan/security/advisories/new) and include:
 
 - which host or repository path is affected
 - steps to reproduce

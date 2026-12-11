@@ -11,5 +11,5 @@
 
 <!-- e.g. Firefox 133 on Windows 11 -->
 
-Security problems: do **not** use a public issue. Use [private vulnerability reporting](https://github.com/dev-willbird1936/abysscan/security/advisories/new).
+Security problems: do **not** use a public issue. Use [private vulnerability reporting](https://github.com/wb1936/abysscan/security/advisories/new).
 Live demo: https://demo.abysscan.com
