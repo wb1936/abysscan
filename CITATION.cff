@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Abysscan in research or a report, cite it as below."
+title: Abysscan
+abstract: "A free, MIT-licensed malware sandbox. Files detonate in no-network gVisor containers with rule-based severity verdicts, and 60 documented historical attacks play out step by step on simulated Windows and macOS desktops."
+authors:
+  - family-names: Bird
+    given-names: Will
+repository-code: "https://github.com/wb1936/abysscan"
+url: "https://abysscan.com"
+license: MIT
+type: software
+version: 0.1.0
+date-released: "2026-12-11"
+keywords:
+  - malware analysis
+  - sandbox
+  - gVisor
+  - incident response
+  - security training
