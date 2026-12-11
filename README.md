@@ -15,12 +15,18 @@
 | **Slides** | [`docs/demo-video/detonation-ocean-slides.pdf`](docs/demo-video/detonation-ocean-slides.pdf) |
 | **Licence** | [MIT](LICENSE); third-party notices in [`THIRD-PARTY.md`](THIRD-PARTY.md) |
 
-Originally built for the Vultr Agent Rush hackathon (track **Blast Radius Zero**) under the working name Detonation Ocean (and briefly nicknamed "The Abyss" in early drafts); migrated on 2026-12-07 to Hetzner Cloud + OpenRouter under the single canonical brand **Abysscan**.
+Originally built for the Vultr Agent Rush hackathon (track **Blast Radius Zero**) under the working name Detonation Ocean (and briefly nicknamed "[The Abyss](https://abysscan.com/compare/vmray#h-ir)" in early drafts); migrated on 2026-12-07 to Hetzner Cloud + OpenRouter under the single canonical brand **Abysscan**.
 
 <p>
 <img src="docs/images/search-result.png" alt="The live search for Zeus: Zeus (2007), In the ocean, with a Play it on Windows button" width="49%">
 <img src="docs/images/quest-briefing.png" alt="Briefing before the Zeus quest: what happens, flag what looks wrong, you stay in control" width="49%">
 </p>
+
+## Did the attachment compromise the recipient's device?
+
+In our [sample report](https://abysscan.com/sample-report#h-example), a test macro read a decoy password file. That read triggered the Midnight (Steals) verdict. The sandbox blocked a network request, and the report doesn't show that a password left the recipient's device.
+
+Use the [incident response guide](https://abysscan.com/incident-response#h-read) to check whether the attachment ran on the recipient's device. The [severity rules](https://abysscan.com/severity-scoring) show which observations count toward each verdict.
 
 ## How it compares
 
@@ -57,7 +63,7 @@ Details: [`docs/QUEST-GAME.md`](docs/QUEST-GAME.md).
 
 A **guide** follows the trainee: it says what to do next, plays the next step when the trainee does the move themselves, explains safe choices taken off the path (cancelling a warning, pressing "No thanks"), and counts the damage so far. One quest plays on both desktops; guide text such as `{Task Manager|Activity Monitor}` shows each OS its own word.
 
-Every quest is a plain-text `.scene` script ([`data/fish-scenes/`](data/fish-scenes/), 60 of them), compiled into desktop changes and checked by the same world model that both desktops use (`node tools/check-quest.mjs <file.scene>`, `node tools/check-fish-scenes.mjs`). Writing rules: [`docs/desktop-parity/QUESTS.md`](docs/desktop-parity/QUESTS.md).
+Every quest is a plain-text `.scene` script ([`data/fish-scenes/`](data/fish-scenes/), 59 in the public release, 60 on the hosted site), compiled into desktop changes and checked by the same world model that both desktops use (`node tools/check-quest.mjs <file.scene>`, `node tools/check-fish-scenes.mjs`). Writing rules: [`docs/desktop-parity/QUESTS.md`](docs/desktop-parity/QUESTS.md).
 
 ## How threat search works
 
@@ -131,7 +137,7 @@ Hosted uploads need one free login. The limits are the only thing resembling a q
 - 30 seconds per item and 3 minutes per job, with 50 files after unpacking an archive.
 - 3 uploads per connection per hour and 50 per day.
 
-Self-hosting removes those caps because you pay your own cloud bill: about 4 vCPU and 8 GB RAM carries uploads ([`deploy/vm`](deploy/vm)).
+When you self-host, you pay for the VM. File size and runtime limits still apply. For uploads, we recommend 4 vCPU and 8 GB RAM. See the [quickstart](https://abysscan.com/quickstart#h-selfhost) and the [deployment kit](deploy/vultr-vm/README.md) in the public repository.
 
 The hosted limits, the other billing models in this market and the vendor sources behind them are on the site:
 <https://abysscan.com/pricing>. How it compares with nine sandboxes is at <https://abysscan.com/compare>, including a
