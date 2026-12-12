@@ -1,13 +1,13 @@
 # Abysscan
 
-**A fun, visual way to understand what files do—and how malware behaves.**
+Abysscan is a free, open-source [malware sandbox](https://abysscan.com/malware-sandbox) and threat simulator. You don't need an account to look up a threat or play a [training quest](https://abysscan.com/malware-simulation). Sign in to upload a file for analysis.
 
 ## What it does
 
-- **Searches a known threat** and plays it as a short training quest on a simulated Windows or macOS desktop.
-- **Collects evidence:** file changes, launched programs and attempted network connections.
-- **Uses Vultr AI** to write analysis code and explain findings.
-- **Uses fixed rules—not AI opinions—to determine the verdict.**
+- You can play a training quest on a simulated Windows or macOS desktop.
+- The sandbox records file changes, launched programs and attempted network connections.
+- A hosted model can help analyse the trace when inference is enabled.
+- Fixed rules determine severity from the evidence.
 - **Shows the result as an ocean:** files are fish, harmful behaviours are creatures, and deeper water means greater harm.
 
 ## The five depths
@@ -26,7 +26,7 @@
 - **The Bestiary:** explanations of creatures, behaviours and historical examples.
 - **Reports:** findings, evidence, analysis coverage, recommended actions and cleanup receipts.
 - **Desktop simulations:** Windows and macOS versions of the same fictional computer, with **21 app categories**.
-- **Quests:** 59 historical `.scene` scripts play as training games (story card, flags, grade). File upload is retired on the public site.
+- **Quests:** You'll find 59 historical quest scripts in the public repository and [60 quests](https://abysscan.com/malware-simulation) on the hosted site. The reference dataset covers [50 documented incidents](https://abysscan.com/malware/findings).
 
 Switching desktops preserves the shared files, messages, windows and scenario progress.
 
@@ -46,8 +46,7 @@ Studio uses the same pixel theme as the main app. It currently supports guided s
 
 ## Technology and safeguards
 
-- **Vultr Cloud Compute** hosts the application.
-- **Vultr Serverless Inference** provides optional AI analysis.
+- The hackathon demo ran on Vultr. Today, the hosted service runs on Hetzner Cloud.
 - **Node.js, Docker and gVisor** handle orchestration and isolation.
 - Network restrictions, resource limits, synthetic data, cleanup checks and host-canary checks reduce risk.
 - Public ocean records use aggregate information rather than uploaded filenames or hashes.
@@ -62,7 +61,7 @@ Studio uses the same pixel theme as the main app. It currently supports guided s
 
 ## Current status
 
-**Live** at [demo.abysscan.com](https://demo.abysscan.com), public, no login. Threat search is on; public file upload is retired (`POST /api/jobs` 410). All 59 historical quests are deployed.
+Abysscan accepts files up to [100 MB](https://abysscan.com/pricing#h-model). Files over 10 MB get static checks only. The [sample report](https://abysscan.com/sample-report#h-example) shows how to read the coverage, verdict and deletion receipt.
 
 The live VM is a selective deploy, not an exact copy of this repository. Scene Studio stays local unless enabled.
 

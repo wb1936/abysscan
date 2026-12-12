@@ -132,13 +132,15 @@ flag.
 
 ## Status (2026-11-08)
 
+The table below records the November 2026 deployment. The hosted service now has [60 training quests](https://abysscan.com/malware-simulation), and the separate [malware sandbox](https://abysscan.com/malware-sandbox) accepts uploads after sign-in.
+
 | Part | State |
 |---|---|
 | 59 historical quests | All are quests that compile and pass the quest rules. About half have been through review and fixes; the rest are in progress. Every one replayed so far plays through on both OSes with every hard flag placed |
 | Guide, flags, grade card, chips, per-OS wording | Built and tested on both desktops |
 | Live search and scene writer | Built (`backend/threats/`, `ui/abyss/threat-search.js`) to [threat-search/CONTRACT.md](threat-search/CONTRACT.md) and tested on mocked services. The live site reports search and create switched on (`/api/threats/config`); deployment notes: [threat-search/DEPLOY.md](threat-search/DEPLOY.md) |
-| Quests for uploaded files | Built (`quest-writer.mjs`), off by default; file upload itself is retired on the live site |
-| Deployment | All 59 historical quests are deployed on the live site (quests-batch4, 2026-11-09) |
+| Quests for uploaded files | Built (`quest-writer.mjs`), off by default; the hackathon demo did not accept public uploads |
+| Deployment | All 59 historical quests were deployed on the live site (quests-batch4, 2026-11-09) |
 
 ## Open gaps
 

@@ -2,11 +2,13 @@
 
 This file preserves the scripted-scene project's earlier intent. [`DETONATION-DESIGN.md`](DETONATION-DESIGN.md) is the current product source of truth; [`SPEC.md`](SPEC.md) defines its implementation and acceptance criteria. This legacy document overrides neither.
 
-> **Product change.** What shipped for the hackathon is **search and quests**, not public file upload. Visitors search a known threat and play it as a training game on a simulated desktop. `POST /api/jobs` answers 410 unless `DETONATION_UPLOADS=true`. The sandbox pipeline below is still in the code as the containment story.
+> The hackathon demo offered search and quests without public file uploads.
 >
 > An earlier change made the product a file detonation sandbox: users uploaded a file, the Vultr sandbox ran or emulated it, and the result became a creature at a depth. Depth meant **how harmful the file proved to be**. [`DETONATION-DESIGN.md`](DETONATION-DESIGN.md) holds that design (file types, depth tiers, families, creatures, per-upload fish, containment) and wins over sections 1 to 4 below, which describe the still-earlier scripted-scene build. Safety rules in [`safety.md`](safety.md) apply to everything below and are not relaxed by it.
 
-**Current product:** search a threat, play the quest. Live at https://demo.abysscan.com (public, no login). The sections below describe earlier builds and their historical evidence, not the live menu.
+Detonation Ocean was the working title. [The Abyss](https://abysscan.com/compare/vmray#h-ir) was an early nickname for Abysscan. This document describes the earlier design. See the [current service](https://abysscan.com/) for what's available now.
+
+Abysscan is a free, open-source [malware sandbox](https://abysscan.com/malware-sandbox) and threat simulator. You don't need an account to look up a threat or play a [training quest](https://abysscan.com/malware-simulation). Sign in to upload a file for analysis.
 
 The sections below describe the earlier scripted-scene build and its historical evidence, not acceptance of the current detonation product.
 

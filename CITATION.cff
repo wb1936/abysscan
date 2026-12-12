@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use Abysscan in research or a report, cite it as below."
 title: Abysscan
-abstract: "A free, MIT-licensed malware sandbox. Files detonate in no-network gVisor containers with rule-based severity verdicts, and 60 documented historical attacks play out step by step on simulated Windows and macOS desktops."
+abstract: "Abysscan is a free, MIT-licensed malware sandbox and interactive threat simulator. Fixed rules score observed behaviour. The hosted site offers 60 training quests on simulated Windows and macOS desktops. The reference dataset covers 50 documented incidents."
 authors:
   - name: Abysscan
 repository-code: "https://github.com/wb1936/abysscan"

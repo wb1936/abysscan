@@ -2,9 +2,7 @@
 
 This is the plain-English version of [`SPEC.md`](SPEC.md). If the two disagree, `SPEC.md` is right.
 
-**What shipped for the hackathon is search and quests, not public file upload.** Visitors search a known threat and play it as a training game on a simulated desktop. `POST /api/jobs` answers 410 unless `DETONATION_UPLOADS=true`. The rest of this page describes the earlier upload-and-sandbox plan, which is still in the code as the containment story.
-
-**Partly built; the live demo is https://demo.abysscan.com.** Containment corrections are in progress. Public file upload is retired. No tests or runtime probes run in the current session, at the user's request; earlier results do not verify later changes.
+The hackathon demo offered search and quests without public file uploads. The current hosted service also accepts uploads after sign-in. See the [upload limits](https://abysscan.com/pricing#h-model) and [sample report](https://abysscan.com/sample-report#h-example). The design below describes the original plan. Availability doesn't mean every acceptance test has passed.
 
 ---
 

@@ -1,6 +1,6 @@
 # Contributing
 
-This is a hackathon snapshot of Abysscan (Detonation Ocean). The live demo is https://demo.abysscan.com.
+This is a hackathon snapshot of Abysscan. The hackathon demo offered search and quests without public file uploads. The [current hosted service](https://abysscan.com/) also accepts uploads after sign-in.
 
 ## Before you send a change
 
@@ -11,7 +11,7 @@ This is a hackathon snapshot of Abysscan (Detonation Ocean). The live demo is ht
 
 ## What belongs here
 
-Fixes and honest documentation for search, quests, the ocean UI, and the sandbox *containment story* (the pipeline is in the tree; public upload is off).
+Fixes and honest documentation for search, quests, the ocean UI, and the sandbox *containment story*.
 
 Do not add a public upload UI, exploit payloads, or instructions for building malware. Threat search already refuses queries that ask for build instructions.
 
